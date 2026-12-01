@@ -28,6 +28,7 @@ namespace Pulumi.NewRelic.Inputs
         /// In minutes, must be in the range of 1 to 120 (inclusive).
         /// </summary>
         [Input("duration")]
+        [Obsolete(@"use `ThresholdDuration` attribute instead")]
         public Input<int>? Duration { get; set; }
 
         /// <summary>
@@ -64,6 +65,7 @@ namespace Pulumi.NewRelic.Inputs
         /// Valid values are: 'all' or 'any'
         /// </summary>
         [Input("timeFunction")]
+        [Obsolete(@"use `ThresholdOccurrences` attribute instead")]
         public Input<string>? TimeFunction { get; set; }
 
         public NrqlAlertConditionCriticalGetArgs()

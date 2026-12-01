@@ -594,6 +594,7 @@ namespace Pulumi.NewRelic
         /// **DEPRECATED** Use `Critical`, and `Warning` instead. A list of terms for this condition. See Terms below for details.
         /// </summary>
         [Output("terms")]
+        [Obsolete(@"use `Critical` and `Warning` attributes instead")]
         public Output<ImmutableArray<Outputs.NrqlAlertConditionTerm>> Terms { get; private set; } = null!;
 
         /// <summary>
@@ -614,6 +615,7 @@ namespace Pulumi.NewRelic
         /// &lt;small&gt;\***Note**: One of `ViolationTimeLimit` _or_ `ViolationTimeLimitSeconds` must be set, but not both.&lt;/small&gt;
         /// </summary>
         [Output("violationTimeLimit")]
+        [Obsolete(@"use `ViolationTimeLimitSeconds` attribute instead")]
         public Output<string> ViolationTimeLimit { get; private set; } = null!;
 
         /// <summary>
@@ -850,6 +852,7 @@ namespace Pulumi.NewRelic
         /// &lt;small&gt;\***Note**: One of `ViolationTimeLimit` _or_ `ViolationTimeLimitSeconds` must be set, but not both.&lt;/small&gt;
         /// </summary>
         [Input("violationTimeLimit")]
+        [Obsolete(@"use `ViolationTimeLimitSeconds` attribute instead")]
         public Input<string>? ViolationTimeLimit { get; set; }
 
         /// <summary>
@@ -1054,6 +1057,7 @@ namespace Pulumi.NewRelic
         /// &lt;small&gt;\***Note**: One of `ViolationTimeLimit` _or_ `ViolationTimeLimitSeconds` must be set, but not both.&lt;/small&gt;
         /// </summary>
         [Input("violationTimeLimit")]
+        [Obsolete(@"use `ViolationTimeLimitSeconds` attribute instead")]
         public Input<string>? ViolationTimeLimit { get; set; }
 
         /// <summary>

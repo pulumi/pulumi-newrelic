@@ -22,6 +22,7 @@ namespace Pulumi.NewRelic.Inputs
         /// NRQL queries are evaluated in one-minute time windows. The start time depends on the value you provide in the NRQL condition's `EvaluationOffset`.
         /// </summary>
         [Input("evaluationOffset")]
+        [Obsolete(@"use `AggregationMethod` attribute instead")]
         public Input<int>? EvaluationOffset { get; set; }
 
         [Input("query", required: true)]
@@ -31,6 +32,7 @@ namespace Pulumi.NewRelic.Inputs
         /// NRQL queries are evaluated in one-minute time windows. The start time depends on the value you provide in the NRQL condition's `SinceValue`.
         /// </summary>
         [Input("sinceValue")]
+        [Obsolete(@"use `AggregationMethod` attribute instead")]
         public Input<string>? SinceValue { get; set; }
 
         public NrqlAlertConditionNrqlArgs()

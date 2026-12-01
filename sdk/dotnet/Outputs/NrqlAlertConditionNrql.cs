@@ -20,11 +20,13 @@ namespace Pulumi.NewRelic.Outputs
         /// <summary>
         /// NRQL queries are evaluated in one-minute time windows. The start time depends on the value you provide in the NRQL condition's `EvaluationOffset`.
         /// </summary>
+        [Obsolete(@"use `AggregationMethod` attribute instead")]
         public readonly int? EvaluationOffset;
         public readonly string Query;
         /// <summary>
         /// NRQL queries are evaluated in one-minute time windows. The start time depends on the value you provide in the NRQL condition's `SinceValue`.
         /// </summary>
+        [Obsolete(@"use `AggregationMethod` attribute instead")]
         public readonly string? SinceValue;
 
         [OutputConstructor]
@@ -38,9 +40,13 @@ namespace Pulumi.NewRelic.Outputs
             string? sinceValue)
         {
             DataAccountId = dataAccountId;
+#pragma warning disable CS0618
             EvaluationOffset = evaluationOffset;
+#pragma warning restore CS0618
             Query = query;
+#pragma warning disable CS0618
             SinceValue = sinceValue;
+#pragma warning restore CS0618
         }
     }
 }

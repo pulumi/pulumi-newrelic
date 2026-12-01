@@ -304,6 +304,7 @@ namespace Pulumi.NewRelic
         /// these two are different flags, but they are functionally identical. Defaults to true.
         /// </summary>
         [Output("destinationsEnabled")]
+        [Obsolete(@"Please use 'enabled' instead")]
         public Output<bool?> DestinationsEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -429,6 +430,7 @@ namespace Pulumi.NewRelic
         /// these two are different flags, but they are functionally identical. Defaults to true.
         /// </summary>
         [Input("destinationsEnabled")]
+        [Obsolete(@"Please use 'enabled' instead")]
         public Input<bool>? DestinationsEnabled { get; set; }
 
         /// <summary>
@@ -498,6 +500,7 @@ namespace Pulumi.NewRelic
         /// these two are different flags, but they are functionally identical. Defaults to true.
         /// </summary>
         [Input("destinationsEnabled")]
+        [Obsolete(@"Please use 'enabled' instead")]
         public Input<bool>? DestinationsEnabled { get; set; }
 
         /// <summary>

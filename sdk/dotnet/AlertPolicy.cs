@@ -144,6 +144,7 @@ namespace Pulumi.NewRelic
         /// **DEPRECATED** The `ChannelIds` argument is deprecated and will be removed in the next major release of the provider. An array of channel IDs (integers) to assign to the policy. Adding or removing channel IDs from this array will result in a new alert policy resource being created and the old one being destroyed. Also note that channel IDs _cannot_ be imported via `pulumi import` (see Import for info).
         /// </summary>
         [Output("channelIds")]
+        [Obsolete(@"The `ChannelIds` attribute is deprecated and will be removed in the next major release of the provider.")]
         public Output<ImmutableArray<string>> ChannelIds { get; private set; } = null!;
 
         /// <summary>
