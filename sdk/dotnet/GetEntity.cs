@@ -141,11 +141,9 @@ namespace Pulumi.NewRelic
         ///     var keyValueMap = Std.Jsondecode.Invoke(new()
         ///     {
         ///         Input = foo.Apply(getEntityResult =&gt; getEntityResult.EntityTags),
-        ///     }).Apply(invoke =&gt; .ToDictionary(item =&gt; {
-        ///         var pair = item.Value;
+        ///     }).Apply(invoke =&gt; .ToDictionary(pair =&gt; {
         ///         return pair.Key.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///     }, item =&gt; {
-        ///         var pair = item.Value;
+        ///     }, pair =&gt; {
         ///         return pair.Values;
         ///     }));
         /// 
@@ -290,11 +288,9 @@ namespace Pulumi.NewRelic
         ///     var keyValueMap = Std.Jsondecode.Invoke(new()
         ///     {
         ///         Input = foo.Apply(getEntityResult =&gt; getEntityResult.EntityTags),
-        ///     }).Apply(invoke =&gt; .ToDictionary(item =&gt; {
-        ///         var pair = item.Value;
+        ///     }).Apply(invoke =&gt; .ToDictionary(pair =&gt; {
         ///         return pair.Key.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///     }, item =&gt; {
-        ///         var pair = item.Value;
+        ///     }, pair =&gt; {
         ///         return pair.Values;
         ///     }));
         /// 
@@ -439,11 +435,9 @@ namespace Pulumi.NewRelic
         ///     var keyValueMap = Std.Jsondecode.Invoke(new()
         ///     {
         ///         Input = foo.Apply(getEntityResult =&gt; getEntityResult.EntityTags),
-        ///     }).Apply(invoke =&gt; .ToDictionary(item =&gt; {
-        ///         var pair = item.Value;
+        ///     }).Apply(invoke =&gt; .ToDictionary(pair =&gt; {
         ///         return pair.Key.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///     }, item =&gt; {
-        ///         var pair = item.Value;
+        ///     }, pair =&gt; {
         ///         return pair.Values;
         ///     }));
         /// 

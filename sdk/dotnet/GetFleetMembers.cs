@@ -33,8 +33,7 @@ namespace Pulumi.NewRelic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["fleetMemberIds"] = .Select(m =&gt; 
-        ///         {
+        ///         ["fleetMemberIds"] = .Select(m =&gt; {
         ///             return m.Id;
         ///         }).ToList(),
         ///     };
@@ -85,8 +84,7 @@ namespace Pulumi.NewRelic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["fleetMemberIds"] = .Select(m =&gt; 
-        ///         {
+        ///         ["fleetMemberIds"] = .Select(m =&gt; {
         ///             return m.Id;
         ///         }).ToList(),
         ///     };
@@ -137,8 +135,7 @@ namespace Pulumi.NewRelic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["fleetMemberIds"] = .Select(m =&gt; 
-        ///         {
+        ///         ["fleetMemberIds"] = .Select(m =&gt; {
         ///             return m.Id;
         ///         }).ToList(),
         ///     };

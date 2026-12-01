@@ -54,6 +54,7 @@ namespace Pulumi.NewRelic
         }
 
         private static readonly __Value<string?> _apiUrl = new __Value<string?>(() => __config.Get("apiUrl"));
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public static string? ApiUrl
         {
             get => _apiUrl.Get();
@@ -68,6 +69,7 @@ namespace Pulumi.NewRelic
         }
 
         private static readonly __Value<string?> _infrastructureApiUrl = new __Value<string?>(() => __config.Get("infrastructureApiUrl"));
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public static string? InfrastructureApiUrl
         {
             get => _infrastructureApiUrl.Get();
@@ -103,6 +105,7 @@ namespace Pulumi.NewRelic
         }
 
         private static readonly __Value<string?> _nerdgraphApiUrl = new __Value<string?>(() => __config.Get("nerdgraphApiUrl"));
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public static string? NerdgraphApiUrl
         {
             get => _nerdgraphApiUrl.Get();
@@ -120,6 +123,7 @@ namespace Pulumi.NewRelic
         }
 
         private static readonly __Value<string?> _syntheticsApiUrl = new __Value<string?>(() => __config.Get("syntheticsApiUrl"));
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public static string? SyntheticsApiUrl
         {
             get => _syntheticsApiUrl.Get();

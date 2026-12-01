@@ -95,8 +95,7 @@ namespace Pulumi.NewRelic
     ///     {
     ///         fooEntityTags.Add(new NewRelic.EntityTags($"foo-{range.Key}", new()
     ///         {
-    ///             Tags = customTags.Select(pair =&gt; new { pair.Key, pair.Value }).Select(entry =&gt; 
-    ///             {
+    ///             Tags = customTags.Select(pair =&gt; new { pair.Key, pair.Value }).Select(entry =&gt; {
     ///                 return new NewRelic.Inputs.EntityTagsTagArgs
     ///                 {
     ///                     Key = entry.Key,

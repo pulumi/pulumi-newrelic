@@ -28,12 +28,14 @@ namespace Pulumi.NewRelic
         public Output<string?> ApiKey { get; private set; } = null!;
 
         [Output("apiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Output<string?> ApiUrl { get; private set; } = null!;
 
         [Output("cacertFile")]
         public Output<string?> CacertFile { get; private set; } = null!;
 
         [Output("infrastructureApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Output<string?> InfrastructureApiUrl { get; private set; } = null!;
 
         [Output("insightsInsertKey")]
@@ -46,6 +48,7 @@ namespace Pulumi.NewRelic
         public Output<string?> InsightsQueryUrl { get; private set; } = null!;
 
         [Output("nerdgraphApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Output<string?> NerdgraphApiUrl { get; private set; } = null!;
 
         /// <summary>
@@ -55,6 +58,7 @@ namespace Pulumi.NewRelic
         public Output<string?> Region { get; private set; } = null!;
 
         [Output("syntheticsApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Output<string?> SyntheticsApiUrl { get; private set; } = null!;
 
 
@@ -135,12 +139,14 @@ namespace Pulumi.NewRelic
         }
 
         [Input("apiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Input<string>? ApiUrl { get; set; }
 
         [Input("cacertFile")]
         public Input<string>? CacertFile { get; set; }
 
         [Input("infrastructureApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Input<string>? InfrastructureApiUrl { get; set; }
 
         [Input("insecureSkipVerify", json: true)]
@@ -165,6 +171,7 @@ namespace Pulumi.NewRelic
         public Input<string>? InsightsQueryUrl { get; set; }
 
         [Input("nerdgraphApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Input<string>? NerdgraphApiUrl { get; set; }
 
         /// <summary>
@@ -174,6 +181,7 @@ namespace Pulumi.NewRelic
         public Input<string>? Region { get; set; }
 
         [Input("syntheticsApiUrl")]
+        [Obsolete(@"New Relic internal use only. API URLs are now configured based on the configured region.")]
         public Input<string>? SyntheticsApiUrl { get; set; }
 
         public ProviderArgs()

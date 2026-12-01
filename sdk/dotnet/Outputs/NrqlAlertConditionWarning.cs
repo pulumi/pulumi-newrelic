@@ -24,6 +24,7 @@ namespace Pulumi.NewRelic.Outputs
         /// <summary>
         /// In minutes, must be in the range of 1 to 120 (inclusive).
         /// </summary>
+        [Obsolete(@"use `ThresholdDuration` attribute instead")]
         public readonly int? Duration;
         /// <summary>
         /// One of (above, above_or_equals, below, below_or_equals, equals, not_equals). Defaults to 'equals'.
@@ -48,6 +49,7 @@ namespace Pulumi.NewRelic.Outputs
         /// <summary>
         /// Valid values are: 'all' or 'any'
         /// </summary>
+        [Obsolete(@"use `ThresholdOccurrences` attribute instead")]
         public readonly string? TimeFunction;
 
         [OutputConstructor]
@@ -72,13 +74,17 @@ namespace Pulumi.NewRelic.Outputs
         {
             DisableEventCreation = disableEventCreation;
             DisableHealthStatusReporting = disableHealthStatusReporting;
+#pragma warning disable CS0618
             Duration = duration;
+#pragma warning restore CS0618
             Operator = @operator;
             Prediction = prediction;
             Threshold = threshold;
             ThresholdDuration = thresholdDuration;
             ThresholdOccurrences = thresholdOccurrences;
+#pragma warning disable CS0618
             TimeFunction = timeFunction;
+#pragma warning restore CS0618
         }
     }
 }

@@ -157,8 +157,7 @@ namespace Pulumi.NewRelic
     /// 
     ///     var bulk = new NewRelic.CardinalityManagement("bulk", new()
     ///     {
-    ///         Metrics = highCardinalityMetrics.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; 
-    ///         {
+    ///         Metrics = highCardinalityMetrics.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; {
     ///             return new NewRelic.Inputs.CardinalityManagementMetricArgs
     ///             {
     ///                 Name = entry.Value.Name,

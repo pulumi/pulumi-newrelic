@@ -54,6 +54,7 @@ namespace Pulumi.NewRelic
         /// DEPRECATED. The `Region` argument is no longer meaningful and has no effect on where the account is created.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"`Region` is deprecated. New Relic organizations are single-region - the account is created in the region of the organization tied to your API key. Leave this argument unset.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -120,6 +121,7 @@ namespace Pulumi.NewRelic
         /// DEPRECATED. The `Region` argument is no longer meaningful and has no effect on where the account is created.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"`Region` is deprecated. New Relic organizations are single-region - the account is created in the region of the organization tied to your API key. Leave this argument unset.")]
         public Input<string>? Region { get; set; }
 
         public AccountManagementArgs()
@@ -142,6 +144,7 @@ namespace Pulumi.NewRelic
         /// DEPRECATED. The `Region` argument is no longer meaningful and has no effect on where the account is created.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"`Region` is deprecated. New Relic organizations are single-region - the account is created in the region of the organization tied to your API key. Leave this argument unset.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>

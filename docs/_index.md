@@ -12,7 +12,7 @@ The Newrelic provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/newrelic`](https://www.npmjs.com/package/@pulumi/newrelic)
 * Python: [`pulumi-newrelic`](https://pypi.org/project/pulumi-newrelic/)
 * Go: [`github.com/pulumi/pulumi-newrelic/sdk/v5/go/newrelic`](https://github.com/pulumi/pulumi-newrelic)
-* .NET: [`Pulumi.Newrelic`](https://www.nuget.org/packages/Pulumi.Newrelic)
+* .NET: [`Pulumi.NewRelic`](https://www.nuget.org/packages/Pulumi.NewRelic)
 * Java: [`com.pulumi/newrelic`](https://central.sonatype.com/artifact/com.pulumi/newrelic)
 
 ## Overview
