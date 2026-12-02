@@ -8,6 +8,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
@@ -15,14 +17,14 @@ public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
     public static final NotebookArgs Empty = new NotebookArgs();
 
     /**
-     * The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+     * The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
      * 
      */
     @Import(name="content", required=true)
     private Output<String> content;
 
     /**
-     * @return The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+     * @return The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
      * 
      */
     public Output<String> content() {
@@ -44,11 +46,27 @@ public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
         return this.title;
     }
 
+    /**
+     * Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+     * 
+     */
+    @Import(name="variables")
+    private @Nullable Output<String> variables;
+
+    /**
+     * @return Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+     * 
+     */
+    public Optional<Output<String>> variables() {
+        return Optional.ofNullable(this.variables);
+    }
+
     private NotebookArgs() {}
 
     private NotebookArgs(NotebookArgs $) {
         this.content = $.content;
         this.title = $.title;
+        this.variables = $.variables;
     }
 
     public static Builder builder() {
@@ -70,7 +88,7 @@ public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+         * @param content The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
          * 
          * @return builder
          * 
@@ -81,7 +99,7 @@ public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param content The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+         * @param content The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
          * 
          * @return builder
          * 
@@ -109,6 +127,27 @@ public final class NotebookArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder title(String title) {
             return title(Output.of(title));
+        }
+
+        /**
+         * @param variables Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder variables(@Nullable Output<String> variables) {
+            $.variables = variables;
+            return this;
+        }
+
+        /**
+         * @param variables Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder variables(String variables) {
+            return variables(Output.of(variables));
         }
 
         public NotebookArgs build() {

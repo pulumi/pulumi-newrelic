@@ -2329,7 +2329,7 @@ class AwsIntegrationsAwsAutoDiscovery(dict):
                  metrics_polling_interval: Optional[_builtins.int] = None):
         """
         :param Sequence[_builtins.str] aws_regions: Specify each AWS region that includes the resources that you want to monitor.
-        :param _builtins.int metrics_polling_interval: The data polling interval in seconds.
+        :param _builtins.int metrics_polling_interval: The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
         """
         if aws_regions is not None:
             pulumi.set(__self__, "aws_regions", aws_regions)
@@ -2348,7 +2348,7 @@ class AwsIntegrationsAwsAutoDiscovery(dict):
     @pulumi.getter(name="metricsPollingInterval")
     def metrics_polling_interval(self) -> Optional[_builtins.int]:
         """
-        The data polling interval in seconds.
+        The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
         """
         return pulumi.get(self, "metrics_polling_interval")
 

@@ -33,14 +33,14 @@ public final class AwsIntegrationsAwsAutoDiscoveryArgs extends com.pulumi.resour
     }
 
     /**
-     * The data polling interval in seconds.
+     * The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
      * 
      */
     @Import(name="metricsPollingInterval")
     private @Nullable Output<Integer> metricsPollingInterval;
 
     /**
-     * @return The data polling interval in seconds.
+     * @return The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
      * 
      */
     public Optional<Output<Integer>> metricsPollingInterval() {
@@ -104,7 +104,7 @@ public final class AwsIntegrationsAwsAutoDiscoveryArgs extends com.pulumi.resour
         }
 
         /**
-         * @param metricsPollingInterval The data polling interval in seconds.
+         * @param metricsPollingInterval The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class AwsIntegrationsAwsAutoDiscoveryArgs extends com.pulumi.resour
         }
 
         /**
-         * @param metricsPollingInterval The data polling interval in seconds.
+         * @param metricsPollingInterval The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
          * 
          * @return builder
          * 

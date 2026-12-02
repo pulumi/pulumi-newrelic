@@ -19,7 +19,7 @@ public final class AwsIntegrationsAwsAutoDiscovery {
      */
     private @Nullable List<String> awsRegions;
     /**
-     * @return The data polling interval in seconds.
+     * @return The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
      * 
      */
     private @Nullable Integer metricsPollingInterval;
@@ -33,7 +33,7 @@ public final class AwsIntegrationsAwsAutoDiscovery {
         return this.awsRegions == null ? List.of() : this.awsRegions;
     }
     /**
-     * @return The data polling interval in seconds.
+     * @return The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
      * 
      */
     public Optional<Integer> metricsPollingInterval() {

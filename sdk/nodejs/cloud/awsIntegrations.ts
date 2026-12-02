@@ -115,6 +115,7 @@ import * as utilities from "../utilities";
  * | `autoScaling`          | Auto Scaling Integration      |
  * | `awsAppSync`          | AppSync Integration           |
  * | `awsAthena`            | Athena Integration            |
+ * | `awsAutoDiscovery`    | AWS Infra 360 (formerly Auto Discovery) |
  * | `awsCognito`           | Cognito Integration           |
  * | `awsConnect`           | Connect Integration           |
  * | `awsDirectConnect`    | Direct Connect Integration    |
@@ -538,6 +539,18 @@ import * as utilities from "../utilities";
  *         }
  * ``` 
  *   </details>
+ *   <details>
+ *     <summary>aws_auto_discovery (AWS Infra 360)</summary>
+ * *  Supported Arguments: `awsRegions` `metricsPollingInterval`
+ * *  Valid `metricsPollingInterval` values: 28800, 43200, 86400 (seconds)
+ * *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+ * ```hcl
+ *         aws_auto_discovery {
+ *           aws_regions              = ["us-east-1", "us-west-2"]
+ *           metrics_polling_interval = 86400
+ *         }
+ * ``` 
+ *   </details>
  * </details>
  *
  * ## Additional Examples
@@ -905,7 +918,7 @@ export class AwsIntegrations extends pulumi.CustomResource {
      */
     declare public readonly awsAthena: pulumi.Output<outputs.cloud.AwsIntegrationsAwsAthena | undefined>;
     /**
-     * Aws Auto Discovery Integration
+     * AWS Infra 360 (formerly Auto Discovery) integration
      */
     declare public readonly awsAutoDiscovery: pulumi.Output<outputs.cloud.AwsIntegrationsAwsAutoDiscovery | undefined>;
     /**
@@ -1270,7 +1283,7 @@ export interface AwsIntegrationsState {
      */
     awsAthena?: pulumi.Input<inputs.cloud.AwsIntegrationsAwsAthena | undefined>;
     /**
-     * Aws Auto Discovery Integration
+     * AWS Infra 360 (formerly Auto Discovery) integration
      */
     awsAutoDiscovery?: pulumi.Input<inputs.cloud.AwsIntegrationsAwsAutoDiscovery | undefined>;
     /**
@@ -1500,7 +1513,7 @@ export interface AwsIntegrationsArgs {
      */
     awsAthena?: pulumi.Input<inputs.cloud.AwsIntegrationsAwsAthena | undefined>;
     /**
-     * Aws Auto Discovery Integration
+     * AWS Infra 360 (formerly Auto Discovery) integration
      */
     awsAutoDiscovery?: pulumi.Input<inputs.cloud.AwsIntegrationsAwsAutoDiscovery | undefined>;
     /**

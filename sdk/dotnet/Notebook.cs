@@ -66,7 +66,7 @@ namespace Pulumi.NewRelic
     ///               \""nrqlQueries\"": [
     ///                 {
     ///                   \""accountIds\"": [1234567],
-    ///                   \""query\"": \""SELECT percentage(count(*), WHERE httpResponseCode &gt;= 400) AS 'Error Rate %' FROM Transaction WHERE appName = 'api-production' SINCE 1 hour ago\""
+    ///                   \""query\"": \""SELECT percentage(count(*), WHERE httpResponseCode &gt;= 400) AS 'Error Rate %' FROM Transaction WHERE appName = '{{environment}}' SINCE 1 hour ago\""
     ///                 }
     ///               ],
     ///               \""thresholdsWithSeriesOverrides\"": {
@@ -89,7 +89,7 @@ namespace Pulumi.NewRelic
     ///               \""nrqlQueries\"": [
     ///                 {
     ///                   \""accountIds\"": [1234567],
-    ///                   \""query\"": \""SELECT percentage(count(*), WHERE httpResponseCode &gt;= 400) FROM Transaction WHERE appName = 'api-production' TIMESERIES 1 minute SINCE 1 hour ago\""
+    ///                   \""query\"": \""SELECT percentage(count(*), WHERE httpResponseCode &gt;= 400) FROM Transaction WHERE appName = '{{environment}}' TIMESERIES 1 minute SINCE 1 hour ago\""
     ///                 }
     ///               ],
     ///               \""legend\"":    { \""enabled\"": true },
@@ -102,6 +102,19 @@ namespace Pulumi.NewRelic
     ///     }
     ///   ]
     /// }
+    /// ",
+    ///         Variables = @"[
+    ///   {
+    ///     \""from\"": \""list\"",
+    ///     \""name\"": \""environment\"",
+    ///     \""label\"": \""Environment\"",
+    ///     \""defaults\"": [\""api-production\""],
+    ///     \""items\"": [
+    ///       { \""value\"": \""api-production\"" },
+    ///       { \""value\"": \""api-staging\"" }
+    ///     ]
+    ///   }
+    /// ]
     /// ",
     ///     });
     /// 
@@ -122,6 +135,7 @@ namespace Pulumi.NewRelic
     ///     * `Type` must always be `"declarative"`.
     ///     * `Version` must always be the integer `1`.
     ///     * `Content` is an array containing exactly **one** container object (Level 2). The New Relic Notebooks UI only renders the first container - place all widgets inside it.
+    ///     * `Variables` — when present in the raw blob — sits here as a sibling of `Content`, not inside the widget tree. In Terraform you never write this key into your `Content` string; use the separate `Variables` attribute instead and the provider merges it into the blob automatically. See Variables.
     /// 
     ///   * **Level 2 - Container (fixed)**
     ///     * `Type` must always be `"container"`.
@@ -760,12 +774,101 @@ namespace Pulumi.NewRelic
     /// 
     /// ***
     /// 
-    /// ## Examples
+    /// ## Variables
     /// 
-    /// Ready-to-use notebook templates. Expand any example to see the full configuration.
+    /// The `Variables` attribute accepts a JSON array of variable objects. Each object must include `Name` and `From`; all other fields are optional and passed through to the New Relic Blob API unchanged, so new variable types or fields added by the platform are automatically supported without provider changes.
     /// 
-    /// &lt;details&gt;
-    /// &lt;summary&gt;Load notebook from a JSON file (recommended for larger notebooks)&lt;/summary&gt;
+    /// The most natural way to author variables is as a raw JSON heredoc — the same format the New Relic UI uses when you copy variable definitions:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using NewRelic = Pulumi.NewRelic;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new NewRelic.Notebook("example", new()
+    ///     {
+    ///         Title = "Service Health — Parameterized",
+    ///         Content = @"{
+    ///   \""type\"": \""declarative\"",
+    ///   \""version\"": 1,
+    ///   \""content\"": [{
+    ///     \""type\"": \""container\"",
+    ///     \""props\"": { \""layout\"": \""stack\"" },
+    ///     \""content\"": [{
+    ///       \""type\"": \""widget\"",
+    ///       \""props\"": { \""title\"": \""Requests per minute\"" },
+    ///       \""content\"": {
+    ///         \""type\"": \""visualization\"",
+    ///         \""id\"": \""viz.line\"",
+    ///         \""props\"": {
+    ///           \""nrqlQueries\"": [{
+    ///             \""accountIds\"": [1234567],
+    ///             \""query\"": \""SELECT rate(count(*), 1 minute) FROM Transaction WHERE appName = '{{appName}}' TIMESERIES 5 minutes SINCE 3 hours ago\""
+    ///           }]
+    ///         }
+    ///       }
+    ///     }]
+    ///   }]
+    /// }
+    /// ",
+    ///         Variables = @"[
+    ///   {
+    ///     \""from\"": \""list\"",
+    ///     \""name\"": \""appName\"",
+    ///     \""label\"": \""Application\"",
+    ///     \""defaults\"": [\""checkout\""],
+    ///     \""items\"": [
+    ///       { \""value\"": \""checkout\"" },
+    ///       { \""value\"": \""payments\"" },
+    ///       { \""value\"": \""inventory\"" }
+    ///     ]
+    ///   },
+    ///   {
+    ///     \""from\"": \""query\"",
+    ///     \""name\"": \""host\"",
+    ///     \""label\"": \""Host\"",
+    ///     \""ignoreTimeRange\"": true,
+    ///     \""nrqlQueries\"": [{
+    ///       \""accountIds\"": [1234567],
+    ///       \""query\"": \""SELECT uniques(hostname) FROM SystemSample SINCE 1 hour ago\""
+    ///     }]
+    ///   },
+    ///   {
+    ///     \""from\"": \""input\"",
+    ///     \""name\"": \""filter\"",
+    ///     \""label\"": \""Custom filter\"",
+    ///     \""defaults\"": [\""error\""]
+    ///   }
+    /// ]
+    /// ",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// The provider performs two validations on the `Variables` value:
+    /// 
+    /// 1. The value must be a valid JSON array.
+    /// 2. Each entry must be a JSON object with a non-empty `Name` and a `From` value of `"list"`, `"query"`, or `"input"`.
+    /// 
+    /// All other fields are accepted without validation and forwarded to the API as-is.
+    /// 
+    /// ### Common fields (all variable types)
+    /// 
+    /// | Field | Type | Required | Description |
+    /// |-------|------|----------|-------------|
+    /// | `Name` | string | **Yes** | The variable identifier. Referenced in widget queries as `{{name}}`. |
+    /// | `From` | string | **Yes** | Variable type: `"list"`, `"query"`, or `"input"`. |
+    /// | `Label` | string | No | Display name shown in the variables bar. Defaults to `""`. |
+    /// | `As` | string | No | How the value is substituted in NRQL. One of `"string"` (default), `"number"`, `"identifier"`. |
+    /// | `Hidden` | bool | No | When `True`, hides the variable from the bar but still injects it into queries. Defaults to `False`. |
+    /// | `Omit` | bool | No | When `True`, the variable is not injected into queries at all. Defaults to `False`. |
+    /// | `Defaults` | array | No | Default values pre-selected when the notebook loads. Use `["*"]` for "Select all" on multi-value variables. |
+    /// | `Multi` | bool | No | Enables multi-value selection (list and query types). Defaults to `False`. |
+    /// | `deferExecution` | bool | No | Shows an Apply button when multi-selecting instead of applying each change immediately. Defaults to `True`. |
     /// 
     /// ### Per-service runbook notebooks
     /// 
@@ -912,7 +1015,7 @@ namespace Pulumi.NewRelic
         public Output<string> BlobId { get; private set; } = null!;
 
         /// <summary>
-        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
         /// </summary>
         [Output("content")]
         public Output<string> Content { get; private set; } = null!;
@@ -934,6 +1037,12 @@ namespace Pulumi.NewRelic
         /// </summary>
         [Output("title")]
         public Output<string> Title { get; private set; } = null!;
+
+        /// <summary>
+        /// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+        /// </summary>
+        [Output("variables")]
+        public Output<string?> Variables { get; private set; } = null!;
 
 
         /// <summary>
@@ -982,7 +1091,7 @@ namespace Pulumi.NewRelic
     public sealed class NotebookArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
         /// </summary>
         [Input("content", required: true)]
         public Input<string> Content { get; set; } = null!;
@@ -992,6 +1101,12 @@ namespace Pulumi.NewRelic
         /// </summary>
         [Input("title", required: true)]
         public Input<string> Title { get; set; } = null!;
+
+        /// <summary>
+        /// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+        /// </summary>
+        [Input("variables")]
+        public Input<string>? Variables { get; set; }
 
         public NotebookArgs()
         {
@@ -1008,7 +1123,7 @@ namespace Pulumi.NewRelic
         public Input<string>? BlobId { get; set; }
 
         /// <summary>
-        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+        /// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }
@@ -1030,6 +1145,12 @@ namespace Pulumi.NewRelic
         /// </summary>
         [Input("title")]
         public Input<string>? Title { get; set; }
+
+        /// <summary>
+        /// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+        /// </summary>
+        [Input("variables")]
+        public Input<string>? Variables { get; set; }
 
         public NotebookState()
         {

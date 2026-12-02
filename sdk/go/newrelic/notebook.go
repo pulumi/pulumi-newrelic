@@ -73,7 +73,7 @@ import (
 //	              \"nrqlQueries\": [
 //	                {
 //	                  \"accountIds\": [1234567],
-//	                  \"query\": \"SELECT percentage(count(*), WHERE httpResponseCode >= 400) AS 'Error Rate %' FROM Transaction WHERE appName = 'api-production' SINCE 1 hour ago\"
+//	                  \"query\": \"SELECT percentage(count(*), WHERE httpResponseCode >= 400) AS 'Error Rate %' FROM Transaction WHERE appName = '{{environment}}' SINCE 1 hour ago\"
 //	                }
 //	              ],
 //	              \"thresholdsWithSeriesOverrides\": {
@@ -96,7 +96,7 @@ import (
 //	              \"nrqlQueries\": [
 //	                {
 //	                  \"accountIds\": [1234567],
-//	                  \"query\": \"SELECT percentage(count(*), WHERE httpResponseCode >= 400) FROM Transaction WHERE appName = 'api-production' TIMESERIES 1 minute SINCE 1 hour ago\"
+//	                  \"query\": \"SELECT percentage(count(*), WHERE httpResponseCode >= 400) FROM Transaction WHERE appName = '{{environment}}' TIMESERIES 1 minute SINCE 1 hour ago\"
 //	                }
 //	              ],
 //	              \"legend\":    { \"enabled\": true },
@@ -110,6 +110,21 @@ import (
 //	  ]
 //	}
 //
+// `),
+//
+//				Variables: pulumi.String(`[
+//	  {
+//	    \"from\": \"list\",
+//	    \"name\": \"environment\",
+//	    \"label\": \"Environment\",
+//	    \"defaults\": [\"api-production\"],
+//	    \"items\": [
+//	      { \"value\": \"api-production\" },
+//	      { \"value\": \"api-staging\" }
+//	    ]
+//	  }
+//
+// ]
 // `),
 //
 //			})
@@ -139,6 +154,8 @@ import (
 //   - `version` must always be the integer `1`.
 //
 //   - `content` is an array containing exactly **one** container object (Level 2). The New Relic Notebooks UI only renders the first container - place all widgets inside it.
+//
+//   - `variables` — when present in the raw blob — sits here as a sibling of `content`, not inside the widget tree. In Terraform you never write this key into your `content` string; use the separate `variables` attribute instead and the provider merges it into the blob automatically. See Variables.
 //
 //   - **Level 2 - Container (fixed)**
 //
@@ -780,12 +797,113 @@ import (
 //
 // ***
 //
-// ## Examples
+// ## Variables
 //
-// Ready-to-use notebook templates. Expand any example to see the full configuration.
+// The `variables` attribute accepts a JSON array of variable objects. Each object must include `name` and `from`; all other fields are optional and passed through to the New Relic Blob API unchanged, so new variable types or fields added by the platform are automatically supported without provider changes.
 //
-// <details>
-// <summary>Load notebook from a JSON file (recommended for larger notebooks)</summary>
+// The most natural way to author variables is as a raw JSON heredoc — the same format the New Relic UI uses when you copy variable definitions:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-newrelic/sdk/v5/go/newrelic"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := newrelic.NewNotebook(ctx, "example", &newrelic.NotebookArgs{
+//				Title: pulumi.String("Service Health — Parameterized"),
+//				Content: pulumi.String(`{
+//	  \"type\": \"declarative\",
+//	  \"version\": 1,
+//	  \"content\": [{
+//	    \"type\": \"container\",
+//	    \"props\": { \"layout\": \"stack\" },
+//	    \"content\": [{
+//	      \"type\": \"widget\",
+//	      \"props\": { \"title\": \"Requests per minute\" },
+//	      \"content\": {
+//	        \"type\": \"visualization\",
+//	        \"id\": \"viz.line\",
+//	        \"props\": {
+//	          \"nrqlQueries\": [{
+//	            \"accountIds\": [1234567],
+//	            \"query\": \"SELECT rate(count(*), 1 minute) FROM Transaction WHERE appName = '{{appName}}' TIMESERIES 5 minutes SINCE 3 hours ago\"
+//	          }]
+//	        }
+//	      }
+//	    }]
+//	  }]
+//	}
+//
+// `),
+//
+//				Variables: pulumi.String(`[
+//	  {
+//	    \"from\": \"list\",
+//	    \"name\": \"appName\",
+//	    \"label\": \"Application\",
+//	    \"defaults\": [\"checkout\"],
+//	    \"items\": [
+//	      { \"value\": \"checkout\" },
+//	      { \"value\": \"payments\" },
+//	      { \"value\": \"inventory\" }
+//	    ]
+//	  },
+//	  {
+//	    \"from\": \"query\",
+//	    \"name\": \"host\",
+//	    \"label\": \"Host\",
+//	    \"ignoreTimeRange\": true,
+//	    \"nrqlQueries\": [{
+//	      \"accountIds\": [1234567],
+//	      \"query\": \"SELECT uniques(hostname) FROM SystemSample SINCE 1 hour ago\"
+//	    }]
+//	  },
+//	  {
+//	    \"from\": \"input\",
+//	    \"name\": \"filter\",
+//	    \"label\": \"Custom filter\",
+//	    \"defaults\": [\"error\"]
+//	  }
+//
+// ]
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// The provider performs two validations on the `variables` value:
+//
+// 1. The value must be a valid JSON array.
+// 2. Each entry must be a JSON object with a non-empty `name` and a `from` value of `"list"`, `"query"`, or `"input"`.
+//
+// All other fields are accepted without validation and forwarded to the API as-is.
+//
+// ### Common fields (all variable types)
+//
+// | Field | Type | Required | Description |
+// |-------|------|----------|-------------|
+// | `name` | string | **Yes** | The variable identifier. Referenced in widget queries as `{{name}}`. |
+// | `from` | string | **Yes** | Variable type: `"list"`, `"query"`, or `"input"`. |
+// | `label` | string | No | Display name shown in the variables bar. Defaults to `""`. |
+// | `as` | string | No | How the value is substituted in NRQL. One of `"string"` (default), `"number"`, `"identifier"`. |
+// | `hidden` | bool | No | When `true`, hides the variable from the bar but still injects it into queries. Defaults to `false`. |
+// | `omit` | bool | No | When `true`, the variable is not injected into queries at all. Defaults to `false`. |
+// | `defaults` | array | No | Default values pre-selected when the notebook loads. Use `["*"]` for "Select all" on multi-value variables. |
+// | `multi` | bool | No | Enables multi-value selection (list and query types). Defaults to `false`. |
+// | `deferExecution` | bool | No | Shows an Apply button when multi-selecting instead of applying each change immediately. Defaults to `true`. |
 //
 // ### Per-service runbook notebooks
 //
@@ -928,7 +1046,7 @@ type Notebook struct {
 
 	// The blob identifier of the current notebook content, updated after each Terraform-managed write.
 	BlobId pulumi.StringOutput `pulumi:"blobId"`
-	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 	Content pulumi.StringOutput `pulumi:"content"`
 	// The unique entity identifier (GUID) of the notebook in New Relic.
 	Guid pulumi.StringOutput `pulumi:"guid"`
@@ -936,6 +1054,8 @@ type Notebook struct {
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
 	// The title of the notebook. Must be unique within the organization.
 	Title pulumi.StringOutput `pulumi:"title"`
+	// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+	Variables pulumi.StringPtrOutput `pulumi:"variables"`
 }
 
 // NewNotebook registers a new resource with the given unique name, arguments, and options.
@@ -976,7 +1096,7 @@ func GetNotebook(ctx *pulumi.Context,
 type notebookState struct {
 	// The blob identifier of the current notebook content, updated after each Terraform-managed write.
 	BlobId *string `pulumi:"blobId"`
-	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 	Content *string `pulumi:"content"`
 	// The unique entity identifier (GUID) of the notebook in New Relic.
 	Guid *string `pulumi:"guid"`
@@ -984,12 +1104,14 @@ type notebookState struct {
 	OrganizationId *string `pulumi:"organizationId"`
 	// The title of the notebook. Must be unique within the organization.
 	Title *string `pulumi:"title"`
+	// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+	Variables *string `pulumi:"variables"`
 }
 
 type NotebookState struct {
 	// The blob identifier of the current notebook content, updated after each Terraform-managed write.
 	BlobId pulumi.StringPtrInput
-	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 	Content pulumi.StringPtrInput
 	// The unique entity identifier (GUID) of the notebook in New Relic.
 	Guid pulumi.StringPtrInput
@@ -997,6 +1119,8 @@ type NotebookState struct {
 	OrganizationId pulumi.StringPtrInput
 	// The title of the notebook. Must be unique within the organization.
 	Title pulumi.StringPtrInput
+	// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+	Variables pulumi.StringPtrInput
 }
 
 func (NotebookState) ElementType() reflect.Type {
@@ -1010,18 +1134,22 @@ func NotebookExists(ctx *pulumi.Context,
 }
 
 type notebookArgs struct {
-	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 	Content string `pulumi:"content"`
 	// The title of the notebook. Must be unique within the organization.
 	Title string `pulumi:"title"`
+	// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+	Variables *string `pulumi:"variables"`
 }
 
 // The set of arguments for constructing a Notebook resource.
 type NotebookArgs struct {
-	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+	// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 	Content pulumi.StringInput
 	// The title of the notebook. Must be unique within the organization.
 	Title pulumi.StringInput
+	// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+	Variables pulumi.StringPtrInput
 }
 
 func (NotebookArgs) ElementType() reflect.Type {
@@ -1116,7 +1244,7 @@ func (o NotebookOutput) BlobId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Notebook) pulumi.StringOutput { return v.BlobId }).(pulumi.StringOutput)
 }
 
-// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+// The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
 func (o NotebookOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *Notebook) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
@@ -1134,6 +1262,11 @@ func (o NotebookOutput) OrganizationId() pulumi.StringOutput {
 // The title of the notebook. Must be unique within the organization.
 func (o NotebookOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v *Notebook) pulumi.StringOutput { return v.Title }).(pulumi.StringOutput)
+}
+
+// Variable definitions for the notebook as a JSON array string. Variables appear in the notebook's variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+func (o NotebookOutput) Variables() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Notebook) pulumi.StringPtrOutput { return v.Variables }).(pulumi.StringPtrOutput)
 }
 
 type NotebookArrayOutput struct{ *pulumi.OutputState }

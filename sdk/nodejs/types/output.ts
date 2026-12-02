@@ -5377,7 +5377,7 @@ export namespace cloud {
          */
         awsRegions?: string[];
         /**
-         * The data polling interval in seconds.
+         * The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
          */
         metricsPollingInterval?: number;
     }

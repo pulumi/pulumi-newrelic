@@ -5353,7 +5353,7 @@ func (o AwsIntegrationsAwsAthenaPtrOutput) MetricsPollingInterval() pulumi.IntPt
 type AwsIntegrationsAwsAutoDiscovery struct {
 	// Specify each AWS region that includes the resources that you want to monitor.
 	AwsRegions []string `pulumi:"awsRegions"`
-	// The data polling interval in seconds.
+	// The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
 	MetricsPollingInterval *int `pulumi:"metricsPollingInterval"`
 }
 
@@ -5371,7 +5371,7 @@ type AwsIntegrationsAwsAutoDiscoveryInput interface {
 type AwsIntegrationsAwsAutoDiscoveryArgs struct {
 	// Specify each AWS region that includes the resources that you want to monitor.
 	AwsRegions pulumi.StringArrayInput `pulumi:"awsRegions"`
-	// The data polling interval in seconds.
+	// The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
 	MetricsPollingInterval pulumi.IntPtrInput `pulumi:"metricsPollingInterval"`
 }
 
@@ -5457,7 +5457,7 @@ func (o AwsIntegrationsAwsAutoDiscoveryOutput) AwsRegions() pulumi.StringArrayOu
 	return o.ApplyT(func(v AwsIntegrationsAwsAutoDiscovery) []string { return v.AwsRegions }).(pulumi.StringArrayOutput)
 }
 
-// The data polling interval in seconds.
+// The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
 func (o AwsIntegrationsAwsAutoDiscoveryOutput) MetricsPollingInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AwsIntegrationsAwsAutoDiscovery) *int { return v.MetricsPollingInterval }).(pulumi.IntPtrOutput)
 }
@@ -5496,7 +5496,7 @@ func (o AwsIntegrationsAwsAutoDiscoveryPtrOutput) AwsRegions() pulumi.StringArra
 	}).(pulumi.StringArrayOutput)
 }
 
-// The data polling interval in seconds.
+// The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
 func (o AwsIntegrationsAwsAutoDiscoveryPtrOutput) MetricsPollingInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AwsIntegrationsAwsAutoDiscovery) *int {
 		if v == nil {
