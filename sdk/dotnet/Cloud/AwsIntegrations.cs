@@ -158,6 +158,7 @@ namespace Pulumi.NewRelic.Cloud
     /// | `AutoScaling`          | Auto Scaling Integration      |
     /// | `AwsAppSync`          | AppSync Integration           |
     /// | `AwsAthena`            | Athena Integration            |
+    /// | `AwsAutoDiscovery`    | AWS Infra 360 (formerly Auto Discovery) |
     /// | `AwsCognito`           | Cognito Integration           |
     /// | `AwsConnect`           | Connect Integration           |
     /// | `AwsDirectConnect`    | Direct Connect Integration    |
@@ -577,6 +578,18 @@ namespace Pulumi.NewRelic.Cloud
     /// ```hcl  
     ///         security_hub {
     ///           aws_regions              = ["us-east-1"]
+    ///           metrics_polling_interval = 86400
+    ///         }
+    /// ``` 
+    ///   &lt;/details&gt;
+    ///   &lt;details&gt;
+    ///     &lt;summary&gt;aws_auto_discovery (AWS Infra 360)&lt;/summary&gt;
+    /// *  Supported Arguments: `AwsRegions` `MetricsPollingInterval`
+    /// *  Valid `MetricsPollingInterval` values: 28800, 43200, 86400 (seconds)
+    /// *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+    /// ```hcl
+    ///         aws_auto_discovery {
+    ///           aws_regions              = ["us-east-1", "us-west-2"]
     ///           metrics_polling_interval = 86400
     ///         }
     /// ``` 
@@ -1122,7 +1135,7 @@ namespace Pulumi.NewRelic.Cloud
         public Output<Outputs.AwsIntegrationsAwsAthena?> AwsAthena { get; private set; } = null!;
 
         /// <summary>
-        /// Aws Auto Discovery Integration
+        /// AWS Infra 360 (formerly Auto Discovery) integration
         /// </summary>
         [Output("awsAutoDiscovery")]
         public Output<Outputs.AwsIntegrationsAwsAutoDiscovery?> AwsAutoDiscovery { get; private set; } = null!;
@@ -1504,7 +1517,7 @@ namespace Pulumi.NewRelic.Cloud
         public Input<Inputs.AwsIntegrationsAwsAthenaArgs>? AwsAthena { get; set; }
 
         /// <summary>
-        /// Aws Auto Discovery Integration
+        /// AWS Infra 360 (formerly Auto Discovery) integration
         /// </summary>
         [Input("awsAutoDiscovery")]
         public Input<Inputs.AwsIntegrationsAwsAutoDiscoveryArgs>? AwsAutoDiscovery { get; set; }
@@ -1848,7 +1861,7 @@ namespace Pulumi.NewRelic.Cloud
         public Input<Inputs.AwsIntegrationsAwsAthenaGetArgs>? AwsAthena { get; set; }
 
         /// <summary>
-        /// Aws Auto Discovery Integration
+        /// AWS Infra 360 (formerly Auto Discovery) integration
         /// </summary>
         [Input("awsAutoDiscovery")]
         public Input<Inputs.AwsIntegrationsAwsAutoDiscoveryGetArgs>? AwsAutoDiscovery { get; set; }

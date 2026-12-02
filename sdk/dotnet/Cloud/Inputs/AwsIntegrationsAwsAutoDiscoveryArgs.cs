@@ -25,7 +25,7 @@ namespace Pulumi.NewRelic.Cloud.Inputs
         }
 
         /// <summary>
-        /// The data polling interval in seconds.
+        /// The data polling interval in seconds. Valid values are 28800 (8 hours), 43200 (12 hours) and 86400 (24 hours)
         /// </summary>
         [Input("metricsPollingInterval")]
         public Input<int>? MetricsPollingInterval { get; set; }

@@ -87,7 +87,7 @@ class AwsIntegrationsArgs:
         :param pulumi.Input['AwsIntegrationsAutoScalingArgs'] auto_scaling: AutoScaling integration
         :param pulumi.Input['AwsIntegrationsAwsAppSyncArgs'] aws_app_sync: Aws Appsync integration
         :param pulumi.Input['AwsIntegrationsAwsAthenaArgs'] aws_athena: Aws Athena integration
-        :param pulumi.Input['AwsIntegrationsAwsAutoDiscoveryArgs'] aws_auto_discovery: Aws Auto Discovery Integration
+        :param pulumi.Input['AwsIntegrationsAwsAutoDiscoveryArgs'] aws_auto_discovery: AWS Infra 360 (formerly Auto Discovery) integration
         :param pulumi.Input['AwsIntegrationsAwsCognitoArgs'] aws_cognito: Aws Cognito integration
         :param pulumi.Input['AwsIntegrationsAwsConnectArgs'] aws_connect: Aws Connect integration
         :param pulumi.Input['AwsIntegrationsAwsDirectConnectArgs'] aws_direct_connect: Aws Direct Connect integration
@@ -337,7 +337,7 @@ class AwsIntegrationsArgs:
     @pulumi.getter(name="awsAutoDiscovery")
     def aws_auto_discovery(self) -> pulumi.Input[Optional['AwsIntegrationsAwsAutoDiscoveryArgs']]:
         """
-        Aws Auto Discovery Integration
+        AWS Infra 360 (formerly Auto Discovery) integration
         """
         return pulumi.get(self, "aws_auto_discovery")
 
@@ -990,7 +990,7 @@ class _AwsIntegrationsState:
         :param pulumi.Input['AwsIntegrationsAutoScalingArgs'] auto_scaling: AutoScaling integration
         :param pulumi.Input['AwsIntegrationsAwsAppSyncArgs'] aws_app_sync: Aws Appsync integration
         :param pulumi.Input['AwsIntegrationsAwsAthenaArgs'] aws_athena: Aws Athena integration
-        :param pulumi.Input['AwsIntegrationsAwsAutoDiscoveryArgs'] aws_auto_discovery: Aws Auto Discovery Integration
+        :param pulumi.Input['AwsIntegrationsAwsAutoDiscoveryArgs'] aws_auto_discovery: AWS Infra 360 (formerly Auto Discovery) integration
         :param pulumi.Input['AwsIntegrationsAwsCognitoArgs'] aws_cognito: Aws Cognito integration
         :param pulumi.Input['AwsIntegrationsAwsConnectArgs'] aws_connect: Aws Connect integration
         :param pulumi.Input['AwsIntegrationsAwsDirectConnectArgs'] aws_direct_connect: Aws Direct Connect integration
@@ -1230,7 +1230,7 @@ class _AwsIntegrationsState:
     @pulumi.getter(name="awsAutoDiscovery")
     def aws_auto_discovery(self) -> pulumi.Input[Optional['AwsIntegrationsAwsAutoDiscoveryArgs']]:
         """
-        Aws Auto Discovery Integration
+        AWS Infra 360 (formerly Auto Discovery) integration
         """
         return pulumi.get(self, "aws_auto_discovery")
 
@@ -1997,6 +1997,7 @@ class AwsIntegrations(pulumi.CustomResource):
         | `auto_scaling`          | Auto Scaling Integration      |
         | `aws_app_sync`          | AppSync Integration           |
         | `aws_athena`            | Athena Integration            |
+        | `aws_auto_discovery`    | AWS Infra 360 (formerly Auto Discovery) |
         | `aws_cognito`           | Cognito Integration           |
         | `aws_connect`           | Connect Integration           |
         | `aws_direct_connect`    | Direct Connect Integration    |
@@ -2420,6 +2421,18 @@ class AwsIntegrations(pulumi.CustomResource):
                 }
         ``` 
           </details>
+          <details>
+            <summary>aws_auto_discovery (AWS Infra 360)</summary>
+        *  Supported Arguments: `aws_regions` `metrics_polling_interval`
+        *  Valid `metrics_polling_interval` values: 28800, 43200, 86400 (seconds)
+        *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+        ```hcl
+                aws_auto_discovery {
+                  aws_regions              = ["us-east-1", "us-west-2"]
+                  metrics_polling_interval = 86400
+                }
+        ``` 
+          </details>
         </details>
 
         ## Additional Examples
@@ -2731,7 +2744,7 @@ class AwsIntegrations(pulumi.CustomResource):
         :param pulumi.Input[Union['AwsIntegrationsAutoScalingArgs', 'AwsIntegrationsAutoScalingArgsDict', 'outputs.AwsIntegrationsAutoScaling']] auto_scaling: AutoScaling integration
         :param pulumi.Input[Union['AwsIntegrationsAwsAppSyncArgs', 'AwsIntegrationsAwsAppSyncArgsDict', 'outputs.AwsIntegrationsAwsAppSync']] aws_app_sync: Aws Appsync integration
         :param pulumi.Input[Union['AwsIntegrationsAwsAthenaArgs', 'AwsIntegrationsAwsAthenaArgsDict', 'outputs.AwsIntegrationsAwsAthena']] aws_athena: Aws Athena integration
-        :param pulumi.Input[Union['AwsIntegrationsAwsAutoDiscoveryArgs', 'AwsIntegrationsAwsAutoDiscoveryArgsDict', 'outputs.AwsIntegrationsAwsAutoDiscovery']] aws_auto_discovery: Aws Auto Discovery Integration
+        :param pulumi.Input[Union['AwsIntegrationsAwsAutoDiscoveryArgs', 'AwsIntegrationsAwsAutoDiscoveryArgsDict', 'outputs.AwsIntegrationsAwsAutoDiscovery']] aws_auto_discovery: AWS Infra 360 (formerly Auto Discovery) integration
         :param pulumi.Input[Union['AwsIntegrationsAwsCognitoArgs', 'AwsIntegrationsAwsCognitoArgsDict', 'outputs.AwsIntegrationsAwsCognito']] aws_cognito: Aws Cognito integration
         :param pulumi.Input[Union['AwsIntegrationsAwsConnectArgs', 'AwsIntegrationsAwsConnectArgsDict', 'outputs.AwsIntegrationsAwsConnect']] aws_connect: Aws Connect integration
         :param pulumi.Input[Union['AwsIntegrationsAwsDirectConnectArgs', 'AwsIntegrationsAwsDirectConnectArgsDict', 'outputs.AwsIntegrationsAwsDirectConnect']] aws_direct_connect: Aws Direct Connect integration
@@ -2895,6 +2908,7 @@ class AwsIntegrations(pulumi.CustomResource):
         | `auto_scaling`          | Auto Scaling Integration      |
         | `aws_app_sync`          | AppSync Integration           |
         | `aws_athena`            | Athena Integration            |
+        | `aws_auto_discovery`    | AWS Infra 360 (formerly Auto Discovery) |
         | `aws_cognito`           | Cognito Integration           |
         | `aws_connect`           | Connect Integration           |
         | `aws_direct_connect`    | Direct Connect Integration    |
@@ -3314,6 +3328,18 @@ class AwsIntegrations(pulumi.CustomResource):
         ```hcl  
                 security_hub {
                   aws_regions              = ["us-east-1"]
+                  metrics_polling_interval = 86400
+                }
+        ``` 
+          </details>
+          <details>
+            <summary>aws_auto_discovery (AWS Infra 360)</summary>
+        *  Supported Arguments: `aws_regions` `metrics_polling_interval`
+        *  Valid `metrics_polling_interval` values: 28800, 43200, 86400 (seconds)
+        *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+        ```hcl
+                aws_auto_discovery {
+                  aws_regions              = ["us-east-1", "us-west-2"]
                   metrics_polling_interval = 86400
                 }
         ``` 
@@ -3838,7 +3864,7 @@ class AwsIntegrations(pulumi.CustomResource):
         :param pulumi.Input[Union['AwsIntegrationsAutoScalingArgs', 'AwsIntegrationsAutoScalingArgsDict', 'outputs.AwsIntegrationsAutoScaling']] auto_scaling: AutoScaling integration
         :param pulumi.Input[Union['AwsIntegrationsAwsAppSyncArgs', 'AwsIntegrationsAwsAppSyncArgsDict', 'outputs.AwsIntegrationsAwsAppSync']] aws_app_sync: Aws Appsync integration
         :param pulumi.Input[Union['AwsIntegrationsAwsAthenaArgs', 'AwsIntegrationsAwsAthenaArgsDict', 'outputs.AwsIntegrationsAwsAthena']] aws_athena: Aws Athena integration
-        :param pulumi.Input[Union['AwsIntegrationsAwsAutoDiscoveryArgs', 'AwsIntegrationsAwsAutoDiscoveryArgsDict', 'outputs.AwsIntegrationsAwsAutoDiscovery']] aws_auto_discovery: Aws Auto Discovery Integration
+        :param pulumi.Input[Union['AwsIntegrationsAwsAutoDiscoveryArgs', 'AwsIntegrationsAwsAutoDiscoveryArgsDict', 'outputs.AwsIntegrationsAwsAutoDiscovery']] aws_auto_discovery: AWS Infra 360 (formerly Auto Discovery) integration
         :param pulumi.Input[Union['AwsIntegrationsAwsCognitoArgs', 'AwsIntegrationsAwsCognitoArgsDict', 'outputs.AwsIntegrationsAwsCognito']] aws_cognito: Aws Cognito integration
         :param pulumi.Input[Union['AwsIntegrationsAwsConnectArgs', 'AwsIntegrationsAwsConnectArgsDict', 'outputs.AwsIntegrationsAwsConnect']] aws_connect: Aws Connect integration
         :param pulumi.Input[Union['AwsIntegrationsAwsDirectConnectArgs', 'AwsIntegrationsAwsDirectConnectArgsDict', 'outputs.AwsIntegrationsAwsDirectConnect']] aws_direct_connect: Aws Direct Connect integration
@@ -4121,7 +4147,7 @@ class AwsIntegrations(pulumi.CustomResource):
     @pulumi.getter(name="awsAutoDiscovery")
     def aws_auto_discovery(self) -> pulumi.Output[Optional['outputs.AwsIntegrationsAwsAutoDiscovery']]:
         """
-        Aws Auto Discovery Integration
+        AWS Infra 360 (formerly Auto Discovery) integration
         """
         return pulumi.get(self, "aws_auto_discovery")
 

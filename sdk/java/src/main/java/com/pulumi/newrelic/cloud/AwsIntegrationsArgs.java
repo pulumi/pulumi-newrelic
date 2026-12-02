@@ -161,14 +161,14 @@ public final class AwsIntegrationsArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Aws Auto Discovery Integration
+     * AWS Infra 360 (formerly Auto Discovery) integration
      * 
      */
     @Import(name="awsAutoDiscovery")
     private @Nullable Output<AwsIntegrationsAwsAutoDiscoveryArgs> awsAutoDiscovery;
 
     /**
-     * @return Aws Auto Discovery Integration
+     * @return AWS Infra 360 (formerly Auto Discovery) integration
      * 
      */
     public Optional<Output<AwsIntegrationsAwsAutoDiscoveryArgs>> awsAutoDiscovery() {
@@ -1116,7 +1116,7 @@ public final class AwsIntegrationsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param awsAutoDiscovery Aws Auto Discovery Integration
+         * @param awsAutoDiscovery AWS Infra 360 (formerly Auto Discovery) integration
          * 
          * @return builder
          * 
@@ -1127,7 +1127,7 @@ public final class AwsIntegrationsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param awsAutoDiscovery Aws Auto Discovery Integration
+         * @param awsAutoDiscovery AWS Infra 360 (formerly Auto Discovery) integration
          * 
          * @return builder
          * 

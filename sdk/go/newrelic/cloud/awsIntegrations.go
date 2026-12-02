@@ -153,6 +153,7 @@ import (
 // | `autoScaling`          | Auto Scaling Integration      |
 // | `awsAppSync`          | AppSync Integration           |
 // | `awsAthena`            | Athena Integration            |
+// | `awsAutoDiscovery`    | AWS Infra 360 (formerly Auto Discovery) |
 // | `awsCognito`           | Cognito Integration           |
 // | `awsConnect`           | Connect Integration           |
 // | `awsDirectConnect`    | Direct Connect Integration    |
@@ -679,6 +680,22 @@ import (
 // ```
 //
 //	</details>
+//	<details>
+//	  <summary>aws_auto_discovery (AWS Infra 360)</summary>
+//
+// *  Supported Arguments: `awsRegions` `metricsPollingInterval`
+// *  Valid `metricsPollingInterval` values: 28800, 43200, 86400 (seconds)
+// *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+// ```hcl
+//
+//	aws_auto_discovery {
+//	  aws_regions              = ["us-east-1", "us-west-2"]
+//	  metrics_polling_interval = 86400
+//	}
+//
+// ```
+//
+//	</details>
 //
 // </details>
 //
@@ -1102,7 +1119,7 @@ type AwsIntegrations struct {
 	AwsAppSync AwsIntegrationsAwsAppSyncPtrOutput `pulumi:"awsAppSync"`
 	// Aws Athena integration
 	AwsAthena AwsIntegrationsAwsAthenaPtrOutput `pulumi:"awsAthena"`
-	// Aws Auto Discovery Integration
+	// AWS Infra 360 (formerly Auto Discovery) integration
 	AwsAutoDiscovery AwsIntegrationsAwsAutoDiscoveryPtrOutput `pulumi:"awsAutoDiscovery"`
 	// Aws Cognito integration
 	AwsCognito AwsIntegrationsAwsCognitoPtrOutput `pulumi:"awsCognito"`
@@ -1249,7 +1266,7 @@ type awsIntegrationsState struct {
 	AwsAppSync *AwsIntegrationsAwsAppSync `pulumi:"awsAppSync"`
 	// Aws Athena integration
 	AwsAthena *AwsIntegrationsAwsAthena `pulumi:"awsAthena"`
-	// Aws Auto Discovery Integration
+	// AWS Infra 360 (formerly Auto Discovery) integration
 	AwsAutoDiscovery *AwsIntegrationsAwsAutoDiscovery `pulumi:"awsAutoDiscovery"`
 	// Aws Cognito integration
 	AwsCognito *AwsIntegrationsAwsCognito `pulumi:"awsCognito"`
@@ -1364,7 +1381,7 @@ type AwsIntegrationsState struct {
 	AwsAppSync AwsIntegrationsAwsAppSyncPtrInput
 	// Aws Athena integration
 	AwsAthena AwsIntegrationsAwsAthenaPtrInput
-	// Aws Auto Discovery Integration
+	// AWS Infra 360 (formerly Auto Discovery) integration
 	AwsAutoDiscovery AwsIntegrationsAwsAutoDiscoveryPtrInput
 	// Aws Cognito integration
 	AwsCognito AwsIntegrationsAwsCognitoPtrInput
@@ -1489,7 +1506,7 @@ type awsIntegrationsArgs struct {
 	AwsAppSync *AwsIntegrationsAwsAppSync `pulumi:"awsAppSync"`
 	// Aws Athena integration
 	AwsAthena *AwsIntegrationsAwsAthena `pulumi:"awsAthena"`
-	// Aws Auto Discovery Integration
+	// AWS Infra 360 (formerly Auto Discovery) integration
 	AwsAutoDiscovery *AwsIntegrationsAwsAutoDiscovery `pulumi:"awsAutoDiscovery"`
 	// Aws Cognito integration
 	AwsCognito *AwsIntegrationsAwsCognito `pulumi:"awsCognito"`
@@ -1605,7 +1622,7 @@ type AwsIntegrationsArgs struct {
 	AwsAppSync AwsIntegrationsAwsAppSyncPtrInput
 	// Aws Athena integration
 	AwsAthena AwsIntegrationsAwsAthenaPtrInput
-	// Aws Auto Discovery Integration
+	// AWS Infra 360 (formerly Auto Discovery) integration
 	AwsAutoDiscovery AwsIntegrationsAwsAutoDiscoveryPtrInput
 	// Aws Cognito integration
 	AwsCognito AwsIntegrationsAwsCognitoPtrInput
@@ -1824,7 +1841,7 @@ func (o AwsIntegrationsOutput) AwsAthena() AwsIntegrationsAwsAthenaPtrOutput {
 	return o.ApplyT(func(v *AwsIntegrations) AwsIntegrationsAwsAthenaPtrOutput { return v.AwsAthena }).(AwsIntegrationsAwsAthenaPtrOutput)
 }
 
-// Aws Auto Discovery Integration
+// AWS Infra 360 (formerly Auto Discovery) integration
 func (o AwsIntegrationsOutput) AwsAutoDiscovery() AwsIntegrationsAwsAutoDiscoveryPtrOutput {
 	return o.ApplyT(func(v *AwsIntegrations) AwsIntegrationsAwsAutoDiscoveryPtrOutput { return v.AwsAutoDiscovery }).(AwsIntegrationsAwsAutoDiscoveryPtrOutput)
 }

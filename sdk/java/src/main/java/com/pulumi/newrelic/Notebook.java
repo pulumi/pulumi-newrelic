@@ -11,6 +11,7 @@ import com.pulumi.newrelic.NotebookArgs;
 import com.pulumi.newrelic.Utilities;
 import com.pulumi.newrelic.inputs.NotebookState;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -84,7 +85,7 @@ import javax.annotation.Nullable;
  *               }&#92;{@code "nrqlQueries}&#92;{@code ": [
  *                 }{{@code
  *                   }&#92;{@code "accountIds}&#92;{@code ": [1234567],
- *                   }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT percentage(count(*), WHERE httpResponseCode >= 400) AS 'Error Rate %' FROM Transaction WHERE appName = 'api-production' SINCE 1 hour ago}&#92;{@code "
+ *                   }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT percentage(count(*), WHERE httpResponseCode >= 400) AS 'Error Rate %' FROM Transaction WHERE appName = '}{{{@code environment}}}{@code ' SINCE 1 hour ago}&#92;{@code "
  *                 }}{@code
  *               ],
  *               }&#92;{@code "thresholdsWithSeriesOverrides}&#92;{@code ": }{{@code
@@ -107,7 +108,7 @@ import javax.annotation.Nullable;
  *               }&#92;{@code "nrqlQueries}&#92;{@code ": [
  *                 }{{@code
  *                   }&#92;{@code "accountIds}&#92;{@code ": [1234567],
- *                   }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT percentage(count(*), WHERE httpResponseCode >= 400) FROM Transaction WHERE appName = 'api-production' TIMESERIES 1 minute SINCE 1 hour ago}&#92;{@code "
+ *                   }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT percentage(count(*), WHERE httpResponseCode >= 400) FROM Transaction WHERE appName = '}{{{@code environment}}}{@code ' TIMESERIES 1 minute SINCE 1 hour ago}&#92;{@code "
  *                 }}{@code
  *               ],
  *               }&#92;{@code "legend}&#92;{@code ":    }{{@code  }&#92;{@code "enabled}&#92;{@code ": true }}{@code ,
@@ -120,6 +121,20 @@ import javax.annotation.Nullable;
  *     }}{@code
  *   ]
  * }}{@code
+ *             """)
+ *             .variables("""
+ * [
+ *   }{{@code
+ *     }&#92;{@code "from}&#92;{@code ": }&#92;{@code "list}&#92;{@code ",
+ *     }&#92;{@code "name}&#92;{@code ": }&#92;{@code "environment}&#92;{@code ",
+ *     }&#92;{@code "label}&#92;{@code ": }&#92;{@code "Environment}&#92;{@code ",
+ *     }&#92;{@code "defaults}&#92;{@code ": [}&#92;{@code "api-production}&#92;{@code "],
+ *     }&#92;{@code "items}&#92;{@code ": [
+ *       }{{@code  }&#92;{@code "value}&#92;{@code ": }&#92;{@code "api-production}&#92;{@code " }}{@code ,
+ *       }{{@code  }&#92;{@code "value}&#92;{@code ": }&#92;{@code "api-staging}&#92;{@code " }}{@code
+ *     ]
+ *   }}{@code
+ * ]
  *             """)
  *             .build());
  * 
@@ -142,6 +157,7 @@ import javax.annotation.Nullable;
  *     * `type` must always be `&#34;declarative&#34;`.
  *     * `version` must always be the integer `1`.
  *     * `content` is an array containing exactly **one** container object (Level 2). The New Relic Notebooks UI only renders the first container - place all widgets inside it.
+ *     * `variables` — when present in the raw blob — sits here as a sibling of `content`, not inside the widget tree. In Terraform you never write this key into your `content` string; use the separate `variables` attribute instead and the provider merges it into the blob automatically. See Variables.
  * 
  *   * **Level 2 - Container (fixed)**
  *     * `type` must always be `&#34;container&#34;`.
@@ -780,12 +796,118 @@ import javax.annotation.Nullable;
  * 
  * ***
  * 
- * ## Examples
+ * ## Variables
  * 
- * Ready-to-use notebook templates. Expand any example to see the full configuration.
+ * The `variables` attribute accepts a JSON array of variable objects. Each object must include `name` and `from`; all other fields are optional and passed through to the New Relic Blob API unchanged, so new variable types or fields added by the platform are automatically supported without provider changes.
  * 
- * &lt;details&gt;
- * &lt;summary&gt;Load notebook from a JSON file (recommended for larger notebooks)&lt;/summary&gt;
+ * The most natural way to author variables is as a raw JSON heredoc — the same format the New Relic UI uses when you copy variable definitions:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.newrelic.Notebook;
+ * import com.pulumi.newrelic.NotebookArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var example = new Notebook("example", NotebookArgs.builder()
+ *             .title("Service Health — Parameterized")
+ *             .content("""
+ * }{{@code
+ *   }&#92;{@code "type}&#92;{@code ": }&#92;{@code "declarative}&#92;{@code ",
+ *   }&#92;{@code "version}&#92;{@code ": 1,
+ *   }&#92;{@code "content}&#92;{@code ": [}{{@code
+ *     }&#92;{@code "type}&#92;{@code ": }&#92;{@code "container}&#92;{@code ",
+ *     }&#92;{@code "props}&#92;{@code ": }{{@code  }&#92;{@code "layout}&#92;{@code ": }&#92;{@code "stack}&#92;{@code " }}{@code ,
+ *     }&#92;{@code "content}&#92;{@code ": [}{{@code
+ *       }&#92;{@code "type}&#92;{@code ": }&#92;{@code "widget}&#92;{@code ",
+ *       }&#92;{@code "props}&#92;{@code ": }{{@code  }&#92;{@code "title}&#92;{@code ": }&#92;{@code "Requests per minute}&#92;{@code " }}{@code ,
+ *       }&#92;{@code "content}&#92;{@code ": }{{@code
+ *         }&#92;{@code "type}&#92;{@code ": }&#92;{@code "visualization}&#92;{@code ",
+ *         }&#92;{@code "id}&#92;{@code ": }&#92;{@code "viz.line}&#92;{@code ",
+ *         }&#92;{@code "props}&#92;{@code ": }{{@code
+ *           }&#92;{@code "nrqlQueries}&#92;{@code ": [}{{@code
+ *             }&#92;{@code "accountIds}&#92;{@code ": [1234567],
+ *             }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT rate(count(*), 1 minute) FROM Transaction WHERE appName = '}{{{@code appName}}}{@code ' TIMESERIES 5 minutes SINCE 3 hours ago}&#92;{@code "
+ *           }}{@code ]
+ *         }}{@code
+ *       }}{@code
+ *     }}{@code ]
+ *   }}{@code ]
+ * }}{@code
+ *             """)
+ *             .variables("""
+ * [
+ *   }{{@code
+ *     }&#92;{@code "from}&#92;{@code ": }&#92;{@code "list}&#92;{@code ",
+ *     }&#92;{@code "name}&#92;{@code ": }&#92;{@code "appName}&#92;{@code ",
+ *     }&#92;{@code "label}&#92;{@code ": }&#92;{@code "Application}&#92;{@code ",
+ *     }&#92;{@code "defaults}&#92;{@code ": [}&#92;{@code "checkout}&#92;{@code "],
+ *     }&#92;{@code "items}&#92;{@code ": [
+ *       }{{@code  }&#92;{@code "value}&#92;{@code ": }&#92;{@code "checkout}&#92;{@code " }}{@code ,
+ *       }{{@code  }&#92;{@code "value}&#92;{@code ": }&#92;{@code "payments}&#92;{@code " }}{@code ,
+ *       }{{@code  }&#92;{@code "value}&#92;{@code ": }&#92;{@code "inventory}&#92;{@code " }}{@code
+ *     ]
+ *   }}{@code ,
+ *   }{{@code
+ *     }&#92;{@code "from}&#92;{@code ": }&#92;{@code "query}&#92;{@code ",
+ *     }&#92;{@code "name}&#92;{@code ": }&#92;{@code "host}&#92;{@code ",
+ *     }&#92;{@code "label}&#92;{@code ": }&#92;{@code "Host}&#92;{@code ",
+ *     }&#92;{@code "ignoreTimeRange}&#92;{@code ": true,
+ *     }&#92;{@code "nrqlQueries}&#92;{@code ": [}{{@code
+ *       }&#92;{@code "accountIds}&#92;{@code ": [1234567],
+ *       }&#92;{@code "query}&#92;{@code ": }&#92;{@code "SELECT uniques(hostname) FROM SystemSample SINCE 1 hour ago}&#92;{@code "
+ *     }}{@code ]
+ *   }}{@code ,
+ *   }{{@code
+ *     }&#92;{@code "from}&#92;{@code ": }&#92;{@code "input}&#92;{@code ",
+ *     }&#92;{@code "name}&#92;{@code ": }&#92;{@code "filter}&#92;{@code ",
+ *     }&#92;{@code "label}&#92;{@code ": }&#92;{@code "Custom filter}&#92;{@code ",
+ *     }&#92;{@code "defaults}&#92;{@code ": [}&#92;{@code "error}&#92;{@code "]
+ *   }}{@code
+ * ]
+ *             """)
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
+ * }
+ * </pre>
+ * 
+ * The provider performs two validations on the `variables` value:
+ * 
+ * 1. The value must be a valid JSON array.
+ * 2. Each entry must be a JSON object with a non-empty `name` and a `from` value of `&#34;list&#34;`, `&#34;query&#34;`, or `&#34;input&#34;`.
+ * 
+ * All other fields are accepted without validation and forwarded to the API as-is.
+ * 
+ * ### Common fields (all variable types)
+ * 
+ * | Field | Type | Required | Description |
+ * |-------|------|----------|-------------|
+ * | `name` | string | **Yes** | The variable identifier. Referenced in widget queries as `{{name}}`. |
+ * | `from` | string | **Yes** | Variable type: `&#34;list&#34;`, `&#34;query&#34;`, or `&#34;input&#34;`. |
+ * | `label` | string | No | Display name shown in the variables bar. Defaults to `&#34;&#34;`. |
+ * | `as` | string | No | How the value is substituted in NRQL. One of `&#34;string&#34;` (default), `&#34;number&#34;`, `&#34;identifier&#34;`. |
+ * | `hidden` | bool | No | When `true`, hides the variable from the bar but still injects it into queries. Defaults to `false`. |
+ * | `omit` | bool | No | When `true`, the variable is not injected into queries at all. Defaults to `false`. |
+ * | `defaults` | array | No | Default values pre-selected when the notebook loads. Use `[&#34;*&#34;]` for &#34;Select all&#34; on multi-value variables. |
+ * | `multi` | bool | No | Enables multi-value selection (list and query types). Defaults to `false`. |
+ * | `deferExecution` | bool | No | Shows an Apply button when multi-selecting instead of applying each change immediately. Defaults to `true`. |
  * 
  * ### Per-service runbook notebooks
  * 
@@ -934,14 +1056,14 @@ public class Notebook extends com.pulumi.resources.CustomResource {
         return this.blobId;
     }
     /**
-     * The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+     * The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
      * 
      */
     @Export(name="content", refs={String.class}, tree="[0]")
     private Output<String> content;
 
     /**
-     * @return The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`.
+     * @return The notebook body as a JSON string. Accepts the raw JSON exported from the New Relic UI, a `file()` reference, or a `jsonencode({...})` expression. Produces line-level diffs of the normalized JSON in `pulumi preview`. See Content Format and Schema for the required structure.
      * 
      */
     public Output<String> content() {
@@ -988,6 +1110,20 @@ public class Notebook extends com.pulumi.resources.CustomResource {
      */
     public Output<String> title() {
         return this.title;
+    }
+    /**
+     * Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+     * 
+     */
+    @Export(name="variables", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> variables;
+
+    /**
+     * @return Variable definitions for the notebook as a JSON array string. Variables appear in the notebook&#39;s variables bar and can be referenced in widget queries using `{{variableName}}` syntax. Accepts a raw JSON string or a `jsonencode([...])` expression. See Variables for the full field reference.
+     * 
+     */
+    public Output<Optional<String>> variables() {
+        return Codegen.optional(this.variables);
     }
 
     /**

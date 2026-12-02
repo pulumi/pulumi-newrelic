@@ -208,6 +208,7 @@ import javax.annotation.Nullable;
  * | `autoScaling`          | Auto Scaling Integration      |
  * | `awsAppSync`          | AppSync Integration           |
  * | `awsAthena`            | Athena Integration            |
+ * | `awsAutoDiscovery`    | AWS Infra 360 (formerly Auto Discovery) |
  * | `awsCognito`           | Cognito Integration           |
  * | `awsConnect`           | Connect Integration           |
  * | `awsDirectConnect`    | Direct Connect Integration    |
@@ -627,6 +628,18 @@ import javax.annotation.Nullable;
  * ```hcl  
  *         security_hub {
  *           aws_regions              = [&#34;us-east-1&#34;]
+ *           metrics_polling_interval = 86400
+ *         }
+ * ``` 
+ *   &lt;/details&gt;
+ *   &lt;details&gt;
+ *     &lt;summary&gt;aws_auto_discovery (AWS Infra 360)&lt;/summary&gt;
+ * *  Supported Arguments: `awsRegions` `metricsPollingInterval`
+ * *  Valid `metricsPollingInterval` values: 28800, 43200, 86400 (seconds)
+ * *  Requires additional IAM permissions on the role used for the integration; see the AWS Infra 360 guide.
+ * ```hcl
+ *         aws_auto_discovery {
+ *           aws_regions              = [&#34;us-east-1&#34;, &#34;us-west-2&#34;]
  *           metrics_polling_interval = 86400
  *         }
  * ``` 
@@ -1094,14 +1107,14 @@ public class AwsIntegrations extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.awsAthena);
     }
     /**
-     * Aws Auto Discovery Integration
+     * AWS Infra 360 (formerly Auto Discovery) integration
      * 
      */
     @Export(name="awsAutoDiscovery", refs={AwsIntegrationsAwsAutoDiscovery.class}, tree="[0]")
     private Output</* @Nullable */ AwsIntegrationsAwsAutoDiscovery> awsAutoDiscovery;
 
     /**
-     * @return Aws Auto Discovery Integration
+     * @return AWS Infra 360 (formerly Auto Discovery) integration
      * 
      */
     public Output<Optional<AwsIntegrationsAwsAutoDiscovery>> awsAutoDiscovery() {
