@@ -117,14 +117,14 @@ public final class NrqlAlertConditionTermArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
     @Import(name="threshold", required=true)
     private Output<Double> threshold;
 
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
     public Output<Double> threshold() {
@@ -348,7 +348,7 @@ public final class NrqlAlertConditionTermArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param threshold For baseline conditions must be in range [1, 1000].
+         * @param threshold Required without a template. For baseline conditions must be in range [1, 1000].
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class NrqlAlertConditionTermArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param threshold For baseline conditions must be in range [1, 1000].
+         * @param threshold Required without a template. For baseline conditions must be in range [1, 1000].
          * 
          * @return builder
          * 

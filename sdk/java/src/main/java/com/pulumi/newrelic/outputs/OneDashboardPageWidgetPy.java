@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyChartStyles;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyColor;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyDataFormat;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyFormula;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyInitialSorting;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyNrqlQuery;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPyNullValue;
@@ -53,6 +54,11 @@ public final class OneDashboardPageWidgetPy {
      * 
      */
     private @Nullable Boolean filterCurrentDashboard;
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    private @Nullable List<OneDashboardPageWidgetPyFormula> formulas;
     /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      * 
@@ -167,6 +173,13 @@ public final class OneDashboardPageWidgetPy {
      */
     public Optional<Boolean> filterCurrentDashboard() {
         return Optional.ofNullable(this.filterCurrentDashboard);
+    }
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public List<OneDashboardPageWidgetPyFormula> formulas() {
+        return this.formulas == null ? List.of() : this.formulas;
     }
     /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -285,6 +298,7 @@ public final class OneDashboardPageWidgetPy {
         private @Nullable List<OneDashboardPageWidgetPyDataFormat> dataFormats;
         private @Nullable Boolean facetShowOtherSeries;
         private @Nullable Boolean filterCurrentDashboard;
+        private @Nullable List<OneDashboardPageWidgetPyFormula> formulas;
         private @Nullable Integer height;
         private @Nullable String id;
         private @Nullable Boolean ignoreTimeRange;
@@ -309,6 +323,7 @@ public final class OneDashboardPageWidgetPy {
     	      this.dataFormats = defaults.dataFormats;
     	      this.facetShowOtherSeries = defaults.facetShowOtherSeries;
     	      this.filterCurrentDashboard = defaults.filterCurrentDashboard;
+    	      this.formulas = defaults.formulas;
     	      this.height = defaults.height;
     	      this.id = defaults.id;
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
@@ -369,6 +384,15 @@ public final class OneDashboardPageWidgetPy {
 
             this.filterCurrentDashboard = filterCurrentDashboard;
             return this;
+        }
+        @CustomType.Setter
+        public Builder formulas(@Nullable List<OneDashboardPageWidgetPyFormula> formulas) {
+
+            this.formulas = formulas;
+            return this;
+        }
+        public Builder formulas(OneDashboardPageWidgetPyFormula... formulas) {
+            return formulas(List.of(formulas));
         }
         @CustomType.Setter
         public Builder height(@Nullable Integer height) {
@@ -486,6 +510,7 @@ public final class OneDashboardPageWidgetPy {
             _resultValue.dataFormats = dataFormats;
             _resultValue.facetShowOtherSeries = facetShowOtherSeries;
             _resultValue.filterCurrentDashboard = filterCurrentDashboard;
+            _resultValue.formulas = formulas;
             _resultValue.height = height;
             _resultValue.id = id;
             _resultValue.ignoreTimeRange = ignoreTimeRange;

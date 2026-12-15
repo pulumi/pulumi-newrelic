@@ -4,12 +4,14 @@
 package com.pulumi.newrelic.outputs;
 
 import com.pulumi.core.annotations.CustomType;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.outputs.NrqlAlertConditionCriticalPrediction;
+import com.pulumi.newrelic.outputs.NrqlAlertConditionCriticalThresholdGeneration;
+import com.pulumi.newrelic.outputs.NrqlAlertConditionCriticalUserDefinedThreshold;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -45,15 +47,20 @@ public final class NrqlAlertConditionCritical {
      */
     private @Nullable NrqlAlertConditionCriticalPrediction prediction;
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
-    private Double threshold;
+    private @Nullable Double threshold;
     /**
      * @return The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the &#39;aggregation_window&#39; (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
      * 
      */
     private @Nullable Integer thresholdDuration;
+    /**
+     * @return Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+     * 
+     */
+    private @Nullable NrqlAlertConditionCriticalThresholdGeneration thresholdGeneration;
     /**
      * @return The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: &#39;ALL&#39; or &#39;AT_LEAST_ONCE&#39; (case insensitive).
      * 
@@ -67,6 +74,11 @@ public final class NrqlAlertConditionCritical {
      */
     @Deprecated
     private @Nullable String timeFunction;
+    /**
+     * @return A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     * 
+     */
+    private @Nullable List<NrqlAlertConditionCriticalUserDefinedThreshold> userDefinedThresholds;
 
     private NrqlAlertConditionCritical() {}
     /**
@@ -108,11 +120,11 @@ public final class NrqlAlertConditionCritical {
         return Optional.ofNullable(this.prediction);
     }
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
-    public Double threshold() {
-        return this.threshold;
+    public Optional<Double> threshold() {
+        return Optional.ofNullable(this.threshold);
     }
     /**
      * @return The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the &#39;aggregation_window&#39; (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
@@ -120,6 +132,13 @@ public final class NrqlAlertConditionCritical {
      */
     public Optional<Integer> thresholdDuration() {
         return Optional.ofNullable(this.thresholdDuration);
+    }
+    /**
+     * @return Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+     * 
+     */
+    public Optional<NrqlAlertConditionCriticalThresholdGeneration> thresholdGeneration() {
+        return Optional.ofNullable(this.thresholdGeneration);
     }
     /**
      * @return The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: &#39;ALL&#39; or &#39;AT_LEAST_ONCE&#39; (case insensitive).
@@ -138,6 +157,13 @@ public final class NrqlAlertConditionCritical {
     public Optional<String> timeFunction() {
         return Optional.ofNullable(this.timeFunction);
     }
+    /**
+     * @return A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     * 
+     */
+    public List<NrqlAlertConditionCriticalUserDefinedThreshold> userDefinedThresholds() {
+        return this.userDefinedThresholds == null ? List.of() : this.userDefinedThresholds;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -153,10 +179,12 @@ public final class NrqlAlertConditionCritical {
         private @Nullable Integer duration;
         private @Nullable String operator;
         private @Nullable NrqlAlertConditionCriticalPrediction prediction;
-        private Double threshold;
+        private @Nullable Double threshold;
         private @Nullable Integer thresholdDuration;
+        private @Nullable NrqlAlertConditionCriticalThresholdGeneration thresholdGeneration;
         private @Nullable String thresholdOccurrences;
         private @Nullable String timeFunction;
+        private @Nullable List<NrqlAlertConditionCriticalUserDefinedThreshold> userDefinedThresholds;
         public Builder() {}
         public Builder(NrqlAlertConditionCritical defaults) {
     	      Objects.requireNonNull(defaults);
@@ -167,8 +195,10 @@ public final class NrqlAlertConditionCritical {
     	      this.prediction = defaults.prediction;
     	      this.threshold = defaults.threshold;
     	      this.thresholdDuration = defaults.thresholdDuration;
+    	      this.thresholdGeneration = defaults.thresholdGeneration;
     	      this.thresholdOccurrences = defaults.thresholdOccurrences;
     	      this.timeFunction = defaults.timeFunction;
+    	      this.userDefinedThresholds = defaults.userDefinedThresholds;
         }
 
         @CustomType.Setter
@@ -202,10 +232,8 @@ public final class NrqlAlertConditionCritical {
             return this;
         }
         @CustomType.Setter
-        public Builder threshold(Double threshold) {
-            if (threshold == null) {
-              throw new MissingRequiredPropertyException("NrqlAlertConditionCritical", "threshold");
-            }
+        public Builder threshold(@Nullable Double threshold) {
+
             this.threshold = threshold;
             return this;
         }
@@ -213,6 +241,12 @@ public final class NrqlAlertConditionCritical {
         public Builder thresholdDuration(@Nullable Integer thresholdDuration) {
 
             this.thresholdDuration = thresholdDuration;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder thresholdGeneration(@Nullable NrqlAlertConditionCriticalThresholdGeneration thresholdGeneration) {
+
+            this.thresholdGeneration = thresholdGeneration;
             return this;
         }
         @CustomType.Setter
@@ -227,6 +261,15 @@ public final class NrqlAlertConditionCritical {
             this.timeFunction = timeFunction;
             return this;
         }
+        @CustomType.Setter
+        public Builder userDefinedThresholds(@Nullable List<NrqlAlertConditionCriticalUserDefinedThreshold> userDefinedThresholds) {
+
+            this.userDefinedThresholds = userDefinedThresholds;
+            return this;
+        }
+        public Builder userDefinedThresholds(NrqlAlertConditionCriticalUserDefinedThreshold... userDefinedThresholds) {
+            return userDefinedThresholds(List.of(userDefinedThresholds));
+        }
         public NrqlAlertConditionCritical build() {
             final var _resultValue = new NrqlAlertConditionCritical();
             _resultValue.disableEventCreation = disableEventCreation;
@@ -236,8 +279,10 @@ public final class NrqlAlertConditionCritical {
             _resultValue.prediction = prediction;
             _resultValue.threshold = threshold;
             _resultValue.thresholdDuration = thresholdDuration;
+            _resultValue.thresholdGeneration = thresholdGeneration;
             _resultValue.thresholdOccurrences = thresholdOccurrences;
             _resultValue.timeFunction = timeFunction;
+            _resultValue.userDefinedThresholds = userDefinedThresholds;
             return _resultValue;
         }
     }

@@ -760,13 +760,17 @@ export interface NrqlAlertConditionCritical {
      */
     prediction?: outputs.NrqlAlertConditionCriticalPrediction;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
-    threshold: number;
+    threshold?: number;
     /**
      * The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
      */
     thresholdDuration?: number;
+    /**
+     * Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+     */
+    thresholdGeneration?: outputs.NrqlAlertConditionCriticalThresholdGeneration;
     /**
      * The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
      */
@@ -777,6 +781,10 @@ export interface NrqlAlertConditionCritical {
      * @deprecated use `thresholdOccurrences` attribute instead
      */
     timeFunction?: string;
+    /**
+     * A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     */
+    userDefinedThresholds?: outputs.NrqlAlertConditionCriticalUserDefinedThreshold[];
 }
 
 export interface NrqlAlertConditionCriticalPrediction {
@@ -788,6 +796,38 @@ export interface NrqlAlertConditionCriticalPrediction {
      * BETA PREVIEW: the `preferPredictionViolation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `preferPredictionViolation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
      */
     preferPredictionViolation?: boolean;
+}
+
+export interface NrqlAlertConditionCriticalThresholdGeneration {
+    /**
+     * The highest threshold generation may produce.
+     */
+    maxValue?: string;
+    /**
+     * The lowest threshold generation may produce.
+     */
+    minValue?: string;
+    /**
+     * Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+     */
+    multiplier?: string;
+    /**
+     * Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+     */
+    thresholdScopes?: string[];
+}
+
+export interface NrqlAlertConditionCriticalUserDefinedThreshold {
+    facets: outputs.NrqlAlertConditionCriticalUserDefinedThresholdFacet[];
+    threshold: number;
+}
+
+export interface NrqlAlertConditionCriticalUserDefinedThresholdFacet {
+    /**
+     * The title of the condition.
+     */
+    name: string;
+    value?: string;
 }
 
 export interface NrqlAlertConditionNrql {
@@ -832,6 +872,17 @@ export interface NrqlAlertConditionOutlierConfigurationDbscan {
     minimumPoints: number;
 }
 
+export interface NrqlAlertConditionTemplate {
+    /**
+     * The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+     */
+    id: string;
+    /**
+     * The template revision. Changing it replaces the condition.
+     */
+    version: number;
+}
+
 export interface NrqlAlertConditionTerm {
     /**
      * BETA PREVIEW: the `disableEventCreation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
@@ -860,7 +911,7 @@ export interface NrqlAlertConditionTerm {
      */
     priority?: string;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
     threshold: number;
     /**
@@ -914,13 +965,17 @@ export interface NrqlAlertConditionWarning {
      */
     prediction?: outputs.NrqlAlertConditionWarningPrediction;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
-    threshold: number;
+    threshold?: number;
     /**
      * The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
      */
     thresholdDuration?: number;
+    /**
+     * Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+     */
+    thresholdGeneration?: outputs.NrqlAlertConditionWarningThresholdGeneration;
     /**
      * The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
      */
@@ -931,6 +986,10 @@ export interface NrqlAlertConditionWarning {
      * @deprecated use `thresholdOccurrences` attribute instead
      */
     timeFunction?: string;
+    /**
+     * A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     */
+    userDefinedThresholds?: outputs.NrqlAlertConditionWarningUserDefinedThreshold[];
 }
 
 export interface NrqlAlertConditionWarningPrediction {
@@ -942,6 +1001,38 @@ export interface NrqlAlertConditionWarningPrediction {
      * BETA PREVIEW: the `preferPredictionViolation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `preferPredictionViolation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
      */
     preferPredictionViolation?: boolean;
+}
+
+export interface NrqlAlertConditionWarningThresholdGeneration {
+    /**
+     * The highest threshold generation may produce.
+     */
+    maxValue?: string;
+    /**
+     * The lowest threshold generation may produce.
+     */
+    minValue?: string;
+    /**
+     * Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+     */
+    multiplier?: string;
+    /**
+     * Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+     */
+    thresholdScopes?: string[];
+}
+
+export interface NrqlAlertConditionWarningUserDefinedThreshold {
+    facets: outputs.NrqlAlertConditionWarningUserDefinedThresholdFacet[];
+    threshold: number;
+}
+
+export interface NrqlAlertConditionWarningUserDefinedThresholdFacet {
+    /**
+     * The title of the condition.
+     */
+    name: string;
+    value?: string;
 }
 
 export interface ObfuscationRuleAction {
@@ -1051,6 +1142,10 @@ export interface OneDashboardPageWidgetArea {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: boolean;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetAreaFormula[];
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1169,6 +1264,17 @@ export interface OneDashboardPageWidgetAreaDataFormat {
     type: string;
 }
 
+export interface OneDashboardPageWidgetAreaFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
+}
+
 export interface OneDashboardPageWidgetAreaInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -1267,6 +1373,10 @@ export interface OneDashboardPageWidgetBar {
      * (Optional) Use this item to filter the current dashboard.
      */
     filterCurrentDashboard?: boolean;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetBarFormula[];
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1385,6 +1495,17 @@ export interface OneDashboardPageWidgetBarDataFormat {
     type: string;
 }
 
+export interface OneDashboardPageWidgetBarFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
+}
+
 export interface OneDashboardPageWidgetBarInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -1480,6 +1601,10 @@ export interface OneDashboardPageWidgetBillboard {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: boolean;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetBillboardFormula[];
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1652,6 +1777,17 @@ export interface OneDashboardPageWidgetBillboardDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: string;
+}
+
+export interface OneDashboardPageWidgetBillboardFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
 }
 
 export interface OneDashboardPageWidgetBillboardInitialSorting {
@@ -2759,6 +2895,10 @@ export interface OneDashboardPageWidgetLine {
      */
     facetShowOtherSeries?: boolean;
     /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetLineFormula[];
+    /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
     height?: number;
@@ -2890,6 +3030,17 @@ export interface OneDashboardPageWidgetLineDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: string;
+}
+
+export interface OneDashboardPageWidgetLineFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
 }
 
 export interface OneDashboardPageWidgetLineInitialSorting {
@@ -3420,6 +3571,10 @@ export interface OneDashboardPageWidgetPy {
      */
     filterCurrentDashboard?: boolean;
     /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetPyFormula[];
+    /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
     height?: number;
@@ -3537,6 +3692,17 @@ export interface OneDashboardPageWidgetPyDataFormat {
     type: string;
 }
 
+export interface OneDashboardPageWidgetPyFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
+}
+
 export interface OneDashboardPageWidgetPyInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -3624,6 +3790,10 @@ export interface OneDashboardPageWidgetStackedBar {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: boolean;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: outputs.OneDashboardPageWidgetStackedBarFormula[];
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -3740,6 +3910,17 @@ export interface OneDashboardPageWidgetStackedBarDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: string;
+}
+
+export interface OneDashboardPageWidgetStackedBarFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: string;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: string;
 }
 
 export interface OneDashboardPageWidgetStackedBarInitialSorting {

@@ -37,6 +37,8 @@ import com.pulumi.newrelic.inputs.GetNotebookArgs;
 import com.pulumi.newrelic.inputs.GetNotebookPlainArgs;
 import com.pulumi.newrelic.inputs.GetNotificationDestinationArgs;
 import com.pulumi.newrelic.inputs.GetNotificationDestinationPlainArgs;
+import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplatePlainArgs;
 import com.pulumi.newrelic.inputs.GetObfuscationExpressionArgs;
 import com.pulumi.newrelic.inputs.GetObfuscationExpressionPlainArgs;
 import com.pulumi.newrelic.inputs.GetServiceLevelAlertHelperArgs;
@@ -59,6 +61,7 @@ import com.pulumi.newrelic.outputs.GetGroupResult;
 import com.pulumi.newrelic.outputs.GetKeyTransactionResult;
 import com.pulumi.newrelic.outputs.GetNotebookResult;
 import com.pulumi.newrelic.outputs.GetNotificationDestinationResult;
+import com.pulumi.newrelic.outputs.GetNrqlAlertConditionTemplateResult;
 import com.pulumi.newrelic.outputs.GetObfuscationExpressionResult;
 import com.pulumi.newrelic.outputs.GetServiceLevelAlertHelperResult;
 import com.pulumi.newrelic.outputs.GetTeamsHierarchyLevelsResult;
@@ -6633,6 +6636,326 @@ public final class NewrelicFunctions {
      */
     public static CompletableFuture<GetNotificationDestinationResult> getNotificationDestinationPlain(GetNotificationDestinationPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("newrelic:index/getNotificationDestination:getNotificationDestination", TypeShape.of(GetNotificationDestinationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **BETA PREVIEW:** Condition templates are in limited release and only enabled for preview on a per-account basis.
+     * 
+     * Use this data source to look up a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, for creating a [`newrelic.NrqlAlertCondition`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/resources/nrql_alert_condition#conditions-from-a-template) from it.
+     * 
+     * Each template belongs to a standard: a property recommended to be monitored for a type of entity, such as the response time of an APM application. The data source finds the standard by its key and entity domain and type, then the template by its key. Keys are the same in every account and region, so a configuration that uses them works anywhere.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.newrelic.NewrelicFunctions;
+     * import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+     * import com.pulumi.newrelic.AlertPolicy;
+     * import com.pulumi.newrelic.AlertPolicyArgs;
+     * import com.pulumi.newrelic.NrqlAlertCondition;
+     * import com.pulumi.newrelic.NrqlAlertConditionArgs;
+     * import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var responseTime = NewrelicFunctions.getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs.builder()
+     *             .standardKey("response_time")
+     *             .entityDomain("APM")
+     *             .entityType("APPLICATION")
+     *             .key("new_relic")
+     *             .build());
+     * 
+     *         var foo = new AlertPolicy("foo", AlertPolicyArgs.builder()
+     *             .name("foo")
+     *             .build());
+     * 
+     *         var responseTimeNrqlAlertCondition = new NrqlAlertCondition("responseTimeNrqlAlertCondition", NrqlAlertConditionArgs.builder()
+     *             .policyId(foo.id())
+     *             .template(NrqlAlertConditionTemplateArgs.builder()
+     *                 .id(responseTime.id())
+     *                 .version(responseTime.version())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNrqlAlertConditionTemplateResult> getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs args) {
+        return getNrqlAlertConditionTemplate(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **BETA PREVIEW:** Condition templates are in limited release and only enabled for preview on a per-account basis.
+     * 
+     * Use this data source to look up a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, for creating a [`newrelic.NrqlAlertCondition`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/resources/nrql_alert_condition#conditions-from-a-template) from it.
+     * 
+     * Each template belongs to a standard: a property recommended to be monitored for a type of entity, such as the response time of an APM application. The data source finds the standard by its key and entity domain and type, then the template by its key. Keys are the same in every account and region, so a configuration that uses them works anywhere.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.newrelic.NewrelicFunctions;
+     * import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+     * import com.pulumi.newrelic.AlertPolicy;
+     * import com.pulumi.newrelic.AlertPolicyArgs;
+     * import com.pulumi.newrelic.NrqlAlertCondition;
+     * import com.pulumi.newrelic.NrqlAlertConditionArgs;
+     * import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var responseTime = NewrelicFunctions.getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs.builder()
+     *             .standardKey("response_time")
+     *             .entityDomain("APM")
+     *             .entityType("APPLICATION")
+     *             .key("new_relic")
+     *             .build());
+     * 
+     *         var foo = new AlertPolicy("foo", AlertPolicyArgs.builder()
+     *             .name("foo")
+     *             .build());
+     * 
+     *         var responseTimeNrqlAlertCondition = new NrqlAlertCondition("responseTimeNrqlAlertCondition", NrqlAlertConditionArgs.builder()
+     *             .policyId(foo.id())
+     *             .template(NrqlAlertConditionTemplateArgs.builder()
+     *                 .id(responseTime.id())
+     *                 .version(responseTime.version())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNrqlAlertConditionTemplateResult> getNrqlAlertConditionTemplatePlain(GetNrqlAlertConditionTemplatePlainArgs args) {
+        return getNrqlAlertConditionTemplatePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **BETA PREVIEW:** Condition templates are in limited release and only enabled for preview on a per-account basis.
+     * 
+     * Use this data source to look up a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, for creating a [`newrelic.NrqlAlertCondition`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/resources/nrql_alert_condition#conditions-from-a-template) from it.
+     * 
+     * Each template belongs to a standard: a property recommended to be monitored for a type of entity, such as the response time of an APM application. The data source finds the standard by its key and entity domain and type, then the template by its key. Keys are the same in every account and region, so a configuration that uses them works anywhere.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.newrelic.NewrelicFunctions;
+     * import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+     * import com.pulumi.newrelic.AlertPolicy;
+     * import com.pulumi.newrelic.AlertPolicyArgs;
+     * import com.pulumi.newrelic.NrqlAlertCondition;
+     * import com.pulumi.newrelic.NrqlAlertConditionArgs;
+     * import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var responseTime = NewrelicFunctions.getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs.builder()
+     *             .standardKey("response_time")
+     *             .entityDomain("APM")
+     *             .entityType("APPLICATION")
+     *             .key("new_relic")
+     *             .build());
+     * 
+     *         var foo = new AlertPolicy("foo", AlertPolicyArgs.builder()
+     *             .name("foo")
+     *             .build());
+     * 
+     *         var responseTimeNrqlAlertCondition = new NrqlAlertCondition("responseTimeNrqlAlertCondition", NrqlAlertConditionArgs.builder()
+     *             .policyId(foo.id())
+     *             .template(NrqlAlertConditionTemplateArgs.builder()
+     *                 .id(responseTime.id())
+     *                 .version(responseTime.version())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNrqlAlertConditionTemplateResult> getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("newrelic:index/getNrqlAlertConditionTemplate:getNrqlAlertConditionTemplate", TypeShape.of(GetNrqlAlertConditionTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **BETA PREVIEW:** Condition templates are in limited release and only enabled for preview on a per-account basis.
+     * 
+     * Use this data source to look up a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, for creating a [`newrelic.NrqlAlertCondition`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/resources/nrql_alert_condition#conditions-from-a-template) from it.
+     * 
+     * Each template belongs to a standard: a property recommended to be monitored for a type of entity, such as the response time of an APM application. The data source finds the standard by its key and entity domain and type, then the template by its key. Keys are the same in every account and region, so a configuration that uses them works anywhere.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.newrelic.NewrelicFunctions;
+     * import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+     * import com.pulumi.newrelic.AlertPolicy;
+     * import com.pulumi.newrelic.AlertPolicyArgs;
+     * import com.pulumi.newrelic.NrqlAlertCondition;
+     * import com.pulumi.newrelic.NrqlAlertConditionArgs;
+     * import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var responseTime = NewrelicFunctions.getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs.builder()
+     *             .standardKey("response_time")
+     *             .entityDomain("APM")
+     *             .entityType("APPLICATION")
+     *             .key("new_relic")
+     *             .build());
+     * 
+     *         var foo = new AlertPolicy("foo", AlertPolicyArgs.builder()
+     *             .name("foo")
+     *             .build());
+     * 
+     *         var responseTimeNrqlAlertCondition = new NrqlAlertCondition("responseTimeNrqlAlertCondition", NrqlAlertConditionArgs.builder()
+     *             .policyId(foo.id())
+     *             .template(NrqlAlertConditionTemplateArgs.builder()
+     *                 .id(responseTime.id())
+     *                 .version(responseTime.version())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNrqlAlertConditionTemplateResult> getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("newrelic:index/getNrqlAlertConditionTemplate:getNrqlAlertConditionTemplate", TypeShape.of(GetNrqlAlertConditionTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **BETA PREVIEW:** Condition templates are in limited release and only enabled for preview on a per-account basis.
+     * 
+     * Use this data source to look up a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, for creating a [`newrelic.NrqlAlertCondition`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/resources/nrql_alert_condition#conditions-from-a-template) from it.
+     * 
+     * Each template belongs to a standard: a property recommended to be monitored for a type of entity, such as the response time of an APM application. The data source finds the standard by its key and entity domain and type, then the template by its key. Keys are the same in every account and region, so a configuration that uses them works anywhere.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.newrelic.NewrelicFunctions;
+     * import com.pulumi.newrelic.inputs.GetNrqlAlertConditionTemplateArgs;
+     * import com.pulumi.newrelic.AlertPolicy;
+     * import com.pulumi.newrelic.AlertPolicyArgs;
+     * import com.pulumi.newrelic.NrqlAlertCondition;
+     * import com.pulumi.newrelic.NrqlAlertConditionArgs;
+     * import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var responseTime = NewrelicFunctions.getNrqlAlertConditionTemplate(GetNrqlAlertConditionTemplateArgs.builder()
+     *             .standardKey("response_time")
+     *             .entityDomain("APM")
+     *             .entityType("APPLICATION")
+     *             .key("new_relic")
+     *             .build());
+     * 
+     *         var foo = new AlertPolicy("foo", AlertPolicyArgs.builder()
+     *             .name("foo")
+     *             .build());
+     * 
+     *         var responseTimeNrqlAlertCondition = new NrqlAlertCondition("responseTimeNrqlAlertCondition", NrqlAlertConditionArgs.builder()
+     *             .policyId(foo.id())
+     *             .template(NrqlAlertConditionTemplateArgs.builder()
+     *                 .id(responseTime.id())
+     *                 .version(responseTime.version())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNrqlAlertConditionTemplateResult> getNrqlAlertConditionTemplatePlain(GetNrqlAlertConditionTemplatePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("newrelic:index/getNrqlAlertConditionTemplate:getNrqlAlertConditionTemplate", TypeShape.of(GetNrqlAlertConditionTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to get information about a specific Obfuscation Expression in New Relic that already exists.

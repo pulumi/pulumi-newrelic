@@ -175,6 +175,11 @@ export const getNotificationDestination: typeof import("./getNotificationDestina
 export const getNotificationDestinationOutput: typeof import("./getNotificationDestination").getNotificationDestinationOutput = null as any;
 utilities.lazyLoad(exports, ["getNotificationDestination","getNotificationDestinationOutput"], () => require("./getNotificationDestination"));
 
+export { GetNrqlAlertConditionTemplateArgs, GetNrqlAlertConditionTemplateResult, GetNrqlAlertConditionTemplateOutputArgs } from "./getNrqlAlertConditionTemplate";
+export const getNrqlAlertConditionTemplate: typeof import("./getNrqlAlertConditionTemplate").getNrqlAlertConditionTemplate = null as any;
+export const getNrqlAlertConditionTemplateOutput: typeof import("./getNrqlAlertConditionTemplate").getNrqlAlertConditionTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getNrqlAlertConditionTemplate","getNrqlAlertConditionTemplateOutput"], () => require("./getNrqlAlertConditionTemplate"));
+
 export { GetObfuscationExpressionArgs, GetObfuscationExpressionResult, GetObfuscationExpressionOutputArgs } from "./getObfuscationExpression";
 export const getObfuscationExpression: typeof import("./getObfuscationExpression").getObfuscationExpression = null as any;
 export const getObfuscationExpressionOutput: typeof import("./getObfuscationExpression").getObfuscationExpressionOutput = null as any;

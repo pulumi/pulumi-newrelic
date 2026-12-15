@@ -1777,6 +1777,26 @@
                             "fields": {
                                 "prediction": {
                                     "maxItemsOne": true
+                                },
+                                "threshold_generation": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "threshold_scope": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "user_defined_threshold": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "facet": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1794,6 +1814,9 @@
                             }
                         }
                     },
+                    "template": {
+                        "maxItemsOne": true
+                    },
                     "term": {
                         "maxItemsOne": false,
                         "elem": {
@@ -1810,6 +1833,26 @@
                             "fields": {
                                 "prediction": {
                                     "maxItemsOne": true
+                                },
+                                "threshold_generation": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "threshold_scope": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "user_defined_threshold": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "facet": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1879,6 +1922,9 @@
                                             "data_format": {
                                                 "maxItemsOne": false
                                             },
+                                            "formulas": {
+                                                "maxItemsOne": false
+                                            },
                                             "initial_sorting": {
                                                 "maxItemsOne": true
                                             },
@@ -1936,6 +1982,9 @@
                                                 }
                                             },
                                             "data_format": {
+                                                "maxItemsOne": false
+                                            },
+                                            "formulas": {
                                                 "maxItemsOne": false
                                             },
                                             "initial_sorting": {
@@ -2011,6 +2060,9 @@
                                                 }
                                             },
                                             "data_format": {
+                                                "maxItemsOne": false
+                                            },
+                                            "formulas": {
                                                 "maxItemsOne": false
                                             },
                                             "initial_sorting": {
@@ -2352,6 +2404,9 @@
                                             "data_format": {
                                                 "maxItemsOne": false
                                             },
+                                            "formulas": {
+                                                "maxItemsOne": false
+                                            },
                                             "initial_sorting": {
                                                 "maxItemsOne": true
                                             },
@@ -2533,6 +2588,9 @@
                                             "data_format": {
                                                 "maxItemsOne": false
                                             },
+                                            "formulas": {
+                                                "maxItemsOne": false
+                                            },
                                             "initial_sorting": {
                                                 "maxItemsOne": true
                                             },
@@ -2590,6 +2648,9 @@
                                                 }
                                             },
                                             "data_format": {
+                                                "maxItemsOne": false
+                                            },
+                                            "formulas": {
                                                 "maxItemsOne": false
                                             },
                                             "initial_sorting": {
@@ -3398,6 +3459,10 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "newrelic_nrql_alert_condition_template": {
+                "current": "newrelic:index/getNrqlAlertConditionTemplate:getNrqlAlertConditionTemplate",
+                "majorVersion": 5
             },
             "newrelic_obfuscation_expression": {
                 "current": "newrelic:index/getObfuscationExpression:getObfuscationExpression",
@@ -5545,6 +5610,9 @@
                 "organization_id"
             ],
             "newrelic_notification_destination": [
+                "account_id"
+            ],
+            "newrelic_nrql_alert_condition_template": [
                 "account_id"
             ],
             "newrelic_obfuscation_expression": [

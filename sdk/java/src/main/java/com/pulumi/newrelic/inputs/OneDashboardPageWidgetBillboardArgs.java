@@ -10,6 +10,7 @@ import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardBillboardSettin
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardChartStylesArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardColorArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardDataFormatArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardFormulaArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardInitialSortingArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardNrqlQueryArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardNullValueArgs;
@@ -131,6 +132,21 @@ public final class OneDashboardPageWidgetBillboardArgs extends com.pulumi.resour
      */
     public Optional<Output<Boolean>> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
+    }
+
+    /**
+     * Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    @Import(name="formulas")
+    private @Nullable Output<List<OneDashboardPageWidgetBillboardFormulaArgs>> formulas;
+
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public Optional<Output<List<OneDashboardPageWidgetBillboardFormulaArgs>>> formulas() {
+        return Optional.ofNullable(this.formulas);
     }
 
     /**
@@ -360,6 +376,7 @@ public final class OneDashboardPageWidgetBillboardArgs extends com.pulumi.resour
         this.critical = $.critical;
         this.dataFormats = $.dataFormats;
         this.facetShowOtherSeries = $.facetShowOtherSeries;
+        this.formulas = $.formulas;
         this.height = $.height;
         this.id = $.id;
         this.ignoreTimeRange = $.ignoreTimeRange;
@@ -560,6 +577,37 @@ public final class OneDashboardPageWidgetBillboardArgs extends com.pulumi.resour
          */
         public Builder facetShowOtherSeries(Boolean facetShowOtherSeries) {
             return facetShowOtherSeries(Output.of(facetShowOtherSeries));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(@Nullable Output<List<OneDashboardPageWidgetBillboardFormulaArgs>> formulas) {
+            $.formulas = formulas;
+            return this;
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(List<OneDashboardPageWidgetBillboardFormulaArgs> formulas) {
+            return formulas(Output.of(formulas));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(OneDashboardPageWidgetBillboardFormulaArgs... formulas) {
+            return formulas(List.of(formulas));
         }
 
         /**

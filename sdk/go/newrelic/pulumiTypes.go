@@ -7084,16 +7084,20 @@ type NrqlAlertConditionCritical struct {
 	Operator *string `pulumi:"operator"`
 	// BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
 	Prediction *NrqlAlertConditionCriticalPrediction `pulumi:"prediction"`
-	// For baseline conditions must be in range [1, 1000].
-	Threshold float64 `pulumi:"threshold"`
+	// Required without a template. For baseline conditions must be in range [1, 1000].
+	Threshold *float64 `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration *int `pulumi:"thresholdDuration"`
+	// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+	ThresholdGeneration *NrqlAlertConditionCriticalThresholdGeneration `pulumi:"thresholdGeneration"`
 	// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
 	ThresholdOccurrences *string `pulumi:"thresholdOccurrences"`
 	// Valid values are: 'all' or 'any'
 	//
 	// Deprecated: use `thresholdOccurrences` attribute instead
 	TimeFunction *string `pulumi:"timeFunction"`
+	// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+	UserDefinedThresholds []NrqlAlertConditionCriticalUserDefinedThreshold `pulumi:"userDefinedThresholds"`
 }
 
 // NrqlAlertConditionCriticalInput is an input type that accepts NrqlAlertConditionCriticalArgs and NrqlAlertConditionCriticalOutput values.
@@ -7120,16 +7124,20 @@ type NrqlAlertConditionCriticalArgs struct {
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
 	// BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
 	Prediction NrqlAlertConditionCriticalPredictionPtrInput `pulumi:"prediction"`
-	// For baseline conditions must be in range [1, 1000].
-	Threshold pulumi.Float64Input `pulumi:"threshold"`
+	// Required without a template. For baseline conditions must be in range [1, 1000].
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration pulumi.IntPtrInput `pulumi:"thresholdDuration"`
+	// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+	ThresholdGeneration NrqlAlertConditionCriticalThresholdGenerationPtrInput `pulumi:"thresholdGeneration"`
 	// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
 	ThresholdOccurrences pulumi.StringPtrInput `pulumi:"thresholdOccurrences"`
 	// Valid values are: 'all' or 'any'
 	//
 	// Deprecated: use `thresholdOccurrences` attribute instead
 	TimeFunction pulumi.StringPtrInput `pulumi:"timeFunction"`
+	// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+	UserDefinedThresholds NrqlAlertConditionCriticalUserDefinedThresholdArrayInput `pulumi:"userDefinedThresholds"`
 }
 
 func (NrqlAlertConditionCriticalArgs) ElementType() reflect.Type {
@@ -7236,14 +7244,21 @@ func (o NrqlAlertConditionCriticalOutput) Prediction() NrqlAlertConditionCritica
 	return o.ApplyT(func(v NrqlAlertConditionCritical) *NrqlAlertConditionCriticalPrediction { return v.Prediction }).(NrqlAlertConditionCriticalPredictionPtrOutput)
 }
 
-// For baseline conditions must be in range [1, 1000].
-func (o NrqlAlertConditionCriticalOutput) Threshold() pulumi.Float64Output {
-	return o.ApplyT(func(v NrqlAlertConditionCritical) float64 { return v.Threshold }).(pulumi.Float64Output)
+// Required without a template. For baseline conditions must be in range [1, 1000].
+func (o NrqlAlertConditionCriticalOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCritical) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
 
 // The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 func (o NrqlAlertConditionCriticalOutput) ThresholdDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NrqlAlertConditionCritical) *int { return v.ThresholdDuration }).(pulumi.IntPtrOutput)
+}
+
+// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+func (o NrqlAlertConditionCriticalOutput) ThresholdGeneration() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCritical) *NrqlAlertConditionCriticalThresholdGeneration {
+		return v.ThresholdGeneration
+	}).(NrqlAlertConditionCriticalThresholdGenerationPtrOutput)
 }
 
 // The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
@@ -7256,6 +7271,13 @@ func (o NrqlAlertConditionCriticalOutput) ThresholdOccurrences() pulumi.StringPt
 // Deprecated: use `thresholdOccurrences` attribute instead
 func (o NrqlAlertConditionCriticalOutput) TimeFunction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NrqlAlertConditionCritical) *string { return v.TimeFunction }).(pulumi.StringPtrOutput)
+}
+
+// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+func (o NrqlAlertConditionCriticalOutput) UserDefinedThresholds() NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCritical) []NrqlAlertConditionCriticalUserDefinedThreshold {
+		return v.UserDefinedThresholds
+	}).(NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput)
 }
 
 type NrqlAlertConditionCriticalPtrOutput struct{ *pulumi.OutputState }
@@ -7334,13 +7356,13 @@ func (o NrqlAlertConditionCriticalPtrOutput) Prediction() NrqlAlertConditionCrit
 	}).(NrqlAlertConditionCriticalPredictionPtrOutput)
 }
 
-// For baseline conditions must be in range [1, 1000].
+// Required without a template. For baseline conditions must be in range [1, 1000].
 func (o NrqlAlertConditionCriticalPtrOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *NrqlAlertConditionCritical) *float64 {
 		if v == nil {
 			return nil
 		}
-		return &v.Threshold
+		return v.Threshold
 	}).(pulumi.Float64PtrOutput)
 }
 
@@ -7352,6 +7374,16 @@ func (o NrqlAlertConditionCriticalPtrOutput) ThresholdDuration() pulumi.IntPtrOu
 		}
 		return v.ThresholdDuration
 	}).(pulumi.IntPtrOutput)
+}
+
+// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+func (o NrqlAlertConditionCriticalPtrOutput) ThresholdGeneration() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCritical) *NrqlAlertConditionCriticalThresholdGeneration {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdGeneration
+	}).(NrqlAlertConditionCriticalThresholdGenerationPtrOutput)
 }
 
 // The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
@@ -7374,6 +7406,16 @@ func (o NrqlAlertConditionCriticalPtrOutput) TimeFunction() pulumi.StringPtrOutp
 		}
 		return v.TimeFunction
 	}).(pulumi.StringPtrOutput)
+}
+
+// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+func (o NrqlAlertConditionCriticalPtrOutput) UserDefinedThresholds() NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCritical) []NrqlAlertConditionCriticalUserDefinedThreshold {
+		if v == nil {
+			return nil
+		}
+		return v.UserDefinedThresholds
+	}).(NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput)
 }
 
 type NrqlAlertConditionCriticalPrediction struct {
@@ -7530,6 +7572,405 @@ func (o NrqlAlertConditionCriticalPredictionPtrOutput) PreferPredictionViolation
 		}
 		return v.PreferPredictionViolation
 	}).(pulumi.BoolPtrOutput)
+}
+
+type NrqlAlertConditionCriticalThresholdGeneration struct {
+	// The highest threshold generation may produce.
+	MaxValue *string `pulumi:"maxValue"`
+	// The lowest threshold generation may produce.
+	MinValue *string `pulumi:"minValue"`
+	// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+	Multiplier *string `pulumi:"multiplier"`
+	// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+	ThresholdScopes []string `pulumi:"thresholdScopes"`
+}
+
+// NrqlAlertConditionCriticalThresholdGenerationInput is an input type that accepts NrqlAlertConditionCriticalThresholdGenerationArgs and NrqlAlertConditionCriticalThresholdGenerationOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalThresholdGenerationInput` via:
+//
+//	NrqlAlertConditionCriticalThresholdGenerationArgs{...}
+type NrqlAlertConditionCriticalThresholdGenerationInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalThresholdGenerationOutput() NrqlAlertConditionCriticalThresholdGenerationOutput
+	ToNrqlAlertConditionCriticalThresholdGenerationOutputWithContext(context.Context) NrqlAlertConditionCriticalThresholdGenerationOutput
+}
+
+type NrqlAlertConditionCriticalThresholdGenerationArgs struct {
+	// The highest threshold generation may produce.
+	MaxValue pulumi.StringPtrInput `pulumi:"maxValue"`
+	// The lowest threshold generation may produce.
+	MinValue pulumi.StringPtrInput `pulumi:"minValue"`
+	// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+	Multiplier pulumi.StringPtrInput `pulumi:"multiplier"`
+	// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+	ThresholdScopes pulumi.StringArrayInput `pulumi:"thresholdScopes"`
+}
+
+func (NrqlAlertConditionCriticalThresholdGenerationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalThresholdGeneration)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionCriticalThresholdGenerationArgs) ToNrqlAlertConditionCriticalThresholdGenerationOutput() NrqlAlertConditionCriticalThresholdGenerationOutput {
+	return i.ToNrqlAlertConditionCriticalThresholdGenerationOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalThresholdGenerationArgs) ToNrqlAlertConditionCriticalThresholdGenerationOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalThresholdGenerationOutput)
+}
+
+func (i NrqlAlertConditionCriticalThresholdGenerationArgs) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutput() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return i.ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalThresholdGenerationArgs) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalThresholdGenerationOutput).ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(ctx)
+}
+
+// NrqlAlertConditionCriticalThresholdGenerationPtrInput is an input type that accepts NrqlAlertConditionCriticalThresholdGenerationArgs, NrqlAlertConditionCriticalThresholdGenerationPtr and NrqlAlertConditionCriticalThresholdGenerationPtrOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalThresholdGenerationPtrInput` via:
+//
+//	        NrqlAlertConditionCriticalThresholdGenerationArgs{...}
+//
+//	or:
+//
+//	        nil
+type NrqlAlertConditionCriticalThresholdGenerationPtrInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalThresholdGenerationPtrOutput() NrqlAlertConditionCriticalThresholdGenerationPtrOutput
+	ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(context.Context) NrqlAlertConditionCriticalThresholdGenerationPtrOutput
+}
+
+type nrqlAlertConditionCriticalThresholdGenerationPtrType NrqlAlertConditionCriticalThresholdGenerationArgs
+
+func NrqlAlertConditionCriticalThresholdGenerationPtr(v *NrqlAlertConditionCriticalThresholdGenerationArgs) NrqlAlertConditionCriticalThresholdGenerationPtrInput {
+	return (*nrqlAlertConditionCriticalThresholdGenerationPtrType)(v)
+}
+
+func (*nrqlAlertConditionCriticalThresholdGenerationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionCriticalThresholdGeneration)(nil)).Elem()
+}
+
+func (i *nrqlAlertConditionCriticalThresholdGenerationPtrType) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutput() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return i.ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (i *nrqlAlertConditionCriticalThresholdGenerationPtrType) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalThresholdGenerationPtrOutput)
+}
+
+type NrqlAlertConditionCriticalThresholdGenerationOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalThresholdGenerationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalThresholdGeneration)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) ToNrqlAlertConditionCriticalThresholdGenerationOutput() NrqlAlertConditionCriticalThresholdGenerationOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) ToNrqlAlertConditionCriticalThresholdGenerationOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutput() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o.ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NrqlAlertConditionCriticalThresholdGeneration) *NrqlAlertConditionCriticalThresholdGeneration {
+		return &v
+	}).(NrqlAlertConditionCriticalThresholdGenerationPtrOutput)
+}
+
+// The highest threshold generation may produce.
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) MaxValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalThresholdGeneration) *string { return v.MaxValue }).(pulumi.StringPtrOutput)
+}
+
+// The lowest threshold generation may produce.
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) MinValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalThresholdGeneration) *string { return v.MinValue }).(pulumi.StringPtrOutput)
+}
+
+// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) Multiplier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalThresholdGeneration) *string { return v.Multiplier }).(pulumi.StringPtrOutput)
+}
+
+// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+func (o NrqlAlertConditionCriticalThresholdGenerationOutput) ThresholdScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalThresholdGeneration) []string { return v.ThresholdScopes }).(pulumi.StringArrayOutput)
+}
+
+type NrqlAlertConditionCriticalThresholdGenerationPtrOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalThresholdGenerationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionCriticalThresholdGeneration)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutput() NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) ToNrqlAlertConditionCriticalThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalThresholdGenerationPtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) Elem() NrqlAlertConditionCriticalThresholdGenerationOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCriticalThresholdGeneration) NrqlAlertConditionCriticalThresholdGeneration {
+		if v != nil {
+			return *v
+		}
+		var ret NrqlAlertConditionCriticalThresholdGeneration
+		return ret
+	}).(NrqlAlertConditionCriticalThresholdGenerationOutput)
+}
+
+// The highest threshold generation may produce.
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) MaxValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCriticalThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// The lowest threshold generation may produce.
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) MinValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCriticalThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) Multiplier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCriticalThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Multiplier
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+func (o NrqlAlertConditionCriticalThresholdGenerationPtrOutput) ThresholdScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionCriticalThresholdGeneration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThreshold struct {
+	Facets    []NrqlAlertConditionCriticalUserDefinedThresholdFacet `pulumi:"facets"`
+	Threshold float64                                               `pulumi:"threshold"`
+}
+
+// NrqlAlertConditionCriticalUserDefinedThresholdInput is an input type that accepts NrqlAlertConditionCriticalUserDefinedThresholdArgs and NrqlAlertConditionCriticalUserDefinedThresholdOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalUserDefinedThresholdInput` via:
+//
+//	NrqlAlertConditionCriticalUserDefinedThresholdArgs{...}
+type NrqlAlertConditionCriticalUserDefinedThresholdInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalUserDefinedThresholdOutput() NrqlAlertConditionCriticalUserDefinedThresholdOutput
+	ToNrqlAlertConditionCriticalUserDefinedThresholdOutputWithContext(context.Context) NrqlAlertConditionCriticalUserDefinedThresholdOutput
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdArgs struct {
+	Facets    NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayInput `pulumi:"facets"`
+	Threshold pulumi.Float64Input                                           `pulumi:"threshold"`
+}
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThreshold)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdArgs) ToNrqlAlertConditionCriticalUserDefinedThresholdOutput() NrqlAlertConditionCriticalUserDefinedThresholdOutput {
+	return i.ToNrqlAlertConditionCriticalUserDefinedThresholdOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdArgs) ToNrqlAlertConditionCriticalUserDefinedThresholdOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalUserDefinedThresholdOutput)
+}
+
+// NrqlAlertConditionCriticalUserDefinedThresholdArrayInput is an input type that accepts NrqlAlertConditionCriticalUserDefinedThresholdArray and NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalUserDefinedThresholdArrayInput` via:
+//
+//	NrqlAlertConditionCriticalUserDefinedThresholdArray{ NrqlAlertConditionCriticalUserDefinedThresholdArgs{...} }
+type NrqlAlertConditionCriticalUserDefinedThresholdArrayInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput
+	ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutputWithContext(context.Context) NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdArray []NrqlAlertConditionCriticalUserDefinedThresholdInput
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionCriticalUserDefinedThreshold)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdArray) ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return i.ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdArray) ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThreshold)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdOutput() NrqlAlertConditionCriticalUserDefinedThresholdOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdOutput) Facets() NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalUserDefinedThreshold) []NrqlAlertConditionCriticalUserDefinedThresholdFacet {
+		return v.Facets
+	}).(NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput)
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalUserDefinedThreshold) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionCriticalUserDefinedThreshold)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdArrayOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput) Index(i pulumi.IntInput) NrqlAlertConditionCriticalUserDefinedThresholdOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NrqlAlertConditionCriticalUserDefinedThreshold {
+		return vs[0].([]NrqlAlertConditionCriticalUserDefinedThreshold)[vs[1].(int)]
+	}).(NrqlAlertConditionCriticalUserDefinedThresholdOutput)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdFacet struct {
+	// The title of the condition.
+	Name  string  `pulumi:"name"`
+	Value *string `pulumi:"value"`
+}
+
+// NrqlAlertConditionCriticalUserDefinedThresholdFacetInput is an input type that accepts NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs and NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalUserDefinedThresholdFacetInput` via:
+//
+//	NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs{...}
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput
+	ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutputWithContext(context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs struct {
+	// The title of the condition.
+	Name  pulumi.StringInput    `pulumi:"name"`
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput {
+	return i.ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput)
+}
+
+// NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayInput is an input type that accepts NrqlAlertConditionCriticalUserDefinedThresholdFacetArray and NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayInput` via:
+//
+//	NrqlAlertConditionCriticalUserDefinedThresholdFacetArray{ NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs{...} }
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput
+	ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutputWithContext(context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetArray []NrqlAlertConditionCriticalUserDefinedThresholdFacetInput
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdFacetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionCriticalUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdFacetArray) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput {
+	return i.ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionCriticalUserDefinedThresholdFacetArray) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput {
+	return o
+}
+
+// The title of the condition.
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalUserDefinedThresholdFacet) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionCriticalUserDefinedThresholdFacet) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionCriticalUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput) ToNrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutputWithContext(ctx context.Context) NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput) Index(i pulumi.IntInput) NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NrqlAlertConditionCriticalUserDefinedThresholdFacet {
+		return vs[0].([]NrqlAlertConditionCriticalUserDefinedThresholdFacet)[vs[1].(int)]
+	}).(NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput)
 }
 
 type NrqlAlertConditionNrql struct {
@@ -8052,6 +8493,162 @@ func (o NrqlAlertConditionOutlierConfigurationDbscanPtrOutput) MinimumPoints() p
 	}).(pulumi.IntPtrOutput)
 }
 
+type NrqlAlertConditionTemplate struct {
+	// The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+	Id string `pulumi:"id"`
+	// The template revision. Changing it replaces the condition.
+	Version int `pulumi:"version"`
+}
+
+// NrqlAlertConditionTemplateInput is an input type that accepts NrqlAlertConditionTemplateArgs and NrqlAlertConditionTemplateOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionTemplateInput` via:
+//
+//	NrqlAlertConditionTemplateArgs{...}
+type NrqlAlertConditionTemplateInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionTemplateOutput() NrqlAlertConditionTemplateOutput
+	ToNrqlAlertConditionTemplateOutputWithContext(context.Context) NrqlAlertConditionTemplateOutput
+}
+
+type NrqlAlertConditionTemplateArgs struct {
+	// The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The template revision. Changing it replaces the condition.
+	Version pulumi.IntInput `pulumi:"version"`
+}
+
+func (NrqlAlertConditionTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionTemplate)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionTemplateArgs) ToNrqlAlertConditionTemplateOutput() NrqlAlertConditionTemplateOutput {
+	return i.ToNrqlAlertConditionTemplateOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionTemplateArgs) ToNrqlAlertConditionTemplateOutputWithContext(ctx context.Context) NrqlAlertConditionTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionTemplateOutput)
+}
+
+func (i NrqlAlertConditionTemplateArgs) ToNrqlAlertConditionTemplatePtrOutput() NrqlAlertConditionTemplatePtrOutput {
+	return i.ToNrqlAlertConditionTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionTemplateArgs) ToNrqlAlertConditionTemplatePtrOutputWithContext(ctx context.Context) NrqlAlertConditionTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionTemplateOutput).ToNrqlAlertConditionTemplatePtrOutputWithContext(ctx)
+}
+
+// NrqlAlertConditionTemplatePtrInput is an input type that accepts NrqlAlertConditionTemplateArgs, NrqlAlertConditionTemplatePtr and NrqlAlertConditionTemplatePtrOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionTemplatePtrInput` via:
+//
+//	        NrqlAlertConditionTemplateArgs{...}
+//
+//	or:
+//
+//	        nil
+type NrqlAlertConditionTemplatePtrInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionTemplatePtrOutput() NrqlAlertConditionTemplatePtrOutput
+	ToNrqlAlertConditionTemplatePtrOutputWithContext(context.Context) NrqlAlertConditionTemplatePtrOutput
+}
+
+type nrqlAlertConditionTemplatePtrType NrqlAlertConditionTemplateArgs
+
+func NrqlAlertConditionTemplatePtr(v *NrqlAlertConditionTemplateArgs) NrqlAlertConditionTemplatePtrInput {
+	return (*nrqlAlertConditionTemplatePtrType)(v)
+}
+
+func (*nrqlAlertConditionTemplatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionTemplate)(nil)).Elem()
+}
+
+func (i *nrqlAlertConditionTemplatePtrType) ToNrqlAlertConditionTemplatePtrOutput() NrqlAlertConditionTemplatePtrOutput {
+	return i.ToNrqlAlertConditionTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i *nrqlAlertConditionTemplatePtrType) ToNrqlAlertConditionTemplatePtrOutputWithContext(ctx context.Context) NrqlAlertConditionTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionTemplatePtrOutput)
+}
+
+type NrqlAlertConditionTemplateOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionTemplate)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionTemplateOutput) ToNrqlAlertConditionTemplateOutput() NrqlAlertConditionTemplateOutput {
+	return o
+}
+
+func (o NrqlAlertConditionTemplateOutput) ToNrqlAlertConditionTemplateOutputWithContext(ctx context.Context) NrqlAlertConditionTemplateOutput {
+	return o
+}
+
+func (o NrqlAlertConditionTemplateOutput) ToNrqlAlertConditionTemplatePtrOutput() NrqlAlertConditionTemplatePtrOutput {
+	return o.ToNrqlAlertConditionTemplatePtrOutputWithContext(context.Background())
+}
+
+func (o NrqlAlertConditionTemplateOutput) ToNrqlAlertConditionTemplatePtrOutputWithContext(ctx context.Context) NrqlAlertConditionTemplatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NrqlAlertConditionTemplate) *NrqlAlertConditionTemplate {
+		return &v
+	}).(NrqlAlertConditionTemplatePtrOutput)
+}
+
+// The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+func (o NrqlAlertConditionTemplateOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v NrqlAlertConditionTemplate) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The template revision. Changing it replaces the condition.
+func (o NrqlAlertConditionTemplateOutput) Version() pulumi.IntOutput {
+	return o.ApplyT(func(v NrqlAlertConditionTemplate) int { return v.Version }).(pulumi.IntOutput)
+}
+
+type NrqlAlertConditionTemplatePtrOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionTemplatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionTemplate)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionTemplatePtrOutput) ToNrqlAlertConditionTemplatePtrOutput() NrqlAlertConditionTemplatePtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionTemplatePtrOutput) ToNrqlAlertConditionTemplatePtrOutputWithContext(ctx context.Context) NrqlAlertConditionTemplatePtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionTemplatePtrOutput) Elem() NrqlAlertConditionTemplateOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionTemplate) NrqlAlertConditionTemplate {
+		if v != nil {
+			return *v
+		}
+		var ret NrqlAlertConditionTemplate
+		return ret
+	}).(NrqlAlertConditionTemplateOutput)
+}
+
+// The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+func (o NrqlAlertConditionTemplatePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The template revision. Changing it replaces the condition.
+func (o NrqlAlertConditionTemplatePtrOutput) Version() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionTemplate) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Version
+	}).(pulumi.IntPtrOutput)
+}
+
 type NrqlAlertConditionTerm struct {
 	// BETA PREVIEW: the `disableEventCreation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
 	DisableEventCreation *bool `pulumi:"disableEventCreation"`
@@ -8067,7 +8664,7 @@ type NrqlAlertConditionTerm struct {
 	Prediction *NrqlAlertConditionTermPrediction `pulumi:"prediction"`
 	// One of (critical, warning). Defaults to 'critical'. At least one condition term must have priority set to 'critical'.
 	Priority *string `pulumi:"priority"`
-	// For baseline conditions must be in range [1, 1000].
+	// Required without a template. For baseline conditions must be in range [1, 1000].
 	Threshold float64 `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration *int `pulumi:"thresholdDuration"`
@@ -8105,7 +8702,7 @@ type NrqlAlertConditionTermArgs struct {
 	Prediction NrqlAlertConditionTermPredictionPtrInput `pulumi:"prediction"`
 	// One of (critical, warning). Defaults to 'critical'. At least one condition term must have priority set to 'critical'.
 	Priority pulumi.StringPtrInput `pulumi:"priority"`
-	// For baseline conditions must be in range [1, 1000].
+	// Required without a template. For baseline conditions must be in range [1, 1000].
 	Threshold pulumi.Float64Input `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration pulumi.IntPtrInput `pulumi:"thresholdDuration"`
@@ -8200,7 +8797,7 @@ func (o NrqlAlertConditionTermOutput) Priority() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NrqlAlertConditionTerm) *string { return v.Priority }).(pulumi.StringPtrOutput)
 }
 
-// For baseline conditions must be in range [1, 1000].
+// Required without a template. For baseline conditions must be in range [1, 1000].
 func (o NrqlAlertConditionTermOutput) Threshold() pulumi.Float64Output {
 	return o.ApplyT(func(v NrqlAlertConditionTerm) float64 { return v.Threshold }).(pulumi.Float64Output)
 }
@@ -8411,16 +9008,20 @@ type NrqlAlertConditionWarning struct {
 	Operator *string `pulumi:"operator"`
 	// BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
 	Prediction *NrqlAlertConditionWarningPrediction `pulumi:"prediction"`
-	// For baseline conditions must be in range [1, 1000].
-	Threshold float64 `pulumi:"threshold"`
+	// Required without a template. For baseline conditions must be in range [1, 1000].
+	Threshold *float64 `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration *int `pulumi:"thresholdDuration"`
+	// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+	ThresholdGeneration *NrqlAlertConditionWarningThresholdGeneration `pulumi:"thresholdGeneration"`
 	// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
 	ThresholdOccurrences *string `pulumi:"thresholdOccurrences"`
 	// Valid values are: 'all' or 'any'
 	//
 	// Deprecated: use `thresholdOccurrences` attribute instead
 	TimeFunction *string `pulumi:"timeFunction"`
+	// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+	UserDefinedThresholds []NrqlAlertConditionWarningUserDefinedThreshold `pulumi:"userDefinedThresholds"`
 }
 
 // NrqlAlertConditionWarningInput is an input type that accepts NrqlAlertConditionWarningArgs and NrqlAlertConditionWarningOutput values.
@@ -8447,16 +9048,20 @@ type NrqlAlertConditionWarningArgs struct {
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
 	// BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
 	Prediction NrqlAlertConditionWarningPredictionPtrInput `pulumi:"prediction"`
-	// For baseline conditions must be in range [1, 1000].
-	Threshold pulumi.Float64Input `pulumi:"threshold"`
+	// Required without a template. For baseline conditions must be in range [1, 1000].
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
 	// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 	ThresholdDuration pulumi.IntPtrInput `pulumi:"thresholdDuration"`
+	// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+	ThresholdGeneration NrqlAlertConditionWarningThresholdGenerationPtrInput `pulumi:"thresholdGeneration"`
 	// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
 	ThresholdOccurrences pulumi.StringPtrInput `pulumi:"thresholdOccurrences"`
 	// Valid values are: 'all' or 'any'
 	//
 	// Deprecated: use `thresholdOccurrences` attribute instead
 	TimeFunction pulumi.StringPtrInput `pulumi:"timeFunction"`
+	// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+	UserDefinedThresholds NrqlAlertConditionWarningUserDefinedThresholdArrayInput `pulumi:"userDefinedThresholds"`
 }
 
 func (NrqlAlertConditionWarningArgs) ElementType() reflect.Type {
@@ -8563,14 +9168,21 @@ func (o NrqlAlertConditionWarningOutput) Prediction() NrqlAlertConditionWarningP
 	return o.ApplyT(func(v NrqlAlertConditionWarning) *NrqlAlertConditionWarningPrediction { return v.Prediction }).(NrqlAlertConditionWarningPredictionPtrOutput)
 }
 
-// For baseline conditions must be in range [1, 1000].
-func (o NrqlAlertConditionWarningOutput) Threshold() pulumi.Float64Output {
-	return o.ApplyT(func(v NrqlAlertConditionWarning) float64 { return v.Threshold }).(pulumi.Float64Output)
+// Required without a template. For baseline conditions must be in range [1, 1000].
+func (o NrqlAlertConditionWarningOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarning) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
 }
 
 // The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
 func (o NrqlAlertConditionWarningOutput) ThresholdDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NrqlAlertConditionWarning) *int { return v.ThresholdDuration }).(pulumi.IntPtrOutput)
+}
+
+// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+func (o NrqlAlertConditionWarningOutput) ThresholdGeneration() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarning) *NrqlAlertConditionWarningThresholdGeneration {
+		return v.ThresholdGeneration
+	}).(NrqlAlertConditionWarningThresholdGenerationPtrOutput)
 }
 
 // The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
@@ -8583,6 +9195,13 @@ func (o NrqlAlertConditionWarningOutput) ThresholdOccurrences() pulumi.StringPtr
 // Deprecated: use `thresholdOccurrences` attribute instead
 func (o NrqlAlertConditionWarningOutput) TimeFunction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NrqlAlertConditionWarning) *string { return v.TimeFunction }).(pulumi.StringPtrOutput)
+}
+
+// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+func (o NrqlAlertConditionWarningOutput) UserDefinedThresholds() NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarning) []NrqlAlertConditionWarningUserDefinedThreshold {
+		return v.UserDefinedThresholds
+	}).(NrqlAlertConditionWarningUserDefinedThresholdArrayOutput)
 }
 
 type NrqlAlertConditionWarningPtrOutput struct{ *pulumi.OutputState }
@@ -8661,13 +9280,13 @@ func (o NrqlAlertConditionWarningPtrOutput) Prediction() NrqlAlertConditionWarni
 	}).(NrqlAlertConditionWarningPredictionPtrOutput)
 }
 
-// For baseline conditions must be in range [1, 1000].
+// Required without a template. For baseline conditions must be in range [1, 1000].
 func (o NrqlAlertConditionWarningPtrOutput) Threshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *NrqlAlertConditionWarning) *float64 {
 		if v == nil {
 			return nil
 		}
-		return &v.Threshold
+		return v.Threshold
 	}).(pulumi.Float64PtrOutput)
 }
 
@@ -8679,6 +9298,16 @@ func (o NrqlAlertConditionWarningPtrOutput) ThresholdDuration() pulumi.IntPtrOut
 		}
 		return v.ThresholdDuration
 	}).(pulumi.IntPtrOutput)
+}
+
+// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+func (o NrqlAlertConditionWarningPtrOutput) ThresholdGeneration() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarning) *NrqlAlertConditionWarningThresholdGeneration {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdGeneration
+	}).(NrqlAlertConditionWarningThresholdGenerationPtrOutput)
 }
 
 // The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
@@ -8701,6 +9330,16 @@ func (o NrqlAlertConditionWarningPtrOutput) TimeFunction() pulumi.StringPtrOutpu
 		}
 		return v.TimeFunction
 	}).(pulumi.StringPtrOutput)
+}
+
+// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+func (o NrqlAlertConditionWarningPtrOutput) UserDefinedThresholds() NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarning) []NrqlAlertConditionWarningUserDefinedThreshold {
+		if v == nil {
+			return nil
+		}
+		return v.UserDefinedThresholds
+	}).(NrqlAlertConditionWarningUserDefinedThresholdArrayOutput)
 }
 
 type NrqlAlertConditionWarningPrediction struct {
@@ -8857,6 +9496,405 @@ func (o NrqlAlertConditionWarningPredictionPtrOutput) PreferPredictionViolation(
 		}
 		return v.PreferPredictionViolation
 	}).(pulumi.BoolPtrOutput)
+}
+
+type NrqlAlertConditionWarningThresholdGeneration struct {
+	// The highest threshold generation may produce.
+	MaxValue *string `pulumi:"maxValue"`
+	// The lowest threshold generation may produce.
+	MinValue *string `pulumi:"minValue"`
+	// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+	Multiplier *string `pulumi:"multiplier"`
+	// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+	ThresholdScopes []string `pulumi:"thresholdScopes"`
+}
+
+// NrqlAlertConditionWarningThresholdGenerationInput is an input type that accepts NrqlAlertConditionWarningThresholdGenerationArgs and NrqlAlertConditionWarningThresholdGenerationOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningThresholdGenerationInput` via:
+//
+//	NrqlAlertConditionWarningThresholdGenerationArgs{...}
+type NrqlAlertConditionWarningThresholdGenerationInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningThresholdGenerationOutput() NrqlAlertConditionWarningThresholdGenerationOutput
+	ToNrqlAlertConditionWarningThresholdGenerationOutputWithContext(context.Context) NrqlAlertConditionWarningThresholdGenerationOutput
+}
+
+type NrqlAlertConditionWarningThresholdGenerationArgs struct {
+	// The highest threshold generation may produce.
+	MaxValue pulumi.StringPtrInput `pulumi:"maxValue"`
+	// The lowest threshold generation may produce.
+	MinValue pulumi.StringPtrInput `pulumi:"minValue"`
+	// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+	Multiplier pulumi.StringPtrInput `pulumi:"multiplier"`
+	// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+	ThresholdScopes pulumi.StringArrayInput `pulumi:"thresholdScopes"`
+}
+
+func (NrqlAlertConditionWarningThresholdGenerationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningThresholdGeneration)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionWarningThresholdGenerationArgs) ToNrqlAlertConditionWarningThresholdGenerationOutput() NrqlAlertConditionWarningThresholdGenerationOutput {
+	return i.ToNrqlAlertConditionWarningThresholdGenerationOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningThresholdGenerationArgs) ToNrqlAlertConditionWarningThresholdGenerationOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningThresholdGenerationOutput)
+}
+
+func (i NrqlAlertConditionWarningThresholdGenerationArgs) ToNrqlAlertConditionWarningThresholdGenerationPtrOutput() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return i.ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningThresholdGenerationArgs) ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningThresholdGenerationOutput).ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(ctx)
+}
+
+// NrqlAlertConditionWarningThresholdGenerationPtrInput is an input type that accepts NrqlAlertConditionWarningThresholdGenerationArgs, NrqlAlertConditionWarningThresholdGenerationPtr and NrqlAlertConditionWarningThresholdGenerationPtrOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningThresholdGenerationPtrInput` via:
+//
+//	        NrqlAlertConditionWarningThresholdGenerationArgs{...}
+//
+//	or:
+//
+//	        nil
+type NrqlAlertConditionWarningThresholdGenerationPtrInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningThresholdGenerationPtrOutput() NrqlAlertConditionWarningThresholdGenerationPtrOutput
+	ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(context.Context) NrqlAlertConditionWarningThresholdGenerationPtrOutput
+}
+
+type nrqlAlertConditionWarningThresholdGenerationPtrType NrqlAlertConditionWarningThresholdGenerationArgs
+
+func NrqlAlertConditionWarningThresholdGenerationPtr(v *NrqlAlertConditionWarningThresholdGenerationArgs) NrqlAlertConditionWarningThresholdGenerationPtrInput {
+	return (*nrqlAlertConditionWarningThresholdGenerationPtrType)(v)
+}
+
+func (*nrqlAlertConditionWarningThresholdGenerationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionWarningThresholdGeneration)(nil)).Elem()
+}
+
+func (i *nrqlAlertConditionWarningThresholdGenerationPtrType) ToNrqlAlertConditionWarningThresholdGenerationPtrOutput() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return i.ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (i *nrqlAlertConditionWarningThresholdGenerationPtrType) ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningThresholdGenerationPtrOutput)
+}
+
+type NrqlAlertConditionWarningThresholdGenerationOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningThresholdGenerationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningThresholdGeneration)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) ToNrqlAlertConditionWarningThresholdGenerationOutput() NrqlAlertConditionWarningThresholdGenerationOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) ToNrqlAlertConditionWarningThresholdGenerationOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) ToNrqlAlertConditionWarningThresholdGenerationPtrOutput() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o.ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(context.Background())
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NrqlAlertConditionWarningThresholdGeneration) *NrqlAlertConditionWarningThresholdGeneration {
+		return &v
+	}).(NrqlAlertConditionWarningThresholdGenerationPtrOutput)
+}
+
+// The highest threshold generation may produce.
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) MaxValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningThresholdGeneration) *string { return v.MaxValue }).(pulumi.StringPtrOutput)
+}
+
+// The lowest threshold generation may produce.
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) MinValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningThresholdGeneration) *string { return v.MinValue }).(pulumi.StringPtrOutput)
+}
+
+// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) Multiplier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningThresholdGeneration) *string { return v.Multiplier }).(pulumi.StringPtrOutput)
+}
+
+// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+func (o NrqlAlertConditionWarningThresholdGenerationOutput) ThresholdScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningThresholdGeneration) []string { return v.ThresholdScopes }).(pulumi.StringArrayOutput)
+}
+
+type NrqlAlertConditionWarningThresholdGenerationPtrOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningThresholdGenerationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NrqlAlertConditionWarningThresholdGeneration)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) ToNrqlAlertConditionWarningThresholdGenerationPtrOutput() NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) ToNrqlAlertConditionWarningThresholdGenerationPtrOutputWithContext(ctx context.Context) NrqlAlertConditionWarningThresholdGenerationPtrOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) Elem() NrqlAlertConditionWarningThresholdGenerationOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarningThresholdGeneration) NrqlAlertConditionWarningThresholdGeneration {
+		if v != nil {
+			return *v
+		}
+		var ret NrqlAlertConditionWarningThresholdGeneration
+		return ret
+	}).(NrqlAlertConditionWarningThresholdGenerationOutput)
+}
+
+// The highest threshold generation may produce.
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) MaxValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarningThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// The lowest threshold generation may produce.
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) MinValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarningThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) Multiplier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarningThresholdGeneration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Multiplier
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+func (o NrqlAlertConditionWarningThresholdGenerationPtrOutput) ThresholdScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NrqlAlertConditionWarningThresholdGeneration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type NrqlAlertConditionWarningUserDefinedThreshold struct {
+	Facets    []NrqlAlertConditionWarningUserDefinedThresholdFacet `pulumi:"facets"`
+	Threshold float64                                              `pulumi:"threshold"`
+}
+
+// NrqlAlertConditionWarningUserDefinedThresholdInput is an input type that accepts NrqlAlertConditionWarningUserDefinedThresholdArgs and NrqlAlertConditionWarningUserDefinedThresholdOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningUserDefinedThresholdInput` via:
+//
+//	NrqlAlertConditionWarningUserDefinedThresholdArgs{...}
+type NrqlAlertConditionWarningUserDefinedThresholdInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningUserDefinedThresholdOutput() NrqlAlertConditionWarningUserDefinedThresholdOutput
+	ToNrqlAlertConditionWarningUserDefinedThresholdOutputWithContext(context.Context) NrqlAlertConditionWarningUserDefinedThresholdOutput
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdArgs struct {
+	Facets    NrqlAlertConditionWarningUserDefinedThresholdFacetArrayInput `pulumi:"facets"`
+	Threshold pulumi.Float64Input                                          `pulumi:"threshold"`
+}
+
+func (NrqlAlertConditionWarningUserDefinedThresholdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThreshold)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdArgs) ToNrqlAlertConditionWarningUserDefinedThresholdOutput() NrqlAlertConditionWarningUserDefinedThresholdOutput {
+	return i.ToNrqlAlertConditionWarningUserDefinedThresholdOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdArgs) ToNrqlAlertConditionWarningUserDefinedThresholdOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningUserDefinedThresholdOutput)
+}
+
+// NrqlAlertConditionWarningUserDefinedThresholdArrayInput is an input type that accepts NrqlAlertConditionWarningUserDefinedThresholdArray and NrqlAlertConditionWarningUserDefinedThresholdArrayOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningUserDefinedThresholdArrayInput` via:
+//
+//	NrqlAlertConditionWarningUserDefinedThresholdArray{ NrqlAlertConditionWarningUserDefinedThresholdArgs{...} }
+type NrqlAlertConditionWarningUserDefinedThresholdArrayInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdArrayOutput
+	ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutputWithContext(context.Context) NrqlAlertConditionWarningUserDefinedThresholdArrayOutput
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdArray []NrqlAlertConditionWarningUserDefinedThresholdInput
+
+func (NrqlAlertConditionWarningUserDefinedThresholdArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionWarningUserDefinedThreshold)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdArray) ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return i.ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdArray) ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningUserDefinedThresholdArrayOutput)
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningUserDefinedThresholdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThreshold)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdOutput) ToNrqlAlertConditionWarningUserDefinedThresholdOutput() NrqlAlertConditionWarningUserDefinedThresholdOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdOutput) ToNrqlAlertConditionWarningUserDefinedThresholdOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdOutput) Facets() NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningUserDefinedThreshold) []NrqlAlertConditionWarningUserDefinedThresholdFacet {
+		return v.Facets
+	}).(NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput)
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v NrqlAlertConditionWarningUserDefinedThreshold) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdArrayOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningUserDefinedThresholdArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionWarningUserDefinedThreshold)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdArrayOutput) ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdArrayOutput) ToNrqlAlertConditionWarningUserDefinedThresholdArrayOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdArrayOutput) Index(i pulumi.IntInput) NrqlAlertConditionWarningUserDefinedThresholdOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NrqlAlertConditionWarningUserDefinedThreshold {
+		return vs[0].([]NrqlAlertConditionWarningUserDefinedThreshold)[vs[1].(int)]
+	}).(NrqlAlertConditionWarningUserDefinedThresholdOutput)
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdFacet struct {
+	// The title of the condition.
+	Name  string  `pulumi:"name"`
+	Value *string `pulumi:"value"`
+}
+
+// NrqlAlertConditionWarningUserDefinedThresholdFacetInput is an input type that accepts NrqlAlertConditionWarningUserDefinedThresholdFacetArgs and NrqlAlertConditionWarningUserDefinedThresholdFacetOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningUserDefinedThresholdFacetInput` via:
+//
+//	NrqlAlertConditionWarningUserDefinedThresholdFacetArgs{...}
+type NrqlAlertConditionWarningUserDefinedThresholdFacetInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetOutput
+	ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutputWithContext(context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetOutput
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdFacetArgs struct {
+	// The title of the condition.
+	Name  pulumi.StringInput    `pulumi:"name"`
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (NrqlAlertConditionWarningUserDefinedThresholdFacetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdFacetArgs) ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetOutput {
+	return i.ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdFacetArgs) ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningUserDefinedThresholdFacetOutput)
+}
+
+// NrqlAlertConditionWarningUserDefinedThresholdFacetArrayInput is an input type that accepts NrqlAlertConditionWarningUserDefinedThresholdFacetArray and NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput values.
+// You can construct a concrete instance of `NrqlAlertConditionWarningUserDefinedThresholdFacetArrayInput` via:
+//
+//	NrqlAlertConditionWarningUserDefinedThresholdFacetArray{ NrqlAlertConditionWarningUserDefinedThresholdFacetArgs{...} }
+type NrqlAlertConditionWarningUserDefinedThresholdFacetArrayInput interface {
+	pulumi.Input
+
+	ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput
+	ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutputWithContext(context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdFacetArray []NrqlAlertConditionWarningUserDefinedThresholdFacetInput
+
+func (NrqlAlertConditionWarningUserDefinedThresholdFacetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionWarningUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdFacetArray) ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput {
+	return i.ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutputWithContext(context.Background())
+}
+
+func (i NrqlAlertConditionWarningUserDefinedThresholdFacetArray) ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput)
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdFacetOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningUserDefinedThresholdFacetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetOutput) ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetOutput) ToNrqlAlertConditionWarningUserDefinedThresholdFacetOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetOutput {
+	return o
+}
+
+// The title of the condition.
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningUserDefinedThresholdFacet) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NrqlAlertConditionWarningUserDefinedThresholdFacet) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput struct{ *pulumi.OutputState }
+
+func (NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NrqlAlertConditionWarningUserDefinedThresholdFacet)(nil)).Elem()
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput) ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput() NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput) ToNrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutputWithContext(ctx context.Context) NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput {
+	return o
+}
+
+func (o NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput) Index(i pulumi.IntInput) NrqlAlertConditionWarningUserDefinedThresholdFacetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NrqlAlertConditionWarningUserDefinedThresholdFacet {
+		return vs[0].([]NrqlAlertConditionWarningUserDefinedThresholdFacet)[vs[1].(int)]
+	}).(NrqlAlertConditionWarningUserDefinedThresholdFacetOutput)
 }
 
 type ObfuscationRuleAction struct {
@@ -9226,6 +10264,8 @@ type OneDashboardPageWidgetArea struct {
 	DataFormats []OneDashboardPageWidgetAreaDataFormat `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetAreaFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -9279,6 +10319,8 @@ type OneDashboardPageWidgetAreaArgs struct {
 	DataFormats OneDashboardPageWidgetAreaDataFormatArrayInput `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetAreaFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -9384,6 +10426,11 @@ func (o OneDashboardPageWidgetAreaOutput) DataFormats() OneDashboardPageWidgetAr
 // (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 func (o OneDashboardPageWidgetAreaOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetAreaOutput) Formulas() OneDashboardPageWidgetAreaFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaFormula { return v.Formulas }).(OneDashboardPageWidgetAreaFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -10111,6 +11158,112 @@ func (o OneDashboardPageWidgetAreaDataFormatArrayOutput) Index(i pulumi.IntInput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetAreaDataFormat {
 		return vs[0].([]OneDashboardPageWidgetAreaDataFormat)[vs[1].(int)]
 	}).(OneDashboardPageWidgetAreaDataFormatOutput)
+}
+
+type OneDashboardPageWidgetAreaFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetAreaFormulaInput is an input type that accepts OneDashboardPageWidgetAreaFormulaArgs and OneDashboardPageWidgetAreaFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaFormulaInput` via:
+//
+//	OneDashboardPageWidgetAreaFormulaArgs{...}
+type OneDashboardPageWidgetAreaFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaFormulaOutput() OneDashboardPageWidgetAreaFormulaOutput
+	ToOneDashboardPageWidgetAreaFormulaOutputWithContext(context.Context) OneDashboardPageWidgetAreaFormulaOutput
+}
+
+type OneDashboardPageWidgetAreaFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetAreaFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaFormulaArgs) ToOneDashboardPageWidgetAreaFormulaOutput() OneDashboardPageWidgetAreaFormulaOutput {
+	return i.ToOneDashboardPageWidgetAreaFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaFormulaArgs) ToOneDashboardPageWidgetAreaFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaFormulaOutput)
+}
+
+// OneDashboardPageWidgetAreaFormulaArrayInput is an input type that accepts OneDashboardPageWidgetAreaFormulaArray and OneDashboardPageWidgetAreaFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetAreaFormulaArray{ OneDashboardPageWidgetAreaFormulaArgs{...} }
+type OneDashboardPageWidgetAreaFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaFormulaArrayOutput() OneDashboardPageWidgetAreaFormulaArrayOutput
+	ToOneDashboardPageWidgetAreaFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetAreaFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetAreaFormulaArray []OneDashboardPageWidgetAreaFormulaInput
+
+func (OneDashboardPageWidgetAreaFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaFormulaArray) ToOneDashboardPageWidgetAreaFormulaArrayOutput() OneDashboardPageWidgetAreaFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetAreaFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaFormulaArray) ToOneDashboardPageWidgetAreaFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaFormulaOutput) ToOneDashboardPageWidgetAreaFormulaOutput() OneDashboardPageWidgetAreaFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaFormulaOutput) ToOneDashboardPageWidgetAreaFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetAreaFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetAreaFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetAreaFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaFormulaArrayOutput) ToOneDashboardPageWidgetAreaFormulaArrayOutput() OneDashboardPageWidgetAreaFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaFormulaArrayOutput) ToOneDashboardPageWidgetAreaFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetAreaFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetAreaFormula {
+		return vs[0].([]OneDashboardPageWidgetAreaFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetAreaFormulaOutput)
 }
 
 type OneDashboardPageWidgetAreaInitialSorting struct {
@@ -10953,6 +12106,8 @@ type OneDashboardPageWidgetBar struct {
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
 	// (Optional) Use this item to filter the current dashboard.
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetBarFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -11008,6 +12163,8 @@ type OneDashboardPageWidgetBarArgs struct {
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
 	// (Optional) Use this item to filter the current dashboard.
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetBarFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -11118,6 +12275,11 @@ func (o OneDashboardPageWidgetBarOutput) FacetShowOtherSeries() pulumi.BoolPtrOu
 // (Optional) Use this item to filter the current dashboard.
 func (o OneDashboardPageWidgetBarOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetBarOutput) Formulas() OneDashboardPageWidgetBarFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarFormula { return v.Formulas }).(OneDashboardPageWidgetBarFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -11847,6 +13009,112 @@ func (o OneDashboardPageWidgetBarDataFormatArrayOutput) Index(i pulumi.IntInput)
 	}).(OneDashboardPageWidgetBarDataFormatOutput)
 }
 
+type OneDashboardPageWidgetBarFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetBarFormulaInput is an input type that accepts OneDashboardPageWidgetBarFormulaArgs and OneDashboardPageWidgetBarFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetBarFormulaInput` via:
+//
+//	OneDashboardPageWidgetBarFormulaArgs{...}
+type OneDashboardPageWidgetBarFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetBarFormulaOutput() OneDashboardPageWidgetBarFormulaOutput
+	ToOneDashboardPageWidgetBarFormulaOutputWithContext(context.Context) OneDashboardPageWidgetBarFormulaOutput
+}
+
+type OneDashboardPageWidgetBarFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetBarFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetBarFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetBarFormulaArgs) ToOneDashboardPageWidgetBarFormulaOutput() OneDashboardPageWidgetBarFormulaOutput {
+	return i.ToOneDashboardPageWidgetBarFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetBarFormulaArgs) ToOneDashboardPageWidgetBarFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetBarFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetBarFormulaOutput)
+}
+
+// OneDashboardPageWidgetBarFormulaArrayInput is an input type that accepts OneDashboardPageWidgetBarFormulaArray and OneDashboardPageWidgetBarFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetBarFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetBarFormulaArray{ OneDashboardPageWidgetBarFormulaArgs{...} }
+type OneDashboardPageWidgetBarFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetBarFormulaArrayOutput() OneDashboardPageWidgetBarFormulaArrayOutput
+	ToOneDashboardPageWidgetBarFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetBarFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetBarFormulaArray []OneDashboardPageWidgetBarFormulaInput
+
+func (OneDashboardPageWidgetBarFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetBarFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetBarFormulaArray) ToOneDashboardPageWidgetBarFormulaArrayOutput() OneDashboardPageWidgetBarFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetBarFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetBarFormulaArray) ToOneDashboardPageWidgetBarFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetBarFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetBarFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetBarFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetBarFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetBarFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetBarFormulaOutput) ToOneDashboardPageWidgetBarFormulaOutput() OneDashboardPageWidgetBarFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBarFormulaOutput) ToOneDashboardPageWidgetBarFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetBarFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetBarFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBarFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetBarFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBarFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetBarFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetBarFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetBarFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetBarFormulaArrayOutput) ToOneDashboardPageWidgetBarFormulaArrayOutput() OneDashboardPageWidgetBarFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBarFormulaArrayOutput) ToOneDashboardPageWidgetBarFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetBarFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBarFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetBarFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetBarFormula {
+		return vs[0].([]OneDashboardPageWidgetBarFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetBarFormulaOutput)
+}
+
 type OneDashboardPageWidgetBarInitialSorting struct {
 	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
 	Direction string `pulumi:"direction"`
@@ -12552,6 +13820,8 @@ type OneDashboardPageWidgetBillboard struct {
 	DataFormats []OneDashboardPageWidgetBillboardDataFormat `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetBillboardFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -12609,6 +13879,8 @@ type OneDashboardPageWidgetBillboardArgs struct {
 	DataFormats OneDashboardPageWidgetBillboardDataFormatArrayInput `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetBillboardFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -12730,6 +14002,11 @@ func (o OneDashboardPageWidgetBillboardOutput) DataFormats() OneDashboardPageWid
 // (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 func (o OneDashboardPageWidgetBillboardOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetBillboardOutput) Formulas() OneDashboardPageWidgetBillboardFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardFormula { return v.Formulas }).(OneDashboardPageWidgetBillboardFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -14150,6 +15427,112 @@ func (o OneDashboardPageWidgetBillboardDataFormatArrayOutput) Index(i pulumi.Int
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetBillboardDataFormat {
 		return vs[0].([]OneDashboardPageWidgetBillboardDataFormat)[vs[1].(int)]
 	}).(OneDashboardPageWidgetBillboardDataFormatOutput)
+}
+
+type OneDashboardPageWidgetBillboardFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetBillboardFormulaInput is an input type that accepts OneDashboardPageWidgetBillboardFormulaArgs and OneDashboardPageWidgetBillboardFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetBillboardFormulaInput` via:
+//
+//	OneDashboardPageWidgetBillboardFormulaArgs{...}
+type OneDashboardPageWidgetBillboardFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetBillboardFormulaOutput() OneDashboardPageWidgetBillboardFormulaOutput
+	ToOneDashboardPageWidgetBillboardFormulaOutputWithContext(context.Context) OneDashboardPageWidgetBillboardFormulaOutput
+}
+
+type OneDashboardPageWidgetBillboardFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetBillboardFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetBillboardFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetBillboardFormulaArgs) ToOneDashboardPageWidgetBillboardFormulaOutput() OneDashboardPageWidgetBillboardFormulaOutput {
+	return i.ToOneDashboardPageWidgetBillboardFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetBillboardFormulaArgs) ToOneDashboardPageWidgetBillboardFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetBillboardFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetBillboardFormulaOutput)
+}
+
+// OneDashboardPageWidgetBillboardFormulaArrayInput is an input type that accepts OneDashboardPageWidgetBillboardFormulaArray and OneDashboardPageWidgetBillboardFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetBillboardFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetBillboardFormulaArray{ OneDashboardPageWidgetBillboardFormulaArgs{...} }
+type OneDashboardPageWidgetBillboardFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetBillboardFormulaArrayOutput() OneDashboardPageWidgetBillboardFormulaArrayOutput
+	ToOneDashboardPageWidgetBillboardFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetBillboardFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetBillboardFormulaArray []OneDashboardPageWidgetBillboardFormulaInput
+
+func (OneDashboardPageWidgetBillboardFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetBillboardFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetBillboardFormulaArray) ToOneDashboardPageWidgetBillboardFormulaArrayOutput() OneDashboardPageWidgetBillboardFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetBillboardFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetBillboardFormulaArray) ToOneDashboardPageWidgetBillboardFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetBillboardFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetBillboardFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetBillboardFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetBillboardFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetBillboardFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetBillboardFormulaOutput) ToOneDashboardPageWidgetBillboardFormulaOutput() OneDashboardPageWidgetBillboardFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBillboardFormulaOutput) ToOneDashboardPageWidgetBillboardFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetBillboardFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetBillboardFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboardFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetBillboardFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboardFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetBillboardFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetBillboardFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetBillboardFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetBillboardFormulaArrayOutput) ToOneDashboardPageWidgetBillboardFormulaArrayOutput() OneDashboardPageWidgetBillboardFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBillboardFormulaArrayOutput) ToOneDashboardPageWidgetBillboardFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetBillboardFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetBillboardFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetBillboardFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetBillboardFormula {
+		return vs[0].([]OneDashboardPageWidgetBillboardFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetBillboardFormulaOutput)
 }
 
 type OneDashboardPageWidgetBillboardInitialSorting struct {
@@ -22791,6 +24174,8 @@ type OneDashboardPageWidgetLine struct {
 	DataFormats []OneDashboardPageWidgetLineDataFormat `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetLineFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -22852,6 +24237,8 @@ type OneDashboardPageWidgetLineArgs struct {
 	DataFormats OneDashboardPageWidgetLineDataFormatArrayInput `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetLineFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -22965,6 +24352,11 @@ func (o OneDashboardPageWidgetLineOutput) DataFormats() OneDashboardPageWidgetLi
 // (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 func (o OneDashboardPageWidgetLineOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetLineOutput) Formulas() OneDashboardPageWidgetLineFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineFormula { return v.Formulas }).(OneDashboardPageWidgetLineFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -23712,6 +25104,112 @@ func (o OneDashboardPageWidgetLineDataFormatArrayOutput) Index(i pulumi.IntInput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineDataFormat {
 		return vs[0].([]OneDashboardPageWidgetLineDataFormat)[vs[1].(int)]
 	}).(OneDashboardPageWidgetLineDataFormatOutput)
+}
+
+type OneDashboardPageWidgetLineFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetLineFormulaInput is an input type that accepts OneDashboardPageWidgetLineFormulaArgs and OneDashboardPageWidgetLineFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineFormulaInput` via:
+//
+//	OneDashboardPageWidgetLineFormulaArgs{...}
+type OneDashboardPageWidgetLineFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineFormulaOutput() OneDashboardPageWidgetLineFormulaOutput
+	ToOneDashboardPageWidgetLineFormulaOutputWithContext(context.Context) OneDashboardPageWidgetLineFormulaOutput
+}
+
+type OneDashboardPageWidgetLineFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetLineFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineFormulaArgs) ToOneDashboardPageWidgetLineFormulaOutput() OneDashboardPageWidgetLineFormulaOutput {
+	return i.ToOneDashboardPageWidgetLineFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineFormulaArgs) ToOneDashboardPageWidgetLineFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineFormulaOutput)
+}
+
+// OneDashboardPageWidgetLineFormulaArrayInput is an input type that accepts OneDashboardPageWidgetLineFormulaArray and OneDashboardPageWidgetLineFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetLineFormulaArray{ OneDashboardPageWidgetLineFormulaArgs{...} }
+type OneDashboardPageWidgetLineFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineFormulaArrayOutput() OneDashboardPageWidgetLineFormulaArrayOutput
+	ToOneDashboardPageWidgetLineFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetLineFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetLineFormulaArray []OneDashboardPageWidgetLineFormulaInput
+
+func (OneDashboardPageWidgetLineFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineFormulaArray) ToOneDashboardPageWidgetLineFormulaArrayOutput() OneDashboardPageWidgetLineFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetLineFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineFormulaArray) ToOneDashboardPageWidgetLineFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetLineFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineFormulaOutput) ToOneDashboardPageWidgetLineFormulaOutput() OneDashboardPageWidgetLineFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineFormulaOutput) ToOneDashboardPageWidgetLineFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetLineFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetLineFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetLineFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineFormulaArrayOutput) ToOneDashboardPageWidgetLineFormulaArrayOutput() OneDashboardPageWidgetLineFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineFormulaArrayOutput) ToOneDashboardPageWidgetLineFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetLineFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineFormula {
+		return vs[0].([]OneDashboardPageWidgetLineFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetLineFormulaOutput)
 }
 
 type OneDashboardPageWidgetLineInitialSorting struct {
@@ -27936,6 +29434,8 @@ type OneDashboardPageWidgetPy struct {
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
 	// (Optional) Use this item to filter the current dashboard.
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetPyFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -27991,6 +29491,8 @@ type OneDashboardPageWidgetPyArgs struct {
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
 	// (Optional) Use this item to filter the current dashboard.
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetPyFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -28101,6 +29603,11 @@ func (o OneDashboardPageWidgetPyOutput) FacetShowOtherSeries() pulumi.BoolPtrOut
 // (Optional) Use this item to filter the current dashboard.
 func (o OneDashboardPageWidgetPyOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetPyOutput) Formulas() OneDashboardPageWidgetPyFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyFormula { return v.Formulas }).(OneDashboardPageWidgetPyFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -28830,6 +30337,112 @@ func (o OneDashboardPageWidgetPyDataFormatArrayOutput) Index(i pulumi.IntInput) 
 	}).(OneDashboardPageWidgetPyDataFormatOutput)
 }
 
+type OneDashboardPageWidgetPyFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetPyFormulaInput is an input type that accepts OneDashboardPageWidgetPyFormulaArgs and OneDashboardPageWidgetPyFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetPyFormulaInput` via:
+//
+//	OneDashboardPageWidgetPyFormulaArgs{...}
+type OneDashboardPageWidgetPyFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetPyFormulaOutput() OneDashboardPageWidgetPyFormulaOutput
+	ToOneDashboardPageWidgetPyFormulaOutputWithContext(context.Context) OneDashboardPageWidgetPyFormulaOutput
+}
+
+type OneDashboardPageWidgetPyFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetPyFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetPyFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetPyFormulaArgs) ToOneDashboardPageWidgetPyFormulaOutput() OneDashboardPageWidgetPyFormulaOutput {
+	return i.ToOneDashboardPageWidgetPyFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetPyFormulaArgs) ToOneDashboardPageWidgetPyFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetPyFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetPyFormulaOutput)
+}
+
+// OneDashboardPageWidgetPyFormulaArrayInput is an input type that accepts OneDashboardPageWidgetPyFormulaArray and OneDashboardPageWidgetPyFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetPyFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetPyFormulaArray{ OneDashboardPageWidgetPyFormulaArgs{...} }
+type OneDashboardPageWidgetPyFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetPyFormulaArrayOutput() OneDashboardPageWidgetPyFormulaArrayOutput
+	ToOneDashboardPageWidgetPyFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetPyFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetPyFormulaArray []OneDashboardPageWidgetPyFormulaInput
+
+func (OneDashboardPageWidgetPyFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetPyFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetPyFormulaArray) ToOneDashboardPageWidgetPyFormulaArrayOutput() OneDashboardPageWidgetPyFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetPyFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetPyFormulaArray) ToOneDashboardPageWidgetPyFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetPyFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetPyFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetPyFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetPyFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetPyFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetPyFormulaOutput) ToOneDashboardPageWidgetPyFormulaOutput() OneDashboardPageWidgetPyFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetPyFormulaOutput) ToOneDashboardPageWidgetPyFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetPyFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetPyFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPyFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetPyFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPyFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetPyFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetPyFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetPyFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetPyFormulaArrayOutput) ToOneDashboardPageWidgetPyFormulaArrayOutput() OneDashboardPageWidgetPyFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetPyFormulaArrayOutput) ToOneDashboardPageWidgetPyFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetPyFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetPyFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetPyFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetPyFormula {
+		return vs[0].([]OneDashboardPageWidgetPyFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetPyFormulaOutput)
+}
+
 type OneDashboardPageWidgetPyInitialSorting struct {
 	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
 	Direction string `pulumi:"direction"`
@@ -29531,6 +31144,8 @@ type OneDashboardPageWidgetStackedBar struct {
 	DataFormats []OneDashboardPageWidgetStackedBarDataFormat `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas []OneDashboardPageWidgetStackedBarFormula `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height *int `pulumi:"height"`
 	// The ID of the widget.
@@ -29584,6 +31199,8 @@ type OneDashboardPageWidgetStackedBarArgs struct {
 	DataFormats OneDashboardPageWidgetStackedBarDataFormatArrayInput `pulumi:"dataFormats"`
 	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+	Formulas OneDashboardPageWidgetStackedBarFormulaArrayInput `pulumi:"formulas"`
 	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 	Height pulumi.IntPtrInput `pulumi:"height"`
 	// The ID of the widget.
@@ -29693,6 +31310,11 @@ func (o OneDashboardPageWidgetStackedBarOutput) DataFormats() OneDashboardPageWi
 // (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
 func (o OneDashboardPageWidgetStackedBarOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
+}
+
+// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+func (o OneDashboardPageWidgetStackedBarOutput) Formulas() OneDashboardPageWidgetStackedBarFormulaArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarFormula { return v.Formulas }).(OneDashboardPageWidgetStackedBarFormulaArrayOutput)
 }
 
 // (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -30426,6 +32048,112 @@ func (o OneDashboardPageWidgetStackedBarDataFormatArrayOutput) Index(i pulumi.In
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetStackedBarDataFormat {
 		return vs[0].([]OneDashboardPageWidgetStackedBarDataFormat)[vs[1].(int)]
 	}).(OneDashboardPageWidgetStackedBarDataFormatOutput)
+}
+
+type OneDashboardPageWidgetStackedBarFormula struct {
+	// Display name for the computed series.
+	Alias *string `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression string `pulumi:"expression"`
+}
+
+// OneDashboardPageWidgetStackedBarFormulaInput is an input type that accepts OneDashboardPageWidgetStackedBarFormulaArgs and OneDashboardPageWidgetStackedBarFormulaOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarFormulaInput` via:
+//
+//	OneDashboardPageWidgetStackedBarFormulaArgs{...}
+type OneDashboardPageWidgetStackedBarFormulaInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarFormulaOutput() OneDashboardPageWidgetStackedBarFormulaOutput
+	ToOneDashboardPageWidgetStackedBarFormulaOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarFormulaOutput
+}
+
+type OneDashboardPageWidgetStackedBarFormulaArgs struct {
+	// Display name for the computed series.
+	Alias pulumi.StringPtrInput `pulumi:"alias"`
+	// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+	Expression pulumi.StringInput `pulumi:"expression"`
+}
+
+func (OneDashboardPageWidgetStackedBarFormulaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarFormulaArgs) ToOneDashboardPageWidgetStackedBarFormulaOutput() OneDashboardPageWidgetStackedBarFormulaOutput {
+	return i.ToOneDashboardPageWidgetStackedBarFormulaOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarFormulaArgs) ToOneDashboardPageWidgetStackedBarFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarFormulaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarFormulaOutput)
+}
+
+// OneDashboardPageWidgetStackedBarFormulaArrayInput is an input type that accepts OneDashboardPageWidgetStackedBarFormulaArray and OneDashboardPageWidgetStackedBarFormulaArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarFormulaArrayInput` via:
+//
+//	OneDashboardPageWidgetStackedBarFormulaArray{ OneDashboardPageWidgetStackedBarFormulaArgs{...} }
+type OneDashboardPageWidgetStackedBarFormulaArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarFormulaArrayOutput() OneDashboardPageWidgetStackedBarFormulaArrayOutput
+	ToOneDashboardPageWidgetStackedBarFormulaArrayOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarFormulaArrayOutput
+}
+
+type OneDashboardPageWidgetStackedBarFormulaArray []OneDashboardPageWidgetStackedBarFormulaInput
+
+func (OneDashboardPageWidgetStackedBarFormulaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarFormula)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarFormulaArray) ToOneDashboardPageWidgetStackedBarFormulaArrayOutput() OneDashboardPageWidgetStackedBarFormulaArrayOutput {
+	return i.ToOneDashboardPageWidgetStackedBarFormulaArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarFormulaArray) ToOneDashboardPageWidgetStackedBarFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarFormulaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarFormulaArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarFormulaOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarFormulaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarFormulaOutput) ToOneDashboardPageWidgetStackedBarFormulaOutput() OneDashboardPageWidgetStackedBarFormulaOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarFormulaOutput) ToOneDashboardPageWidgetStackedBarFormulaOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarFormulaOutput {
+	return o
+}
+
+// Display name for the computed series.
+func (o OneDashboardPageWidgetStackedBarFormulaOutput) Alias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarFormula) *string { return v.Alias }).(pulumi.StringPtrOutput)
+}
+
+// The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+func (o OneDashboardPageWidgetStackedBarFormulaOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarFormula) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetStackedBarFormulaArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarFormulaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarFormula)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarFormulaArrayOutput) ToOneDashboardPageWidgetStackedBarFormulaArrayOutput() OneDashboardPageWidgetStackedBarFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarFormulaArrayOutput) ToOneDashboardPageWidgetStackedBarFormulaArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarFormulaArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarFormulaArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetStackedBarFormulaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetStackedBarFormula {
+		return vs[0].([]OneDashboardPageWidgetStackedBarFormula)[vs[1].(int)]
+	}).(OneDashboardPageWidgetStackedBarFormulaOutput)
 }
 
 type OneDashboardPageWidgetStackedBarInitialSorting struct {
@@ -40953,12 +42681,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalPtrInput)(nil)).Elem(), NrqlAlertConditionCriticalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalPredictionInput)(nil)).Elem(), NrqlAlertConditionCriticalPredictionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalPredictionPtrInput)(nil)).Elem(), NrqlAlertConditionCriticalPredictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalThresholdGenerationInput)(nil)).Elem(), NrqlAlertConditionCriticalThresholdGenerationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalThresholdGenerationPtrInput)(nil)).Elem(), NrqlAlertConditionCriticalThresholdGenerationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdInput)(nil)).Elem(), NrqlAlertConditionCriticalUserDefinedThresholdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdArrayInput)(nil)).Elem(), NrqlAlertConditionCriticalUserDefinedThresholdArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdFacetInput)(nil)).Elem(), NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayInput)(nil)).Elem(), NrqlAlertConditionCriticalUserDefinedThresholdFacetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionNrqlInput)(nil)).Elem(), NrqlAlertConditionNrqlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionNrqlPtrInput)(nil)).Elem(), NrqlAlertConditionNrqlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionOutlierConfigurationInput)(nil)).Elem(), NrqlAlertConditionOutlierConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionOutlierConfigurationPtrInput)(nil)).Elem(), NrqlAlertConditionOutlierConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionOutlierConfigurationDbscanInput)(nil)).Elem(), NrqlAlertConditionOutlierConfigurationDbscanArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionOutlierConfigurationDbscanPtrInput)(nil)).Elem(), NrqlAlertConditionOutlierConfigurationDbscanArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionTemplateInput)(nil)).Elem(), NrqlAlertConditionTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionTemplatePtrInput)(nil)).Elem(), NrqlAlertConditionTemplateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionTermInput)(nil)).Elem(), NrqlAlertConditionTermArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionTermArrayInput)(nil)).Elem(), NrqlAlertConditionTermArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionTermPredictionInput)(nil)).Elem(), NrqlAlertConditionTermPredictionArgs{})
@@ -40967,6 +42703,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningPtrInput)(nil)).Elem(), NrqlAlertConditionWarningArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningPredictionInput)(nil)).Elem(), NrqlAlertConditionWarningPredictionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningPredictionPtrInput)(nil)).Elem(), NrqlAlertConditionWarningPredictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningThresholdGenerationInput)(nil)).Elem(), NrqlAlertConditionWarningThresholdGenerationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningThresholdGenerationPtrInput)(nil)).Elem(), NrqlAlertConditionWarningThresholdGenerationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdInput)(nil)).Elem(), NrqlAlertConditionWarningUserDefinedThresholdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdArrayInput)(nil)).Elem(), NrqlAlertConditionWarningUserDefinedThresholdArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdFacetInput)(nil)).Elem(), NrqlAlertConditionWarningUserDefinedThresholdFacetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NrqlAlertConditionWarningUserDefinedThresholdFacetArrayInput)(nil)).Elem(), NrqlAlertConditionWarningUserDefinedThresholdFacetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObfuscationRuleActionInput)(nil)).Elem(), ObfuscationRuleActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObfuscationRuleActionArrayInput)(nil)).Elem(), ObfuscationRuleActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageInput)(nil)).Elem(), OneDashboardPageArgs{})
@@ -40983,6 +42725,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetAreaDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaFormulaInput)(nil)).Elem(), OneDashboardPageWidgetAreaFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetAreaInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetAreaNrqlQueryArgs{})
@@ -41009,6 +42753,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetBarColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetBarDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetBarDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarFormulaInput)(nil)).Elem(), OneDashboardPageWidgetBarFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetBarFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetBarInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetBarInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetBarNrqlQueryArgs{})
@@ -41041,6 +42787,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetBillboardColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetBillboardDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetBillboardDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardFormulaInput)(nil)).Elem(), OneDashboardPageWidgetBillboardFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetBillboardFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetBillboardInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetBillboardInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBillboardNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetBillboardNrqlQueryArgs{})
@@ -41185,6 +42933,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetLineDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineFormulaInput)(nil)).Elem(), OneDashboardPageWidgetLineFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetLineInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetLineNrqlQueryArgs{})
@@ -41261,6 +43011,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetPyColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetPyDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetPyDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyFormulaInput)(nil)).Elem(), OneDashboardPageWidgetPyFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetPyFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetPyInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetPyInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetPyNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetPyNrqlQueryArgs{})
@@ -41285,6 +43037,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarFormulaInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarFormulaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarFormulaArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarFormulaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarNrqlQueryArgs{})
@@ -41534,12 +43288,20 @@ func init() {
 	pulumi.RegisterOutputType(NrqlAlertConditionCriticalPtrOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionCriticalPredictionOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionCriticalPredictionPtrOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalThresholdGenerationOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalThresholdGenerationPtrOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalUserDefinedThresholdOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalUserDefinedThresholdArrayOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalUserDefinedThresholdFacetOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionCriticalUserDefinedThresholdFacetArrayOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionNrqlOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionNrqlPtrOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionOutlierConfigurationOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionOutlierConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionOutlierConfigurationDbscanOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionOutlierConfigurationDbscanPtrOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionTemplateOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionTemplatePtrOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionTermOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionTermArrayOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionTermPredictionOutput{})
@@ -41548,6 +43310,12 @@ func init() {
 	pulumi.RegisterOutputType(NrqlAlertConditionWarningPtrOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionWarningPredictionOutput{})
 	pulumi.RegisterOutputType(NrqlAlertConditionWarningPredictionPtrOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningThresholdGenerationOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningThresholdGenerationPtrOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningUserDefinedThresholdOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningUserDefinedThresholdArrayOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningUserDefinedThresholdFacetOutput{})
+	pulumi.RegisterOutputType(NrqlAlertConditionWarningUserDefinedThresholdFacetArrayOutput{})
 	pulumi.RegisterOutputType(ObfuscationRuleActionOutput{})
 	pulumi.RegisterOutputType(ObfuscationRuleActionArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageOutput{})
@@ -41564,6 +43332,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaNrqlQueryOutput{})
@@ -41590,6 +43360,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetBarFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetBarFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarNrqlQueryOutput{})
@@ -41622,6 +43394,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBillboardNrqlQueryOutput{})
@@ -41766,6 +43540,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineNrqlQueryOutput{})
@@ -41842,6 +43618,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetPyFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetPyFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetPyNrqlQueryOutput{})
@@ -41866,6 +43644,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarFormulaOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarFormulaArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarNrqlQueryOutput{})

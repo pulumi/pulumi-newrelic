@@ -68,6 +68,7 @@
         "getKeyTransaction.ts",
         "getNotebook.ts",
         "getNotificationDestination.ts",
+        "getNrqlAlertConditionTemplate.ts",
         "getObfuscationExpression.ts",
         "getServiceLevelAlertHelper.ts",
         "getTeamsHierarchyLevels.ts",

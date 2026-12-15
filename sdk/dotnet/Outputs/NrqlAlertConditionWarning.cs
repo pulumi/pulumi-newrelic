@@ -35,13 +35,17 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly Outputs.NrqlAlertConditionWarningPrediction? Prediction;
         /// <summary>
-        /// For baseline conditions must be in range [1, 1000].
+        /// Required without a template. For baseline conditions must be in range [1, 1000].
         /// </summary>
-        public readonly double Threshold;
+        public readonly double? Threshold;
         /// <summary>
         /// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
         /// </summary>
         public readonly int? ThresholdDuration;
+        /// <summary>
+        /// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+        /// </summary>
+        public readonly Outputs.NrqlAlertConditionWarningThresholdGeneration? ThresholdGeneration;
         /// <summary>
         /// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
         /// </summary>
@@ -51,6 +55,10 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         [Obsolete(@"use `ThresholdOccurrences` attribute instead")]
         public readonly string? TimeFunction;
+        /// <summary>
+        /// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.NrqlAlertConditionWarningUserDefinedThreshold> UserDefinedThresholds;
 
         [OutputConstructor]
         private NrqlAlertConditionWarning(
@@ -64,13 +72,17 @@ namespace Pulumi.NewRelic.Outputs
 
             Outputs.NrqlAlertConditionWarningPrediction? prediction,
 
-            double threshold,
+            double? threshold,
 
             int? thresholdDuration,
 
+            Outputs.NrqlAlertConditionWarningThresholdGeneration? thresholdGeneration,
+
             string? thresholdOccurrences,
 
-            string? timeFunction)
+            string? timeFunction,
+
+            ImmutableArray<Outputs.NrqlAlertConditionWarningUserDefinedThreshold> userDefinedThresholds)
         {
             DisableEventCreation = disableEventCreation;
             DisableHealthStatusReporting = disableHealthStatusReporting;
@@ -81,10 +93,12 @@ namespace Pulumi.NewRelic.Outputs
             Prediction = prediction;
             Threshold = threshold;
             ThresholdDuration = thresholdDuration;
+            ThresholdGeneration = thresholdGeneration;
             ThresholdOccurrences = thresholdOccurrences;
 #pragma warning disable CS0618
             TimeFunction = timeFunction;
 #pragma warning restore CS0618
+            UserDefinedThresholds = userDefinedThresholds;
         }
     }
 }

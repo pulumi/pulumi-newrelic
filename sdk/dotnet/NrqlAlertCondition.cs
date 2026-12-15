@@ -12,6 +12,8 @@ namespace Pulumi.NewRelic
     /// <summary>
     /// Use this resource to create and manage NRQL alert conditions in New Relic.
     /// 
+    /// A condition is either configured in full, as in the examples below, or created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, which supplies most of its configuration. A condition from a template takes a `Template` block and may set only some of the arguments: see Conditions from a Template.
+    /// 
     /// &gt; **IMPORTANT!** Version 2.0.0 of the New Relic Terraform Provider introduces some [additional requirements](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/guides/migration_guide_v2) for configuring the provider.
     /// &lt;br&gt;&lt;br&gt;
     /// Before upgrading to version 2.0.0 or later, it is recommended to upgrade to the most recent 1.x version of the provider and ensure that your environment successfully runs `pulumi preview` without unexpected changes.
@@ -89,15 +91,15 @@ namespace Pulumi.NewRelic
     /// 
     /// ## Terms
     /// 
-    /// &gt; **NOTE:** The direct use of the `Term` has been deprecated, and users should use `Critical` and `Warning` instead.  What follows now applies to the named priority attributes for `Critical` and `Warning`, but for those attributes the priority is not allowed. At least one `Critical` or `Warning` term must be defined.
+    /// &gt; **NOTE:** The direct use of the `Term` has been deprecated, and users should use `Critical` and `Warning` instead.  What follows now applies to the named priority attributes for `Critical` and `Warning`, but for those attributes the priority is not allowed. Without a `Template`, at least one `Critical` or `Warning` term must be defined.
     /// 
-    /// NRQL alert conditions support up to two terms. At least one `Term` must have `Priority` set to `Critical` and the second optional `Term` must have `Priority` set to `Warning`.
+    /// NRQL alert conditions support up to two terms. Without a `Template`, at least one `Term` must have `Priority` set to `Critical` and the second optional `Term` must have `Priority` set to `Warning`.
     /// 
     /// The `Term` block supports the following arguments:
     /// 
     /// - `Operator` - (Optional) Valid values are `Above`, `AboveOrEquals`, `Below`, `BelowOrEquals`, `Equals`, or `NotEquals` (case insensitive). Defaults to `Equals`. Note that when using a `Type` of `Baseline`, the only valid option here is `Above`.
     /// - `Priority` - (Optional) `Critical` or `Warning`. Defaults to `Critical`.
-    /// - `Threshold` - (Required) The value which will trigger an incident.
+    /// - `Threshold` - (Required without a `Template`) The value which will trigger an incident.
     /// &lt;br&gt;For _baseline_ NRQL alert conditions, the value must be in the range [1, 1000]. The value is the number of standard deviations from the baseline that the metric must exceed in order to create an incident.
     /// - `ThresholdDuration` - (Optional) The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the `AggregationWindow` (which has a default of 60 seconds).
     /// &lt;br&gt;For _baseline_ NRQL alert conditions, the value must be within 120-86400 seconds (inclusive).
@@ -109,10 +111,12 @@ namespace Pulumi.NewRelic
     /// - `Prediction` - (Optional) **BETA PREVIEW: the `Prediction` field is in limited release and only enabled for preview on a per-account basis.** Use `Prediction` to open alerts when your static threshold is predicted to be reached in the future. The `Prediction` field is only available for _static_ NRQL alert conditions. See Prediction below for details.
     /// - `DisableHealthStatusReporting` - (Optional) `True` or `False`. Defaults to `False` when field not included in TF config. Violations will not change system health status for this term.
     /// - `DisableEventCreation` - (Optional) **BETA PREVIEW: the `DisableEventCreation` field is in limited release and only enabled for preview on a per-account basis.** `True` or `False`. Defaults to `False` when field not included in TF config. When set to `True`, violations will not create events.
+    /// - `ThresholdGeneration` - (Optional) **BETA PREVIEW: the `ThresholdGeneration` field is in limited release and only enabled for preview on a per-account basis.** Changes to how the term's thresholds are generated. See Threshold Generation below for details.
+    /// - `UserDefinedThreshold` - (Optional) **BETA PREVIEW: the `UserDefinedThreshold` field is in limited release and only enabled for preview on a per-account basis.** A threshold for chosen signals, in place of a generated one. Can be repeated. See User-Defined Thresholds below for details.
     /// 
-    /// &gt; **NOTE:** When a `Critical` or `Warning` block is added to this resource, using either `Duration` or `ThresholdDuration` (one of the two) is mandatory. Both of these should not be specified.
+    /// &gt; **NOTE:** Without a `Template`, when a `Critical` or `Warning` block is added to this resource, using either `Duration` or `ThresholdDuration` (one of the two) is mandatory. Both of these should not be specified.
     /// 
-    /// &gt; **NOTE:** When a `Critical` or `Warning` block is added to this resource, using either `TimeFunction` or `ThresholdOccurrences` (one of the two) is mandatory. Both of these should not be specified.
+    /// &gt; **NOTE:** Without a `Template`, when a `Critical` or `Warning` block is added to this resource, using either `TimeFunction` or `ThresholdOccurrences` (one of the two) is mandatory. Both of these should not be specified.
     /// 
     /// ### Prediction
     /// 
@@ -124,6 +128,40 @@ namespace Pulumi.NewRelic
     /// 
     /// - `PredictBy` - (Optional) The duration, in seconds, that the prediction should look into the future. Default is 3600 seconds (1 hour).
     /// - `PreferPredictionViolation` - (Optional) If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `PreferPredictionViolation` to `True` overrides this behavior leaving the prediction incident open and preventing a static incident from opening. Default is false.
+    /// 
+    /// ### Threshold Generation
+    /// 
+    /// &gt; **BETA PREVIEW:** The `ThresholdGeneration` block is in limited release and only enabled for preview on a per-account basis.
+    /// 
+    /// &gt; **NOTE:** The `ThresholdGeneration` block is only available for conditions with a `Template`. See Conditions from a Template below.
+    /// 
+    /// A condition created from a template generates its thresholds when it's created, one for each signal, or for each group of signals with a `ThresholdScope`. The `ThresholdGeneration` block changes how. Each argument it leaves out keeps the template term's value.
+    /// 
+    /// The `ThresholdGeneration` block supports the following arguments:
+    /// 
+    /// - `Multiplier` - (Optional) Multiplies each generated threshold by 1.2 to the power of `Multiplier`: `1` multiplies them by 1.2, `-1` divides them by 1.2, and `0` leaves them unchanged.
+    /// - `MinValue` - (Optional) The lowest threshold generation may produce.
+    /// - `MaxValue` - (Optional) The highest threshold generation may produce.
+    /// - `ThresholdScope` - (Optional) A list of attributes to group signals by, with one threshold generated for each group. Each must be a `FACET` attribute of the condition's query.
+    /// 
+    /// ### User-Defined Thresholds
+    /// 
+    /// &gt; **BETA PREVIEW:** The `UserDefinedThreshold` block is in limited release and only enabled for preview on a per-account basis.
+    /// 
+    /// &gt; **NOTE:** The `UserDefinedThreshold` block is only available for conditions with a `Template`. See Conditions from a Template below.
+    /// 
+    /// A `UserDefinedThreshold` sets the threshold for the signals matching its facets, in place of a generated one. A term's `UserDefinedThreshold` blocks replace the template term's user-defined thresholds. Leave them all out to keep the template's.
+    /// 
+    /// The `UserDefinedThreshold` block supports the following arguments:
+    /// 
+    /// - `Threshold` - (Required) The value which will trigger an alert event.
+    /// - `Facet` - (Required) The facet values of the signals the threshold applies to. Can be repeated. Each `Facet` supports:
+    ///   - `Name` - (Required) The name of a `FACET` attribute of the condition's query.
+    ///   - `Value` - (Optional) The attribute's value. Leave it out to match signals that have no value for the attribute.
+    /// 
+    /// The `Facet` blocks must name every `FACET` attribute of the condition's query. With a `ThresholdScope`, they must name exactly the `ThresholdScope` attributes instead.
+    /// 
+    /// &gt; **NOTE:** Drift detection isn't currently supported for the `ThresholdGeneration` and `UserDefinedThreshold` blocks. Terraform keeps the values it last applied: a change made outside Terraform, for example in the New Relic UI, doesn't show in `pulumi preview`, and `pulumi up` doesn't revert it.
     /// 
     /// ## Outlier Configuration
     /// 
@@ -142,7 +180,96 @@ namespace Pulumi.NewRelic
     /// Notes:
     /// - Currently only `Dbscan` is supported.
     /// 
+    /// ## Conditions from a Template
+    /// 
+    /// &gt; **BETA PREVIEW:** Creating conditions from templates is in limited release and only enabled for preview on a per-account basis.
+    /// 
+    /// A condition with a `Template` block is created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template. Look templates up with the [`newrelic.getNrqlAlertConditionTemplate`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/data-sources/nrql_alert_condition_template) data source. Each argument the configuration leaves out comes from the template, so a condition can set as little as its `PolicyId` and `Template`.
+    /// 
+    /// The `Template` block supports the following arguments:
+    /// 
+    /// - `Id` - (Required) The template's ID.
+    /// - `Version` - (Required) The template's version.
+    /// 
+    /// A condition with a `Template` may set only these arguments, and `pulumi preview` reports an error for any other:
+    /// 
+    /// - `AccountId`, `PolicyId`, `Name`, `Description`, `TitleTemplate` and `AggregationWindow`.
+    /// - `nrql.query`. It may only add conditions to the `WHERE` clause of the template's query and attributes to its `FACET` clause. The data source doesn't return the template's query: to start from it, for example to add a filter or an attribute for a `ThresholdScope`, copy it from the condition's setup in the Smart Alerts UI.
+    /// - `Critical` and `Warning`, with only `ThresholdDuration`, `ThresholdGeneration` and `UserDefinedThreshold`. A `Critical` or `Warning` block changes the template's term with that priority, so the template must have one: otherwise `pulumi up` fails. Templates currently have only a `Critical` term. A block the configuration leaves out keeps the template's term.
+    /// 
+    /// Generating the thresholds can take several minutes, and `pulumi up` waits up to 10 minutes for the condition to be created. If it isn't, the apply fails with the reason, and no condition is created.
+    /// 
+    /// &gt; **NOTE:** A condition with a `Template` can't be updated in place: any change to its configuration, including a new template `Version`, replaces the condition, and generates its thresholds again.
+    /// 
+    /// &gt; **NOTE:** Adding a `Template` block to an existing condition, or removing it, replaces the condition. Without a `Template`, the configuration must set everything the template supplied, such as `Name`, `Nrql` and each term's `Threshold`.
+    /// 
+    /// &gt; **NOTE:** Removing an argument from the configuration of a condition with a `Template` doesn't change the condition: it keeps the value last applied. To go back to the template's values, replace the condition, e.g. with `pulumi up -replace`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using NewRelic = Pulumi.NewRelic;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var responseTime = NewRelic.GetNrqlAlertConditionTemplate.Invoke(new()
+    ///     {
+    ///         StandardKey = "response_time",
+    ///         EntityDomain = "APM",
+    ///         EntityType = "APPLICATION",
+    ///         Key = "new_relic",
+    ///     });
+    /// 
+    ///     var foo = new NewRelic.AlertPolicy("foo", new()
+    ///     {
+    ///         Name = "foo",
+    ///     });
+    /// 
+    ///     var responseTimeNrqlAlertCondition = new NewRelic.NrqlAlertCondition("response_time", new()
+    ///     {
+    ///         PolicyId = foo.Id,
+    ///         Description = "Alert when transactions are taking too long",
+    ///         TitleTemplate = "Response time is high: {{conditionName}}",
+    ///         Template = new NewRelic.Inputs.NrqlAlertConditionTemplateArgs
+    ///         {
+    ///             Id = responseTime.Apply(getNrqlAlertConditionTemplateResult =&gt; getNrqlAlertConditionTemplateResult.Id),
+    ///             Version = responseTime.Apply(getNrqlAlertConditionTemplateResult =&gt; getNrqlAlertConditionTemplateResult.Version),
+    ///         },
+    ///         Critical = new NewRelic.Inputs.NrqlAlertConditionCriticalArgs
+    ///         {
+    ///             ThresholdDuration = 600,
+    ///             ThresholdGeneration = new NewRelic.Inputs.NrqlAlertConditionCriticalThresholdGenerationArgs
+    ///             {
+    ///                 Multiplier = "1",
+    ///                 MinValue = "0",
+    ///             },
+    ///             UserDefinedThresholds = new[]
+    ///             {
+    ///                 new NewRelic.Inputs.NrqlAlertConditionCriticalUserDefinedThresholdArgs
+    ///                 {
+    ///                     Threshold = 15000.0,
+    ///                     Facets = new[]
+    ///                     {
+    ///                         new NewRelic.Inputs.NrqlAlertConditionCriticalUserDefinedThresholdFacetArgs
+    ///                         {
+    ///                             Name = "entityName",
+    ///                             Value = "Checkout Service",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Additional Examples
+    /// 
+    /// ##### Created from a template
+    /// 
+    /// See Conditions from a Template.
     /// 
     /// ##### Type: `Baseline`
     /// 
@@ -436,6 +563,8 @@ namespace Pulumi.NewRelic
     /// &gt; **NOTE:** The value of `conditionType` in the import composite ID must be a valid condition type - `Static` or `Baseline`. Also note that deprecated arguments will *not* be set when importing.
     /// 
     /// Users can find the actual values for `PolicyId` and `ConditionId` from the New Relic One UI under respective policy and condition.
+    /// 
+    /// &gt; **NOTE:** Importing a condition created from a template doesn't set its `Template` block, or its `ThresholdGeneration` and `UserDefinedThreshold` blocks. A configuration with a `Template` then replaces the imported condition.
     /// </summary>
     [NewRelicResourceType("newrelic:index/nrqlAlertCondition:NrqlAlertCondition")]
     public partial class NrqlAlertCondition : global::Pulumi.CustomResource
@@ -483,7 +612,7 @@ namespace Pulumi.NewRelic
         public Output<bool?> CloseViolationsOnExpiration { get; private set; } = null!;
 
         /// <summary>
-        /// A list containing the `Critical` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Critical` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Output("critical")]
         public Output<Outputs.NrqlAlertConditionCritical?> Critical { get; private set; } = null!;
@@ -546,7 +675,7 @@ namespace Pulumi.NewRelic
         /// A NRQL query. See NRQL below for details.
         /// </summary>
         [Output("nrql")]
-        public Output<Outputs.NrqlAlertConditionNrql> Nrql { get; private set; } = null!;
+        public Output<Outputs.NrqlAlertConditionNrql?> Nrql { get; private set; } = null!;
 
         /// <summary>
         /// Whether to create a new incident to capture that the signal expired.
@@ -591,6 +720,12 @@ namespace Pulumi.NewRelic
         public Output<string?> TargetEntity { get; private set; } = null!;
 
         /// <summary>
+        /// **BETA PREVIEW: the `Template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        /// </summary>
+        [Output("template")]
+        public Output<Outputs.NrqlAlertConditionTemplate?> Template { get; private set; } = null!;
+
+        /// <summary>
         /// **DEPRECATED** Use `Critical`, and `Warning` instead. A list of terms for this condition. See Terms below for details.
         /// </summary>
         [Output("terms")]
@@ -626,7 +761,7 @@ namespace Pulumi.NewRelic
         public Output<int?> ViolationTimeLimitSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// A list containing the `Warning` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Warning` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Output("warning")]
         public Output<Outputs.NrqlAlertConditionWarning?> Warning { get; private set; } = null!;
@@ -720,7 +855,7 @@ namespace Pulumi.NewRelic
         public Input<bool>? CloseViolationsOnExpiration { get; set; }
 
         /// <summary>
-        /// A list containing the `Critical` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Critical` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Input("critical")]
         public Input<Inputs.NrqlAlertConditionCriticalArgs>? Critical { get; set; }
@@ -776,8 +911,8 @@ namespace Pulumi.NewRelic
         /// <summary>
         /// A NRQL query. See NRQL below for details.
         /// </summary>
-        [Input("nrql", required: true)]
-        public Input<Inputs.NrqlAlertConditionNrqlArgs> Nrql { get; set; } = null!;
+        [Input("nrql")]
+        public Input<Inputs.NrqlAlertConditionNrqlArgs>? Nrql { get; set; }
 
         /// <summary>
         /// Whether to create a new incident to capture that the signal expired.
@@ -821,6 +956,12 @@ namespace Pulumi.NewRelic
         [Input("targetEntity")]
         public Input<string>? TargetEntity { get; set; }
 
+        /// <summary>
+        /// **BETA PREVIEW: the `Template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        /// </summary>
+        [Input("template")]
+        public Input<Inputs.NrqlAlertConditionTemplateArgs>? Template { get; set; }
+
         [Input("terms")]
         private InputList<Inputs.NrqlAlertConditionTermArgs>? _terms;
 
@@ -863,7 +1004,7 @@ namespace Pulumi.NewRelic
         public Input<int>? ViolationTimeLimitSeconds { get; set; }
 
         /// <summary>
-        /// A list containing the `Warning` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Warning` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Input("warning")]
         public Input<Inputs.NrqlAlertConditionWarningArgs>? Warning { get; set; }
@@ -919,7 +1060,7 @@ namespace Pulumi.NewRelic
         public Input<bool>? CloseViolationsOnExpiration { get; set; }
 
         /// <summary>
-        /// A list containing the `Critical` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Critical` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Input("critical")]
         public Input<Inputs.NrqlAlertConditionCriticalGetArgs>? Critical { get; set; }
@@ -1026,6 +1167,12 @@ namespace Pulumi.NewRelic
         [Input("targetEntity")]
         public Input<string>? TargetEntity { get; set; }
 
+        /// <summary>
+        /// **BETA PREVIEW: the `Template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        /// </summary>
+        [Input("template")]
+        public Input<Inputs.NrqlAlertConditionTemplateGetArgs>? Template { get; set; }
+
         [Input("terms")]
         private InputList<Inputs.NrqlAlertConditionTermGetArgs>? _terms;
 
@@ -1068,7 +1215,7 @@ namespace Pulumi.NewRelic
         public Input<int>? ViolationTimeLimitSeconds { get; set; }
 
         /// <summary>
-        /// A list containing the `Warning` threshold values. At least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
+        /// A list containing the `Warning` threshold values. Without a `Template`, at least one `Critical` or `Warning` threshold must be defined. See Terms below for details.
         /// </summary>
         [Input("warning")]
         public Input<Inputs.NrqlAlertConditionWarningGetArgs>? Warning { get; set; }

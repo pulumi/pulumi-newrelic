@@ -9,6 +9,7 @@ import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardBillboardSetti
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardChartStyles;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardColor;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardDataFormat;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardFormula;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardInitialSorting;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardNrqlQuery;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetBillboardNullValue;
@@ -59,6 +60,11 @@ public final class OneDashboardPageWidgetBillboard {
      * 
      */
     private @Nullable Boolean facetShowOtherSeries;
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    private @Nullable List<OneDashboardPageWidgetBillboardFormula> formulas;
     /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      * 
@@ -182,6 +188,13 @@ public final class OneDashboardPageWidgetBillboard {
         return Optional.ofNullable(this.facetShowOtherSeries);
     }
     /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public List<OneDashboardPageWidgetBillboardFormula> formulas() {
+        return this.formulas == null ? List.of() : this.formulas;
+    }
+    /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      * 
      */
@@ -299,6 +312,7 @@ public final class OneDashboardPageWidgetBillboard {
         private @Nullable String critical;
         private @Nullable List<OneDashboardPageWidgetBillboardDataFormat> dataFormats;
         private @Nullable Boolean facetShowOtherSeries;
+        private @Nullable List<OneDashboardPageWidgetBillboardFormula> formulas;
         private @Nullable Integer height;
         private @Nullable String id;
         private @Nullable Boolean ignoreTimeRange;
@@ -324,6 +338,7 @@ public final class OneDashboardPageWidgetBillboard {
     	      this.critical = defaults.critical;
     	      this.dataFormats = defaults.dataFormats;
     	      this.facetShowOtherSeries = defaults.facetShowOtherSeries;
+    	      this.formulas = defaults.formulas;
     	      this.height = defaults.height;
     	      this.id = defaults.id;
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
@@ -390,6 +405,15 @@ public final class OneDashboardPageWidgetBillboard {
 
             this.facetShowOtherSeries = facetShowOtherSeries;
             return this;
+        }
+        @CustomType.Setter
+        public Builder formulas(@Nullable List<OneDashboardPageWidgetBillboardFormula> formulas) {
+
+            this.formulas = formulas;
+            return this;
+        }
+        public Builder formulas(OneDashboardPageWidgetBillboardFormula... formulas) {
+            return formulas(List.of(formulas));
         }
         @CustomType.Setter
         public Builder height(@Nullable Integer height) {
@@ -505,6 +529,7 @@ public final class OneDashboardPageWidgetBillboard {
             _resultValue.critical = critical;
             _resultValue.dataFormats = dataFormats;
             _resultValue.facetShowOtherSeries = facetShowOtherSeries;
+            _resultValue.formulas = formulas;
             _resultValue.height = height;
             _resultValue.id = id;
             _resultValue.ignoreTimeRange = ignoreTimeRange;

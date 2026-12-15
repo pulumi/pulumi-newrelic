@@ -44,16 +44,22 @@ namespace Pulumi.NewRelic.Inputs
         public Input<Inputs.NrqlAlertConditionWarningPredictionArgs>? Prediction { get; set; }
 
         /// <summary>
-        /// For baseline conditions must be in range [1, 1000].
+        /// Required without a template. For baseline conditions must be in range [1, 1000].
         /// </summary>
-        [Input("threshold", required: true)]
-        public Input<double> Threshold { get; set; } = null!;
+        [Input("threshold")]
+        public Input<double>? Threshold { get; set; }
 
         /// <summary>
         /// The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
         /// </summary>
         [Input("thresholdDuration")]
         public Input<int>? ThresholdDuration { get; set; }
+
+        /// <summary>
+        /// Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+        /// </summary>
+        [Input("thresholdGeneration")]
+        public Input<Inputs.NrqlAlertConditionWarningThresholdGenerationArgs>? ThresholdGeneration { get; set; }
 
         /// <summary>
         /// The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
@@ -67,6 +73,18 @@ namespace Pulumi.NewRelic.Inputs
         [Input("timeFunction")]
         [Obsolete(@"use `ThresholdOccurrences` attribute instead")]
         public Input<string>? TimeFunction { get; set; }
+
+        [Input("userDefinedThresholds")]
+        private InputList<Inputs.NrqlAlertConditionWarningUserDefinedThresholdArgs>? _userDefinedThresholds;
+
+        /// <summary>
+        /// A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+        /// </summary>
+        public InputList<Inputs.NrqlAlertConditionWarningUserDefinedThresholdArgs> UserDefinedThresholds
+        {
+            get => _userDefinedThresholds ?? (_userDefinedThresholds = new InputList<Inputs.NrqlAlertConditionWarningUserDefinedThresholdArgs>());
+            set => _userDefinedThresholds = value;
+        }
 
         public NrqlAlertConditionWarningArgs()
         {

@@ -40,6 +40,7 @@ from .get_group import *
 from .get_key_transaction import *
 from .get_notebook import *
 from .get_notification_destination import *
+from .get_nrql_alert_condition_template import *
 from .get_obfuscation_expression import *
 from .get_service_level_alert_helper import *
 from .get_teams_hierarchy_levels import *
