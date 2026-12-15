@@ -50,7 +50,7 @@ namespace Pulumi.NewRelic.Inputs
         public Input<string>? Priority { get; set; }
 
         /// <summary>
-        /// For baseline conditions must be in range [1, 1000].
+        /// Required without a template. For baseline conditions must be in range [1, 1000].
         /// </summary>
         [Input("threshold", required: true)]
         public Input<double> Threshold { get; set; } = null!;

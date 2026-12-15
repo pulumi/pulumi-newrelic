@@ -692,13 +692,17 @@ export interface NrqlAlertConditionCritical {
      */
     prediction?: pulumi.Input<inputs.NrqlAlertConditionCriticalPrediction | undefined>;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
-    threshold: pulumi.Input<number>;
+    threshold?: pulumi.Input<number | undefined>;
     /**
      * The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
      */
     thresholdDuration?: pulumi.Input<number | undefined>;
+    /**
+     * Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+     */
+    thresholdGeneration?: pulumi.Input<inputs.NrqlAlertConditionCriticalThresholdGeneration | undefined>;
     /**
      * The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
      */
@@ -709,6 +713,10 @@ export interface NrqlAlertConditionCritical {
      * @deprecated use `thresholdOccurrences` attribute instead
      */
     timeFunction?: pulumi.Input<string | undefined>;
+    /**
+     * A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     */
+    userDefinedThresholds?: pulumi.Input<pulumi.Input<inputs.NrqlAlertConditionCriticalUserDefinedThreshold>[] | undefined>;
 }
 
 export interface NrqlAlertConditionCriticalPrediction {
@@ -720,6 +728,38 @@ export interface NrqlAlertConditionCriticalPrediction {
      * BETA PREVIEW: the `preferPredictionViolation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `preferPredictionViolation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
      */
     preferPredictionViolation?: pulumi.Input<boolean | undefined>;
+}
+
+export interface NrqlAlertConditionCriticalThresholdGeneration {
+    /**
+     * The highest threshold generation may produce.
+     */
+    maxValue?: pulumi.Input<string | undefined>;
+    /**
+     * The lowest threshold generation may produce.
+     */
+    minValue?: pulumi.Input<string | undefined>;
+    /**
+     * Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+     */
+    multiplier?: pulumi.Input<string | undefined>;
+    /**
+     * Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+     */
+    thresholdScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface NrqlAlertConditionCriticalUserDefinedThreshold {
+    facets: pulumi.Input<pulumi.Input<inputs.NrqlAlertConditionCriticalUserDefinedThresholdFacet>[]>;
+    threshold: pulumi.Input<number>;
+}
+
+export interface NrqlAlertConditionCriticalUserDefinedThresholdFacet {
+    /**
+     * The title of the condition.
+     */
+    name: pulumi.Input<string>;
+    value?: pulumi.Input<string | undefined>;
 }
 
 export interface NrqlAlertConditionNrql {
@@ -764,6 +804,17 @@ export interface NrqlAlertConditionOutlierConfigurationDbscan {
     minimumPoints: pulumi.Input<number>;
 }
 
+export interface NrqlAlertConditionTemplate {
+    /**
+     * The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * The template revision. Changing it replaces the condition.
+     */
+    version: pulumi.Input<number>;
+}
+
 export interface NrqlAlertConditionTerm {
     /**
      * BETA PREVIEW: the `disableEventCreation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
@@ -792,7 +843,7 @@ export interface NrqlAlertConditionTerm {
      */
     priority?: pulumi.Input<string | undefined>;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
     threshold: pulumi.Input<number>;
     /**
@@ -846,13 +897,17 @@ export interface NrqlAlertConditionWarning {
      */
     prediction?: pulumi.Input<inputs.NrqlAlertConditionWarningPrediction | undefined>;
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      */
-    threshold: pulumi.Input<number>;
+    threshold?: pulumi.Input<number | undefined>;
     /**
      * The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
      */
     thresholdDuration?: pulumi.Input<number | undefined>;
+    /**
+     * Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+     */
+    thresholdGeneration?: pulumi.Input<inputs.NrqlAlertConditionWarningThresholdGeneration | undefined>;
     /**
      * The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
      */
@@ -863,6 +918,10 @@ export interface NrqlAlertConditionWarning {
      * @deprecated use `thresholdOccurrences` attribute instead
      */
     timeFunction?: pulumi.Input<string | undefined>;
+    /**
+     * A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     */
+    userDefinedThresholds?: pulumi.Input<pulumi.Input<inputs.NrqlAlertConditionWarningUserDefinedThreshold>[] | undefined>;
 }
 
 export interface NrqlAlertConditionWarningPrediction {
@@ -874,6 +933,38 @@ export interface NrqlAlertConditionWarningPrediction {
      * BETA PREVIEW: the `preferPredictionViolation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `preferPredictionViolation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
      */
     preferPredictionViolation?: pulumi.Input<boolean | undefined>;
+}
+
+export interface NrqlAlertConditionWarningThresholdGeneration {
+    /**
+     * The highest threshold generation may produce.
+     */
+    maxValue?: pulumi.Input<string | undefined>;
+    /**
+     * The lowest threshold generation may produce.
+     */
+    minValue?: pulumi.Input<string | undefined>;
+    /**
+     * Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+     */
+    multiplier?: pulumi.Input<string | undefined>;
+    /**
+     * Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+     */
+    thresholdScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface NrqlAlertConditionWarningUserDefinedThreshold {
+    facets: pulumi.Input<pulumi.Input<inputs.NrqlAlertConditionWarningUserDefinedThresholdFacet>[]>;
+    threshold: pulumi.Input<number>;
+}
+
+export interface NrqlAlertConditionWarningUserDefinedThresholdFacet {
+    /**
+     * The title of the condition.
+     */
+    name: pulumi.Input<string>;
+    value?: pulumi.Input<string | undefined>;
 }
 
 export interface ObfuscationRuleAction {
@@ -983,6 +1074,10 @@ export interface OneDashboardPageWidgetArea {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaFormula>[] | undefined>;
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1101,6 +1196,17 @@ export interface OneDashboardPageWidgetAreaDataFormat {
     type: pulumi.Input<string>;
 }
 
+export interface OneDashboardPageWidgetAreaFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
+}
+
 export interface OneDashboardPageWidgetAreaInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -1199,6 +1305,10 @@ export interface OneDashboardPageWidgetBar {
      * (Optional) Use this item to filter the current dashboard.
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarFormula>[] | undefined>;
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1317,6 +1427,17 @@ export interface OneDashboardPageWidgetBarDataFormat {
     type: pulumi.Input<string>;
 }
 
+export interface OneDashboardPageWidgetBarFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
+}
+
 export interface OneDashboardPageWidgetBarInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -1412,6 +1533,10 @@ export interface OneDashboardPageWidgetBillboard {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardFormula>[] | undefined>;
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -1584,6 +1709,17 @@ export interface OneDashboardPageWidgetBillboardDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetBillboardFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBillboardInitialSorting {
@@ -2691,6 +2827,10 @@ export interface OneDashboardPageWidgetLine {
      */
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineFormula>[] | undefined>;
+    /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
     height?: pulumi.Input<number | undefined>;
@@ -2822,6 +2962,17 @@ export interface OneDashboardPageWidgetLineDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetLineFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLineInitialSorting {
@@ -3352,6 +3503,10 @@ export interface OneDashboardPageWidgetPy {
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
     /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyFormula>[] | undefined>;
+    /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
     height?: pulumi.Input<number | undefined>;
@@ -3469,6 +3624,17 @@ export interface OneDashboardPageWidgetPyDataFormat {
     type: pulumi.Input<string>;
 }
 
+export interface OneDashboardPageWidgetPyFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
+}
+
 export interface OneDashboardPageWidgetPyInitialSorting {
     /**
      * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
@@ -3556,6 +3722,10 @@ export interface OneDashboardPageWidgetStackedBar {
      * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
      */
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
+    /**
+     * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+     */
+    formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarFormula>[] | undefined>;
     /**
      * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      */
@@ -3672,6 +3842,17 @@ export interface OneDashboardPageWidgetStackedBarDataFormat {
      * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
      */
     type: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetStackedBarFormula {
+    /**
+     * Display name for the computed series.
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+     */
+    expression: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetStackedBarInitialSorting {

@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaChartStyles;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaColor;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaDataFormat;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaFormula;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaInitialSorting;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaNrqlQuery;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaNullValue;
@@ -49,6 +50,11 @@ public final class OneDashboardPageWidgetArea {
      * 
      */
     private @Nullable Boolean facetShowOtherSeries;
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    private @Nullable List<OneDashboardPageWidgetAreaFormula> formulas;
     /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
      * 
@@ -156,6 +162,13 @@ public final class OneDashboardPageWidgetArea {
      */
     public Optional<Boolean> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
+    }
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public List<OneDashboardPageWidgetAreaFormula> formulas() {
+        return this.formulas == null ? List.of() : this.formulas;
     }
     /**
      * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
@@ -273,6 +286,7 @@ public final class OneDashboardPageWidgetArea {
         private Integer column;
         private @Nullable List<OneDashboardPageWidgetAreaDataFormat> dataFormats;
         private @Nullable Boolean facetShowOtherSeries;
+        private @Nullable List<OneDashboardPageWidgetAreaFormula> formulas;
         private @Nullable Integer height;
         private @Nullable String id;
         private @Nullable Boolean ignoreTimeRange;
@@ -296,6 +310,7 @@ public final class OneDashboardPageWidgetArea {
     	      this.column = defaults.column;
     	      this.dataFormats = defaults.dataFormats;
     	      this.facetShowOtherSeries = defaults.facetShowOtherSeries;
+    	      this.formulas = defaults.formulas;
     	      this.height = defaults.height;
     	      this.id = defaults.id;
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
@@ -350,6 +365,15 @@ public final class OneDashboardPageWidgetArea {
 
             this.facetShowOtherSeries = facetShowOtherSeries;
             return this;
+        }
+        @CustomType.Setter
+        public Builder formulas(@Nullable List<OneDashboardPageWidgetAreaFormula> formulas) {
+
+            this.formulas = formulas;
+            return this;
+        }
+        public Builder formulas(OneDashboardPageWidgetAreaFormula... formulas) {
+            return formulas(List.of(formulas));
         }
         @CustomType.Setter
         public Builder height(@Nullable Integer height) {
@@ -463,6 +487,7 @@ public final class OneDashboardPageWidgetArea {
             _resultValue.column = column;
             _resultValue.dataFormats = dataFormats;
             _resultValue.facetShowOtherSeries = facetShowOtherSeries;
+            _resultValue.formulas = formulas;
             _resultValue.height = height;
             _resultValue.id = id;
             _resultValue.ignoreTimeRange = ignoreTimeRange;

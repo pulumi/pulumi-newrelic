@@ -5,12 +5,14 @@ package com.pulumi.newrelic.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionCriticalPredictionArgs;
+import com.pulumi.newrelic.inputs.NrqlAlertConditionCriticalThresholdGenerationArgs;
+import com.pulumi.newrelic.inputs.NrqlAlertConditionCriticalUserDefinedThresholdArgs;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -102,18 +104,18 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
     }
 
     /**
-     * For baseline conditions must be in range [1, 1000].
+     * Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
-    @Import(name="threshold", required=true)
-    private Output<Double> threshold;
+    @Import(name="threshold")
+    private @Nullable Output<Double> threshold;
 
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
-    public Output<Double> threshold() {
-        return this.threshold;
+    public Optional<Output<Double>> threshold() {
+        return Optional.ofNullable(this.threshold);
     }
 
     /**
@@ -129,6 +131,21 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
      */
     public Optional<Output<Integer>> thresholdDuration() {
         return Optional.ofNullable(this.thresholdDuration);
+    }
+
+    /**
+     * Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+     * 
+     */
+    @Import(name="thresholdGeneration")
+    private @Nullable Output<NrqlAlertConditionCriticalThresholdGenerationArgs> thresholdGeneration;
+
+    /**
+     * @return Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+     * 
+     */
+    public Optional<Output<NrqlAlertConditionCriticalThresholdGenerationArgs>> thresholdGeneration() {
+        return Optional.ofNullable(this.thresholdGeneration);
     }
 
     /**
@@ -167,6 +184,21 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.timeFunction);
     }
 
+    /**
+     * A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     * 
+     */
+    @Import(name="userDefinedThresholds")
+    private @Nullable Output<List<NrqlAlertConditionCriticalUserDefinedThresholdArgs>> userDefinedThresholds;
+
+    /**
+     * @return A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+     * 
+     */
+    public Optional<Output<List<NrqlAlertConditionCriticalUserDefinedThresholdArgs>>> userDefinedThresholds() {
+        return Optional.ofNullable(this.userDefinedThresholds);
+    }
+
     private NrqlAlertConditionCriticalArgs() {}
 
     private NrqlAlertConditionCriticalArgs(NrqlAlertConditionCriticalArgs $) {
@@ -177,8 +209,10 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
         this.prediction = $.prediction;
         this.threshold = $.threshold;
         this.thresholdDuration = $.thresholdDuration;
+        this.thresholdGeneration = $.thresholdGeneration;
         this.thresholdOccurrences = $.thresholdOccurrences;
         this.timeFunction = $.timeFunction;
+        this.userDefinedThresholds = $.userDefinedThresholds;
     }
 
     public static Builder builder() {
@@ -311,18 +345,18 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param threshold For baseline conditions must be in range [1, 1000].
+         * @param threshold Required without a template. For baseline conditions must be in range [1, 1000].
          * 
          * @return builder
          * 
          */
-        public Builder threshold(Output<Double> threshold) {
+        public Builder threshold(@Nullable Output<Double> threshold) {
             $.threshold = threshold;
             return this;
         }
 
         /**
-         * @param threshold For baseline conditions must be in range [1, 1000].
+         * @param threshold Required without a template. For baseline conditions must be in range [1, 1000].
          * 
          * @return builder
          * 
@@ -350,6 +384,27 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
          */
         public Builder thresholdDuration(Integer thresholdDuration) {
             return thresholdDuration(Output.of(thresholdDuration));
+        }
+
+        /**
+         * @param thresholdGeneration Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder thresholdGeneration(@Nullable Output<NrqlAlertConditionCriticalThresholdGenerationArgs> thresholdGeneration) {
+            $.thresholdGeneration = thresholdGeneration;
+            return this;
+        }
+
+        /**
+         * @param thresholdGeneration Settings for generating the term&#39;s per-signal thresholds, for a condition with a template. Each defaults to the template term&#39;s. Changing one generates the thresholds again.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder thresholdGeneration(NrqlAlertConditionCriticalThresholdGenerationArgs thresholdGeneration) {
+            return thresholdGeneration(Output.of(thresholdGeneration));
         }
 
         /**
@@ -400,10 +455,38 @@ public final class NrqlAlertConditionCriticalArgs extends com.pulumi.resources.R
             return timeFunction(Output.of(timeFunction));
         }
 
+        /**
+         * @param userDefinedThresholds A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDefinedThresholds(@Nullable Output<List<NrqlAlertConditionCriticalUserDefinedThresholdArgs>> userDefinedThresholds) {
+            $.userDefinedThresholds = userDefinedThresholds;
+            return this;
+        }
+
+        /**
+         * @param userDefinedThresholds A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDefinedThresholds(List<NrqlAlertConditionCriticalUserDefinedThresholdArgs> userDefinedThresholds) {
+            return userDefinedThresholds(Output.of(userDefinedThresholds));
+        }
+
+        /**
+         * @param userDefinedThresholds A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDefinedThresholds(NrqlAlertConditionCriticalUserDefinedThresholdArgs... userDefinedThresholds) {
+            return userDefinedThresholds(List.of(userDefinedThresholds));
+        }
+
         public NrqlAlertConditionCriticalArgs build() {
-            if ($.threshold == null) {
-                throw new MissingRequiredPropertyException("NrqlAlertConditionCriticalArgs", "threshold");
-            }
             return $;
         }
     }

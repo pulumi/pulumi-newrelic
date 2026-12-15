@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarChartStylesArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarColorArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarDataFormatArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarFormulaArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarInitialSortingArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarNrqlQueryArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarNullValueArgs;
@@ -101,6 +102,21 @@ public final class OneDashboardPageWidgetStackedBarArgs extends com.pulumi.resou
      */
     public Optional<Output<Boolean>> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
+    }
+
+    /**
+     * Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    @Import(name="formulas")
+    private @Nullable Output<List<OneDashboardPageWidgetStackedBarFormulaArgs>> formulas;
+
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public Optional<Output<List<OneDashboardPageWidgetStackedBarFormulaArgs>>> formulas() {
+        return Optional.ofNullable(this.formulas);
     }
 
     /**
@@ -328,6 +344,7 @@ public final class OneDashboardPageWidgetStackedBarArgs extends com.pulumi.resou
         this.column = $.column;
         this.dataFormats = $.dataFormats;
         this.facetShowOtherSeries = $.facetShowOtherSeries;
+        this.formulas = $.formulas;
         this.height = $.height;
         this.id = $.id;
         this.ignoreTimeRange = $.ignoreTimeRange;
@@ -486,6 +503,37 @@ public final class OneDashboardPageWidgetStackedBarArgs extends com.pulumi.resou
          */
         public Builder facetShowOtherSeries(Boolean facetShowOtherSeries) {
             return facetShowOtherSeries(Output.of(facetShowOtherSeries));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(@Nullable Output<List<OneDashboardPageWidgetStackedBarFormulaArgs>> formulas) {
+            $.formulas = formulas;
+            return this;
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(List<OneDashboardPageWidgetStackedBarFormulaArgs> formulas) {
+            return formulas(Output.of(formulas));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(OneDashboardPageWidgetStackedBarFormulaArgs... formulas) {
+            return formulas(List.of(formulas));
         }
 
         /**

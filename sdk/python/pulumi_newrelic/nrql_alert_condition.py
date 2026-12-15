@@ -21,7 +21,6 @@ __all__ = ['NrqlAlertConditionArgs', 'NrqlAlertCondition']
 @pulumi.input_type
 class NrqlAlertConditionArgs:
     def __init__(__self__, *,
-                 nrql: pulumi.Input['NrqlAlertConditionNrqlArgs'],
                  policy_id: pulumi.Input[_builtins.str],
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aggregation_delay: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,12 +38,14 @@ class NrqlAlertConditionArgs:
                  fill_value: pulumi.Input[Optional[_builtins.float]] = None,
                  ignore_on_expected_termination: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nrql: pulumi.Input[Optional['NrqlAlertConditionNrqlArgs']] = None,
                  open_violation_on_expiration: pulumi.Input[Optional[_builtins.bool]] = None,
                  outlier_configuration: pulumi.Input[Optional['NrqlAlertConditionOutlierConfigurationArgs']] = None,
                  runbook_url: pulumi.Input[Optional[_builtins.str]] = None,
                  signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
                  slide_by: pulumi.Input[Optional[_builtins.int]] = None,
                  target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+                 template: pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']] = None,
                  terms: pulumi.Input[Optional[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]]] = None,
                  title_template: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -54,7 +55,6 @@ class NrqlAlertConditionArgs:
         """
         The set of arguments for constructing a NrqlAlertCondition resource.
 
-        :param pulumi.Input['NrqlAlertConditionNrqlArgs'] nrql: A NRQL query. See NRQL below for details.
         :param pulumi.Input[_builtins.str] policy_id: The ID of the policy where this condition should be used.
         :param pulumi.Input[_builtins.str] account_id: The New Relic account ID of the account you wish to create the condition. Defaults to the account ID set in your environment variable `NEW_RELIC_ACCOUNT_ID`.
         :param pulumi.Input[_builtins.str] aggregation_delay: How long we wait for data that belongs in each aggregation window. Depending on your data, a longer delay may increase accuracy but delay notifications. Use `aggregation_delay` with the `event_flow` and `cadence` methods. The maximum delay is 1200 seconds (20 minutes) when using `event_flow` and 3600 seconds (60 minutes) when using `cadence`. In both cases, the minimum delay is 0 seconds and the default is 120 seconds. `aggregation_delay` cannot be set with `nrql.evaluation_offset`.
@@ -63,7 +63,7 @@ class NrqlAlertConditionArgs:
         :param pulumi.Input[_builtins.int] aggregation_window: The duration of the time window used to evaluate the NRQL query, in seconds. The value must be at least 30 seconds, and no more than 21600 seconds (6 hours). Default is 60 seconds.
         :param pulumi.Input[_builtins.str] baseline_direction: The baseline direction of a _baseline_ NRQL alert condition. Valid values are: `lower_only`, `upper_and_lower`, `upper_only` (case insensitive).
         :param pulumi.Input[_builtins.bool] close_violations_on_expiration: Whether to close all open incidents when the signal expires.
-        :param pulumi.Input['NrqlAlertConditionCriticalArgs'] critical: A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input['NrqlAlertConditionCriticalArgs'] critical: A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         :param pulumi.Input[_builtins.str] description: The description of the NRQL alert condition.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the alert condition. Valid values are `true` and `false`. Defaults to `true`.
         :param pulumi.Input[_builtins.int] evaluation_delay: How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to `0` or leave it out.
@@ -72,12 +72,14 @@ class NrqlAlertConditionArgs:
         :param pulumi.Input[_builtins.float] fill_value: This value will be used for filling gaps in the signal.
         :param pulumi.Input[_builtins.bool] ignore_on_expected_termination: Whether an alert condition should ignore expected termination of a signal when considering whether to create a loss of signal incident. Defaults to false.
         :param pulumi.Input[_builtins.str] name: The title of the condition.
+        :param pulumi.Input['NrqlAlertConditionNrqlArgs'] nrql: A NRQL query. See NRQL below for details.
         :param pulumi.Input[_builtins.bool] open_violation_on_expiration: Whether to create a new incident to capture that the signal expired.
         :param pulumi.Input['NrqlAlertConditionOutlierConfigurationArgs'] outlier_configuration: **BETA PREVIEW:** The configuration block for `outlier` NRQL alert conditions. See Outlier Configuration below for details.
         :param pulumi.Input[_builtins.str] runbook_url: Runbook URL to display in notifications.
         :param pulumi.Input[_builtins.str] signal_seasonality: Seasonality under which a condition's signal(s) are evaluated. Only available for baseline conditions. Valid values are: `NEW_RELIC_CALCULATION`, `HOURLY`, `DAILY`, `WEEKLY`, or `NONE`. To have New Relic calculate seasonality automatically, set to `NEW_RELIC_CALCULATION`. To turn off seasonality completely, set to `NONE`.
         :param pulumi.Input[_builtins.int] slide_by: Gathers data in overlapping time windows to smooth the chart line, making it easier to spot trends. The `slide_by` value is specified in seconds and must be smaller than and a factor of the `aggregation_window`.
         :param pulumi.Input[_builtins.str] target_entity: BETA PREVIEW: The GUID of the entity explicitly targeted by the condition. Issues triggered by this condition will affect the health status of this entity instead of having the affected entity detected automatically. The entity's account ID must be either `account_id` or `nrql.data_account_id`.
+        :param pulumi.Input['NrqlAlertConditionTemplateArgs'] template: **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
         :param pulumi.Input[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]] terms: **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
         :param pulumi.Input[_builtins.str] title_template: The custom title to be used when incidents are opened by the condition. Setting this field will override the default title. Must be [Handlebars](https://handlebarsjs.com/) format.
         :param pulumi.Input[_builtins.str] type: The type of the condition. Valid values are `static`, `baseline`, or `outlier`. Defaults to `static`.
@@ -86,9 +88,8 @@ class NrqlAlertConditionArgs:
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
         :param pulumi.Input[_builtins.int] violation_time_limit_seconds: Sets a time limit, in seconds, that will automatically force-close a long-lasting incident after the time limit you select. The value must be between 300 seconds (5 minutes) to 2592000 seconds (30 days) (inclusive). <br>
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
-        :param pulumi.Input['NrqlAlertConditionWarningArgs'] warning: A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input['NrqlAlertConditionWarningArgs'] warning: A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
-        pulumi.set(__self__, "nrql", nrql)
         pulumi.set(__self__, "policy_id", policy_id)
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -122,6 +123,8 @@ class NrqlAlertConditionArgs:
             pulumi.set(__self__, "ignore_on_expected_termination", ignore_on_expected_termination)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if nrql is not None:
+            pulumi.set(__self__, "nrql", nrql)
         if open_violation_on_expiration is not None:
             pulumi.set(__self__, "open_violation_on_expiration", open_violation_on_expiration)
         if outlier_configuration is not None:
@@ -134,6 +137,8 @@ class NrqlAlertConditionArgs:
             pulumi.set(__self__, "slide_by", slide_by)
         if target_entity is not None:
             pulumi.set(__self__, "target_entity", target_entity)
+        if template is not None:
+            pulumi.set(__self__, "template", template)
         if terms is not None:
             warnings.warn("""use `critical` and `warning` attributes instead""", DeprecationWarning)
             pulumi.log.warn("""terms is deprecated: use `critical` and `warning` attributes instead""")
@@ -152,18 +157,6 @@ class NrqlAlertConditionArgs:
             pulumi.set(__self__, "violation_time_limit_seconds", violation_time_limit_seconds)
         if warning is not None:
             pulumi.set(__self__, "warning", warning)
-
-    @_builtins.property
-    @pulumi.getter
-    def nrql(self) -> pulumi.Input['NrqlAlertConditionNrqlArgs']:
-        """
-        A NRQL query. See NRQL below for details.
-        """
-        return pulumi.get(self, "nrql")
-
-    @nrql.setter
-    def nrql(self, value: pulumi.Input['NrqlAlertConditionNrqlArgs']):
-        pulumi.set(self, "nrql", value)
 
     @_builtins.property
     @pulumi.getter(name="policyId")
@@ -265,7 +258,7 @@ class NrqlAlertConditionArgs:
     @pulumi.getter
     def critical(self) -> pulumi.Input[Optional['NrqlAlertConditionCriticalArgs']]:
         """
-        A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "critical")
 
@@ -370,6 +363,18 @@ class NrqlAlertConditionArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter
+    def nrql(self) -> pulumi.Input[Optional['NrqlAlertConditionNrqlArgs']]:
+        """
+        A NRQL query. See NRQL below for details.
+        """
+        return pulumi.get(self, "nrql")
+
+    @nrql.setter
+    def nrql(self, value: pulumi.Input[Optional['NrqlAlertConditionNrqlArgs']]):
+        pulumi.set(self, "nrql", value)
+
+    @_builtins.property
     @pulumi.getter(name="openViolationOnExpiration")
     def open_violation_on_expiration(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -443,6 +448,18 @@ class NrqlAlertConditionArgs:
 
     @_builtins.property
     @pulumi.getter
+    def template(self) -> pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']]:
+        """
+        **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        """
+        return pulumi.get(self, "template")
+
+    @template.setter
+    def template(self, value: pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']]):
+        pulumi.set(self, "template", value)
+
+    @_builtins.property
+    @pulumi.getter
     @_utilities.deprecated("""use `critical` and `warning` attributes instead""")
     def terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]]]:
         """
@@ -510,7 +527,7 @@ class NrqlAlertConditionArgs:
     @pulumi.getter
     def warning(self) -> pulumi.Input[Optional['NrqlAlertConditionWarningArgs']]:
         """
-        A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "warning")
 
@@ -547,6 +564,7 @@ class _NrqlAlertConditionState:
                  signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
                  slide_by: pulumi.Input[Optional[_builtins.int]] = None,
                  target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+                 template: pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']] = None,
                  terms: pulumi.Input[Optional[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]]] = None,
                  title_template: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -563,7 +581,7 @@ class _NrqlAlertConditionState:
         :param pulumi.Input[_builtins.int] aggregation_window: The duration of the time window used to evaluate the NRQL query, in seconds. The value must be at least 30 seconds, and no more than 21600 seconds (6 hours). Default is 60 seconds.
         :param pulumi.Input[_builtins.str] baseline_direction: The baseline direction of a _baseline_ NRQL alert condition. Valid values are: `lower_only`, `upper_and_lower`, `upper_only` (case insensitive).
         :param pulumi.Input[_builtins.bool] close_violations_on_expiration: Whether to close all open incidents when the signal expires.
-        :param pulumi.Input['NrqlAlertConditionCriticalArgs'] critical: A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input['NrqlAlertConditionCriticalArgs'] critical: A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         :param pulumi.Input[_builtins.str] description: The description of the NRQL alert condition.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the alert condition. Valid values are `true` and `false`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] entity_guid: The unique entity identifier of the NRQL Condition in New Relic.
@@ -581,6 +599,7 @@ class _NrqlAlertConditionState:
         :param pulumi.Input[_builtins.str] signal_seasonality: Seasonality under which a condition's signal(s) are evaluated. Only available for baseline conditions. Valid values are: `NEW_RELIC_CALCULATION`, `HOURLY`, `DAILY`, `WEEKLY`, or `NONE`. To have New Relic calculate seasonality automatically, set to `NEW_RELIC_CALCULATION`. To turn off seasonality completely, set to `NONE`.
         :param pulumi.Input[_builtins.int] slide_by: Gathers data in overlapping time windows to smooth the chart line, making it easier to spot trends. The `slide_by` value is specified in seconds and must be smaller than and a factor of the `aggregation_window`.
         :param pulumi.Input[_builtins.str] target_entity: BETA PREVIEW: The GUID of the entity explicitly targeted by the condition. Issues triggered by this condition will affect the health status of this entity instead of having the affected entity detected automatically. The entity's account ID must be either `account_id` or `nrql.data_account_id`.
+        :param pulumi.Input['NrqlAlertConditionTemplateArgs'] template: **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
         :param pulumi.Input[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]] terms: **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
         :param pulumi.Input[_builtins.str] title_template: The custom title to be used when incidents are opened by the condition. Setting this field will override the default title. Must be [Handlebars](https://handlebarsjs.com/) format.
         :param pulumi.Input[_builtins.str] type: The type of the condition. Valid values are `static`, `baseline`, or `outlier`. Defaults to `static`.
@@ -589,7 +608,7 @@ class _NrqlAlertConditionState:
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
         :param pulumi.Input[_builtins.int] violation_time_limit_seconds: Sets a time limit, in seconds, that will automatically force-close a long-lasting incident after the time limit you select. The value must be between 300 seconds (5 minutes) to 2592000 seconds (30 days) (inclusive). <br>
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
-        :param pulumi.Input['NrqlAlertConditionWarningArgs'] warning: A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input['NrqlAlertConditionWarningArgs'] warning: A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -641,6 +660,8 @@ class _NrqlAlertConditionState:
             pulumi.set(__self__, "slide_by", slide_by)
         if target_entity is not None:
             pulumi.set(__self__, "target_entity", target_entity)
+        if template is not None:
+            pulumi.set(__self__, "template", template)
         if terms is not None:
             warnings.warn("""use `critical` and `warning` attributes instead""", DeprecationWarning)
             pulumi.log.warn("""terms is deprecated: use `critical` and `warning` attributes instead""")
@@ -748,7 +769,7 @@ class _NrqlAlertConditionState:
     @pulumi.getter
     def critical(self) -> pulumi.Input[Optional['NrqlAlertConditionCriticalArgs']]:
         """
-        A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "critical")
 
@@ -962,6 +983,18 @@ class _NrqlAlertConditionState:
 
     @_builtins.property
     @pulumi.getter
+    def template(self) -> pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']]:
+        """
+        **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        """
+        return pulumi.get(self, "template")
+
+    @template.setter
+    def template(self, value: pulumi.Input[Optional['NrqlAlertConditionTemplateArgs']]):
+        pulumi.set(self, "template", value)
+
+    @_builtins.property
+    @pulumi.getter
     @_utilities.deprecated("""use `critical` and `warning` attributes instead""")
     def terms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NrqlAlertConditionTermArgs']]]]:
         """
@@ -1029,7 +1062,7 @@ class _NrqlAlertConditionState:
     @pulumi.getter
     def warning(self) -> pulumi.Input[Optional['NrqlAlertConditionWarningArgs']]:
         """
-        A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "warning")
 
@@ -1068,6 +1101,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
                  signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
                  slide_by: pulumi.Input[Optional[_builtins.int]] = None,
                  target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+                 template: pulumi.Input[Optional[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']]] = None,
                  terms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]]] = None,
                  title_template: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1077,6 +1111,8 @@ class NrqlAlertCondition(pulumi.CustomResource):
                  __props__=None):
         """
         Use this resource to create and manage NRQL alert conditions in New Relic.
+
+        A condition is either configured in full, as in the examples below, or created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, which supplies most of its configuration. A condition from a template takes a `template` block and may set only some of the arguments: see Conditions from a Template.
 
         > **IMPORTANT!** Version 2.0.0 of the New Relic Terraform Provider introduces some [additional requirements](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/guides/migration_guide_v2) for configuring the provider.
         <br><br>
@@ -1140,15 +1176,15 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
         ## Terms
 
-        > **NOTE:** The direct use of the `term` has been deprecated, and users should use `critical` and `warning` instead.  What follows now applies to the named priority attributes for `critical` and `warning`, but for those attributes the priority is not allowed. At least one `critical` or `warning` term must be defined.
+        > **NOTE:** The direct use of the `term` has been deprecated, and users should use `critical` and `warning` instead.  What follows now applies to the named priority attributes for `critical` and `warning`, but for those attributes the priority is not allowed. Without a `template`, at least one `critical` or `warning` term must be defined.
 
-        NRQL alert conditions support up to two terms. At least one `term` must have `priority` set to `critical` and the second optional `term` must have `priority` set to `warning`.
+        NRQL alert conditions support up to two terms. Without a `template`, at least one `term` must have `priority` set to `critical` and the second optional `term` must have `priority` set to `warning`.
 
         The `term` block supports the following arguments:
 
         - `operator` - (Optional) Valid values are `above`, `above_or_equals`, `below`, `below_or_equals`, `equals`, or `not_equals` (case insensitive). Defaults to `equals`. Note that when using a `type` of `baseline`, the only valid option here is `above`.
         - `priority` - (Optional) `critical` or `warning`. Defaults to `critical`.
-        - `threshold` - (Required) The value which will trigger an incident.
+        - `threshold` - (Required without a `template`) The value which will trigger an incident.
         <br>For _baseline_ NRQL alert conditions, the value must be in the range [1, 1000]. The value is the number of standard deviations from the baseline that the metric must exceed in order to create an incident.
         - `threshold_duration` - (Optional) The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the `aggregation_window` (which has a default of 60 seconds).
         <br>For _baseline_ NRQL alert conditions, the value must be within 120-86400 seconds (inclusive).
@@ -1160,10 +1196,12 @@ class NrqlAlertCondition(pulumi.CustomResource):
         - `prediction` - (Optional) **BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis.** Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for _static_ NRQL alert conditions. See Prediction below for details.
         - `disable_health_status_reporting` - (Optional) `true` or `false`. Defaults to `false` when field not included in TF config. Violations will not change system health status for this term.
         - `disable_event_creation` - (Optional) **BETA PREVIEW: the `disable_event_creation` field is in limited release and only enabled for preview on a per-account basis.** `true` or `false`. Defaults to `false` when field not included in TF config. When set to `true`, violations will not create events.
+        - `threshold_generation` - (Optional) **BETA PREVIEW: the `threshold_generation` field is in limited release and only enabled for preview on a per-account basis.** Changes to how the term's thresholds are generated. See Threshold Generation below for details.
+        - `user_defined_threshold` - (Optional) **BETA PREVIEW: the `user_defined_threshold` field is in limited release and only enabled for preview on a per-account basis.** A threshold for chosen signals, in place of a generated one. Can be repeated. See User-Defined Thresholds below for details.
 
-        > **NOTE:** When a `critical` or `warning` block is added to this resource, using either `duration` or `threshold_duration` (one of the two) is mandatory. Both of these should not be specified.
+        > **NOTE:** Without a `template`, when a `critical` or `warning` block is added to this resource, using either `duration` or `threshold_duration` (one of the two) is mandatory. Both of these should not be specified.
 
-        > **NOTE:** When a `critical` or `warning` block is added to this resource, using either `time_function` or `threshold_occurrences` (one of the two) is mandatory. Both of these should not be specified.
+        > **NOTE:** Without a `template`, when a `critical` or `warning` block is added to this resource, using either `time_function` or `threshold_occurrences` (one of the two) is mandatory. Both of these should not be specified.
 
         ### Prediction
 
@@ -1175,6 +1213,40 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
         - `predict_by` - (Optional) The duration, in seconds, that the prediction should look into the future. Default is 3600 seconds (1 hour).
         - `prefer_prediction_violation` - (Optional) If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `prefer_prediction_violation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening. Default is false.
+
+        ### Threshold Generation
+
+        > **BETA PREVIEW:** The `threshold_generation` block is in limited release and only enabled for preview on a per-account basis.
+
+        > **NOTE:** The `threshold_generation` block is only available for conditions with a `template`. See Conditions from a Template below.
+
+        A condition created from a template generates its thresholds when it's created, one for each signal, or for each group of signals with a `threshold_scope`. The `threshold_generation` block changes how. Each argument it leaves out keeps the template term's value.
+
+        The `threshold_generation` block supports the following arguments:
+
+        - `multiplier` - (Optional) Multiplies each generated threshold by 1.2 to the power of `multiplier`: `1` multiplies them by 1.2, `-1` divides them by 1.2, and `0` leaves them unchanged.
+        - `min_value` - (Optional) The lowest threshold generation may produce.
+        - `max_value` - (Optional) The highest threshold generation may produce.
+        - `threshold_scope` - (Optional) A list of attributes to group signals by, with one threshold generated for each group. Each must be a `FACET` attribute of the condition's query.
+
+        ### User-Defined Thresholds
+
+        > **BETA PREVIEW:** The `user_defined_threshold` block is in limited release and only enabled for preview on a per-account basis.
+
+        > **NOTE:** The `user_defined_threshold` block is only available for conditions with a `template`. See Conditions from a Template below.
+
+        A `user_defined_threshold` sets the threshold for the signals matching its facets, in place of a generated one. A term's `user_defined_threshold` blocks replace the template term's user-defined thresholds. Leave them all out to keep the template's.
+
+        The `user_defined_threshold` block supports the following arguments:
+
+        - `threshold` - (Required) The value which will trigger an alert event.
+        - `facet` - (Required) The facet values of the signals the threshold applies to. Can be repeated. Each `facet` supports:
+          - `name` - (Required) The name of a `FACET` attribute of the condition's query.
+          - `value` - (Optional) The attribute's value. Leave it out to match signals that have no value for the attribute.
+
+        The `facet` blocks must name every `FACET` attribute of the condition's query. With a `threshold_scope`, they must name exactly the `threshold_scope` attributes instead.
+
+        > **NOTE:** Drift detection isn't currently supported for the `threshold_generation` and `user_defined_threshold` blocks. Terraform keeps the values it last applied: a change made outside Terraform, for example in the New Relic UI, doesn't show in `pulumi preview`, and `pulumi up` doesn't revert it.
 
         ## Outlier Configuration
 
@@ -1193,7 +1265,69 @@ class NrqlAlertCondition(pulumi.CustomResource):
         Notes:
         - Currently only `dbscan` is supported.
 
+        ## Conditions from a Template
+
+        > **BETA PREVIEW:** Creating conditions from templates is in limited release and only enabled for preview on a per-account basis.
+
+        A condition with a `template` block is created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template. Look templates up with the [`get_nrql_alert_condition_template`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/data-sources/nrql_alert_condition_template) data source. Each argument the configuration leaves out comes from the template, so a condition can set as little as its `policy_id` and `template`.
+
+        The `template` block supports the following arguments:
+
+        - `id` - (Required) The template's ID.
+        - `version` - (Required) The template's version.
+
+        A condition with a `template` may set only these arguments, and `pulumi preview` reports an error for any other:
+
+        - `account_id`, `policy_id`, `name`, `description`, `title_template` and `aggregation_window`.
+        - `nrql.query`. It may only add conditions to the `WHERE` clause of the template's query and attributes to its `FACET` clause. The data source doesn't return the template's query: to start from it, for example to add a filter or an attribute for a `threshold_scope`, copy it from the condition's setup in the Smart Alerts UI.
+        - `critical` and `warning`, with only `threshold_duration`, `threshold_generation` and `user_defined_threshold`. A `critical` or `warning` block changes the template's term with that priority, so the template must have one: otherwise `pulumi up` fails. Templates currently have only a `critical` term. A block the configuration leaves out keeps the template's term.
+
+        Generating the thresholds can take several minutes, and `pulumi up` waits up to 10 minutes for the condition to be created. If it isn't, the apply fails with the reason, and no condition is created.
+
+        > **NOTE:** A condition with a `template` can't be updated in place: any change to its configuration, including a new template `version`, replaces the condition, and generates its thresholds again.
+
+        > **NOTE:** Adding a `template` block to an existing condition, or removing it, replaces the condition. Without a `template`, the configuration must set everything the template supplied, such as `name`, `nrql` and each term's `threshold`.
+
+        > **NOTE:** Removing an argument from the configuration of a condition with a `template` doesn't change the condition: it keeps the value last applied. To go back to the template's values, replace the condition, e.g. with `pulumi up -replace`.
+
+        ```python
+        import pulumi
+        import pulumi_newrelic as newrelic
+
+        response_time = newrelic.get_nrql_alert_condition_template(standard_key="response_time",
+            entity_domain="APM",
+            entity_type="APPLICATION",
+            key="new_relic")
+        foo = newrelic.AlertPolicy("foo", name="foo")
+        response_time_nrql_alert_condition = newrelic.NrqlAlertCondition("response_time",
+            policy_id=foo.id,
+            description="Alert when transactions are taking too long",
+            title_template="Response time is high: {{conditionName}}",
+            template={
+                "id": response_time.id,
+                "version": response_time.version,
+            },
+            critical={
+                "threshold_duration": 600,
+                "threshold_generation": {
+                    "multiplier": "1",
+                    "min_value": "0",
+                },
+                "user_defined_thresholds": [{
+                    "threshold": float(15000),
+                    "facets": [{
+                        "name": "entityName",
+                        "value": "Checkout Service",
+                    }],
+                }],
+            })
+        ```
+
         ## Additional Examples
+
+        ##### Created from a template
+
+        See Conditions from a Template.
 
         ##### Type: `baseline`
 
@@ -1409,6 +1543,8 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
         Users can find the actual values for `policy_id` and `condition_id` from the New Relic One UI under respective policy and condition.
 
+        > **NOTE:** Importing a condition created from a template doesn't set its `template` block, or its `threshold_generation` and `user_defined_threshold` blocks. A configuration with a `template` then replaces the imported condition.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -1419,7 +1555,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] aggregation_window: The duration of the time window used to evaluate the NRQL query, in seconds. The value must be at least 30 seconds, and no more than 21600 seconds (6 hours). Default is 60 seconds.
         :param pulumi.Input[_builtins.str] baseline_direction: The baseline direction of a _baseline_ NRQL alert condition. Valid values are: `lower_only`, `upper_and_lower`, `upper_only` (case insensitive).
         :param pulumi.Input[_builtins.bool] close_violations_on_expiration: Whether to close all open incidents when the signal expires.
-        :param pulumi.Input[Union['NrqlAlertConditionCriticalArgs', 'NrqlAlertConditionCriticalArgsDict', 'outputs.NrqlAlertConditionCritical']] critical: A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input[Union['NrqlAlertConditionCriticalArgs', 'NrqlAlertConditionCriticalArgsDict', 'outputs.NrqlAlertConditionCritical']] critical: A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         :param pulumi.Input[_builtins.str] description: The description of the NRQL alert condition.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the alert condition. Valid values are `true` and `false`. Defaults to `true`.
         :param pulumi.Input[_builtins.int] evaluation_delay: How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to `0` or leave it out.
@@ -1436,6 +1572,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] signal_seasonality: Seasonality under which a condition's signal(s) are evaluated. Only available for baseline conditions. Valid values are: `NEW_RELIC_CALCULATION`, `HOURLY`, `DAILY`, `WEEKLY`, or `NONE`. To have New Relic calculate seasonality automatically, set to `NEW_RELIC_CALCULATION`. To turn off seasonality completely, set to `NONE`.
         :param pulumi.Input[_builtins.int] slide_by: Gathers data in overlapping time windows to smooth the chart line, making it easier to spot trends. The `slide_by` value is specified in seconds and must be smaller than and a factor of the `aggregation_window`.
         :param pulumi.Input[_builtins.str] target_entity: BETA PREVIEW: The GUID of the entity explicitly targeted by the condition. Issues triggered by this condition will affect the health status of this entity instead of having the affected entity detected automatically. The entity's account ID must be either `account_id` or `nrql.data_account_id`.
+        :param pulumi.Input[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']] template: **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]] terms: **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
         :param pulumi.Input[_builtins.str] title_template: The custom title to be used when incidents are opened by the condition. Setting this field will override the default title. Must be [Handlebars](https://handlebarsjs.com/) format.
         :param pulumi.Input[_builtins.str] type: The type of the condition. Valid values are `static`, `baseline`, or `outlier`. Defaults to `static`.
@@ -1444,7 +1581,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
         :param pulumi.Input[_builtins.int] violation_time_limit_seconds: Sets a time limit, in seconds, that will automatically force-close a long-lasting incident after the time limit you select. The value must be between 300 seconds (5 minutes) to 2592000 seconds (30 days) (inclusive). <br>
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
-        :param pulumi.Input[Union['NrqlAlertConditionWarningArgs', 'NrqlAlertConditionWarningArgsDict', 'outputs.NrqlAlertConditionWarning']] warning: A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input[Union['NrqlAlertConditionWarningArgs', 'NrqlAlertConditionWarningArgsDict', 'outputs.NrqlAlertConditionWarning']] warning: A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         ...
     @overload
@@ -1454,6 +1591,8 @@ class NrqlAlertCondition(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Use this resource to create and manage NRQL alert conditions in New Relic.
+
+        A condition is either configured in full, as in the examples below, or created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template, which supplies most of its configuration. A condition from a template takes a `template` block and may set only some of the arguments: see Conditions from a Template.
 
         > **IMPORTANT!** Version 2.0.0 of the New Relic Terraform Provider introduces some [additional requirements](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/guides/migration_guide_v2) for configuring the provider.
         <br><br>
@@ -1517,15 +1656,15 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
         ## Terms
 
-        > **NOTE:** The direct use of the `term` has been deprecated, and users should use `critical` and `warning` instead.  What follows now applies to the named priority attributes for `critical` and `warning`, but for those attributes the priority is not allowed. At least one `critical` or `warning` term must be defined.
+        > **NOTE:** The direct use of the `term` has been deprecated, and users should use `critical` and `warning` instead.  What follows now applies to the named priority attributes for `critical` and `warning`, but for those attributes the priority is not allowed. Without a `template`, at least one `critical` or `warning` term must be defined.
 
-        NRQL alert conditions support up to two terms. At least one `term` must have `priority` set to `critical` and the second optional `term` must have `priority` set to `warning`.
+        NRQL alert conditions support up to two terms. Without a `template`, at least one `term` must have `priority` set to `critical` and the second optional `term` must have `priority` set to `warning`.
 
         The `term` block supports the following arguments:
 
         - `operator` - (Optional) Valid values are `above`, `above_or_equals`, `below`, `below_or_equals`, `equals`, or `not_equals` (case insensitive). Defaults to `equals`. Note that when using a `type` of `baseline`, the only valid option here is `above`.
         - `priority` - (Optional) `critical` or `warning`. Defaults to `critical`.
-        - `threshold` - (Required) The value which will trigger an incident.
+        - `threshold` - (Required without a `template`) The value which will trigger an incident.
         <br>For _baseline_ NRQL alert conditions, the value must be in the range [1, 1000]. The value is the number of standard deviations from the baseline that the metric must exceed in order to create an incident.
         - `threshold_duration` - (Optional) The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the `aggregation_window` (which has a default of 60 seconds).
         <br>For _baseline_ NRQL alert conditions, the value must be within 120-86400 seconds (inclusive).
@@ -1537,10 +1676,12 @@ class NrqlAlertCondition(pulumi.CustomResource):
         - `prediction` - (Optional) **BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis.** Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for _static_ NRQL alert conditions. See Prediction below for details.
         - `disable_health_status_reporting` - (Optional) `true` or `false`. Defaults to `false` when field not included in TF config. Violations will not change system health status for this term.
         - `disable_event_creation` - (Optional) **BETA PREVIEW: the `disable_event_creation` field is in limited release and only enabled for preview on a per-account basis.** `true` or `false`. Defaults to `false` when field not included in TF config. When set to `true`, violations will not create events.
+        - `threshold_generation` - (Optional) **BETA PREVIEW: the `threshold_generation` field is in limited release and only enabled for preview on a per-account basis.** Changes to how the term's thresholds are generated. See Threshold Generation below for details.
+        - `user_defined_threshold` - (Optional) **BETA PREVIEW: the `user_defined_threshold` field is in limited release and only enabled for preview on a per-account basis.** A threshold for chosen signals, in place of a generated one. Can be repeated. See User-Defined Thresholds below for details.
 
-        > **NOTE:** When a `critical` or `warning` block is added to this resource, using either `duration` or `threshold_duration` (one of the two) is mandatory. Both of these should not be specified.
+        > **NOTE:** Without a `template`, when a `critical` or `warning` block is added to this resource, using either `duration` or `threshold_duration` (one of the two) is mandatory. Both of these should not be specified.
 
-        > **NOTE:** When a `critical` or `warning` block is added to this resource, using either `time_function` or `threshold_occurrences` (one of the two) is mandatory. Both of these should not be specified.
+        > **NOTE:** Without a `template`, when a `critical` or `warning` block is added to this resource, using either `time_function` or `threshold_occurrences` (one of the two) is mandatory. Both of these should not be specified.
 
         ### Prediction
 
@@ -1552,6 +1693,40 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
         - `predict_by` - (Optional) The duration, in seconds, that the prediction should look into the future. Default is 3600 seconds (1 hour).
         - `prefer_prediction_violation` - (Optional) If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `prefer_prediction_violation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening. Default is false.
+
+        ### Threshold Generation
+
+        > **BETA PREVIEW:** The `threshold_generation` block is in limited release and only enabled for preview on a per-account basis.
+
+        > **NOTE:** The `threshold_generation` block is only available for conditions with a `template`. See Conditions from a Template below.
+
+        A condition created from a template generates its thresholds when it's created, one for each signal, or for each group of signals with a `threshold_scope`. The `threshold_generation` block changes how. Each argument it leaves out keeps the template term's value.
+
+        The `threshold_generation` block supports the following arguments:
+
+        - `multiplier` - (Optional) Multiplies each generated threshold by 1.2 to the power of `multiplier`: `1` multiplies them by 1.2, `-1` divides them by 1.2, and `0` leaves them unchanged.
+        - `min_value` - (Optional) The lowest threshold generation may produce.
+        - `max_value` - (Optional) The highest threshold generation may produce.
+        - `threshold_scope` - (Optional) A list of attributes to group signals by, with one threshold generated for each group. Each must be a `FACET` attribute of the condition's query.
+
+        ### User-Defined Thresholds
+
+        > **BETA PREVIEW:** The `user_defined_threshold` block is in limited release and only enabled for preview on a per-account basis.
+
+        > **NOTE:** The `user_defined_threshold` block is only available for conditions with a `template`. See Conditions from a Template below.
+
+        A `user_defined_threshold` sets the threshold for the signals matching its facets, in place of a generated one. A term's `user_defined_threshold` blocks replace the template term's user-defined thresholds. Leave them all out to keep the template's.
+
+        The `user_defined_threshold` block supports the following arguments:
+
+        - `threshold` - (Required) The value which will trigger an alert event.
+        - `facet` - (Required) The facet values of the signals the threshold applies to. Can be repeated. Each `facet` supports:
+          - `name` - (Required) The name of a `FACET` attribute of the condition's query.
+          - `value` - (Optional) The attribute's value. Leave it out to match signals that have no value for the attribute.
+
+        The `facet` blocks must name every `FACET` attribute of the condition's query. With a `threshold_scope`, they must name exactly the `threshold_scope` attributes instead.
+
+        > **NOTE:** Drift detection isn't currently supported for the `threshold_generation` and `user_defined_threshold` blocks. Terraform keeps the values it last applied: a change made outside Terraform, for example in the New Relic UI, doesn't show in `pulumi preview`, and `pulumi up` doesn't revert it.
 
         ## Outlier Configuration
 
@@ -1570,7 +1745,69 @@ class NrqlAlertCondition(pulumi.CustomResource):
         Notes:
         - Currently only `dbscan` is supported.
 
+        ## Conditions from a Template
+
+        > **BETA PREVIEW:** Creating conditions from templates is in limited release and only enabled for preview on a per-account basis.
+
+        A condition with a `template` block is created from a [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template. Look templates up with the [`get_nrql_alert_condition_template`](https://www.terraform.io/providers/newrelic/newrelic/latest/docs/data-sources/nrql_alert_condition_template) data source. Each argument the configuration leaves out comes from the template, so a condition can set as little as its `policy_id` and `template`.
+
+        The `template` block supports the following arguments:
+
+        - `id` - (Required) The template's ID.
+        - `version` - (Required) The template's version.
+
+        A condition with a `template` may set only these arguments, and `pulumi preview` reports an error for any other:
+
+        - `account_id`, `policy_id`, `name`, `description`, `title_template` and `aggregation_window`.
+        - `nrql.query`. It may only add conditions to the `WHERE` clause of the template's query and attributes to its `FACET` clause. The data source doesn't return the template's query: to start from it, for example to add a filter or an attribute for a `threshold_scope`, copy it from the condition's setup in the Smart Alerts UI.
+        - `critical` and `warning`, with only `threshold_duration`, `threshold_generation` and `user_defined_threshold`. A `critical` or `warning` block changes the template's term with that priority, so the template must have one: otherwise `pulumi up` fails. Templates currently have only a `critical` term. A block the configuration leaves out keeps the template's term.
+
+        Generating the thresholds can take several minutes, and `pulumi up` waits up to 10 minutes for the condition to be created. If it isn't, the apply fails with the reason, and no condition is created.
+
+        > **NOTE:** A condition with a `template` can't be updated in place: any change to its configuration, including a new template `version`, replaces the condition, and generates its thresholds again.
+
+        > **NOTE:** Adding a `template` block to an existing condition, or removing it, replaces the condition. Without a `template`, the configuration must set everything the template supplied, such as `name`, `nrql` and each term's `threshold`.
+
+        > **NOTE:** Removing an argument from the configuration of a condition with a `template` doesn't change the condition: it keeps the value last applied. To go back to the template's values, replace the condition, e.g. with `pulumi up -replace`.
+
+        ```python
+        import pulumi
+        import pulumi_newrelic as newrelic
+
+        response_time = newrelic.get_nrql_alert_condition_template(standard_key="response_time",
+            entity_domain="APM",
+            entity_type="APPLICATION",
+            key="new_relic")
+        foo = newrelic.AlertPolicy("foo", name="foo")
+        response_time_nrql_alert_condition = newrelic.NrqlAlertCondition("response_time",
+            policy_id=foo.id,
+            description="Alert when transactions are taking too long",
+            title_template="Response time is high: {{conditionName}}",
+            template={
+                "id": response_time.id,
+                "version": response_time.version,
+            },
+            critical={
+                "threshold_duration": 600,
+                "threshold_generation": {
+                    "multiplier": "1",
+                    "min_value": "0",
+                },
+                "user_defined_thresholds": [{
+                    "threshold": float(15000),
+                    "facets": [{
+                        "name": "entityName",
+                        "value": "Checkout Service",
+                    }],
+                }],
+            })
+        ```
+
         ## Additional Examples
+
+        ##### Created from a template
+
+        See Conditions from a Template.
 
         ##### Type: `baseline`
 
@@ -1785,6 +2022,8 @@ class NrqlAlertCondition(pulumi.CustomResource):
         > **NOTE:** The value of `conditionType` in the import composite ID must be a valid condition type - `static` or `baseline`. Also note that deprecated arguments will *not* be set when importing.
 
         Users can find the actual values for `policy_id` and `condition_id` from the New Relic One UI under respective policy and condition.
+
+        > **NOTE:** Importing a condition created from a template doesn't set its `template` block, or its `threshold_generation` and `user_defined_threshold` blocks. A configuration with a `template` then replaces the imported condition.
 
 
         :param str resource_name: The name of the resource.
@@ -1826,6 +2065,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
                  signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
                  slide_by: pulumi.Input[Optional[_builtins.int]] = None,
                  target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+                 template: pulumi.Input[Optional[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']]] = None,
                  terms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]]] = None,
                  title_template: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1857,8 +2097,6 @@ class NrqlAlertCondition(pulumi.CustomResource):
             __props__.__dict__["fill_value"] = fill_value
             __props__.__dict__["ignore_on_expected_termination"] = ignore_on_expected_termination
             __props__.__dict__["name"] = name
-            if nrql is None and not opts.urn:
-                raise TypeError("Missing required property 'nrql'")
             __props__.__dict__["nrql"] = nrql
             __props__.__dict__["open_violation_on_expiration"] = open_violation_on_expiration
             __props__.__dict__["outlier_configuration"] = outlier_configuration
@@ -1869,6 +2107,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
             __props__.__dict__["signal_seasonality"] = signal_seasonality
             __props__.__dict__["slide_by"] = slide_by
             __props__.__dict__["target_entity"] = target_entity
+            __props__.__dict__["template"] = template
             __props__.__dict__["terms"] = terms
             __props__.__dict__["title_template"] = title_template
             __props__.__dict__["type"] = type
@@ -1911,6 +2150,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
             signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
             slide_by: pulumi.Input[Optional[_builtins.int]] = None,
             target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+            template: pulumi.Input[Optional[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']]] = None,
             terms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]]] = None,
             title_template: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1931,7 +2171,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] aggregation_window: The duration of the time window used to evaluate the NRQL query, in seconds. The value must be at least 30 seconds, and no more than 21600 seconds (6 hours). Default is 60 seconds.
         :param pulumi.Input[_builtins.str] baseline_direction: The baseline direction of a _baseline_ NRQL alert condition. Valid values are: `lower_only`, `upper_and_lower`, `upper_only` (case insensitive).
         :param pulumi.Input[_builtins.bool] close_violations_on_expiration: Whether to close all open incidents when the signal expires.
-        :param pulumi.Input[Union['NrqlAlertConditionCriticalArgs', 'NrqlAlertConditionCriticalArgsDict', 'outputs.NrqlAlertConditionCritical']] critical: A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input[Union['NrqlAlertConditionCriticalArgs', 'NrqlAlertConditionCriticalArgsDict', 'outputs.NrqlAlertConditionCritical']] critical: A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         :param pulumi.Input[_builtins.str] description: The description of the NRQL alert condition.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the alert condition. Valid values are `true` and `false`. Defaults to `true`.
         :param pulumi.Input[_builtins.str] entity_guid: The unique entity identifier of the NRQL Condition in New Relic.
@@ -1949,6 +2189,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] signal_seasonality: Seasonality under which a condition's signal(s) are evaluated. Only available for baseline conditions. Valid values are: `NEW_RELIC_CALCULATION`, `HOURLY`, `DAILY`, `WEEKLY`, or `NONE`. To have New Relic calculate seasonality automatically, set to `NEW_RELIC_CALCULATION`. To turn off seasonality completely, set to `NONE`.
         :param pulumi.Input[_builtins.int] slide_by: Gathers data in overlapping time windows to smooth the chart line, making it easier to spot trends. The `slide_by` value is specified in seconds and must be smaller than and a factor of the `aggregation_window`.
         :param pulumi.Input[_builtins.str] target_entity: BETA PREVIEW: The GUID of the entity explicitly targeted by the condition. Issues triggered by this condition will affect the health status of this entity instead of having the affected entity detected automatically. The entity's account ID must be either `account_id` or `nrql.data_account_id`.
+        :param pulumi.Input[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']] template: **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]] terms: **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
         :param pulumi.Input[_builtins.str] title_template: The custom title to be used when incidents are opened by the condition. Setting this field will override the default title. Must be [Handlebars](https://handlebarsjs.com/) format.
         :param pulumi.Input[_builtins.str] type: The type of the condition. Valid values are `static`, `baseline`, or `outlier`. Defaults to `static`.
@@ -1957,7 +2198,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
         :param pulumi.Input[_builtins.int] violation_time_limit_seconds: Sets a time limit, in seconds, that will automatically force-close a long-lasting incident after the time limit you select. The value must be between 300 seconds (5 minutes) to 2592000 seconds (30 days) (inclusive). <br>
                <small>\\***Note**: One of `violation_time_limit` _or_ `violation_time_limit_seconds` must be set, but not both.</small>
-        :param pulumi.Input[Union['NrqlAlertConditionWarningArgs', 'NrqlAlertConditionWarningArgsDict', 'outputs.NrqlAlertConditionWarning']] warning: A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        :param pulumi.Input[Union['NrqlAlertConditionWarningArgs', 'NrqlAlertConditionWarningArgsDict', 'outputs.NrqlAlertConditionWarning']] warning: A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1988,6 +2229,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         __props__.__dict__["signal_seasonality"] = signal_seasonality
         __props__.__dict__["slide_by"] = slide_by
         __props__.__dict__["target_entity"] = target_entity
+        __props__.__dict__["template"] = template
         __props__.__dict__["terms"] = terms
         __props__.__dict__["title_template"] = title_template
         __props__.__dict__["type"] = type
@@ -2024,6 +2266,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
             signal_seasonality: pulumi.Input[Optional[_builtins.str]] = None,
             slide_by: pulumi.Input[Optional[_builtins.int]] = None,
             target_entity: pulumi.Input[Optional[_builtins.str]] = None,
+            template: pulumi.Input[Optional[Union['NrqlAlertConditionTemplateArgs', 'NrqlAlertConditionTemplateArgsDict', 'outputs.NrqlAlertConditionTemplate']]] = None,
             terms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NrqlAlertConditionTermArgs', 'NrqlAlertConditionTermArgsDict', 'outputs.NrqlAlertConditionTerm']]]]] = None,
             title_template: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2056,6 +2299,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
         __props__["signalSeasonality"] = signal_seasonality
         __props__["slideBy"] = slide_by
         __props__["targetEntity"] = target_entity
+        __props__["template"] = template
         __props__["terms"] = terms
         __props__["titleTemplate"] = title_template
         __props__["type"] = type
@@ -2124,7 +2368,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
     @pulumi.getter
     def critical(self) -> pulumi.Output[Optional['outputs.NrqlAlertConditionCritical']]:
         """
-        A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "critical")
 
@@ -2202,7 +2446,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def nrql(self) -> pulumi.Output['outputs.NrqlAlertConditionNrql']:
+    def nrql(self) -> pulumi.Output[Optional['outputs.NrqlAlertConditionNrql']]:
         """
         A NRQL query. See NRQL below for details.
         """
@@ -2266,6 +2510,14 @@ class NrqlAlertCondition(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    def template(self) -> pulumi.Output[Optional['outputs.NrqlAlertConditionTemplate']]:
+        """
+        **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+        """
+        return pulumi.get(self, "template")
+
+    @_builtins.property
+    @pulumi.getter
     @_utilities.deprecated("""use `critical` and `warning` attributes instead""")
     def terms(self) -> pulumi.Output[Optional[Sequence['outputs.NrqlAlertConditionTerm']]]:
         """
@@ -2313,7 +2565,7 @@ class NrqlAlertCondition(pulumi.CustomResource):
     @pulumi.getter
     def warning(self) -> pulumi.Output[Optional['outputs.NrqlAlertConditionWarning']]:
         """
-        A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+        A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
         """
         return pulumi.get(self, "warning")
 

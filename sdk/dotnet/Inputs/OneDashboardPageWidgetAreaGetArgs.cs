@@ -54,6 +54,18 @@ namespace Pulumi.NewRelic.Inputs
         [Input("facetShowOtherSeries")]
         public Input<bool>? FacetShowOtherSeries { get; set; }
 
+        [Input("formulas")]
+        private InputList<Inputs.OneDashboardPageWidgetAreaFormulaGetArgs>? _formulas;
+
+        /// <summary>
+        /// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        /// </summary>
+        public InputList<Inputs.OneDashboardPageWidgetAreaFormulaGetArgs> Formulas
+        {
+            get => _formulas ?? (_formulas = new InputList<Inputs.OneDashboardPageWidgetAreaFormulaGetArgs>());
+            set => _formulas = value;
+        }
+
         /// <summary>
         /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         /// </summary>

@@ -34,6 +34,10 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly bool? FacetShowOtherSeries;
         /// <summary>
+        /// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.OneDashboardPageWidgetStackedBarFormula> Formulas;
+        /// <summary>
         /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         /// </summary>
         public readonly int? Height;
@@ -103,6 +107,8 @@ namespace Pulumi.NewRelic.Outputs
 
             bool? facetShowOtherSeries,
 
+            ImmutableArray<Outputs.OneDashboardPageWidgetStackedBarFormula> formulas,
+
             int? height,
 
             string? id,
@@ -138,6 +144,7 @@ namespace Pulumi.NewRelic.Outputs
             Column = column;
             DataFormats = dataFormats;
             FacetShowOtherSeries = facetShowOtherSeries;
+            Formulas = formulas;
             Height = height;
             Id = id;
             IgnoreTimeRange = ignoreTimeRange;

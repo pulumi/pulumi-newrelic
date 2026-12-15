@@ -50,7 +50,7 @@ public final class NrqlAlertConditionTerm {
      */
     private @Nullable String priority;
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
     private Double threshold;
@@ -120,7 +120,7 @@ public final class NrqlAlertConditionTerm {
         return Optional.ofNullable(this.priority);
     }
     /**
-     * @return For baseline conditions must be in range [1, 1000].
+     * @return Required without a template. For baseline conditions must be in range [1, 1000].
      * 
      */
     public Double threshold() {

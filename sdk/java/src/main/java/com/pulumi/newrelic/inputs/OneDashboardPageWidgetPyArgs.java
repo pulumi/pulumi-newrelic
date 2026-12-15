@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyChartStylesArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyColorArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyDataFormatArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyFormulaArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyInitialSortingArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyNrqlQueryArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyNullValueArgs;
@@ -115,6 +116,21 @@ public final class OneDashboardPageWidgetPyArgs extends com.pulumi.resources.Res
      */
     public Optional<Output<Boolean>> filterCurrentDashboard() {
         return Optional.ofNullable(this.filterCurrentDashboard);
+    }
+
+    /**
+     * Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    @Import(name="formulas")
+    private @Nullable Output<List<OneDashboardPageWidgetPyFormulaArgs>> formulas;
+
+    /**
+     * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+     * 
+     */
+    public Optional<Output<List<OneDashboardPageWidgetPyFormulaArgs>>> formulas() {
+        return Optional.ofNullable(this.formulas);
     }
 
     /**
@@ -343,6 +359,7 @@ public final class OneDashboardPageWidgetPyArgs extends com.pulumi.resources.Res
         this.dataFormats = $.dataFormats;
         this.facetShowOtherSeries = $.facetShowOtherSeries;
         this.filterCurrentDashboard = $.filterCurrentDashboard;
+        this.formulas = $.formulas;
         this.height = $.height;
         this.id = $.id;
         this.ignoreTimeRange = $.ignoreTimeRange;
@@ -522,6 +539,37 @@ public final class OneDashboardPageWidgetPyArgs extends com.pulumi.resources.Res
          */
         public Builder filterCurrentDashboard(Boolean filterCurrentDashboard) {
             return filterCurrentDashboard(Output.of(filterCurrentDashboard));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(@Nullable Output<List<OneDashboardPageWidgetPyFormulaArgs>> formulas) {
+            $.formulas = formulas;
+            return this;
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(List<OneDashboardPageWidgetPyFormulaArgs> formulas) {
+            return formulas(Output.of(formulas));
+        }
+
+        /**
+         * @param formulas Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder formulas(OneDashboardPageWidgetPyFormulaArgs... formulas) {
+            return formulas(List.of(formulas));
         }
 
         /**

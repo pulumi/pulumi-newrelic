@@ -60,6 +60,18 @@ namespace Pulumi.NewRelic.Inputs
         [Input("filterCurrentDashboard")]
         public Input<bool>? FilterCurrentDashboard { get; set; }
 
+        [Input("formulas")]
+        private InputList<Inputs.OneDashboardPageWidgetPyFormulaGetArgs>? _formulas;
+
+        /// <summary>
+        /// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        /// </summary>
+        public InputList<Inputs.OneDashboardPageWidgetPyFormulaGetArgs> Formulas
+        {
+            get => _formulas ?? (_formulas = new InputList<Inputs.OneDashboardPageWidgetPyFormulaGetArgs>());
+            set => _formulas = value;
+        }
+
         /// <summary>
         /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         /// </summary>

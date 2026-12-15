@@ -66,13 +66,20 @@ __all__ = [
     'NotificationDestinationSecureUrl',
     'NrqlAlertConditionCritical',
     'NrqlAlertConditionCriticalPrediction',
+    'NrqlAlertConditionCriticalThresholdGeneration',
+    'NrqlAlertConditionCriticalUserDefinedThreshold',
+    'NrqlAlertConditionCriticalUserDefinedThresholdFacet',
     'NrqlAlertConditionNrql',
     'NrqlAlertConditionOutlierConfiguration',
     'NrqlAlertConditionOutlierConfigurationDbscan',
+    'NrqlAlertConditionTemplate',
     'NrqlAlertConditionTerm',
     'NrqlAlertConditionTermPrediction',
     'NrqlAlertConditionWarning',
     'NrqlAlertConditionWarningPrediction',
+    'NrqlAlertConditionWarningThresholdGeneration',
+    'NrqlAlertConditionWarningUserDefinedThreshold',
+    'NrqlAlertConditionWarningUserDefinedThresholdFacet',
     'ObfuscationRuleAction',
     'OneDashboardPage',
     'OneDashboardPageWidgetArea',
@@ -81,6 +88,7 @@ __all__ = [
     'OneDashboardPageWidgetAreaColor',
     'OneDashboardPageWidgetAreaColorSeriesOverride',
     'OneDashboardPageWidgetAreaDataFormat',
+    'OneDashboardPageWidgetAreaFormula',
     'OneDashboardPageWidgetAreaInitialSorting',
     'OneDashboardPageWidgetAreaNrqlQuery',
     'OneDashboardPageWidgetAreaNullValue',
@@ -94,6 +102,7 @@ __all__ = [
     'OneDashboardPageWidgetBarColor',
     'OneDashboardPageWidgetBarColorSeriesOverride',
     'OneDashboardPageWidgetBarDataFormat',
+    'OneDashboardPageWidgetBarFormula',
     'OneDashboardPageWidgetBarInitialSorting',
     'OneDashboardPageWidgetBarNrqlQuery',
     'OneDashboardPageWidgetBarNullValue',
@@ -110,6 +119,7 @@ __all__ = [
     'OneDashboardPageWidgetBillboardColor',
     'OneDashboardPageWidgetBillboardColorSeriesOverride',
     'OneDashboardPageWidgetBillboardDataFormat',
+    'OneDashboardPageWidgetBillboardFormula',
     'OneDashboardPageWidgetBillboardInitialSorting',
     'OneDashboardPageWidgetBillboardNrqlQuery',
     'OneDashboardPageWidgetBillboardNullValue',
@@ -182,6 +192,7 @@ __all__ = [
     'OneDashboardPageWidgetLineColor',
     'OneDashboardPageWidgetLineColorSeriesOverride',
     'OneDashboardPageWidgetLineDataFormat',
+    'OneDashboardPageWidgetLineFormula',
     'OneDashboardPageWidgetLineInitialSorting',
     'OneDashboardPageWidgetLineNrqlQuery',
     'OneDashboardPageWidgetLineNullValue',
@@ -220,6 +231,7 @@ __all__ = [
     'OneDashboardPageWidgetPyColor',
     'OneDashboardPageWidgetPyColorSeriesOverride',
     'OneDashboardPageWidgetPyDataFormat',
+    'OneDashboardPageWidgetPyFormula',
     'OneDashboardPageWidgetPyInitialSorting',
     'OneDashboardPageWidgetPyNrqlQuery',
     'OneDashboardPageWidgetPyNullValue',
@@ -232,6 +244,7 @@ __all__ = [
     'OneDashboardPageWidgetStackedBarColor',
     'OneDashboardPageWidgetStackedBarColorSeriesOverride',
     'OneDashboardPageWidgetStackedBarDataFormat',
+    'OneDashboardPageWidgetStackedBarFormula',
     'OneDashboardPageWidgetStackedBarInitialSorting',
     'OneDashboardPageWidgetStackedBarNrqlQuery',
     'OneDashboardPageWidgetStackedBarNullValue',
@@ -2720,10 +2733,14 @@ class NrqlAlertConditionCritical(dict):
             suggest = "disable_health_status_reporting"
         elif key == "thresholdDuration":
             suggest = "threshold_duration"
+        elif key == "thresholdGeneration":
+            suggest = "threshold_generation"
         elif key == "thresholdOccurrences":
             suggest = "threshold_occurrences"
         elif key == "timeFunction":
             suggest = "time_function"
+        elif key == "userDefinedThresholds":
+            suggest = "user_defined_thresholds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in NrqlAlertConditionCritical. Access the value via the '{suggest}' property getter instead.")
@@ -2737,27 +2754,30 @@ class NrqlAlertConditionCritical(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 threshold: _builtins.float,
                  disable_event_creation: Optional[_builtins.bool] = None,
                  disable_health_status_reporting: Optional[_builtins.bool] = None,
                  duration: Optional[_builtins.int] = None,
                  operator: Optional[_builtins.str] = None,
                  prediction: Optional['outputs.NrqlAlertConditionCriticalPrediction'] = None,
+                 threshold: Optional[_builtins.float] = None,
                  threshold_duration: Optional[_builtins.int] = None,
+                 threshold_generation: Optional['outputs.NrqlAlertConditionCriticalThresholdGeneration'] = None,
                  threshold_occurrences: Optional[_builtins.str] = None,
-                 time_function: Optional[_builtins.str] = None):
+                 time_function: Optional[_builtins.str] = None,
+                 user_defined_thresholds: Optional[Sequence['outputs.NrqlAlertConditionCriticalUserDefinedThreshold']] = None):
         """
-        :param _builtins.float threshold: For baseline conditions must be in range [1, 1000].
         :param _builtins.bool disable_event_creation: BETA PREVIEW: the `disable_event_creation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
         :param _builtins.bool disable_health_status_reporting: Violations will not change system health status for this term.
         :param _builtins.int duration: In minutes, must be in the range of 1 to 120 (inclusive).
         :param _builtins.str operator: One of (above, above_or_equals, below, below_or_equals, equals, not_equals). Defaults to 'equals'.
         :param 'NrqlAlertConditionCriticalPredictionArgs' prediction: BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
+        :param _builtins.float threshold: Required without a template. For baseline conditions must be in range [1, 1000].
         :param _builtins.int threshold_duration: The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
+        :param 'NrqlAlertConditionCriticalThresholdGenerationArgs' threshold_generation: Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
         :param _builtins.str threshold_occurrences: The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
         :param _builtins.str time_function: Valid values are: 'all' or 'any'
+        :param Sequence['NrqlAlertConditionCriticalUserDefinedThresholdArgs'] user_defined_thresholds: A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
         """
-        pulumi.set(__self__, "threshold", threshold)
         if disable_event_creation is not None:
             pulumi.set(__self__, "disable_event_creation", disable_event_creation)
         if disable_health_status_reporting is not None:
@@ -2768,20 +2788,18 @@ class NrqlAlertConditionCritical(dict):
             pulumi.set(__self__, "operator", operator)
         if prediction is not None:
             pulumi.set(__self__, "prediction", prediction)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
         if threshold_duration is not None:
             pulumi.set(__self__, "threshold_duration", threshold_duration)
+        if threshold_generation is not None:
+            pulumi.set(__self__, "threshold_generation", threshold_generation)
         if threshold_occurrences is not None:
             pulumi.set(__self__, "threshold_occurrences", threshold_occurrences)
         if time_function is not None:
             pulumi.set(__self__, "time_function", time_function)
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> _builtins.float:
-        """
-        For baseline conditions must be in range [1, 1000].
-        """
-        return pulumi.get(self, "threshold")
+        if user_defined_thresholds is not None:
+            pulumi.set(__self__, "user_defined_thresholds", user_defined_thresholds)
 
     @_builtins.property
     @pulumi.getter(name="disableEventCreation")
@@ -2825,12 +2843,28 @@ class NrqlAlertConditionCritical(dict):
         return pulumi.get(self, "prediction")
 
     @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> Optional[_builtins.float]:
+        """
+        Required without a template. For baseline conditions must be in range [1, 1000].
+        """
+        return pulumi.get(self, "threshold")
+
+    @_builtins.property
     @pulumi.getter(name="thresholdDuration")
     def threshold_duration(self) -> Optional[_builtins.int]:
         """
         The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
         """
         return pulumi.get(self, "threshold_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdGeneration")
+    def threshold_generation(self) -> Optional['outputs.NrqlAlertConditionCriticalThresholdGeneration']:
+        """
+        Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+        """
+        return pulumi.get(self, "threshold_generation")
 
     @_builtins.property
     @pulumi.getter(name="thresholdOccurrences")
@@ -2848,6 +2882,14 @@ class NrqlAlertConditionCritical(dict):
         Valid values are: 'all' or 'any'
         """
         return pulumi.get(self, "time_function")
+
+    @_builtins.property
+    @pulumi.getter(name="userDefinedThresholds")
+    def user_defined_thresholds(self) -> Optional[Sequence['outputs.NrqlAlertConditionCriticalUserDefinedThreshold']]:
+        """
+        A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+        """
+        return pulumi.get(self, "user_defined_thresholds")
 
 
 @pulumi.output_type
@@ -2898,6 +2940,127 @@ class NrqlAlertConditionCriticalPrediction(dict):
         BETA PREVIEW: the `prefer_prediction_violation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `prefer_prediction_violation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
         """
         return pulumi.get(self, "prefer_prediction_violation")
+
+
+@pulumi.output_type
+class NrqlAlertConditionCriticalThresholdGeneration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxValue":
+            suggest = "max_value"
+        elif key == "minValue":
+            suggest = "min_value"
+        elif key == "thresholdScopes":
+            suggest = "threshold_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NrqlAlertConditionCriticalThresholdGeneration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NrqlAlertConditionCriticalThresholdGeneration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NrqlAlertConditionCriticalThresholdGeneration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_value: Optional[_builtins.str] = None,
+                 min_value: Optional[_builtins.str] = None,
+                 multiplier: Optional[_builtins.str] = None,
+                 threshold_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str max_value: The highest threshold generation may produce.
+        :param _builtins.str min_value: The lowest threshold generation may produce.
+        :param _builtins.str multiplier: Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+        :param Sequence[_builtins.str] threshold_scopes: Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+        """
+        if max_value is not None:
+            pulumi.set(__self__, "max_value", max_value)
+        if min_value is not None:
+            pulumi.set(__self__, "min_value", min_value)
+        if multiplier is not None:
+            pulumi.set(__self__, "multiplier", multiplier)
+        if threshold_scopes is not None:
+            pulumi.set(__self__, "threshold_scopes", threshold_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="maxValue")
+    def max_value(self) -> Optional[_builtins.str]:
+        """
+        The highest threshold generation may produce.
+        """
+        return pulumi.get(self, "max_value")
+
+    @_builtins.property
+    @pulumi.getter(name="minValue")
+    def min_value(self) -> Optional[_builtins.str]:
+        """
+        The lowest threshold generation may produce.
+        """
+        return pulumi.get(self, "min_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def multiplier(self) -> Optional[_builtins.str]:
+        """
+        Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+        """
+        return pulumi.get(self, "multiplier")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdScopes")
+    def threshold_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+        """
+        return pulumi.get(self, "threshold_scopes")
+
+
+@pulumi.output_type
+class NrqlAlertConditionCriticalUserDefinedThreshold(dict):
+    def __init__(__self__, *,
+                 facets: Sequence['outputs.NrqlAlertConditionCriticalUserDefinedThresholdFacet'],
+                 threshold: _builtins.float):
+        pulumi.set(__self__, "facets", facets)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def facets(self) -> Sequence['outputs.NrqlAlertConditionCriticalUserDefinedThresholdFacet']:
+        return pulumi.get(self, "facets")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class NrqlAlertConditionCriticalUserDefinedThresholdFacet(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The title of the condition.
+        """
+        pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The title of the condition.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -3052,6 +3215,35 @@ class NrqlAlertConditionOutlierConfigurationDbscan(dict):
 
 
 @pulumi.output_type
+class NrqlAlertConditionTemplate(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 version: _builtins.int):
+        """
+        :param _builtins.str id: The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+        :param _builtins.int version: The template revision. Changing it replaces the condition.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID of the NRQL alert condition. This is a composite ID with the format `<policy_id>:<condition_id>` - e.g. `538291:6789035`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.int:
+        """
+        The template revision. Changing it replaces the condition.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
 class NrqlAlertConditionTerm(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -3090,7 +3282,7 @@ class NrqlAlertConditionTerm(dict):
                  threshold_occurrences: Optional[_builtins.str] = None,
                  time_function: Optional[_builtins.str] = None):
         """
-        :param _builtins.float threshold: For baseline conditions must be in range [1, 1000].
+        :param _builtins.float threshold: Required without a template. For baseline conditions must be in range [1, 1000].
         :param _builtins.bool disable_event_creation: BETA PREVIEW: the `disable_event_creation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
         :param _builtins.bool disable_health_status_reporting: Violations will not change system health status for this term.
         :param _builtins.int duration: In minutes, must be in the range of 1 to 120 (inclusive).
@@ -3125,7 +3317,7 @@ class NrqlAlertConditionTerm(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.float:
         """
-        For baseline conditions must be in range [1, 1000].
+        Required without a template. For baseline conditions must be in range [1, 1000].
         """
         return pulumi.get(self, "threshold")
 
@@ -3265,10 +3457,14 @@ class NrqlAlertConditionWarning(dict):
             suggest = "disable_health_status_reporting"
         elif key == "thresholdDuration":
             suggest = "threshold_duration"
+        elif key == "thresholdGeneration":
+            suggest = "threshold_generation"
         elif key == "thresholdOccurrences":
             suggest = "threshold_occurrences"
         elif key == "timeFunction":
             suggest = "time_function"
+        elif key == "userDefinedThresholds":
+            suggest = "user_defined_thresholds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in NrqlAlertConditionWarning. Access the value via the '{suggest}' property getter instead.")
@@ -3282,27 +3478,30 @@ class NrqlAlertConditionWarning(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 threshold: _builtins.float,
                  disable_event_creation: Optional[_builtins.bool] = None,
                  disable_health_status_reporting: Optional[_builtins.bool] = None,
                  duration: Optional[_builtins.int] = None,
                  operator: Optional[_builtins.str] = None,
                  prediction: Optional['outputs.NrqlAlertConditionWarningPrediction'] = None,
+                 threshold: Optional[_builtins.float] = None,
                  threshold_duration: Optional[_builtins.int] = None,
+                 threshold_generation: Optional['outputs.NrqlAlertConditionWarningThresholdGeneration'] = None,
                  threshold_occurrences: Optional[_builtins.str] = None,
-                 time_function: Optional[_builtins.str] = None):
+                 time_function: Optional[_builtins.str] = None,
+                 user_defined_thresholds: Optional[Sequence['outputs.NrqlAlertConditionWarningUserDefinedThreshold']] = None):
         """
-        :param _builtins.float threshold: For baseline conditions must be in range [1, 1000].
         :param _builtins.bool disable_event_creation: BETA PREVIEW: the `disable_event_creation` field is in limited release and only enabled for preview on a per-account basis. When set to true, violations will not create events.
         :param _builtins.bool disable_health_status_reporting: Violations will not change system health status for this term.
         :param _builtins.int duration: In minutes, must be in the range of 1 to 120 (inclusive).
         :param _builtins.str operator: One of (above, above_or_equals, below, below_or_equals, equals, not_equals). Defaults to 'equals'.
         :param 'NrqlAlertConditionWarningPredictionArgs' prediction: BETA PREVIEW: the `prediction` field is in limited release and only enabled for preview on a per-account basis. - Use `prediction` to open alerts when your static threshold is predicted to be reached in the future. The `prediction` field is only available for static conditions.
+        :param _builtins.float threshold: Required without a template. For baseline conditions must be in range [1, 1000].
         :param _builtins.int threshold_duration: The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
+        :param 'NrqlAlertConditionWarningThresholdGenerationArgs' threshold_generation: Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
         :param _builtins.str threshold_occurrences: The criteria for how many data points must be in violation for the specified threshold duration. Valid values are: 'ALL' or 'AT_LEAST_ONCE' (case insensitive).
         :param _builtins.str time_function: Valid values are: 'all' or 'any'
+        :param Sequence['NrqlAlertConditionWarningUserDefinedThresholdArgs'] user_defined_thresholds: A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
         """
-        pulumi.set(__self__, "threshold", threshold)
         if disable_event_creation is not None:
             pulumi.set(__self__, "disable_event_creation", disable_event_creation)
         if disable_health_status_reporting is not None:
@@ -3313,20 +3512,18 @@ class NrqlAlertConditionWarning(dict):
             pulumi.set(__self__, "operator", operator)
         if prediction is not None:
             pulumi.set(__self__, "prediction", prediction)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
         if threshold_duration is not None:
             pulumi.set(__self__, "threshold_duration", threshold_duration)
+        if threshold_generation is not None:
+            pulumi.set(__self__, "threshold_generation", threshold_generation)
         if threshold_occurrences is not None:
             pulumi.set(__self__, "threshold_occurrences", threshold_occurrences)
         if time_function is not None:
             pulumi.set(__self__, "time_function", time_function)
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> _builtins.float:
-        """
-        For baseline conditions must be in range [1, 1000].
-        """
-        return pulumi.get(self, "threshold")
+        if user_defined_thresholds is not None:
+            pulumi.set(__self__, "user_defined_thresholds", user_defined_thresholds)
 
     @_builtins.property
     @pulumi.getter(name="disableEventCreation")
@@ -3370,12 +3567,28 @@ class NrqlAlertConditionWarning(dict):
         return pulumi.get(self, "prediction")
 
     @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> Optional[_builtins.float]:
+        """
+        Required without a template. For baseline conditions must be in range [1, 1000].
+        """
+        return pulumi.get(self, "threshold")
+
+    @_builtins.property
     @pulumi.getter(name="thresholdDuration")
     def threshold_duration(self) -> Optional[_builtins.int]:
         """
         The duration, in seconds, that the threshold must violate in order to create an incident. Value must be a multiple of the 'aggregation_window' (which has a default of 60 seconds). Value must be within 120-86400 seconds for baseline conditions, and within 60-86400 seconds for static conditions
         """
         return pulumi.get(self, "threshold_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdGeneration")
+    def threshold_generation(self) -> Optional['outputs.NrqlAlertConditionWarningThresholdGeneration']:
+        """
+        Settings for generating the term's per-signal thresholds, for a condition with a template. Each defaults to the template term's. Changing one generates the thresholds again.
+        """
+        return pulumi.get(self, "threshold_generation")
 
     @_builtins.property
     @pulumi.getter(name="thresholdOccurrences")
@@ -3393,6 +3606,14 @@ class NrqlAlertConditionWarning(dict):
         Valid values are: 'all' or 'any'
         """
         return pulumi.get(self, "time_function")
+
+    @_builtins.property
+    @pulumi.getter(name="userDefinedThresholds")
+    def user_defined_thresholds(self) -> Optional[Sequence['outputs.NrqlAlertConditionWarningUserDefinedThreshold']]:
+        """
+        A threshold that replaces the generated one for the signals matching its facets, for a condition with a template.
+        """
+        return pulumi.get(self, "user_defined_thresholds")
 
 
 @pulumi.output_type
@@ -3443,6 +3664,127 @@ class NrqlAlertConditionWarningPrediction(dict):
         BETA PREVIEW: the `prefer_prediction_violation` field is in limited release and only enabled for preview on a per-account basis. - If a prediction incident is open when a term's static threshold is breached by the actual signal, default behavior is to close the prediction incident and open a static incident. Setting `prefer_prediction_violation` to `true` overrides this behavior leaving the prediction incident open and preventing a static incident from opening.
         """
         return pulumi.get(self, "prefer_prediction_violation")
+
+
+@pulumi.output_type
+class NrqlAlertConditionWarningThresholdGeneration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxValue":
+            suggest = "max_value"
+        elif key == "minValue":
+            suggest = "min_value"
+        elif key == "thresholdScopes":
+            suggest = "threshold_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NrqlAlertConditionWarningThresholdGeneration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NrqlAlertConditionWarningThresholdGeneration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NrqlAlertConditionWarningThresholdGeneration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_value: Optional[_builtins.str] = None,
+                 min_value: Optional[_builtins.str] = None,
+                 multiplier: Optional[_builtins.str] = None,
+                 threshold_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str max_value: The highest threshold generation may produce.
+        :param _builtins.str min_value: The lowest threshold generation may produce.
+        :param _builtins.str multiplier: Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+        :param Sequence[_builtins.str] threshold_scopes: Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+        """
+        if max_value is not None:
+            pulumi.set(__self__, "max_value", max_value)
+        if min_value is not None:
+            pulumi.set(__self__, "min_value", min_value)
+        if multiplier is not None:
+            pulumi.set(__self__, "multiplier", multiplier)
+        if threshold_scopes is not None:
+            pulumi.set(__self__, "threshold_scopes", threshold_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="maxValue")
+    def max_value(self) -> Optional[_builtins.str]:
+        """
+        The highest threshold generation may produce.
+        """
+        return pulumi.get(self, "max_value")
+
+    @_builtins.property
+    @pulumi.getter(name="minValue")
+    def min_value(self) -> Optional[_builtins.str]:
+        """
+        The lowest threshold generation may produce.
+        """
+        return pulumi.get(self, "min_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def multiplier(self) -> Optional[_builtins.str]:
+        """
+        Adjusts each generated threshold by a factor of 1.2 to the power of the multiplier.
+        """
+        return pulumi.get(self, "multiplier")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdScopes")
+    def threshold_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Attributes to group signals by, one threshold per group. Each must be a FACET attribute of the condition's query.
+        """
+        return pulumi.get(self, "threshold_scopes")
+
+
+@pulumi.output_type
+class NrqlAlertConditionWarningUserDefinedThreshold(dict):
+    def __init__(__self__, *,
+                 facets: Sequence['outputs.NrqlAlertConditionWarningUserDefinedThresholdFacet'],
+                 threshold: _builtins.float):
+        pulumi.set(__self__, "facets", facets)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def facets(self) -> Sequence['outputs.NrqlAlertConditionWarningUserDefinedThresholdFacet']:
+        return pulumi.get(self, "facets")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class NrqlAlertConditionWarningUserDefinedThresholdFacet(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The title of the condition.
+        """
+        pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The title of the condition.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -3803,6 +4145,7 @@ class OneDashboardPageWidgetArea(dict):
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetAreaColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetAreaDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetAreaFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -3824,6 +4167,7 @@ class OneDashboardPageWidgetArea(dict):
         :param Sequence['OneDashboardPageWidgetAreaColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
         :param Sequence['OneDashboardPageWidgetAreaDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param Sequence['OneDashboardPageWidgetAreaFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -3848,6 +4192,8 @@ class OneDashboardPageWidgetArea(dict):
             pulumi.set(__self__, "data_formats", data_formats)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -3936,6 +4282,14 @@ class OneDashboardPageWidgetArea(dict):
         (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         """
         return pulumi.get(self, "facet_show_other_series")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -4244,6 +4598,36 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type
@@ -4589,6 +4973,7 @@ class OneDashboardPageWidgetBar(dict):
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetBarDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetBarFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -4611,6 +4996,7 @@ class OneDashboardPageWidgetBar(dict):
         :param Sequence['OneDashboardPageWidgetBarDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
+        :param Sequence['OneDashboardPageWidgetBarFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -4637,6 +5023,8 @@ class OneDashboardPageWidgetBar(dict):
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
             pulumi.set(__self__, "filter_current_dashboard", filter_current_dashboard)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -4733,6 +5121,14 @@ class OneDashboardPageWidgetBar(dict):
         (Optional) Use this item to filter the current dashboard.
         """
         return pulumi.get(self, "filter_current_dashboard")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -5041,6 +5437,36 @@ class OneDashboardPageWidgetBarDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetBarFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type
@@ -5367,6 +5793,7 @@ class OneDashboardPageWidgetBillboard(dict):
                  critical: Optional[_builtins.str] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -5390,6 +5817,7 @@ class OneDashboardPageWidgetBillboard(dict):
         :param _builtins.str critical: (Optional) Threshold above which the displayed value will be styled with a red color.
         :param Sequence['OneDashboardPageWidgetBillboardDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param Sequence['OneDashboardPageWidgetBillboardFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -5418,6 +5846,8 @@ class OneDashboardPageWidgetBillboard(dict):
             pulumi.set(__self__, "data_formats", data_formats)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -5522,6 +5952,14 @@ class OneDashboardPageWidgetBillboard(dict):
         (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         """
         return pulumi.get(self, "facet_show_other_series")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -6024,6 +6462,36 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetBillboardFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type
@@ -10146,6 +10614,7 @@ class OneDashboardPageWidgetLine(dict):
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetLineColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetLineDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetLineFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -10171,6 +10640,7 @@ class OneDashboardPageWidgetLine(dict):
         :param Sequence['OneDashboardPageWidgetLineColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
         :param Sequence['OneDashboardPageWidgetLineDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param Sequence['OneDashboardPageWidgetLineFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -10199,6 +10669,8 @@ class OneDashboardPageWidgetLine(dict):
             pulumi.set(__self__, "data_formats", data_formats)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -10295,6 +10767,14 @@ class OneDashboardPageWidgetLine(dict):
         (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         """
         return pulumi.get(self, "facet_show_other_series")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -10635,6 +11115,36 @@ class OneDashboardPageWidgetLineDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type
@@ -12583,6 +13093,7 @@ class OneDashboardPageWidgetPy(dict):
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetPyDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetPyFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -12605,6 +13116,7 @@ class OneDashboardPageWidgetPy(dict):
         :param Sequence['OneDashboardPageWidgetPyDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
+        :param Sequence['OneDashboardPageWidgetPyFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -12631,6 +13143,8 @@ class OneDashboardPageWidgetPy(dict):
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
             pulumi.set(__self__, "filter_current_dashboard", filter_current_dashboard)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -12727,6 +13241,14 @@ class OneDashboardPageWidgetPy(dict):
         (Optional) Use this item to filter the current dashboard.
         """
         return pulumi.get(self, "filter_current_dashboard")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -13035,6 +13557,36 @@ class OneDashboardPageWidgetPyDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetPyFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type
@@ -13357,6 +13909,7 @@ class OneDashboardPageWidgetStackedBar(dict):
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarDataFormat']] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
+                 formulas: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarFormula']] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
@@ -13378,6 +13931,7 @@ class OneDashboardPageWidgetStackedBar(dict):
         :param Sequence['OneDashboardPageWidgetStackedBarColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
         :param Sequence['OneDashboardPageWidgetStackedBarDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
         :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param Sequence['OneDashboardPageWidgetStackedBarFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
         :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
@@ -13402,6 +13956,8 @@ class OneDashboardPageWidgetStackedBar(dict):
             pulumi.set(__self__, "data_formats", data_formats)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
+        if formulas is not None:
+            pulumi.set(__self__, "formulas", formulas)
         if height is not None:
             pulumi.set(__self__, "height", height)
         if id is not None:
@@ -13490,6 +14046,14 @@ class OneDashboardPageWidgetStackedBar(dict):
         (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
         """
         return pulumi.get(self, "facet_show_other_series")
+
+    @_builtins.property
+    @pulumi.getter
+    def formulas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarFormula']]:
+        """
+        Arithmetic formulas combining one or more data series from the widget's NRQL queries.
+        """
+        return pulumi.get(self, "formulas")
 
     @_builtins.property
     @pulumi.getter
@@ -13798,6 +14362,36 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
         (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetStackedBarFormula(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 alias: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        :param _builtins.str alias: Display name for the computed series.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if alias is not None:
+            pulumi.set(__self__, "alias", alias)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        The arithmetic expression referencing query aliases (e.g. `errors / requests * 100`).
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> Optional[_builtins.str]:
+        """
+        Display name for the computed series.
+        """
+        return pulumi.get(self, "alias")
 
 
 @pulumi.output_type

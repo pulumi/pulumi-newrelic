@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionCriticalArgs;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionNrqlArgs;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionOutlierConfigurationArgs;
+import com.pulumi.newrelic.inputs.NrqlAlertConditionTemplateArgs;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionTermArgs;
 import com.pulumi.newrelic.inputs.NrqlAlertConditionWarningArgs;
 import java.lang.Boolean;
@@ -131,14 +132,14 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+     * A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
      * 
      */
     @Import(name="critical")
     private @Nullable Output<NrqlAlertConditionCriticalArgs> critical;
 
     /**
-     * @return A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+     * @return A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
      * 
      */
     public Optional<Output<NrqlAlertConditionCriticalArgs>> critical() {
@@ -269,15 +270,15 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
      * A NRQL query. See NRQL below for details.
      * 
      */
-    @Import(name="nrql", required=true)
-    private Output<NrqlAlertConditionNrqlArgs> nrql;
+    @Import(name="nrql")
+    private @Nullable Output<NrqlAlertConditionNrqlArgs> nrql;
 
     /**
      * @return A NRQL query. See NRQL below for details.
      * 
      */
-    public Output<NrqlAlertConditionNrqlArgs> nrql() {
-        return this.nrql;
+    public Optional<Output<NrqlAlertConditionNrqlArgs>> nrql() {
+        return Optional.ofNullable(this.nrql);
     }
 
     /**
@@ -386,6 +387,21 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+     * 
+     */
+    @Import(name="template")
+    private @Nullable Output<NrqlAlertConditionTemplateArgs> template;
+
+    /**
+     * @return **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+     * 
+     */
+    public Optional<Output<NrqlAlertConditionTemplateArgs>> template() {
+        return Optional.ofNullable(this.template);
+    }
+
+    /**
      * **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
      * 
      * @deprecated use `critical` and `warning` attributes instead
@@ -479,14 +495,14 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+     * A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
      * 
      */
     @Import(name="warning")
     private @Nullable Output<NrqlAlertConditionWarningArgs> warning;
 
     /**
-     * @return A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+     * @return A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
      * 
      */
     public Optional<Output<NrqlAlertConditionWarningArgs>> warning() {
@@ -520,6 +536,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         this.signalSeasonality = $.signalSeasonality;
         this.slideBy = $.slideBy;
         this.targetEntity = $.targetEntity;
+        this.template = $.template;
         this.terms = $.terms;
         this.titleTemplate = $.titleTemplate;
         this.type = $.type;
@@ -694,7 +711,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param critical A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+         * @param critical A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
          * 
          * @return builder
          * 
@@ -705,7 +722,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param critical A list containing the `critical` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+         * @param critical A list containing the `critical` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
          * 
          * @return builder
          * 
@@ -888,7 +905,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
          * @return builder
          * 
          */
-        public Builder nrql(Output<NrqlAlertConditionNrqlArgs> nrql) {
+        public Builder nrql(@Nullable Output<NrqlAlertConditionNrqlArgs> nrql) {
             $.nrql = nrql;
             return this;
         }
@@ -1051,6 +1068,27 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
+         * @param template **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder template(@Nullable Output<NrqlAlertConditionTemplateArgs> template) {
+            $.template = template;
+            return this;
+        }
+
+        /**
+         * @param template **BETA PREVIEW: the `template` field is in limited release and only enabled for preview on a per-account basis.** The [Smart Alerts](https://docs.newrelic.com/docs/alerts/smart-alerts/) condition template to create the condition from. See Conditions from a Template below for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder template(NrqlAlertConditionTemplateArgs template) {
+            return template(Output.of(template));
+        }
+
+        /**
          * @param terms **DEPRECATED** Use `critical`, and `warning` instead. A list of terms for this condition. See Terms below for details.
          * 
          * @return builder
@@ -1187,7 +1225,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param warning A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+         * @param warning A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
          * 
          * @return builder
          * 
@@ -1198,7 +1236,7 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param warning A list containing the `warning` threshold values. At least one `critical` or `warning` threshold must be defined. See Terms below for details.
+         * @param warning A list containing the `warning` threshold values. Without a `template`, at least one `critical` or `warning` threshold must be defined. See Terms below for details.
          * 
          * @return builder
          * 
@@ -1208,9 +1246,6 @@ public final class NrqlAlertConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         public NrqlAlertConditionArgs build() {
-            if ($.nrql == null) {
-                throw new MissingRequiredPropertyException("NrqlAlertConditionArgs", "nrql");
-            }
             if ($.policyId == null) {
                 throw new MissingRequiredPropertyException("NrqlAlertConditionArgs", "policyId");
             }

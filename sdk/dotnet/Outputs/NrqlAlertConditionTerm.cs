@@ -39,7 +39,7 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly string? Priority;
         /// <summary>
-        /// For baseline conditions must be in range [1, 1000].
+        /// Required without a template. For baseline conditions must be in range [1, 1000].
         /// </summary>
         public readonly double Threshold;
         /// <summary>
