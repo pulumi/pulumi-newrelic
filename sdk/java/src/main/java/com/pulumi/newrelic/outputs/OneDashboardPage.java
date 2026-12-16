@@ -19,6 +19,7 @@ import com.pulumi.newrelic.outputs.OneDashboardPageWidgetMarkdown;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetPy;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetStackedBar;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetTable;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetTreemap;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -28,7 +29,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPage {
     /**
-     * @return Brief text describing the dashboard.
+     * @return The dashboard page&#39;s description.
      * 
      */
     private @Nullable String description;
@@ -38,12 +39,12 @@ public final class OneDashboardPage {
      */
     private @Nullable String guid;
     /**
-     * @return The title of the dashboard.
+     * @return The dashboard page&#39;s name.
      * 
      */
     private String name;
     /**
-     * @return Supports both `lineInterpolation` and `gradient`
+     * @return An area widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetArea> widgetAreas;
@@ -53,7 +54,7 @@ public final class OneDashboardPage {
      */
     private @Nullable List<OneDashboardPageWidgetBar> widgetBars;
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A billboard widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetBillboard> widgetBillboards;
@@ -73,7 +74,7 @@ public final class OneDashboardPage {
      */
     private @Nullable List<OneDashboardPageWidgetHeatmap> widgetHeatmaps;
     /**
-     * @return Supports `gradient` only
+     * @return A histogram widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetHistogram> widgetHistograms;
@@ -83,7 +84,7 @@ public final class OneDashboardPage {
      */
     private @Nullable List<OneDashboardPageWidgetJson> widgetJsons;
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A line widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetLine> widgetLines;
@@ -98,12 +99,12 @@ public final class OneDashboardPage {
      */
     private @Nullable List<OneDashboardPageWidgetMarkdown> widgetMarkdowns;
     /**
-     * @return Supports `gradient` only
+     * @return A pie widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetPy> widgetPies;
     /**
-     * @return Supports `gradient` only
+     * @return A stacked bar widget.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetStackedBar> widgetStackedBars;
@@ -112,10 +113,15 @@ public final class OneDashboardPage {
      * 
      */
     private @Nullable List<OneDashboardPageWidgetTable> widgetTables;
+    /**
+     * @return A treemap widget.
+     * 
+     */
+    private @Nullable List<OneDashboardPageWidgetTreemap> widgetTreemaps;
 
     private OneDashboardPage() {}
     /**
-     * @return Brief text describing the dashboard.
+     * @return The dashboard page&#39;s description.
      * 
      */
     public Optional<String> description() {
@@ -129,14 +135,14 @@ public final class OneDashboardPage {
         return Optional.ofNullable(this.guid);
     }
     /**
-     * @return The title of the dashboard.
+     * @return The dashboard page&#39;s name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Supports both `lineInterpolation` and `gradient`
+     * @return An area widget.
      * 
      */
     public List<OneDashboardPageWidgetArea> widgetAreas() {
@@ -150,7 +156,7 @@ public final class OneDashboardPage {
         return this.widgetBars == null ? List.of() : this.widgetBars;
     }
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A billboard widget.
      * 
      */
     public List<OneDashboardPageWidgetBillboard> widgetBillboards() {
@@ -178,7 +184,7 @@ public final class OneDashboardPage {
         return this.widgetHeatmaps == null ? List.of() : this.widgetHeatmaps;
     }
     /**
-     * @return Supports `gradient` only
+     * @return A histogram widget.
      * 
      */
     public List<OneDashboardPageWidgetHistogram> widgetHistograms() {
@@ -192,7 +198,7 @@ public final class OneDashboardPage {
         return this.widgetJsons == null ? List.of() : this.widgetJsons;
     }
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A line widget.
      * 
      */
     public List<OneDashboardPageWidgetLine> widgetLines() {
@@ -213,14 +219,14 @@ public final class OneDashboardPage {
         return this.widgetMarkdowns == null ? List.of() : this.widgetMarkdowns;
     }
     /**
-     * @return Supports `gradient` only
+     * @return A pie widget.
      * 
      */
     public List<OneDashboardPageWidgetPy> widgetPies() {
         return this.widgetPies == null ? List.of() : this.widgetPies;
     }
     /**
-     * @return Supports `gradient` only
+     * @return A stacked bar widget.
      * 
      */
     public List<OneDashboardPageWidgetStackedBar> widgetStackedBars() {
@@ -232,6 +238,13 @@ public final class OneDashboardPage {
      */
     public List<OneDashboardPageWidgetTable> widgetTables() {
         return this.widgetTables == null ? List.of() : this.widgetTables;
+    }
+    /**
+     * @return A treemap widget.
+     * 
+     */
+    public List<OneDashboardPageWidgetTreemap> widgetTreemaps() {
+        return this.widgetTreemaps == null ? List.of() : this.widgetTreemaps;
     }
 
     public static Builder builder() {
@@ -260,6 +273,7 @@ public final class OneDashboardPage {
         private @Nullable List<OneDashboardPageWidgetPy> widgetPies;
         private @Nullable List<OneDashboardPageWidgetStackedBar> widgetStackedBars;
         private @Nullable List<OneDashboardPageWidgetTable> widgetTables;
+        private @Nullable List<OneDashboardPageWidgetTreemap> widgetTreemaps;
         public Builder() {}
         public Builder(OneDashboardPage defaults) {
     	      Objects.requireNonNull(defaults);
@@ -280,6 +294,7 @@ public final class OneDashboardPage {
     	      this.widgetPies = defaults.widgetPies;
     	      this.widgetStackedBars = defaults.widgetStackedBars;
     	      this.widgetTables = defaults.widgetTables;
+    	      this.widgetTreemaps = defaults.widgetTreemaps;
         }
 
         @CustomType.Setter
@@ -428,6 +443,15 @@ public final class OneDashboardPage {
         public Builder widgetTables(OneDashboardPageWidgetTable... widgetTables) {
             return widgetTables(List.of(widgetTables));
         }
+        @CustomType.Setter
+        public Builder widgetTreemaps(@Nullable List<OneDashboardPageWidgetTreemap> widgetTreemaps) {
+
+            this.widgetTreemaps = widgetTreemaps;
+            return this;
+        }
+        public Builder widgetTreemaps(OneDashboardPageWidgetTreemap... widgetTreemaps) {
+            return widgetTreemaps(List.of(widgetTreemaps));
+        }
         public OneDashboardPage build() {
             final var _resultValue = new OneDashboardPage();
             _resultValue.description = description;
@@ -447,6 +471,7 @@ public final class OneDashboardPage {
             _resultValue.widgetPies = widgetPies;
             _resultValue.widgetStackedBars = widgetStackedBars;
             _resultValue.widgetTables = widgetTables;
+            _resultValue.widgetTreemaps = widgetTreemaps;
             return _resultValue;
         }
     }

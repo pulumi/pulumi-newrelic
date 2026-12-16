@@ -14,15 +14,15 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsLink
     {
         /// <summary>
-        /// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `False`.
+        /// Whether to open the link in a new tab.
         /// </summary>
         public readonly bool? NewTab;
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// The title for the link.
         /// </summary>
         public readonly string? Title;
         /// <summary>
-        /// (Optional) The URL to navigate to when the billboard is clicked.
+        /// The URL for the link.
         /// </summary>
         public readonly string? Url;
 

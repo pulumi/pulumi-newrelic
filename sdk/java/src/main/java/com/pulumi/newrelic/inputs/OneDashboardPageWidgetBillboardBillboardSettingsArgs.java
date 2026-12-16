@@ -18,14 +18,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
     public static final OneDashboardPageWidgetBillboardBillboardSettingsArgs Empty = new OneDashboardPageWidgetBillboardBillboardSettingsArgs();
 
     /**
-     * (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * Grid options configuration for the billboard widget.
      * 
      */
     @Import(name="gridOptions")
     private @Nullable Output<OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs> gridOptions;
 
     /**
-     * @return (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * @return Grid options configuration for the billboard widget.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs>> gridOptions() {
@@ -33,14 +33,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
     }
 
     /**
-     * (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * Link configuration for the billboard widget.
      * 
      */
     @Import(name="link")
     private @Nullable Output<OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs> link;
 
     /**
-     * @return (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * @return Link configuration for the billboard widget.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs>> link() {
@@ -48,14 +48,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
     }
 
     /**
-     * (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * Visual configuration for the billboard widget.
      * 
      */
     @Import(name="visual")
     private @Nullable Output<OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs> visual;
 
     /**
-     * @return (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * @return Visual configuration for the billboard widget.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs>> visual() {
@@ -89,7 +89,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param gridOptions (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+         * @param gridOptions Grid options configuration for the billboard widget.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param gridOptions (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+         * @param gridOptions Grid options configuration for the billboard widget.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param link (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+         * @param link Link configuration for the billboard widget.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param link (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+         * @param link Link configuration for the billboard widget.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param visual (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+         * @param visual Visual configuration for the billboard widget.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsArgs extends 
         }
 
         /**
-         * @param visual (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+         * @param visual Visual configuration for the billboard widget.
          * 
          * @return builder
          * 

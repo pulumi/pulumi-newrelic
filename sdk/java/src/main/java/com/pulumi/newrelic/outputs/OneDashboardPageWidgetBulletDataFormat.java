@@ -14,50 +14,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetBulletDataFormat {
     /**
-     * @return (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * @return Defines the format of the mentioned type
      * 
      */
     private @Nullable String format;
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     private String name;
     /**
-     * @return (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * @return The precision of the type
      * 
      */
     private @Nullable Integer precision;
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Defines the type of the mentioned column
      * 
      */
     private String type;
 
     private OneDashboardPageWidgetBulletDataFormat() {}
     /**
-     * @return (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * @return Defines the format of the mentioned type
      * 
      */
     public Optional<String> format() {
         return Optional.ofNullable(this.format);
     }
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * @return The precision of the type
      * 
      */
     public Optional<Integer> precision() {
         return Optional.ofNullable(this.precision);
     }
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Defines the type of the mentioned column
      * 
      */
     public String type() {

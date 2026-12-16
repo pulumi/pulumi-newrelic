@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs ext
     public static final OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs Empty = new OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs();
 
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      * 
      */
     @Import(name="nullValue")
     private @Nullable Output<String> nullValue;
 
     /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * @return Null value
      * 
      */
     public Optional<Output<String>> nullValue() {
@@ -71,7 +71,7 @@ public final class OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs ext
         }
 
         /**
-         * @param nullValue Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+         * @param nullValue Null value
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs ext
         }
 
         /**
-         * @param nullValue Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+         * @param nullValue Null value
          * 
          * @return builder
          * 

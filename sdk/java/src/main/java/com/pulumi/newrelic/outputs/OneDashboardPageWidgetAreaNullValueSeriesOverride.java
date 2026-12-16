@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetAreaNullValueSeriesOverride {
     /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * @return Null value
      * 
      */
     private @Nullable String nullValue;
@@ -24,7 +24,7 @@ public final class OneDashboardPageWidgetAreaNullValueSeriesOverride {
 
     private OneDashboardPageWidgetAreaNullValueSeriesOverride() {}
     /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * @return Null value
      * 
      */
     public Optional<String> nullValue() {

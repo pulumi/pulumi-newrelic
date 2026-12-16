@@ -13,25 +13,25 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetHeatmapDataFormatArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) This attribute is provided when the `Name` is that of a column comprising date/time values and the `Type` attribute is set to `Custom` defining the specific date format to be applied to your data.
+        /// Defines the format of the mentioned type
         /// </summary>
         [Input("format")]
         public Input<string>? Format { get; set; }
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The column name to be sorted
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// (Optional) This attribute is utilized when the `Type` attribute is set to `Decimal`, stipulating the precise number of digits after the decimal point for your data.
+        /// The precision of the type
         /// </summary>
         [Input("precision")]
         public Input<int>? Precision { get; set; }
 
         /// <summary>
-        /// (Required) Specifies the data type of the variable and where its possible values may come from. One of `Enum`, `Nrql` or `String`
+        /// Defines the type of the mentioned column
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

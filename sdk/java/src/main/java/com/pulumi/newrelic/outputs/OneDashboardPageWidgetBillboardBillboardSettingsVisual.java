@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetBillboardBillboardSettingsVisual {
     /**
-     * @return (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * @return Billboard alignment type.
      * 
      */
     private @Nullable String alignment;
     /**
-     * @return (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * @return Billboard display type.
      * 
      */
     private @Nullable String display;
 
     private OneDashboardPageWidgetBillboardBillboardSettingsVisual() {}
     /**
-     * @return (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * @return Billboard alignment type.
      * 
      */
     public Optional<String> alignment() {
         return Optional.ofNullable(this.alignment);
     }
     /**
-     * @return (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * @return Billboard display type.
      * 
      */
     public Optional<String> display() {

@@ -18,7 +18,7 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly string? SeriesName;
         /// <summary>
-        /// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        /// Unit name
         /// </summary>
         public readonly string? Unit;
 

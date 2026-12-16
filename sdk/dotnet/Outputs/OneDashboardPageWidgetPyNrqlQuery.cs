@@ -14,11 +14,11 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetPyNrqlQuery
     {
         /// <summary>
-        /// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        /// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         /// </summary>
         public readonly string? AccountId;
         /// <summary>
-        /// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        /// The NRQL query.
         /// </summary>
         public readonly string Query;
 

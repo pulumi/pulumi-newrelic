@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetBillboardBillboardSettingsLink {
     /**
-     * @return (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * @return Whether to open the link in a new tab.
      * 
      */
     private @Nullable Boolean newTab;
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return The title for the link.
      * 
      */
     private @Nullable String title;
     /**
-     * @return (Optional) The URL to navigate to when the billboard is clicked.
+     * @return The URL for the link.
      * 
      */
     private @Nullable String url;
 
     private OneDashboardPageWidgetBillboardBillboardSettingsLink() {}
     /**
-     * @return (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * @return Whether to open the link in a new tab.
      * 
      */
     public Optional<Boolean> newTab() {
         return Optional.ofNullable(this.newTab);
     }
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return The title for the link.
      * 
      */
     public Optional<String> title() {
         return Optional.ofNullable(this.title);
     }
     /**
-     * @return (Optional) The URL to navigate to when the billboard is clicked.
+     * @return The URL for the link.
      * 
      */
     public Optional<String> url() {

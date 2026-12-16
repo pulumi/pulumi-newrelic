@@ -15,14 +15,14 @@ public final class OneDashboardPageWidgetLineChartStylesGradientArgs extends com
     public static final OneDashboardPageWidgetLineChartStylesGradientArgs Empty = new OneDashboardPageWidgetLineChartStylesGradientArgs();
 
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      * 
      */
     @Import(name="enabled", required=true)
     private Output<Boolean> enabled;
 
     /**
-     * @return (Required) Boolean value to enable or disable gradient effect.
+     * @return Enable or disable gradient effect.
      * 
      */
     public Output<Boolean> enabled() {
@@ -54,7 +54,7 @@ public final class OneDashboardPageWidgetLineChartStylesGradientArgs extends com
         }
 
         /**
-         * @param enabled (Required) Boolean value to enable or disable gradient effect.
+         * @param enabled Enable or disable gradient effect.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class OneDashboardPageWidgetLineChartStylesGradientArgs extends com
         }
 
         /**
-         * @param enabled (Required) Boolean value to enable or disable gradient effect.
+         * @param enabled Enable or disable gradient effect.
          * 
          * @return builder
          * 

@@ -14,22 +14,36 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLineChartStyles
     {
         /// <summary>
-        /// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        /// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLineChartStylesGradient? Gradient;
         /// <summary>
-        /// (Optional) Controls how data points are connected in line/area charts. Valid values are: `Linear`, `Smooth`, `stepBefore`, `stepAfter`
+        /// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         /// </summary>
         public readonly string? LineInterpolation;
+        /// <summary>
+        /// Global line width and per-series overrides. Applicable to line and area widgets.
+        /// </summary>
+        public readonly Outputs.OneDashboardPageWidgetLineChartStylesLineWidths? LineWidths;
+        /// <summary>
+        /// Global point type and per-series overrides. Applicable to line and area widgets.
+        /// </summary>
+        public readonly Outputs.OneDashboardPageWidgetLineChartStylesPointTypes? PointTypes;
 
         [OutputConstructor]
         private OneDashboardPageWidgetLineChartStyles(
             Outputs.OneDashboardPageWidgetLineChartStylesGradient? gradient,
 
-            string? lineInterpolation)
+            string? lineInterpolation,
+
+            Outputs.OneDashboardPageWidgetLineChartStylesLineWidths? lineWidths,
+
+            Outputs.OneDashboardPageWidgetLineChartStylesPointTypes? pointTypes)
         {
             Gradient = gradient;
             LineInterpolation = lineInterpolation;
+            LineWidths = lineWidths;
+            PointTypes = pointTypes;
         }
     }
 }

@@ -18,12 +18,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **IMPORTANT!**
- * When configuring the `newrelic.OneDashboard` resource, it is important to understand that widgets should ideally be sorted by row and column order to maintain the stability and accuracy of your dashboard setup. If this specified order is not adhered to, it can lead to resource drift, which might result in discrepancies between the intended setup and the actual deployed dashboard.
+ * `newrelic.OneDashboard` creates and manages dashboards in New Relic. Each dashboard can span multiple pages, support dashboard-level template variables, and contain up to 15 different widget types — from time-series charts to treemaps — each driven by [NRQL](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/) queries.
+ * 
+ * For general documentation on New Relic dashboards, see the [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/).
  * 
  * ## Example Usage
- * 
- * ### Create A New Relic One Dashboard
  * 
  * <pre>
  * {@code
@@ -35,36 +34,19 @@ import javax.annotation.Nullable;
  * import com.pulumi.newrelic.OneDashboard;
  * import com.pulumi.newrelic.OneDashboardArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableNrqlQueryArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableInitialSortingArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableDataFormatArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardDataFormatArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardNrqlQueryArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardBillboardSettingsArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarNrqlQueryArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarColorArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarColorSeriesOverrideArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineNrqlQueryArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesLineWidthsArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesPointTypesArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineTooltipArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineYAxisRightArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineThresholdArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineUnitArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineUnitSeriesOverrideArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineNullValueArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetMarkdownArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableNrqlQueryArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableHiddenColumnArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardVariableArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardVariableItemArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardVariableNrqlQueryArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardVariableOptionArgs;
- * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -78,225 +60,72 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampledash = new OneDashboard("exampledash", OneDashboardArgs.builder()
- *             .name("New Relic Terraform Example")
+ *         var example = new OneDashboard("example", OneDashboardArgs.builder()
+ *             .name("Application Performance")
  *             .permissions("public_read_only")
  *             .pages(OneDashboardPageArgs.builder()
- *                 .name("New Relic Terraform Example")
- *                 .widgetTables(OneDashboardPageWidgetTableArgs.builder()
- *                     .title("List of Transactions")
- *                     .row(1)
- *                     .column(4)
- *                     .width(6)
- *                     .height(3)
- *                     .refreshRate("60000")
- *                     .nrqlQueries(OneDashboardPageWidgetTableNrqlQueryArgs.builder()
- *                         .query("FROM Transaction SELECT *")
- *                         .build())
- *                     .initialSorting(OneDashboardPageWidgetTableInitialSortingArgs.builder()
- *                         .direction("desc")
- *                         .name("timestamp")
- *                         .build())
- *                     .dataFormats(OneDashboardPageWidgetTableDataFormatArgs.builder()
- *                         .name("duration")
- *                         .type("decimal")
- *                         .build())
- *                     .build())
+ *                 .name("Overview")
  *                 .widgetBillboards(OneDashboardPageWidgetBillboardArgs.builder()
  *                     .title("Requests per minute")
  *                     .row(1)
  *                     .column(1)
- *                     .width(6)
+ *                     .width(4)
  *                     .height(3)
- *                     .refreshRate("60000")
- *                     .dataFormats(OneDashboardPageWidgetBillboardDataFormatArgs.builder()
- *                         .name("rate")
- *                         .type("recent-relative")
- *                         .build())
  *                     .nrqlQueries(OneDashboardPageWidgetBillboardNrqlQueryArgs.builder()
- *                         .query("FROM Transaction SELECT rate(count(*), 1 minute)")
+ *                         .accountId(YOUR_ACCOUNT_ID)
+ *                         .query("FROM Transaction SELECT rate(count(*), 1 minute) WHERE appName = {{appName}}")
  *                         .build())
- *                     .billboardSettings(OneDashboardPageWidgetBillboardBillboardSettingsArgs.builder()
- *                         .link(OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs.builder()
- *                             .newTab(true)
- *                             .title("Click to view more details")
- *                             .url("https://example.com")
+ *                     .critical("100")
+ *                     .warning("80")
+ *                     .build())
+ *                 .widgetLines(OneDashboardPageWidgetLineArgs.builder()
+ *                     .title("Transaction Duration")
+ *                     .row(1)
+ *                     .column(5)
+ *                     .width(8)
+ *                     .height(3)
+ *                     .nrqlQueries(OneDashboardPageWidgetLineNrqlQueryArgs.builder()
+ *                         .accountId(YOUR_ACCOUNT_ID)
+ *                         .query("FROM Transaction SELECT average(duration) FACET appName TIMESERIES SINCE 1 hour ago")
+ *                         .build())
+ *                     .yAxisLeftScale("linear")
+ *                     .chartStyles(OneDashboardPageWidgetLineChartStylesArgs.builder()
+ *                         .lineInterpolation("smooth")
+ *                         .lineWidths(OneDashboardPageWidgetLineChartStylesLineWidthsArgs.builder()
+ *                             .lineWidth(2)
  *                             .build())
- *                         .visual(OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs.builder()
- *                             .alignment("inline")
- *                             .display("auto")
+ *                         .pointTypes(OneDashboardPageWidgetLineChartStylesPointTypesArgs.builder()
+ *                             .pointType("circle")
  *                             .build())
- *                         .gridOptions(OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs.builder()
- *                             .columns(4)
- *                             .label(6)
- *                             .value(8)
- *                             .build())
+ *                         .build())
+ *                     .tooltip(OneDashboardPageWidgetLineTooltipArgs.builder()
+ *                         .mode("single")
  *                         .build())
  *                     .build())
- *                 .widgetBars(                
- *                     OneDashboardPageWidgetBarArgs.builder()
- *                         .title("Average transaction duration, by application")
- *                         .row(1)
- *                         .column(7)
- *                         .width(6)
- *                         .height(3)
- *                         .nrqlQueries(OneDashboardPageWidgetBarNrqlQueryArgs.builder()
- *                             .accountId("12345")
- *                             .query("FROM Transaction SELECT average(duration) FACET appName")
- *                             .build())
- *                         .linkedEntityGuids("abc123")
- *                         .build(),
- *                     OneDashboardPageWidgetBarArgs.builder()
- *                         .title("Average transaction duration, by application")
- *                         .row(4)
- *                         .column(1)
- *                         .width(6)
- *                         .height(3)
- *                         .refreshRate("300000")
- *                         .nrqlQueries(OneDashboardPageWidgetBarNrqlQueryArgs.builder()
- *                             .accountId("12345")
- *                             .query("FROM Transaction SELECT average(duration) FACET appName")
- *                             .build())
- *                         .filterCurrentDashboard(true)
- *                         .colors(OneDashboardPageWidgetBarColorArgs.builder()
- *                             .color("#722727")
- *                             .seriesOverrides(                            
- *                                 OneDashboardPageWidgetBarColorSeriesOverrideArgs.builder()
- *                                     .color("#722322")
- *                                     .seriesName("Node")
- *                                     .build(),
- *                                 OneDashboardPageWidgetBarColorSeriesOverrideArgs.builder()
- *                                     .color("#236f70")
- *                                     .seriesName("Java")
- *                                     .build())
- *                             .build())
- *                         .build())
- *                 .widgetLines(                
- *                     OneDashboardPageWidgetLineArgs.builder()
- *                         .title("Average transaction duration and the request per minute, by application")
- *                         .row(4)
- *                         .column(7)
- *                         .width(6)
- *                         .height(3)
- *                         .refreshRate("30000")
- *                         .nrqlQueries(                        
- *                             OneDashboardPageWidgetLineNrqlQueryArgs.builder()
- *                                 .accountId(serializeJson(
- *                                     jsonArray(
- *                                         1234567, 
- *                                         2345671
- *                                     )))
- *                                 .query("FROM Transaction select max(duration) as 'max duration' where httpResponseCode = '504' timeseries since 5 minutes ago")
- *                                 .build(),
- *                             OneDashboardPageWidgetLineNrqlQueryArgs.builder()
- *                                 .query("FROM Transaction SELECT rate(count(*), 1 minute)")
- *                                 .build())
- *                         .legendEnabled(true)
- *                         .ignoreTimeRange(false)
- *                         .yAxisLeftZero(true)
- *                         .yAxisLeftMin(0.0)
- *                         .yAxisLeftMax(1.0)
- *                         .tooltip(OneDashboardPageWidgetLineTooltipArgs.builder()
- *                             .mode("single")
- *                             .build())
- *                         .yAxisRight(OneDashboardPageWidgetLineYAxisRightArgs.builder()
- *                             .yAxisRightZero(true)
- *                             .yAxisRightMin(0.0)
- *                             .yAxisRightMax(300.0)
- *                             .yAxisRightSeries(                            
- *                                 "A",
- *                                 "B")
- *                             .build())
- *                         .isLabelVisible(true)
- *                         .thresholds(                        
- *                             OneDashboardPageWidgetLineThresholdArgs.builder()
- *                                 .name("Duration Threshold")
- *                                 .from("1")
- *                                 .to("2")
- *                                 .severity("critical")
- *                                 .build(),
- *                             OneDashboardPageWidgetLineThresholdArgs.builder()
- *                                 .name("Duration Threshold Two")
- *                                 .from("2.1")
- *                                 .to("3.3")
- *                                 .severity("warning")
- *                                 .build())
- *                         .units(OneDashboardPageWidgetLineUnitArgs.builder()
- *                             .unit("ms")
- *                             .seriesOverrides(OneDashboardPageWidgetLineUnitSeriesOverrideArgs.builder()
- *                                 .unit("ms")
- *                                 .seriesName("max duration")
- *                                 .build())
- *                             .build())
- *                         .build(),
- *                     OneDashboardPageWidgetLineArgs.builder()
- *                         .title("Overall CPU % Statistics")
- *                         .row(1)
- *                         .column(5)
- *                         .height(3)
- *                         .width(4)
- *                         .nrqlQueries(OneDashboardPageWidgetLineNrqlQueryArgs.builder()
- *                             .query("""
- * SELECT average(cpuSystemPercent), average(cpuUserPercent), average(cpuIdlePercent), average(cpuIOWaitPercent) FROM SystemSample  SINCE 1 hour ago TIMESERIES
- *                             """)
- *                             .build())
- *                         .facetShowOtherSeries(false)
- *                         .legendEnabled(true)
- *                         .ignoreTimeRange(false)
- *                         .yAxisLeftZero(true)
- *                         .yAxisLeftMin(0.0)
- *                         .yAxisLeftMax(0.0)
- *                         .nullValues(OneDashboardPageWidgetLineNullValueArgs.builder()
- *                             .nullValue("default")
- *                             .seriesOverrides(                            
- *                                 OneDashboardPageWidgetLineNullValueSeriesOverrideArgs.builder()
- *                                     .nullValue("remove")
- *                                     .seriesName("Avg Cpu User Percent")
- *                                     .build(),
- *                                 OneDashboardPageWidgetLineNullValueSeriesOverrideArgs.builder()
- *                                     .nullValue("zero")
- *                                     .seriesName("Avg Cpu Idle Percent")
- *                                     .build(),
- *                                 OneDashboardPageWidgetLineNullValueSeriesOverrideArgs.builder()
- *                                     .nullValue("default")
- *                                     .seriesName("Avg Cpu IO Wait Percent")
- *                                     .build(),
- *                                 OneDashboardPageWidgetLineNullValueSeriesOverrideArgs.builder()
- *                                     .nullValue("preserve")
- *                                     .seriesName("Avg Cpu System Percent")
- *                                     .build())
- *                             .build())
- *                         .build())
- *                 .widgetMarkdowns(OneDashboardPageWidgetMarkdownArgs.builder()
- *                     .title("Dashboard Note")
- *                     .row(7)
+ *                 .widgetTables(OneDashboardPageWidgetTableArgs.builder()
+ *                     .title("Top Transactions")
+ *                     .row(4)
  *                     .column(1)
  *                     .width(12)
- *                     .height(3)
- *                     .text("""
- * ### Helpful Links
- * 
- * * [New Relic One](https://one.newrelic.com)
- * * [Developer Portal](https://developer.newrelic.com)                    """)
+ *                     .height(4)
+ *                     .nrqlQueries(OneDashboardPageWidgetTableNrqlQueryArgs.builder()
+ *                         .accountId(YOUR_ACCOUNT_ID)
+ *                         .query("FROM Transaction SELECT count(*), average(duration) FACET name SINCE 1 day ago")
+ *                         .build())
+ *                     .hiddenColumns(OneDashboardPageWidgetTableHiddenColumnArgs.builder()
+ *                         .columnName("timestamp")
+ *                         .build())
  *                     .build())
  *                 .build())
  *             .variables(OneDashboardVariableArgs.builder()
- *                 .defaultValues("value")
- *                 .isMultiSelection(true)
- *                 .items(OneDashboardVariableItemArgs.builder()
- *                     .title("item")
- *                     .value("ITEM")
- *                     .build())
- *                 .name("variable")
- *                 .nrqlQuery(OneDashboardVariableNrqlQueryArgs.builder()
- *                     .accountIds("12345")
- *                     .query("FROM Transaction SELECT average(duration) FACET appName")
- *                     .build())
- *                 .replacementStrategy("default")
- *                 .title("title")
+ *                 .name("appName")
+ *                 .title("Application")
  *                 .type("nrql")
- *                 .options(OneDashboardVariableOptionArgs.builder()
- *                     .showApplyAction(true)
+ *                 .replacementStrategy("identifier")
+ *                 .isMultiSelection(false)
+ *                 .nrqlQuery(OneDashboardVariableNrqlQueryArgs.builder()
+ *                     .accountIds(YOUR_ACCOUNT_ID)
+ *                     .query("FROM Transaction SELECT uniques(appName) SINCE 1 day ago")
  *                     .build())
  *                 .build())
  *             .build());
@@ -305,23 +134,49 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
- * See additional examples.
  * 
- * ## Additional Examples
+ * ***
  * 
- * ### Use the New Relic CLI to convert an existing dashboard
+ * ## Resource Arguments
  * 
- * You can use the New Relic CLI to convert an existing dashboard into HCL code for use in Terraform.
+ * The following arguments are supported by the `newrelic.OneDashboard` resource.
  * 
- * 1. [Download and install the New Relic CLI](https://github.com/newrelic/newrelic-cli#installation--upgrades)
- * 2. [Export the dashboard you want to add to Terraform from the UI](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#dashboards). Copy the JSON from the UI and paste it into a `.json` file.
- * 3. Convert the `.json` file to HCL using the CLI: `cat dashboard.json | newrelic utils terraform dashboard --label myDashboardResource`
+ * | Argument | Required | Type | Description |
+ * |----------|----------|------|-------------|
+ * | `name` | Yes | string | The title of the dashboard, displayed at the top of the page in New Relic. |
+ * | `page` | Yes | block | One or more page blocks that define the dashboard tabs. See `page`. |
+ * | `accountId` | No | int | The account in which to create the dashboard. Defaults to the provider-level account. |
+ * | `description` | No | string | A short description of the dashboard, shown in the dashboard list view. |
+ * | `permissions` | No | string | Controls who can view and edit the dashboard. Valid values: `private`, `publicReadOnly`, `publicReadWrite`. Defaults to `publicReadOnly`. |
+ * | `variable` | No | block | One or more dashboard-level template variables. See `variable`. |
  * 
- * If you encounter any issues converting your dashboard, [please create a ticket on the New Relic CLI Github repository](https://github.com/newrelic/newrelic-cli/issues/new/choose).
+ * ***
  * 
- * ### Create a two page dashboard
+ * ## Attributes Exported
  * 
- * The example below shows how you can display data for an application from a primary account and an application from a subaccount. In order to create cross-account widgets, you must use an API key from a user with admin permissions in the primary account. Please see the `widget` attribute documentation for more details.
+ * The following attributes are computed and exported after the resource is created.
+ * 
+ * | Attribute | Type | Description |
+ * |-----------|------|-------------|
+ * | `guid` | string | The unique entity GUID of the dashboard, used for imports and cross-resource references. |
+ * | `permalink` | string | The full URL to open this dashboard in New Relic. |
+ * 
+ * ***
+ * 
+ * ## Dashboard Pages: Schema
+ * 
+ * Each `page` block defines one tab of the dashboard. Dashboards must have at least one page, and each page can contain any number of widget blocks.
+ * 
+ * | Argument | Required | Type | Description |
+ * |----------|----------|------|-------------|
+ * | `name` | Yes | string | The page title, shown as the tab label at the top of the dashboard. |
+ * | `description` | No | string | A short description of the page, visible in the page settings panel. |
+ * 
+ * Each page may contain any number of widget blocks. See Widget Types.
+ * 
+ * ## Understanding the Dashboard Structure
+ * 
+ * A `newrelic.OneDashboard` resource has a fixed three-level hierarchy. `page` and `variable` blocks are siblings at the top level of the resource — variables are **not** nested inside pages.
  * 
  * <pre>
  * {@code
@@ -332,11 +187,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.newrelic.OneDashboard;
  * import com.pulumi.newrelic.OneDashboardArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardVariableArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBarNrqlQueryArgs;
  * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineArgs;
- * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineNrqlQueryArgs;
+ * import com.pulumi.newrelic.inputs.OneDashboardPageWidgetBillboardArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -350,40 +204,40 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var multiPageDashboard = new OneDashboard("multiPageDashboard", OneDashboardArgs.builder()
- *             .name("My Multi-page dashboard")
- *             .permissions("private")
+ *         var example = new OneDashboard("example", OneDashboardArgs.builder()
+ *             .name("My Dashboard")
+ *             .permissions("public_read_only")
+ *             .variables(            
+ *                 OneDashboardVariableArgs.builder()
+ *                     .name("appName")
+ *                     .type("nrql")
+ *                     .title("Application")
+ *                     .build(),
+ *                 OneDashboardVariableArgs.builder()
+ *                     .name("env")
+ *                     .type("enum")
+ *                     .title("Environment")
+ *                     .build())
  *             .pages(            
  *                 OneDashboardPageArgs.builder()
- *                     .name("My Multi-page dashboard")
- *                     .widgetBars(OneDashboardPageWidgetBarArgs.builder()
- *                         .title("foo")
- *                         .row(1)
- *                         .column(1)
- *                         .nrqlQueries(OneDashboardPageWidgetBarNrqlQueryArgs.builder()
- *                             .query("FROM Transaction SELECT count(*) FACET name")
- *                             .build())
- *                         .linkedEntityGuids("abc123")
- *                         .build())
- *                     .build(),
- *                 OneDashboardPageArgs.builder()
- *                     .name("Multi-query Page")
+ *                     .name("Overview")
  *                     .widgetLines(OneDashboardPageWidgetLineArgs.builder()
- *                         .title("Comparing throughput cross-account")
+ *                         .title("Transaction Duration")
  *                         .row(1)
  *                         .column(1)
  *                         .width(12)
- *                         .nrqlQueries(                        
- *                             OneDashboardPageWidgetLineNrqlQueryArgs.builder()
- *                                 .accountId(firstAccountID)
- *                                 .query("FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'First Account Throughput' TIMESERIES")
- *                                 .build(),
- *                             OneDashboardPageWidgetLineNrqlQueryArgs.builder()
- *                                 .accountId(secondAccountID)
- *                                 .query("FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'Second Account Throughput' TIMESERIES")
- *                                 .build())
- *                         .yAxisLeftZero(false)
+ *                         .height(4)
  *                         .build())
+ *                     .widgetBillboards(OneDashboardPageWidgetBillboardArgs.builder()
+ *                         .title("Error Rate")
+ *                         .row(5)
+ *                         .column(1)
+ *                         .width(4)
+ *                         .height(3)
+ *                         .build())
+ *                     .build(),
+ *                 OneDashboardPageArgs.builder()
+ *                     .name("Infrastructure")
  *                     .build())
  *             .build());
  * 
@@ -392,124 +246,245 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * **Key rules:**
+ * 
+ * - **Level 1 — Dashboard:** The resource itself. Set `name`, `permissions`, `accountId`, `description`, and all `variable` blocks here. Variables are scoped to the entire dashboard and available on all pages.
+ * - **Level 2 — Page:** Each `page` block creates one tab. A dashboard must have at least one `page`. Pages render in the order they appear in your configuration.
+ * - **Level 3 — Widget:** Widget blocks (`widgetLine`, `widgetBillboard`, etc.) live inside a `page` block. Each widget is positioned using `row`, `column`, `width`, and `height`. **Widgets must be listed in ascending row-then-column order** within each page — out-of-order blocks cause Terraform to detect spurious drift on every subsequent `plan` run.
+ * 
+ * ***
+ * 
+ * ## Dashboard Pages: Widgets and Supported Types
+ * 
+ * Each widget block is placed on a page by its `row`, `column`, `width`, and `height` coordinates. All 15 widget types share a base set of attributes; some types add their own type-specific attributes on top.
+ * 
+ * | | | | |
+ * |---|---|---|---|
+ * | `widgetArea` | `widgetBar` | `widgetBillboard` | `widgetBullet` |
+ * | `widgetFunnel` | `widgetHeatmap` | `widgetHistogram` | `widgetJson` |
+ * | `widgetLine` | `widgetLogTable` | `widgetMarkdown` | `widgetPie` |
+ * | `widgetStackedBar` | `widgetTable` | `widgetTreemap` | |
+ * 
+ * ***
+ * 
+ * ## Dashboard Pages: Widget Attribute Glossary
+ * 
+ * This section documents every widget attribute in one place. For the full per-widget argument lists with examples, see Per-Widget Argument Reference.
+ * 
+ * ### Common Widget Attributes
+ * 
+ * The following attributes are available on every widget type (except `widgetMarkdown`, which omits `nrqlQuery` and uses `text` instead).
+ * 
+ * | Attribute | Type | Required | Default | Description |
+ * |-----------|------|----------|---------|-------------|
+ * | `title` | string | Yes | — | The widget title displayed in the header bar. |
+ * | `row` | int | Yes | — | The starting row position of the widget (1-indexed). Widgets must be ordered by row then column to avoid drift on subsequent plans. |
+ * | `column` | int | Yes | — | The starting column position of the widget (1–12). |
+ * | `width` | int | No | `4` | The width of the widget in dashboard columns (1–12). |
+ * | `height` | int | No | `3` | The height of the widget in dashboard rows. Minimum value is `1`. |
+ * | `nrqlQuery` | block | Yes* | — | One or more NRQL query blocks that power this widget. Not used by `widgetMarkdown`. See `nrqlQuery`. |
+ * | `description` | string | No | — | A short description shown on the widget card. No default. |
+ * | `link` | string | No | — | A URL that the widget title links to when clicked. No default. |
+ * | `ignoreTimeRange` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
+ * | `facetShowOtherSeries` | bool | No | — | When `true`, shows an aggregated &#34;Other&#34; series in faceted results for values not in the top N. |
+ * | `legendEnabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+ * | `yAxisLeftMin` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
+ * | `yAxisLeftMax` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
+ * | `refreshRate` | string | No | — | The auto-refresh interval for the widget (e.g. `&#34;30&#34;` seconds). No default. |
+ * | `nullValues` | block | No | — | Controls how null data points are rendered in the chart. See `nullValues`. |
+ * | `units` | block | No | — | Attaches unit labels to chart series. See `units`. |
+ * | `colors` | block | No | — | Overrides the default colors for chart series. See `colors`. |
+ * | `chartStyles` | block | No | — | Controls line width, gradient fill, and point markers. See `chartStyles`. |
+ * | `dataFormat` | block | No | — | Applies formatting rules to table columns or chart series. See `dataFormat`. |
+ * | `initialSorting` | block | No | — | Sets the default sort column and direction for table widgets. See `initialSorting`. |
+ * | `id` | string | Computed | — | The widget&#39;s internal ID, assigned by New Relic after creation. |
+ * 
+ * ### Attributes Supported by Select Widgets
+ * 
+ * The following attributes are only available on specific widget types as indicated.
+ * 
+ * | Attribute | Type | Description | Supported Widgets |
+ * |-----------|------|-------------|-------------------|
+ * | `yAxisLeftScale` | string | Sets the Y-axis scale type. Valid values: `linear`, `logarithmic`. | `widgetLine` |
+ * | `yAxisLeftZero` | bool | When `true`, fits the Y-axis to the data range instead of forcing it to start at zero. | `widgetLine` |
+ * | `yAxisRight` | block | Configures a secondary right-side Y-axis. See `yAxisRight`. | `widgetLine` |
+ * | `isLabelVisible` | bool | When `true`, shows threshold labels directly on the chart. | `widgetLine` |
+ * | `threshold` | block | Adds visual threshold bands or column coloring. See `threshold (line)` or `threshold (table)`. | `widgetLine`, `widgetTable` |
+ * | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+ * | `chartTypes` | block | Overrides the chart type for individual series in a combo chart. See `chartTypes`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+ * | `unstableChartTypes` | block | Deprecated. Use `chartTypes` instead. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+ * | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chartStyles`. | `widgetLine`, `widgetArea` |
+ * | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chartStyles`. | `widgetLine`, `widgetArea` |
+ * | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widgetLine`, `widgetArea`, `widgetBillboard`, `widgetPie`, `widgetHistogram` |
+ * | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widgetStackedBar` (which supports `gradient` but not `lineInterpolation`) |
+ * | `linkedEntityGuids` | list(string) | A list of related dashboard entity GUIDs for cross-dashboard filtering. | `widgetBar`, `widgetHeatmap`, `widgetPie`, `widgetTable` |
+ * | `filterCurrentDashboard` | bool | When `true`, clicking a facet value filters all widgets on the current page. | `widgetBar`, `widgetHeatmap`, `widgetPie`, `widgetTable` |
+ * | `hiddenColumns` | block | Specifies columns to hide in a table widget. See `hiddenColumns`. | `widgetTable` |
+ * | `billboardSettings` | block | Controls the display layout of a billboard widget. See `billboardSettings`. | `widgetBillboard` |
+ * | `critical` | string | The threshold value above which the billboard background turns red. | `widgetBillboard` |
+ * | `warning` | string | The threshold value above which the billboard background turns yellow. | `widgetBillboard` |
+ * | `limit` | float | The target or goal value shown as the bullet chart&#39;s reference line. | `widgetBullet` |
+ * | `text` | string | Markdown-formatted content for the widget. Replaces `nrqlQuery` for this widget type. | `widgetMarkdown` |
+ * | `colors.group_color_mode` | string | Sets the color grouping mode. Valid values: `categorical`, `sequential`. | `widgetTreemap` |
+ * | `formulas` | block | Defines arithmetic expressions that combine two or more data series from the widget&#39;s NRQL queries. See `formulas`. | `widgetLine`, `widgetArea`, `widgetBar`, `widgetStackedBar`, `widgetBillboard`, `widgetPie` |
+ * 
+ * ***
+ * 
+ * ## Dashboard Pages: Per-Widget Argument Reference
+ * 
+ * Each widget type is documented below in a collapsible section. Click a widget name to expand its full argument reference and an HCL example.
+ * 
+ * &lt;details&gt;
+ * &lt;summary&gt;&lt;i&gt;widget_area&lt;/i&gt;&lt;/summary&gt;
+ * 
+ * ## Things to Note
+ * 
+ * Keep the following in mind when working with `newrelic.OneDashboard`.
+ * 
+ * - **Widget ordering:** Widgets must be ordered by row and then by column in your Terraform configuration. Out-of-order widget blocks cause spurious drift on subsequent `pulumi preview` runs.
+ * - **Version-gated features:** Some attributes require a minimum provider version. See Minimum Version Requirements.
+ * - You can generate a Terraform configuration for an existing dashboard using the [New Relic CLI](https://github.com/newrelic/newrelic-cli). This command introspects the dashboard via the NerdGraph API and outputs a `newrelic.OneDashboard` resource block that you can paste directly into your Terraform configuration. It is a useful starting point when migrating existing dashboards to infrastructure-as-code.
+ * 
+ * ***
+ * 
+ * ## Minimum Version Requirements
+ * 
+ * &lt;a id=&#34;minimum-version-requirements&#34;&gt;&lt;/a&gt;
+ * 
+ * Some attributes and features were introduced in specific provider versions. If you are using an older provider version, these attributes will not be available.
+ * 
+ * | Attribute / Feature | Minimum Version |
+ * |---------------------|-----------------|
+ * | `tooltip` | v3.64.0 |
+ * | `billboardSettings` | v3.70.3 |
+ * | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
+ * | `description`, `link`, `yAxisLeftScale`, `hiddenColumns`, `chartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widgetTreemap` | v3.103.0 |
+ * 
+ * ***
+ * 
+ * ## See Also
+ * 
+ * Related resources and external references.
+ * 
+ * - newrelic.OneDashboardJson — manage dashboards using a raw JSON payload instead of HCL blocks
+ * - [New Relic NRQL reference](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/)
+ * - [New Relic dashboard variables](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboard-template-variables/)
+ * - [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/)
+ * 
  * ## Import
  * 
- * New Relic dashboards can be imported using their GUID, e.g.
+ * Dashboards are imported using their GUID:
  * 
  * ```sh
- * $ terraform import newrelic_one_dashboard.my_dashboard &lt;dashboard GUID&gt;
+ * $ pulumi import newrelic:index/oneDashboard:OneDashboard example &lt;dashboard_guid&gt;
  * ```
+ * 
+ * The GUID is visible in the dashboard URL and in the `guid` computed attribute after creation.
+ * 
+ * ***
  * 
  */
 @ResourceType(type="newrelic:index/oneDashboard:OneDashboard")
 public class OneDashboard extends com.pulumi.resources.CustomResource {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The New Relic account ID where you want to create the dashboard.
      * 
      */
     @Export(name="accountId", refs={String.class}, tree="[0]")
     private Output<String> accountId;
 
     /**
-     * @return Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * @return The New Relic account ID where you want to create the dashboard.
      * 
      */
     public Output<String> accountId() {
         return this.accountId;
     }
     /**
-     * Brief text describing the dashboard.
+     * The dashboard&#39;s description.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return Brief text describing the dashboard.
+     * @return The dashboard&#39;s description.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The unique entity identifier of the dashboard page in New Relic.
+     * The unique entity identifier of the dashboard in New Relic.
      * 
      */
     @Export(name="guid", refs={String.class}, tree="[0]")
     private Output<String> guid;
 
     /**
-     * @return The unique entity identifier of the dashboard page in New Relic.
+     * @return The unique entity identifier of the dashboard in New Relic.
      * 
      */
     public Output<String> guid() {
         return this.guid;
     }
     /**
-     * The title of the dashboard.
+     * The dashboard&#39;s name.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The dashboard&#39;s name.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
-    /**
-     * A nested block that describes a page. See Nested page blocks below for details.
-     * 
-     */
     @Export(name="pages", refs={List.class,OneDashboardPage.class}, tree="[0,1]")
     private Output<List<OneDashboardPage>> pages;
 
-    /**
-     * @return A nested block that describes a page. See Nested page blocks below for details.
-     * 
-     */
     public Output<List<OneDashboardPage>> pages() {
         return this.pages;
     }
     /**
-     * The URL for viewing the dashboard.
+     * The URL of the dashboard.
      * 
      */
     @Export(name="permalink", refs={String.class}, tree="[0]")
     private Output<String> permalink;
 
     /**
-     * @return The URL for viewing the dashboard.
+     * @return The URL of the dashboard.
      * 
      */
     public Output<String> permalink() {
         return this.permalink;
     }
     /**
-     * Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+     * Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
      * 
      */
     @Export(name="permissions", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> permissions;
 
     /**
-     * @return Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+     * @return Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
      * 
      */
     public Output<Optional<String>> permissions() {
         return Codegen.optional(this.permissions);
     }
     /**
-     * A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+     * Dashboard-local variable definitions.
      * 
      */
     @Export(name="variables", refs={List.class,OneDashboardVariable.class}, tree="[0,1]")
     private Output</* @Nullable */ List<OneDashboardVariable>> variables;
 
     /**
-     * @return A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+     * @return Dashboard-local variable definitions.
      * 
      */
     public Output<Optional<List<OneDashboardVariable>>> variables() {

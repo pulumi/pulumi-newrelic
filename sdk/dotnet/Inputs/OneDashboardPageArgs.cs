@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Brief text describing the dashboard.
+        /// The dashboard page's description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.NewRelic.Inputs
         public Input<string>? Guid { get; set; }
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The dashboard page's name.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -34,7 +34,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetAreaArgs>? _widgetAreas;
 
         /// <summary>
-        /// Supports both `LineInterpolation` and `Gradient`
+        /// An area widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetAreaArgs> WidgetAreas
         {
@@ -58,7 +58,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetBillboardArgs>? _widgetBillboards;
 
         /// <summary>
-        /// Supports `LineInterpolation` only
+        /// A billboard widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetBillboardArgs> WidgetBillboards
         {
@@ -106,7 +106,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetHistogramArgs>? _widgetHistograms;
 
         /// <summary>
-        /// Supports `Gradient` only
+        /// A histogram widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetHistogramArgs> WidgetHistograms
         {
@@ -130,7 +130,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetLineArgs>? _widgetLines;
 
         /// <summary>
-        /// Supports `LineInterpolation` only
+        /// A line widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetLineArgs> WidgetLines
         {
@@ -166,7 +166,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetPyArgs>? _widgetPies;
 
         /// <summary>
-        /// Supports `Gradient` only
+        /// A pie widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetPyArgs> WidgetPies
         {
@@ -178,7 +178,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardPageWidgetStackedBarArgs>? _widgetStackedBars;
 
         /// <summary>
-        /// Supports `Gradient` only
+        /// A stacked bar widget.
         /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetStackedBarArgs> WidgetStackedBars
         {
@@ -196,6 +196,18 @@ namespace Pulumi.NewRelic.Inputs
         {
             get => _widgetTables ?? (_widgetTables = new InputList<Inputs.OneDashboardPageWidgetTableArgs>());
             set => _widgetTables = value;
+        }
+
+        [Input("widgetTreemaps")]
+        private InputList<Inputs.OneDashboardPageWidgetTreemapArgs>? _widgetTreemaps;
+
+        /// <summary>
+        /// A treemap widget.
+        /// </summary>
+        public InputList<Inputs.OneDashboardPageWidgetTreemapArgs> WidgetTreemaps
+        {
+            get => _widgetTreemaps ?? (_widgetTreemaps = new InputList<Inputs.OneDashboardPageWidgetTreemapArgs>());
+            set => _widgetTreemaps = value;
         }
 
         public OneDashboardPageArgs()

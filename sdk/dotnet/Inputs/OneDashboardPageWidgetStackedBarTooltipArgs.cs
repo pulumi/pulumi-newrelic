@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetStackedBarTooltipArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Required) The tooltip display mode. Valid values are:
+        /// Tooltip display mode.
         /// </summary>
         [Input("mode", required: true)]
         public Input<string> Mode { get; set; } = null!;

@@ -17,14 +17,14 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
     public static final OneDashboardPageWidgetLogTableChartStylesArgs Empty = new OneDashboardPageWidgetLogTableChartStylesArgs();
 
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     @Import(name="gradient")
     private @Nullable Output<OneDashboardPageWidgetLogTableChartStylesGradientArgs> gradient;
 
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetLogTableChartStylesGradientArgs>> gradient() {
@@ -32,14 +32,14 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
     }
 
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     @Import(name="lineInterpolation")
     private @Nullable Output<String> lineInterpolation;
 
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     public Optional<Output<String>> lineInterpolation() {
@@ -72,7 +72,7 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
         }
 
         /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+         * @param lineInterpolation Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class OneDashboardPageWidgetLogTableChartStylesArgs extends com.pul
         }
 
         /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+         * @param lineInterpolation Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
          * 
          * @return builder
          * 

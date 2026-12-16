@@ -14,89 +14,53 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetTable
     {
         /// <summary>
-        /// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested ChartStyles blocks below for details.
+        /// Chart styling configuration including line interpolation and gradient settings.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetTableChartStyles? ChartStyles;
-        /// <summary>
-        /// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableColor> Colors;
-        /// <summary>
-        /// (Required) Column position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Column;
-        /// <summary>
-        /// (Optional) A nested block that describes data format. See Nested DataFormat blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableDataFormat> DataFormats;
         /// <summary>
-        /// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `False`
+        /// A brief description of the widget.
         /// </summary>
+        public readonly string? Description;
         public readonly bool? FacetShowOtherSeries;
         /// <summary>
-        /// (Optional) Use this item to filter the current dashboard.
+        /// Use this item to filter the current dashboard
         /// </summary>
         public readonly bool? FilterCurrentDashboard;
-        /// <summary>
-        /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        /// </summary>
         public readonly int? Height;
+        /// <summary>
+        /// Columns to hide in the table widget.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableHiddenColumn> HiddenColumns;
         /// <summary>
         /// The ID of the widget.
         /// </summary>
         public readonly string? Id;
-        /// <summary>
-        /// (Optional) An argument with a boolean value that is supported only by variables of `Type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        /// </summary>
         public readonly bool? IgnoreTimeRange;
-        /// <summary>
-        /// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        /// </summary>
         public readonly Outputs.OneDashboardPageWidgetTableInitialSorting? InitialSorting;
-        /// <summary>
-        /// (Optional) With this turned on, the legend will be displayed. Defaults to `True`.
-        /// </summary>
         public readonly bool? LegendEnabled;
         /// <summary>
-        /// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+        /// A URL that the widget title links to.
+        /// </summary>
+        public readonly string? Link;
+        /// <summary>
+        /// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         /// </summary>
         public readonly ImmutableArray<string> LinkedEntityGuids;
-        /// <summary>
-        /// (Optional) Configuration for variables of type `Nrql`. See Nested nrql\_query blocks for Variables for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableNrqlQuery> NrqlQueries;
-        /// <summary>
-        /// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableNullValue> NullValues;
-        /// <summary>
-        /// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `Auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        /// </summary>
         public readonly string? RefreshRate;
-        /// <summary>
-        /// (Required) Row position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Row;
-        /// <summary>
-        /// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `Threshold` attribute requires specifying the following attributes in a nested block -
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableThreshold> Thresholds;
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// A title for the widget.
         /// </summary>
         public readonly string Title;
-        /// <summary>
-        /// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableUnit> Units;
-        /// <summary>
-        /// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        /// </summary>
         public readonly int? Width;
         public readonly double? YAxisLeftMax;
-        /// <summary>
-        /// , `YAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        /// </summary>
         public readonly double? YAxisLeftMin;
 
         [OutputConstructor]
@@ -109,11 +73,15 @@ namespace Pulumi.NewRelic.Outputs
 
             ImmutableArray<Outputs.OneDashboardPageWidgetTableDataFormat> dataFormats,
 
+            string? description,
+
             bool? facetShowOtherSeries,
 
             bool? filterCurrentDashboard,
 
             int? height,
+
+            ImmutableArray<Outputs.OneDashboardPageWidgetTableHiddenColumn> hiddenColumns,
 
             string? id,
 
@@ -122,6 +90,8 @@ namespace Pulumi.NewRelic.Outputs
             Outputs.OneDashboardPageWidgetTableInitialSorting? initialSorting,
 
             bool? legendEnabled,
+
+            string? link,
 
             ImmutableArray<string> linkedEntityGuids,
 
@@ -149,13 +119,16 @@ namespace Pulumi.NewRelic.Outputs
             Colors = colors;
             Column = column;
             DataFormats = dataFormats;
+            Description = description;
             FacetShowOtherSeries = facetShowOtherSeries;
             FilterCurrentDashboard = filterCurrentDashboard;
             Height = height;
+            HiddenColumns = hiddenColumns;
             Id = id;
             IgnoreTimeRange = ignoreTimeRange;
             InitialSorting = initialSorting;
             LegendEnabled = legendEnabled;
+            Link = link;
             LinkedEntityGuids = linkedEntityGuids;
             NrqlQueries = nrqlQueries;
             NullValues = nullValues;

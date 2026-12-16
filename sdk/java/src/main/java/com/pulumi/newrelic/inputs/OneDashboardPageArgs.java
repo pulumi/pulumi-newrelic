@@ -20,6 +20,7 @@ import com.pulumi.newrelic.inputs.OneDashboardPageWidgetMarkdownArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetPyArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTableArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetTreemapArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -32,14 +33,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     public static final OneDashboardPageArgs Empty = new OneDashboardPageArgs();
 
     /**
-     * Brief text describing the dashboard.
+     * The dashboard page&#39;s description.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Brief text describing the dashboard.
+     * @return The dashboard page&#39;s description.
      * 
      */
     public Optional<Output<String>> description() {
@@ -62,14 +63,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The title of the dashboard.
+     * The dashboard page&#39;s name.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The dashboard page&#39;s name.
      * 
      */
     public Output<String> name() {
@@ -77,14 +78,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports both `lineInterpolation` and `gradient`
+     * An area widget.
      * 
      */
     @Import(name="widgetAreas")
     private @Nullable Output<List<OneDashboardPageWidgetAreaArgs>> widgetAreas;
 
     /**
-     * @return Supports both `lineInterpolation` and `gradient`
+     * @return An area widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetAreaArgs>>> widgetAreas() {
@@ -107,14 +108,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports `lineInterpolation` only
+     * A billboard widget.
      * 
      */
     @Import(name="widgetBillboards")
     private @Nullable Output<List<OneDashboardPageWidgetBillboardArgs>> widgetBillboards;
 
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A billboard widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetBillboardArgs>>> widgetBillboards() {
@@ -167,14 +168,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports `gradient` only
+     * A histogram widget.
      * 
      */
     @Import(name="widgetHistograms")
     private @Nullable Output<List<OneDashboardPageWidgetHistogramArgs>> widgetHistograms;
 
     /**
-     * @return Supports `gradient` only
+     * @return A histogram widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetHistogramArgs>>> widgetHistograms() {
@@ -197,14 +198,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports `lineInterpolation` only
+     * A line widget.
      * 
      */
     @Import(name="widgetLines")
     private @Nullable Output<List<OneDashboardPageWidgetLineArgs>> widgetLines;
 
     /**
-     * @return Supports `lineInterpolation` only
+     * @return A line widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetLineArgs>>> widgetLines() {
@@ -242,14 +243,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports `gradient` only
+     * A pie widget.
      * 
      */
     @Import(name="widgetPies")
     private @Nullable Output<List<OneDashboardPageWidgetPyArgs>> widgetPies;
 
     /**
-     * @return Supports `gradient` only
+     * @return A pie widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetPyArgs>>> widgetPies() {
@@ -257,14 +258,14 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Supports `gradient` only
+     * A stacked bar widget.
      * 
      */
     @Import(name="widgetStackedBars")
     private @Nullable Output<List<OneDashboardPageWidgetStackedBarArgs>> widgetStackedBars;
 
     /**
-     * @return Supports `gradient` only
+     * @return A stacked bar widget.
      * 
      */
     public Optional<Output<List<OneDashboardPageWidgetStackedBarArgs>>> widgetStackedBars() {
@@ -284,6 +285,21 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<List<OneDashboardPageWidgetTableArgs>>> widgetTables() {
         return Optional.ofNullable(this.widgetTables);
+    }
+
+    /**
+     * A treemap widget.
+     * 
+     */
+    @Import(name="widgetTreemaps")
+    private @Nullable Output<List<OneDashboardPageWidgetTreemapArgs>> widgetTreemaps;
+
+    /**
+     * @return A treemap widget.
+     * 
+     */
+    public Optional<Output<List<OneDashboardPageWidgetTreemapArgs>>> widgetTreemaps() {
+        return Optional.ofNullable(this.widgetTreemaps);
     }
 
     private OneDashboardPageArgs() {}
@@ -306,6 +322,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         this.widgetPies = $.widgetPies;
         this.widgetStackedBars = $.widgetStackedBars;
         this.widgetTables = $.widgetTables;
+        this.widgetTreemaps = $.widgetTreemaps;
     }
 
     public static Builder builder() {
@@ -327,7 +344,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Brief text describing the dashboard.
+         * @param description The dashboard page&#39;s description.
          * 
          * @return builder
          * 
@@ -338,7 +355,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Brief text describing the dashboard.
+         * @param description The dashboard page&#39;s description.
          * 
          * @return builder
          * 
@@ -369,7 +386,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The dashboard page&#39;s name.
          * 
          * @return builder
          * 
@@ -380,7 +397,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The dashboard page&#39;s name.
          * 
          * @return builder
          * 
@@ -390,7 +407,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetAreas Supports both `lineInterpolation` and `gradient`
+         * @param widgetAreas An area widget.
          * 
          * @return builder
          * 
@@ -401,7 +418,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetAreas Supports both `lineInterpolation` and `gradient`
+         * @param widgetAreas An area widget.
          * 
          * @return builder
          * 
@@ -411,7 +428,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetAreas Supports both `lineInterpolation` and `gradient`
+         * @param widgetAreas An area widget.
          * 
          * @return builder
          * 
@@ -452,7 +469,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetBillboards Supports `lineInterpolation` only
+         * @param widgetBillboards A billboard widget.
          * 
          * @return builder
          * 
@@ -463,7 +480,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetBillboards Supports `lineInterpolation` only
+         * @param widgetBillboards A billboard widget.
          * 
          * @return builder
          * 
@@ -473,7 +490,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetBillboards Supports `lineInterpolation` only
+         * @param widgetBillboards A billboard widget.
          * 
          * @return builder
          * 
@@ -576,7 +593,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetHistograms Supports `gradient` only
+         * @param widgetHistograms A histogram widget.
          * 
          * @return builder
          * 
@@ -587,7 +604,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetHistograms Supports `gradient` only
+         * @param widgetHistograms A histogram widget.
          * 
          * @return builder
          * 
@@ -597,7 +614,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetHistograms Supports `gradient` only
+         * @param widgetHistograms A histogram widget.
          * 
          * @return builder
          * 
@@ -638,7 +655,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetLines Supports `lineInterpolation` only
+         * @param widgetLines A line widget.
          * 
          * @return builder
          * 
@@ -649,7 +666,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetLines Supports `lineInterpolation` only
+         * @param widgetLines A line widget.
          * 
          * @return builder
          * 
@@ -659,7 +676,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetLines Supports `lineInterpolation` only
+         * @param widgetLines A line widget.
          * 
          * @return builder
          * 
@@ -731,7 +748,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetPies Supports `gradient` only
+         * @param widgetPies A pie widget.
          * 
          * @return builder
          * 
@@ -742,7 +759,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetPies Supports `gradient` only
+         * @param widgetPies A pie widget.
          * 
          * @return builder
          * 
@@ -752,7 +769,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetPies Supports `gradient` only
+         * @param widgetPies A pie widget.
          * 
          * @return builder
          * 
@@ -762,7 +779,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetStackedBars Supports `gradient` only
+         * @param widgetStackedBars A stacked bar widget.
          * 
          * @return builder
          * 
@@ -773,7 +790,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetStackedBars Supports `gradient` only
+         * @param widgetStackedBars A stacked bar widget.
          * 
          * @return builder
          * 
@@ -783,7 +800,7 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param widgetStackedBars Supports `gradient` only
+         * @param widgetStackedBars A stacked bar widget.
          * 
          * @return builder
          * 
@@ -821,6 +838,37 @@ public final class OneDashboardPageArgs extends com.pulumi.resources.ResourceArg
          */
         public Builder widgetTables(OneDashboardPageWidgetTableArgs... widgetTables) {
             return widgetTables(List.of(widgetTables));
+        }
+
+        /**
+         * @param widgetTreemaps A treemap widget.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder widgetTreemaps(@Nullable Output<List<OneDashboardPageWidgetTreemapArgs>> widgetTreemaps) {
+            $.widgetTreemaps = widgetTreemaps;
+            return this;
+        }
+
+        /**
+         * @param widgetTreemaps A treemap widget.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder widgetTreemaps(List<OneDashboardPageWidgetTreemapArgs> widgetTreemaps) {
+            return widgetTreemaps(Output.of(widgetTreemaps));
+        }
+
+        /**
+         * @param widgetTreemaps A treemap widget.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder widgetTreemaps(OneDashboardPageWidgetTreemapArgs... widgetTreemaps) {
+            return widgetTreemaps(List.of(widgetTreemaps));
         }
 
         public OneDashboardPageArgs build() {

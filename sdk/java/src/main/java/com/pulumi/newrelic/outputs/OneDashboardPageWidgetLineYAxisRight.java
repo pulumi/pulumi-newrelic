@@ -20,17 +20,22 @@ public final class OneDashboardPageWidgetLineYAxisRight {
      */
     private @Nullable Double yAxisRightMax;
     /**
-     * @return , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * @return Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      * 
      */
     private @Nullable Double yAxisRightMin;
     /**
-     * @return (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * @return Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    private @Nullable String yAxisRightScale;
+    /**
+     * @return A set of series that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     private @Nullable List<String> yAxisRightSeries;
     /**
-     * @return (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * @return An attribute that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     private @Nullable Boolean yAxisRightZero;
@@ -44,21 +49,28 @@ public final class OneDashboardPageWidgetLineYAxisRight {
         return Optional.ofNullable(this.yAxisRightMax);
     }
     /**
-     * @return , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * @return Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      * 
      */
     public Optional<Double> yAxisRightMin() {
         return Optional.ofNullable(this.yAxisRightMin);
     }
     /**
-     * @return (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * @return Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    public Optional<String> yAxisRightScale() {
+        return Optional.ofNullable(this.yAxisRightScale);
+    }
+    /**
+     * @return A set of series that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     public List<String> yAxisRightSeries() {
         return this.yAxisRightSeries == null ? List.of() : this.yAxisRightSeries;
     }
     /**
-     * @return (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * @return An attribute that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     public Optional<Boolean> yAxisRightZero() {
@@ -76,6 +88,7 @@ public final class OneDashboardPageWidgetLineYAxisRight {
     public static final class Builder {
         private @Nullable Double yAxisRightMax;
         private @Nullable Double yAxisRightMin;
+        private @Nullable String yAxisRightScale;
         private @Nullable List<String> yAxisRightSeries;
         private @Nullable Boolean yAxisRightZero;
         public Builder() {}
@@ -83,6 +96,7 @@ public final class OneDashboardPageWidgetLineYAxisRight {
     	      Objects.requireNonNull(defaults);
     	      this.yAxisRightMax = defaults.yAxisRightMax;
     	      this.yAxisRightMin = defaults.yAxisRightMin;
+    	      this.yAxisRightScale = defaults.yAxisRightScale;
     	      this.yAxisRightSeries = defaults.yAxisRightSeries;
     	      this.yAxisRightZero = defaults.yAxisRightZero;
         }
@@ -97,6 +111,12 @@ public final class OneDashboardPageWidgetLineYAxisRight {
         public Builder yAxisRightMin(@Nullable Double yAxisRightMin) {
 
             this.yAxisRightMin = yAxisRightMin;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder yAxisRightScale(@Nullable String yAxisRightScale) {
+
+            this.yAxisRightScale = yAxisRightScale;
             return this;
         }
         @CustomType.Setter
@@ -118,6 +138,7 @@ public final class OneDashboardPageWidgetLineYAxisRight {
             final var _resultValue = new OneDashboardPageWidgetLineYAxisRight();
             _resultValue.yAxisRightMax = yAxisRightMax;
             _resultValue.yAxisRightMin = yAxisRightMin;
+            _resultValue.yAxisRightScale = yAxisRightScale;
             _resultValue.yAxisRightSeries = yAxisRightSeries;
             _resultValue.yAxisRightZero = yAxisRightZero;
             return _resultValue;

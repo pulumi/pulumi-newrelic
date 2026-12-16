@@ -10,63 +10,29 @@ using Pulumi.Serialization;
 namespace Pulumi.NewRelic
 {
     /// <summary>
-    /// &gt; **IMPORTANT!**
-    /// When configuring the `newrelic.OneDashboard` resource, it is important to understand that widgets should ideally be sorted by row and column order to maintain the stability and accuracy of your dashboard setup. If this specified order is not adhered to, it can lead to resource drift, which might result in discrepancies between the intended setup and the actual deployed dashboard.
+    /// `newrelic.OneDashboard` creates and manages dashboards in New Relic. Each dashboard can span multiple pages, support dashboard-level template variables, and contain up to 15 different widget types — from time-series charts to treemaps — each driven by [NRQL](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/) queries.
+    /// 
+    /// For general documentation on New Relic dashboards, see the [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/).
     /// 
     /// ## Example Usage
-    /// 
-    /// ### Create A New Relic One Dashboard
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
-    /// using System.Text.Json;
     /// using Pulumi;
     /// using NewRelic = Pulumi.NewRelic;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampledash = new NewRelic.OneDashboard("exampledash", new()
+    ///     var example = new NewRelic.OneDashboard("example", new()
     ///     {
-    ///         Name = "New Relic Terraform Example",
+    ///         Name = "Application Performance",
     ///         Permissions = "public_read_only",
     ///         Pages = new[]
     ///         {
     ///             new NewRelic.Inputs.OneDashboardPageArgs
     ///             {
-    ///                 Name = "New Relic Terraform Example",
-    ///                 WidgetTables = new[]
-    ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetTableArgs
-    ///                     {
-    ///                         Title = "List of Transactions",
-    ///                         Row = 1,
-    ///                         Column = 4,
-    ///                         Width = 6,
-    ///                         Height = 3,
-    ///                         RefreshRate = "60000",
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetTableNrqlQueryArgs
-    ///                             {
-    ///                                 Query = "FROM Transaction SELECT *",
-    ///                             },
-    ///                         },
-    ///                         InitialSorting = new NewRelic.Inputs.OneDashboardPageWidgetTableInitialSortingArgs
-    ///                         {
-    ///                             Direction = "desc",
-    ///                             Name = "timestamp",
-    ///                         },
-    ///                         DataFormats = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetTableDataFormatArgs
-    ///                             {
-    ///                                 Name = "duration",
-    ///                                 Type = "decimal",
-    ///                             },
-    ///                         },
-    ///                     },
-    ///                 },
+    ///                 Name = "Overview",
     ///                 WidgetBillboards = new[]
     ///                 {
     ///                     new NewRelic.Inputs.OneDashboardPageWidgetBillboardArgs
@@ -74,253 +40,80 @@ namespace Pulumi.NewRelic
     ///                         Title = "Requests per minute",
     ///                         Row = 1,
     ///                         Column = 1,
-    ///                         Width = 6,
+    ///                         Width = 4,
     ///                         Height = 3,
-    ///                         RefreshRate = "60000",
-    ///                         DataFormats = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetBillboardDataFormatArgs
-    ///                             {
-    ///                                 Name = "rate",
-    ///                                 Type = "recent-relative",
-    ///                             },
-    ///                         },
     ///                         NrqlQueries = new[]
     ///                         {
     ///                             new NewRelic.Inputs.OneDashboardPageWidgetBillboardNrqlQueryArgs
     ///                             {
-    ///                                 Query = "FROM Transaction SELECT rate(count(*), 1 minute)",
+    ///                                 AccountId = YOUR_ACCOUNT_ID,
+    ///                                 Query = "FROM Transaction SELECT rate(count(*), 1 minute) WHERE appName = {{appName}}",
     ///                             },
     ///                         },
-    ///                         BillboardSettings = new NewRelic.Inputs.OneDashboardPageWidgetBillboardBillboardSettingsArgs
-    ///                         {
-    ///                             Link = new NewRelic.Inputs.OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs
-    ///                             {
-    ///                                 NewTab = true,
-    ///                                 Title = "Click to view more details",
-    ///                                 Url = "https://example.com",
-    ///                             },
-    ///                             Visual = new NewRelic.Inputs.OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs
-    ///                             {
-    ///                                 Alignment = "inline",
-    ///                                 Display = "auto",
-    ///                             },
-    ///                             GridOptions = new NewRelic.Inputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs
-    ///                             {
-    ///                                 Columns = 4,
-    ///                                 Label = 6,
-    ///                                 Value = 8,
-    ///                             },
-    ///                         },
-    ///                     },
-    ///                 },
-    ///                 WidgetBars = new[]
-    ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetBarArgs
-    ///                     {
-    ///                         Title = "Average transaction duration, by application",
-    ///                         Row = 1,
-    ///                         Column = 7,
-    ///                         Width = 6,
-    ///                         Height = 3,
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetBarNrqlQueryArgs
-    ///                             {
-    ///                                 AccountId = "12345",
-    ///                                 Query = "FROM Transaction SELECT average(duration) FACET appName",
-    ///                             },
-    ///                         },
-    ///                         LinkedEntityGuids = new[]
-    ///                         {
-    ///                             "abc123",
-    ///                         },
-    ///                     },
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetBarArgs
-    ///                     {
-    ///                         Title = "Average transaction duration, by application",
-    ///                         Row = 4,
-    ///                         Column = 1,
-    ///                         Width = 6,
-    ///                         Height = 3,
-    ///                         RefreshRate = "300000",
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetBarNrqlQueryArgs
-    ///                             {
-    ///                                 AccountId = "12345",
-    ///                                 Query = "FROM Transaction SELECT average(duration) FACET appName",
-    ///                             },
-    ///                         },
-    ///                         FilterCurrentDashboard = true,
-    ///                         Colors = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetBarColorArgs
-    ///                             {
-    ///                                 Color = "#722727",
-    ///                                 SeriesOverrides = new[]
-    ///                                 {
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetBarColorSeriesOverrideArgs
-    ///                                     {
-    ///                                         Color = "#722322",
-    ///                                         SeriesName = "Node",
-    ///                                     },
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetBarColorSeriesOverrideArgs
-    ///                                     {
-    ///                                         Color = "#236f70",
-    ///                                         SeriesName = "Java",
-    ///                                     },
-    ///                                 },
-    ///                             },
-    ///                         },
+    ///                         Critical = "100",
+    ///                         Warning = "80",
     ///                     },
     ///                 },
     ///                 WidgetLines = new[]
     ///                 {
     ///                     new NewRelic.Inputs.OneDashboardPageWidgetLineArgs
     ///                     {
-    ///                         Title = "Average transaction duration and the request per minute, by application",
-    ///                         Row = 4,
-    ///                         Column = 7,
-    ///                         Width = 6,
+    ///                         Title = "Transaction Duration",
+    ///                         Row = 1,
+    ///                         Column = 5,
+    ///                         Width = 8,
     ///                         Height = 3,
-    ///                         RefreshRate = "30000",
     ///                         NrqlQueries = new[]
     ///                         {
     ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNrqlQueryArgs
     ///                             {
-    ///                                 AccountId = JsonSerializer.Serialize(new object?[]
-    ///                                 {
-    ///                                     1234567,
-    ///                                     2345671,
-    ///                                 }),
-    ///                                 Query = "FROM Transaction select max(duration) as 'max duration' where httpResponseCode = '504' timeseries since 5 minutes ago",
-    ///                             },
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNrqlQueryArgs
-    ///                             {
-    ///                                 Query = "FROM Transaction SELECT rate(count(*), 1 minute)",
+    ///                                 AccountId = YOUR_ACCOUNT_ID,
+    ///                                 Query = "FROM Transaction SELECT average(duration) FACET appName TIMESERIES SINCE 1 hour ago",
     ///                             },
     ///                         },
-    ///                         LegendEnabled = true,
-    ///                         IgnoreTimeRange = false,
-    ///                         YAxisLeftZero = true,
-    ///                         YAxisLeftMin = 0.0,
-    ///                         YAxisLeftMax = 1.0,
+    ///                         YAxisLeftScale = "linear",
+    ///                         ChartStyles = new NewRelic.Inputs.OneDashboardPageWidgetLineChartStylesArgs
+    ///                         {
+    ///                             LineInterpolation = "smooth",
+    ///                             LineWidths = new NewRelic.Inputs.OneDashboardPageWidgetLineChartStylesLineWidthsArgs
+    ///                             {
+    ///                                 LineWidth = 2,
+    ///                             },
+    ///                             PointTypes = new NewRelic.Inputs.OneDashboardPageWidgetLineChartStylesPointTypesArgs
+    ///                             {
+    ///                                 PointType = "circle",
+    ///                             },
+    ///                         },
     ///                         Tooltip = new NewRelic.Inputs.OneDashboardPageWidgetLineTooltipArgs
     ///                         {
     ///                             Mode = "single",
     ///                         },
-    ///                         YAxisRight = new NewRelic.Inputs.OneDashboardPageWidgetLineYAxisRightArgs
-    ///                         {
-    ///                             YAxisRightZero = true,
-    ///                             YAxisRightMin = 0.0,
-    ///                             YAxisRightMax = 300.0,
-    ///                             YAxisRightSeries = new[]
-    ///                             {
-    ///                                 "A",
-    ///                                 "B",
-    ///                             },
-    ///                         },
-    ///                         IsLabelVisible = true,
-    ///                         Thresholds = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineThresholdArgs
-    ///                             {
-    ///                                 Name = "Duration Threshold",
-    ///                                 From = "1",
-    ///                                 To = "2",
-    ///                                 Severity = "critical",
-    ///                             },
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineThresholdArgs
-    ///                             {
-    ///                                 Name = "Duration Threshold Two",
-    ///                                 From = "2.1",
-    ///                                 To = "3.3",
-    ///                                 Severity = "warning",
-    ///                             },
-    ///                         },
-    ///                         Units = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineUnitArgs
-    ///                             {
-    ///                                 Unit = "ms",
-    ///                                 SeriesOverrides = new[]
-    ///                                 {
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetLineUnitSeriesOverrideArgs
-    ///                                     {
-    ///                                         Unit = "ms",
-    ///                                         SeriesName = "max duration",
-    ///                                     },
-    ///                                 },
-    ///                             },
-    ///                         },
-    ///                     },
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetLineArgs
-    ///                     {
-    ///                         Title = "Overall CPU % Statistics",
-    ///                         Row = 1,
-    ///                         Column = 5,
-    ///                         Height = 3,
-    ///                         Width = 4,
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNrqlQueryArgs
-    ///                             {
-    ///                                 Query = @"SELECT average(cpuSystemPercent), average(cpuUserPercent), average(cpuIdlePercent), average(cpuIOWaitPercent) FROM SystemSample  SINCE 1 hour ago TIMESERIES
-    /// ",
-    ///                             },
-    ///                         },
-    ///                         FacetShowOtherSeries = false,
-    ///                         LegendEnabled = true,
-    ///                         IgnoreTimeRange = false,
-    ///                         YAxisLeftZero = true,
-    ///                         YAxisLeftMin = 0.0,
-    ///                         YAxisLeftMax = 0.0,
-    ///                         NullValues = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNullValueArgs
-    ///                             {
-    ///                                 NullValue = "default",
-    ///                                 SeriesOverrides = new[]
-    ///                                 {
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs
-    ///                                     {
-    ///                                         NullValue = "remove",
-    ///                                         SeriesName = "Avg Cpu User Percent",
-    ///                                     },
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs
-    ///                                     {
-    ///                                         NullValue = "zero",
-    ///                                         SeriesName = "Avg Cpu Idle Percent",
-    ///                                     },
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs
-    ///                                     {
-    ///                                         NullValue = "default",
-    ///                                         SeriesName = "Avg Cpu IO Wait Percent",
-    ///                                     },
-    ///                                     new NewRelic.Inputs.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs
-    ///                                     {
-    ///                                         NullValue = "preserve",
-    ///                                         SeriesName = "Avg Cpu System Percent",
-    ///                                     },
-    ///                                 },
-    ///                             },
-    ///                         },
     ///                     },
     ///                 },
-    ///                 WidgetMarkdowns = new[]
+    ///                 WidgetTables = new[]
     ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetMarkdownArgs
+    ///                     new NewRelic.Inputs.OneDashboardPageWidgetTableArgs
     ///                     {
-    ///                         Title = "Dashboard Note",
-    ///                         Row = 7,
+    ///                         Title = "Top Transactions",
+    ///                         Row = 4,
     ///                         Column = 1,
     ///                         Width = 12,
-    ///                         Height = 3,
-    ///                         Text = @"### Helpful Links
-    /// 
-    /// * [New Relic One](https://one.newrelic.com)
-    /// * [Developer Portal](https://developer.newrelic.com)",
+    ///                         Height = 4,
+    ///                         NrqlQueries = new[]
+    ///                         {
+    ///                             new NewRelic.Inputs.OneDashboardPageWidgetTableNrqlQueryArgs
+    ///                             {
+    ///                                 AccountId = YOUR_ACCOUNT_ID,
+    ///                                 Query = "FROM Transaction SELECT count(*), average(duration) FACET name SINCE 1 day ago",
+    ///                             },
+    ///                         },
+    ///                         HiddenColumns = new[]
+    ///                         {
+    ///                             new NewRelic.Inputs.OneDashboardPageWidgetTableHiddenColumnArgs
+    ///                             {
+    ///                                 ColumnName = "timestamp",
+    ///                             },
+    ///                         },
     ///                     },
     ///                 },
     ///             },
@@ -329,37 +122,18 @@ namespace Pulumi.NewRelic
     ///         {
     ///             new NewRelic.Inputs.OneDashboardVariableArgs
     ///             {
-    ///                 DefaultValues = new[]
-    ///                 {
-    ///                     "value",
-    ///                 },
-    ///                 IsMultiSelection = true,
-    ///                 Items = new[]
-    ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardVariableItemArgs
-    ///                     {
-    ///                         Title = "item",
-    ///                         Value = "ITEM",
-    ///                     },
-    ///                 },
-    ///                 Name = "variable",
+    ///                 Name = "appName",
+    ///                 Title = "Application",
+    ///                 Type = "nrql",
+    ///                 ReplacementStrategy = "identifier",
+    ///                 IsMultiSelection = false,
     ///                 NrqlQuery = new NewRelic.Inputs.OneDashboardVariableNrqlQueryArgs
     ///                 {
     ///                     AccountIds = new[]
     ///                     {
-    ///                         "12345",
+    ///                         YOUR_ACCOUNT_ID,
     ///                     },
-    ///                     Query = "FROM Transaction SELECT average(duration) FACET appName",
-    ///                 },
-    ///                 ReplacementStrategy = "default",
-    ///                 Title = "title",
-    ///                 Type = "nrql",
-    ///                 Options = new[]
-    ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardVariableOptionArgs
-    ///                     {
-    ///                         ShowApplyAction = true,
-    ///                     },
+    ///                     Query = "FROM Transaction SELECT uniques(appName) SINCE 1 day ago",
     ///                 },
     ///             },
     ///         },
@@ -367,23 +141,49 @@ namespace Pulumi.NewRelic
     /// 
     /// });
     /// ```
-    /// See additional examples.
     /// 
-    /// ## Additional Examples
+    /// ***
     /// 
-    /// ### Use the New Relic CLI to convert an existing dashboard
+    /// ## Resource Arguments
     /// 
-    /// You can use the New Relic CLI to convert an existing dashboard into HCL code for use in Terraform.
+    /// The following arguments are supported by the `newrelic.OneDashboard` resource.
     /// 
-    /// 1. [Download and install the New Relic CLI](https://github.com/newrelic/newrelic-cli#installation--upgrades)
-    /// 2. [Export the dashboard you want to add to Terraform from the UI](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#dashboards). Copy the JSON from the UI and paste it into a `.json` file.
-    /// 3. Convert the `.json` file to HCL using the CLI: `cat dashboard.json | newrelic utils terraform dashboard --label MyDashboardResource`
+    /// | Argument | Required | Type | Description |
+    /// |----------|----------|------|-------------|
+    /// | `Name` | Yes | string | The title of the dashboard, displayed at the top of the page in New Relic. |
+    /// | `Page` | Yes | block | One or more page blocks that define the dashboard tabs. See `Page`. |
+    /// | `AccountId` | No | int | The account in which to create the dashboard. Defaults to the provider-level account. |
+    /// | `Description` | No | string | A short description of the dashboard, shown in the dashboard list view. |
+    /// | `Permissions` | No | string | Controls who can view and edit the dashboard. Valid values: `Private`, `PublicReadOnly`, `PublicReadWrite`. Defaults to `PublicReadOnly`. |
+    /// | `Variable` | No | block | One or more dashboard-level template variables. See `Variable`. |
     /// 
-    /// If you encounter any issues converting your dashboard, [please create a ticket on the New Relic CLI Github repository](https://github.com/newrelic/newrelic-cli/issues/new/choose).
+    /// ***
     /// 
-    /// ### Create a two page dashboard
+    /// ## Attributes Exported
     /// 
-    /// The example below shows how you can display data for an application from a primary account and an application from a subaccount. In order to create cross-account widgets, you must use an API key from a user with admin permissions in the primary account. Please see the `Widget` attribute documentation for more details.
+    /// The following attributes are computed and exported after the resource is created.
+    /// 
+    /// | Attribute | Type | Description |
+    /// |-----------|------|-------------|
+    /// | `Guid` | string | The unique entity GUID of the dashboard, used for imports and cross-resource references. |
+    /// | `Permalink` | string | The full URL to open this dashboard in New Relic. |
+    /// 
+    /// ***
+    /// 
+    /// ## Dashboard Pages: Schema
+    /// 
+    /// Each `Page` block defines one tab of the dashboard. Dashboards must have at least one page, and each page can contain any number of widget blocks.
+    /// 
+    /// | Argument | Required | Type | Description |
+    /// |----------|----------|------|-------------|
+    /// | `Name` | Yes | string | The page title, shown as the tab label at the top of the dashboard. |
+    /// | `Description` | No | string | A short description of the page, visible in the page settings panel. |
+    /// 
+    /// Each page may contain any number of widget blocks. See Widget Types.
+    /// 
+    /// ## Understanding the Dashboard Structure
+    /// 
+    /// A `newrelic.OneDashboard` resource has a fixed three-level hierarchy. `Page` and `Variable` blocks are siblings at the top level of the resource — variables are **not** nested inside pages.
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -393,63 +193,56 @@ namespace Pulumi.NewRelic
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var multiPageDashboard = new NewRelic.OneDashboard("multi_page_dashboard", new()
+    ///     var example = new NewRelic.OneDashboard("example", new()
     ///     {
-    ///         Name = "My Multi-page dashboard",
-    ///         Permissions = "private",
+    ///         Name = "My Dashboard",
+    ///         Permissions = "public_read_only",
+    ///         Variables = new[]
+    ///         {
+    ///             new NewRelic.Inputs.OneDashboardVariableArgs
+    ///             {
+    ///                 Name = "appName",
+    ///                 Type = "nrql",
+    ///                 Title = "Application",
+    ///             },
+    ///             new NewRelic.Inputs.OneDashboardVariableArgs
+    ///             {
+    ///                 Name = "env",
+    ///                 Type = "enum",
+    ///                 Title = "Environment",
+    ///             },
+    ///         },
     ///         Pages = new[]
     ///         {
     ///             new NewRelic.Inputs.OneDashboardPageArgs
     ///             {
-    ///                 Name = "My Multi-page dashboard",
-    ///                 WidgetBars = new[]
+    ///                 Name = "Overview",
+    ///                 WidgetLines = new[]
     ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetBarArgs
+    ///                     new NewRelic.Inputs.OneDashboardPageWidgetLineArgs
     ///                     {
-    ///                         Title = "foo",
+    ///                         Title = "Transaction Duration",
     ///                         Row = 1,
     ///                         Column = 1,
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetBarNrqlQueryArgs
-    ///                             {
-    ///                                 Query = "FROM Transaction SELECT count(*) FACET name",
-    ///                             },
-    ///                         },
-    ///                         LinkedEntityGuids = new[]
-    ///                         {
-    ///                             "abc123",
-    ///                         },
+    ///                         Width = 12,
+    ///                         Height = 4,
+    ///                     },
+    ///                 },
+    ///                 WidgetBillboards = new[]
+    ///                 {
+    ///                     new NewRelic.Inputs.OneDashboardPageWidgetBillboardArgs
+    ///                     {
+    ///                         Title = "Error Rate",
+    ///                         Row = 5,
+    ///                         Column = 1,
+    ///                         Width = 4,
+    ///                         Height = 3,
     ///                     },
     ///                 },
     ///             },
     ///             new NewRelic.Inputs.OneDashboardPageArgs
     ///             {
-    ///                 Name = "Multi-query Page",
-    ///                 WidgetLines = new[]
-    ///                 {
-    ///                     new NewRelic.Inputs.OneDashboardPageWidgetLineArgs
-    ///                     {
-    ///                         Title = "Comparing throughput cross-account",
-    ///                         Row = 1,
-    ///                         Column = 1,
-    ///                         Width = 12,
-    ///                         NrqlQueries = new[]
-    ///                         {
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNrqlQueryArgs
-    ///                             {
-    ///                                 AccountId = firstAccountID,
-    ///                                 Query = "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'First Account Throughput' TIMESERIES",
-    ///                             },
-    ///                             new NewRelic.Inputs.OneDashboardPageWidgetLineNrqlQueryArgs
-    ///                             {
-    ///                                 AccountId = secondAccountID,
-    ///                                 Query = "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'Second Account Throughput' TIMESERIES",
-    ///                             },
-    ///                         },
-    ///                         YAxisLeftZero = false,
-    ///                     },
-    ///                 },
+    ///                 Name = "Infrastructure",
     ///             },
     ///         },
     ///     });
@@ -457,61 +250,187 @@ namespace Pulumi.NewRelic
     /// });
     /// ```
     /// 
+    /// **Key rules:**
+    /// 
+    /// - **Level 1 — Dashboard:** The resource itself. Set `Name`, `Permissions`, `AccountId`, `Description`, and all `Variable` blocks here. Variables are scoped to the entire dashboard and available on all pages.
+    /// - **Level 2 — Page:** Each `Page` block creates one tab. A dashboard must have at least one `Page`. Pages render in the order they appear in your configuration.
+    /// - **Level 3 — Widget:** Widget blocks (`WidgetLine`, `WidgetBillboard`, etc.) live inside a `Page` block. Each widget is positioned using `Row`, `Column`, `Width`, and `Height`. **Widgets must be listed in ascending row-then-column order** within each page — out-of-order blocks cause Terraform to detect spurious drift on every subsequent `Plan` run.
+    /// 
+    /// ***
+    /// 
+    /// ## Dashboard Pages: Widgets and Supported Types
+    /// 
+    /// Each widget block is placed on a page by its `Row`, `Column`, `Width`, and `Height` coordinates. All 15 widget types share a base set of attributes; some types add their own type-specific attributes on top.
+    /// 
+    /// | | | | |
+    /// |---|---|---|---|
+    /// | `WidgetArea` | `WidgetBar` | `WidgetBillboard` | `WidgetBullet` |
+    /// | `WidgetFunnel` | `WidgetHeatmap` | `WidgetHistogram` | `WidgetJson` |
+    /// | `WidgetLine` | `WidgetLogTable` | `WidgetMarkdown` | `WidgetPie` |
+    /// | `WidgetStackedBar` | `WidgetTable` | `WidgetTreemap` | |
+    /// 
+    /// ***
+    /// 
+    /// ## Dashboard Pages: Widget Attribute Glossary
+    /// 
+    /// This section documents every widget attribute in one place. For the full per-widget argument lists with examples, see Per-Widget Argument Reference.
+    /// 
+    /// ### Common Widget Attributes
+    /// 
+    /// The following attributes are available on every widget type (except `WidgetMarkdown`, which omits `NrqlQuery` and uses `Text` instead).
+    /// 
+    /// | Attribute | Type | Required | Default | Description |
+    /// |-----------|------|----------|---------|-------------|
+    /// | `Title` | string | Yes | — | The widget title displayed in the header bar. |
+    /// | `Row` | int | Yes | — | The starting row position of the widget (1-indexed). Widgets must be ordered by row then column to avoid drift on subsequent plans. |
+    /// | `Column` | int | Yes | — | The starting column position of the widget (1–12). |
+    /// | `Width` | int | No | `4` | The width of the widget in dashboard columns (1–12). |
+    /// | `Height` | int | No | `3` | The height of the widget in dashboard rows. Minimum value is `1`. |
+    /// | `NrqlQuery` | block | Yes* | — | One or more NRQL query blocks that power this widget. Not used by `WidgetMarkdown`. See `NrqlQuery`. |
+    /// | `Description` | string | No | — | A short description shown on the widget card. No default. |
+    /// | `Link` | string | No | — | A URL that the widget title links to when clicked. No default. |
+    /// | `IgnoreTimeRange` | bool | No | — | When `True`, this widget ignores the dashboard time picker and uses its own query time range. |
+    /// | `FacetShowOtherSeries` | bool | No | — | When `True`, shows an aggregated "Other" series in faceted results for values not in the top N. |
+    /// | `LegendEnabled` | bool | No | `True` | Controls whether the chart legend is shown below the widget. |
+    /// | `YAxisLeftMin` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
+    /// | `YAxisLeftMax` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
+    /// | `RefreshRate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
+    /// | `NullValues` | block | No | — | Controls how null data points are rendered in the chart. See `NullValues`. |
+    /// | `Units` | block | No | — | Attaches unit labels to chart series. See `Units`. |
+    /// | `Colors` | block | No | — | Overrides the default colors for chart series. See `Colors`. |
+    /// | `ChartStyles` | block | No | — | Controls line width, gradient fill, and point markers. See `ChartStyles`. |
+    /// | `DataFormat` | block | No | — | Applies formatting rules to table columns or chart series. See `DataFormat`. |
+    /// | `InitialSorting` | block | No | — | Sets the default sort column and direction for table widgets. See `InitialSorting`. |
+    /// | `Id` | string | Computed | — | The widget's internal ID, assigned by New Relic after creation. |
+    /// 
+    /// ### Attributes Supported by Select Widgets
+    /// 
+    /// The following attributes are only available on specific widget types as indicated.
+    /// 
+    /// | Attribute | Type | Description | Supported Widgets |
+    /// |-----------|------|-------------|-------------------|
+    /// | `YAxisLeftScale` | string | Sets the Y-axis scale type. Valid values: `Linear`, `Logarithmic`. | `WidgetLine` |
+    /// | `YAxisLeftZero` | bool | When `True`, fits the Y-axis to the data range instead of forcing it to start at zero. | `WidgetLine` |
+    /// | `YAxisRight` | block | Configures a secondary right-side Y-axis. See `YAxisRight`. | `WidgetLine` |
+    /// | `IsLabelVisible` | bool | When `True`, shows threshold labels directly on the chart. | `WidgetLine` |
+    /// | `Threshold` | block | Adds visual threshold bands or column coloring. See `threshold (line)` or `threshold (table)`. | `WidgetLine`, `WidgetTable` |
+    /// | `Tooltip` | block | Controls how data point tooltips appear on hover. See `Tooltip`. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
+    /// | `ChartTypes` | block | Overrides the chart type for individual series in a combo chart. See `ChartTypes`. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
+    /// | `UnstableChartTypes` | block | Deprecated. Use `ChartTypes` instead. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
+    /// | `chart_styles.line_widths` | block | Sets global and per-series line width. See `ChartStyles`. | `WidgetLine`, `WidgetArea` |
+    /// | `chart_styles.point_types` | block | Sets global and per-series point markers. See `ChartStyles`. | `WidgetLine`, `WidgetArea` |
+    /// | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `Linear`, `Smooth`, `stepBefore`, `stepAfter`. | `WidgetLine`, `WidgetArea`, `WidgetBillboard`, `WidgetPie`, `WidgetHistogram` |
+    /// | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `WidgetStackedBar` (which supports `Gradient` but not `LineInterpolation`) |
+    /// | `LinkedEntityGuids` | list(string) | A list of related dashboard entity GUIDs for cross-dashboard filtering. | `WidgetBar`, `WidgetHeatmap`, `WidgetPie`, `WidgetTable` |
+    /// | `FilterCurrentDashboard` | bool | When `True`, clicking a facet value filters all widgets on the current page. | `WidgetBar`, `WidgetHeatmap`, `WidgetPie`, `WidgetTable` |
+    /// | `HiddenColumns` | block | Specifies columns to hide in a table widget. See `HiddenColumns`. | `WidgetTable` |
+    /// | `BillboardSettings` | block | Controls the display layout of a billboard widget. See `BillboardSettings`. | `WidgetBillboard` |
+    /// | `Critical` | string | The threshold value above which the billboard background turns red. | `WidgetBillboard` |
+    /// | `Warning` | string | The threshold value above which the billboard background turns yellow. | `WidgetBillboard` |
+    /// | `Limit` | float | The target or goal value shown as the bullet chart's reference line. | `WidgetBullet` |
+    /// | `Text` | string | Markdown-formatted content for the widget. Replaces `NrqlQuery` for this widget type. | `WidgetMarkdown` |
+    /// | `colors.group_color_mode` | string | Sets the color grouping mode. Valid values: `Categorical`, `Sequential`. | `WidgetTreemap` |
+    /// | `Formulas` | block | Defines arithmetic expressions that combine two or more data series from the widget's NRQL queries. See `Formulas`. | `WidgetLine`, `WidgetArea`, `WidgetBar`, `WidgetStackedBar`, `WidgetBillboard`, `WidgetPie` |
+    /// 
+    /// ***
+    /// 
+    /// ## Dashboard Pages: Per-Widget Argument Reference
+    /// 
+    /// Each widget type is documented below in a collapsible section. Click a widget name to expand its full argument reference and an HCL example.
+    /// 
+    /// &lt;details&gt;
+    /// &lt;summary&gt;&lt;i&gt;widget_area&lt;/i&gt;&lt;/summary&gt;
+    /// 
+    /// ## Things to Note
+    /// 
+    /// Keep the following in mind when working with `newrelic.OneDashboard`.
+    /// 
+    /// - **Widget ordering:** Widgets must be ordered by row and then by column in your Terraform configuration. Out-of-order widget blocks cause spurious drift on subsequent `pulumi preview` runs.
+    /// - **Version-gated features:** Some attributes require a minimum provider version. See Minimum Version Requirements.
+    /// - You can generate a Terraform configuration for an existing dashboard using the [New Relic CLI](https://github.com/newrelic/newrelic-cli). This command introspects the dashboard via the NerdGraph API and outputs a `newrelic.OneDashboard` resource block that you can paste directly into your Terraform configuration. It is a useful starting point when migrating existing dashboards to infrastructure-as-code.
+    /// 
+    /// ***
+    /// 
+    /// ## Minimum Version Requirements
+    /// 
+    /// &lt;a id="minimum-version-requirements"&gt;&lt;/a&gt;
+    /// 
+    /// Some attributes and features were introduced in specific provider versions. If you are using an older provider version, these attributes will not be available.
+    /// 
+    /// | Attribute / Feature | Minimum Version |
+    /// |---------------------|-----------------|
+    /// | `Tooltip` | v3.64.0 |
+    /// | `BillboardSettings` | v3.70.3 |
+    /// | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
+    /// | `Description`, `Link`, `YAxisLeftScale`, `HiddenColumns`, `ChartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `WidgetTreemap` | v3.103.0 |
+    /// 
+    /// ***
+    /// 
+    /// ## See Also
+    /// 
+    /// Related resources and external references.
+    /// 
+    /// - newrelic.OneDashboardJson — manage dashboards using a raw JSON payload instead of HCL blocks
+    /// - [New Relic NRQL reference](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/)
+    /// - [New Relic dashboard variables](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboard-template-variables/)
+    /// - [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/)
+    /// 
     /// ## Import
     /// 
-    /// New Relic dashboards can be imported using their GUID, e.g.
+    /// Dashboards are imported using their GUID:
     /// 
     /// ```sh
-    /// $ terraform import newrelic_one_dashboard.my_dashboard &lt;dashboard GUID&gt;
+    /// $ pulumi import newrelic:index/oneDashboard:OneDashboard example &lt;dashboard_guid&gt;
     /// ```
+    /// 
+    /// The GUID is visible in the dashboard URL and in the `Guid` computed attribute after creation.
+    /// 
+    /// ***
     /// </summary>
     [NewRelicResourceType("newrelic:index/oneDashboard:OneDashboard")]
     public partial class OneDashboard : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        /// The New Relic account ID where you want to create the dashboard.
         /// </summary>
         [Output("accountId")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// Brief text describing the dashboard.
+        /// The dashboard's description.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The unique entity identifier of the dashboard page in New Relic.
+        /// The unique entity identifier of the dashboard in New Relic.
         /// </summary>
         [Output("guid")]
         public Output<string> Guid { get; private set; } = null!;
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The dashboard's name.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
-        /// <summary>
-        /// A nested block that describes a page. See Nested page blocks below for details.
-        /// </summary>
         [Output("pages")]
         public Output<ImmutableArray<Outputs.OneDashboardPage>> Pages { get; private set; } = null!;
 
         /// <summary>
-        /// The URL for viewing the dashboard.
+        /// The URL of the dashboard.
         /// </summary>
         [Output("permalink")]
         public Output<string> Permalink { get; private set; } = null!;
 
         /// <summary>
-        /// Determines who can see the dashboard in an account. Valid values are `Private`, `PublicReadOnly`, or `PublicReadWrite`.  Defaults to `PublicReadOnly`.
+        /// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         /// </summary>
         [Output("permissions")]
         public Output<string?> Permissions { get; private set; } = null!;
 
         /// <summary>
-        /// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        /// Dashboard-local variable definitions.
         /// </summary>
         [Output("variables")]
         public Output<ImmutableArray<Outputs.OneDashboardVariable>> Variables { get; private set; } = null!;
@@ -563,29 +482,25 @@ namespace Pulumi.NewRelic
     public sealed class OneDashboardArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        /// The New Relic account ID where you want to create the dashboard.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// Brief text describing the dashboard.
+        /// The dashboard's description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The dashboard's name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         [Input("pages", required: true)]
         private InputList<Inputs.OneDashboardPageArgs>? _pages;
-
-        /// <summary>
-        /// A nested block that describes a page. See Nested page blocks below for details.
-        /// </summary>
         public InputList<Inputs.OneDashboardPageArgs> Pages
         {
             get => _pages ?? (_pages = new InputList<Inputs.OneDashboardPageArgs>());
@@ -593,7 +508,7 @@ namespace Pulumi.NewRelic
         }
 
         /// <summary>
-        /// Determines who can see the dashboard in an account. Valid values are `Private`, `PublicReadOnly`, or `PublicReadWrite`.  Defaults to `PublicReadOnly`.
+        /// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         /// </summary>
         [Input("permissions")]
         public Input<string>? Permissions { get; set; }
@@ -602,7 +517,7 @@ namespace Pulumi.NewRelic
         private InputList<Inputs.OneDashboardVariableArgs>? _variables;
 
         /// <summary>
-        /// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        /// Dashboard-local variable definitions.
         /// </summary>
         public InputList<Inputs.OneDashboardVariableArgs> Variables
         {
@@ -619,35 +534,31 @@ namespace Pulumi.NewRelic
     public sealed class OneDashboardState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        /// The New Relic account ID where you want to create the dashboard.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// Brief text describing the dashboard.
+        /// The dashboard's description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The unique entity identifier of the dashboard page in New Relic.
+        /// The unique entity identifier of the dashboard in New Relic.
         /// </summary>
         [Input("guid")]
         public Input<string>? Guid { get; set; }
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The dashboard's name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         [Input("pages")]
         private InputList<Inputs.OneDashboardPageGetArgs>? _pages;
-
-        /// <summary>
-        /// A nested block that describes a page. See Nested page blocks below for details.
-        /// </summary>
         public InputList<Inputs.OneDashboardPageGetArgs> Pages
         {
             get => _pages ?? (_pages = new InputList<Inputs.OneDashboardPageGetArgs>());
@@ -655,13 +566,13 @@ namespace Pulumi.NewRelic
         }
 
         /// <summary>
-        /// The URL for viewing the dashboard.
+        /// The URL of the dashboard.
         /// </summary>
         [Input("permalink")]
         public Input<string>? Permalink { get; set; }
 
         /// <summary>
-        /// Determines who can see the dashboard in an account. Valid values are `Private`, `PublicReadOnly`, or `PublicReadWrite`.  Defaults to `PublicReadOnly`.
+        /// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         /// </summary>
         [Input("permissions")]
         public Input<string>? Permissions { get; set; }
@@ -670,7 +581,7 @@ namespace Pulumi.NewRelic
         private InputList<Inputs.OneDashboardVariableGetArgs>? _variables;
 
         /// <summary>
-        /// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        /// Dashboard-local variable definitions.
         /// </summary>
         public InputList<Inputs.OneDashboardVariableGetArgs> Variables
         {

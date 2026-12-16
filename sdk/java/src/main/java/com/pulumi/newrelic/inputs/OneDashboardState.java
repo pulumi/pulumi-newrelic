@@ -19,14 +19,14 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     public static final OneDashboardState Empty = new OneDashboardState();
 
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The New Relic account ID where you want to create the dashboard.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * @return The New Relic account ID where you want to create the dashboard.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -34,14 +34,14 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Brief text describing the dashboard.
+     * The dashboard&#39;s description.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Brief text describing the dashboard.
+     * @return The dashboard&#39;s description.
      * 
      */
     public Optional<Output<String>> description() {
@@ -49,14 +49,14 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique entity identifier of the dashboard page in New Relic.
+     * The unique entity identifier of the dashboard in New Relic.
      * 
      */
     @Import(name="guid")
     private @Nullable Output<String> guid;
 
     /**
-     * @return The unique entity identifier of the dashboard page in New Relic.
+     * @return The unique entity identifier of the dashboard in New Relic.
      * 
      */
     public Optional<Output<String>> guid() {
@@ -64,44 +64,36 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The title of the dashboard.
+     * The dashboard&#39;s name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The dashboard&#39;s name.
      * 
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
 
-    /**
-     * A nested block that describes a page. See Nested page blocks below for details.
-     * 
-     */
     @Import(name="pages")
     private @Nullable Output<List<OneDashboardPageArgs>> pages;
 
-    /**
-     * @return A nested block that describes a page. See Nested page blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageArgs>>> pages() {
         return Optional.ofNullable(this.pages);
     }
 
     /**
-     * The URL for viewing the dashboard.
+     * The URL of the dashboard.
      * 
      */
     @Import(name="permalink")
     private @Nullable Output<String> permalink;
 
     /**
-     * @return The URL for viewing the dashboard.
+     * @return The URL of the dashboard.
      * 
      */
     public Optional<Output<String>> permalink() {
@@ -109,14 +101,14 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+     * Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
      * 
      */
     @Import(name="permissions")
     private @Nullable Output<String> permissions;
 
     /**
-     * @return Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+     * @return Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
      * 
      */
     public Optional<Output<String>> permissions() {
@@ -124,14 +116,14 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+     * Dashboard-local variable definitions.
      * 
      */
     @Import(name="variables")
     private @Nullable Output<List<OneDashboardVariableArgs>> variables;
 
     /**
-     * @return A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+     * @return Dashboard-local variable definitions.
      * 
      */
     public Optional<Output<List<OneDashboardVariableArgs>>> variables() {
@@ -170,7 +162,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+         * @param accountId The New Relic account ID where you want to create the dashboard.
          * 
          * @return builder
          * 
@@ -181,7 +173,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+         * @param accountId The New Relic account ID where you want to create the dashboard.
          * 
          * @return builder
          * 
@@ -191,7 +183,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Brief text describing the dashboard.
+         * @param description The dashboard&#39;s description.
          * 
          * @return builder
          * 
@@ -202,7 +194,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Brief text describing the dashboard.
+         * @param description The dashboard&#39;s description.
          * 
          * @return builder
          * 
@@ -212,7 +204,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param guid The unique entity identifier of the dashboard page in New Relic.
+         * @param guid The unique entity identifier of the dashboard in New Relic.
          * 
          * @return builder
          * 
@@ -223,7 +215,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param guid The unique entity identifier of the dashboard page in New Relic.
+         * @param guid The unique entity identifier of the dashboard in New Relic.
          * 
          * @return builder
          * 
@@ -233,7 +225,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The dashboard&#39;s name.
          * 
          * @return builder
          * 
@@ -244,7 +236,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The dashboard&#39;s name.
          * 
          * @return builder
          * 
@@ -253,39 +245,21 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
             return name(Output.of(name));
         }
 
-        /**
-         * @param pages A nested block that describes a page. See Nested page blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder pages(@Nullable Output<List<OneDashboardPageArgs>> pages) {
             $.pages = pages;
             return this;
         }
 
-        /**
-         * @param pages A nested block that describes a page. See Nested page blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder pages(List<OneDashboardPageArgs> pages) {
             return pages(Output.of(pages));
         }
 
-        /**
-         * @param pages A nested block that describes a page. See Nested page blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder pages(OneDashboardPageArgs... pages) {
             return pages(List.of(pages));
         }
 
         /**
-         * @param permalink The URL for viewing the dashboard.
+         * @param permalink The URL of the dashboard.
          * 
          * @return builder
          * 
@@ -296,7 +270,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param permalink The URL for viewing the dashboard.
+         * @param permalink The URL of the dashboard.
          * 
          * @return builder
          * 
@@ -306,7 +280,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param permissions Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+         * @param permissions Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
          * 
          * @return builder
          * 
@@ -317,7 +291,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param permissions Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+         * @param permissions Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
          * 
          * @return builder
          * 
@@ -327,7 +301,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param variables A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+         * @param variables Dashboard-local variable definitions.
          * 
          * @return builder
          * 
@@ -338,7 +312,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param variables A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+         * @param variables Dashboard-local variable definitions.
          * 
          * @return builder
          * 
@@ -348,7 +322,7 @@ public final class OneDashboardState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param variables A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+         * @param variables Dashboard-local variable definitions.
          * 
          * @return builder
          * 

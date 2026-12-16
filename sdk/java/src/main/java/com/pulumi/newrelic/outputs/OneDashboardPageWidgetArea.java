@@ -6,6 +6,7 @@ package com.pulumi.newrelic.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaChartStyles;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaChartTypes;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaColor;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaDataFormat;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaFormula;
@@ -14,6 +15,7 @@ import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaNrqlQuery;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaNullValue;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaTooltip;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaUnit;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaUnstableChartTypes;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
@@ -26,140 +28,101 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetArea {
     /**
-     * @return (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * @return Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     private @Nullable OneDashboardPageWidgetAreaChartStyles chartStyles;
     /**
-     * @return (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * @return Combo chart type overrides per series.
      * 
      */
+    private @Nullable OneDashboardPageWidgetAreaChartTypes chartTypes;
     private @Nullable List<OneDashboardPageWidgetAreaColor> colors;
-    /**
-     * @return (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     private Integer column;
-    /**
-     * @return (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     private @Nullable List<OneDashboardPageWidgetAreaDataFormat> dataFormats;
     /**
-     * @return (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * @return A brief description of the widget.
      * 
      */
+    private @Nullable String description;
     private @Nullable Boolean facetShowOtherSeries;
     /**
      * @return Arithmetic formulas combining one or more data series from the widget&#39;s NRQL queries.
      * 
      */
     private @Nullable List<OneDashboardPageWidgetAreaFormula> formulas;
-    /**
-     * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     private @Nullable Integer height;
     /**
      * @return The ID of the widget.
      * 
      */
     private @Nullable String id;
-    /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     private @Nullable Boolean ignoreTimeRange;
-    /**
-     * @return (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     private @Nullable OneDashboardPageWidgetAreaInitialSorting initialSorting;
-    /**
-     * @return (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     private @Nullable Boolean legendEnabled;
     /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * @return A URL that the widget title links to.
      * 
      */
+    private @Nullable String link;
     private List<OneDashboardPageWidgetAreaNrqlQuery> nrqlQueries;
-    /**
-     * @return (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     * 
-     */
     private @Nullable List<OneDashboardPageWidgetAreaNullValue> nullValues;
-    /**
-     * @return (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     private @Nullable String refreshRate;
-    /**
-     * @return (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     private Integer row;
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A title for the widget.
      * 
      */
     private String title;
     /**
-     * @return (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * @return Tooltip configuration for the widget.
      * 
      */
     private @Nullable OneDashboardPageWidgetAreaTooltip tooltip;
-    /**
-     * @return (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     private @Nullable List<OneDashboardPageWidgetAreaUnit> units;
     /**
-     * @return (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * @return Combo chart type overrides per series.
+     * 
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      * 
      */
+    @Deprecated
+    private @Nullable OneDashboardPageWidgetAreaUnstableChartTypes unstableChartTypes;
     private @Nullable Integer width;
     private @Nullable Double yAxisLeftMax;
-    /**
-     * @return , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     private @Nullable Double yAxisLeftMin;
 
     private OneDashboardPageWidgetArea() {}
     /**
-     * @return (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * @return Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     public Optional<OneDashboardPageWidgetAreaChartStyles> chartStyles() {
         return Optional.ofNullable(this.chartStyles);
     }
     /**
-     * @return (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * @return Combo chart type overrides per series.
      * 
      */
+    public Optional<OneDashboardPageWidgetAreaChartTypes> chartTypes() {
+        return Optional.ofNullable(this.chartTypes);
+    }
     public List<OneDashboardPageWidgetAreaColor> colors() {
         return this.colors == null ? List.of() : this.colors;
     }
-    /**
-     * @return (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     public Integer column() {
         return this.column;
     }
-    /**
-     * @return (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     public List<OneDashboardPageWidgetAreaDataFormat> dataFormats() {
         return this.dataFormats == null ? List.of() : this.dataFormats;
     }
     /**
-     * @return (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * @return A brief description of the widget.
      * 
      */
+    public Optional<String> description() {
+        return Optional.ofNullable(this.description);
+    }
     public Optional<Boolean> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
     }
@@ -170,10 +133,6 @@ public final class OneDashboardPageWidgetArea {
     public List<OneDashboardPageWidgetAreaFormula> formulas() {
         return this.formulas == null ? List.of() : this.formulas;
     }
-    /**
-     * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     public Optional<Integer> height() {
         return Optional.ofNullable(this.height);
     }
@@ -184,90 +143,67 @@ public final class OneDashboardPageWidgetArea {
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
-    /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     public Optional<Boolean> ignoreTimeRange() {
         return Optional.ofNullable(this.ignoreTimeRange);
     }
-    /**
-     * @return (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     public Optional<OneDashboardPageWidgetAreaInitialSorting> initialSorting() {
         return Optional.ofNullable(this.initialSorting);
     }
-    /**
-     * @return (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     public Optional<Boolean> legendEnabled() {
         return Optional.ofNullable(this.legendEnabled);
     }
     /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * @return A URL that the widget title links to.
      * 
      */
+    public Optional<String> link() {
+        return Optional.ofNullable(this.link);
+    }
     public List<OneDashboardPageWidgetAreaNrqlQuery> nrqlQueries() {
         return this.nrqlQueries;
     }
-    /**
-     * @return (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     * 
-     */
     public List<OneDashboardPageWidgetAreaNullValue> nullValues() {
         return this.nullValues == null ? List.of() : this.nullValues;
     }
-    /**
-     * @return (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     public Optional<String> refreshRate() {
         return Optional.ofNullable(this.refreshRate);
     }
-    /**
-     * @return (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     public Integer row() {
         return this.row;
     }
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A title for the widget.
      * 
      */
     public String title() {
         return this.title;
     }
     /**
-     * @return (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * @return Tooltip configuration for the widget.
      * 
      */
     public Optional<OneDashboardPageWidgetAreaTooltip> tooltip() {
         return Optional.ofNullable(this.tooltip);
     }
-    /**
-     * @return (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     public List<OneDashboardPageWidgetAreaUnit> units() {
         return this.units == null ? List.of() : this.units;
     }
     /**
-     * @return (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * @return Combo chart type overrides per series.
+     * 
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      * 
      */
+    @Deprecated
+    public Optional<OneDashboardPageWidgetAreaUnstableChartTypes> unstableChartTypes() {
+        return Optional.ofNullable(this.unstableChartTypes);
+    }
     public Optional<Integer> width() {
         return Optional.ofNullable(this.width);
     }
     public Optional<Double> yAxisLeftMax() {
         return Optional.ofNullable(this.yAxisLeftMax);
     }
-    /**
-     * @return , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     public Optional<Double> yAxisLeftMin() {
         return Optional.ofNullable(this.yAxisLeftMin);
     }
@@ -282,9 +218,11 @@ public final class OneDashboardPageWidgetArea {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable OneDashboardPageWidgetAreaChartStyles chartStyles;
+        private @Nullable OneDashboardPageWidgetAreaChartTypes chartTypes;
         private @Nullable List<OneDashboardPageWidgetAreaColor> colors;
         private Integer column;
         private @Nullable List<OneDashboardPageWidgetAreaDataFormat> dataFormats;
+        private @Nullable String description;
         private @Nullable Boolean facetShowOtherSeries;
         private @Nullable List<OneDashboardPageWidgetAreaFormula> formulas;
         private @Nullable Integer height;
@@ -292,6 +230,7 @@ public final class OneDashboardPageWidgetArea {
         private @Nullable Boolean ignoreTimeRange;
         private @Nullable OneDashboardPageWidgetAreaInitialSorting initialSorting;
         private @Nullable Boolean legendEnabled;
+        private @Nullable String link;
         private List<OneDashboardPageWidgetAreaNrqlQuery> nrqlQueries;
         private @Nullable List<OneDashboardPageWidgetAreaNullValue> nullValues;
         private @Nullable String refreshRate;
@@ -299,6 +238,7 @@ public final class OneDashboardPageWidgetArea {
         private String title;
         private @Nullable OneDashboardPageWidgetAreaTooltip tooltip;
         private @Nullable List<OneDashboardPageWidgetAreaUnit> units;
+        private @Nullable OneDashboardPageWidgetAreaUnstableChartTypes unstableChartTypes;
         private @Nullable Integer width;
         private @Nullable Double yAxisLeftMax;
         private @Nullable Double yAxisLeftMin;
@@ -306,9 +246,11 @@ public final class OneDashboardPageWidgetArea {
         public Builder(OneDashboardPageWidgetArea defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.chartStyles = defaults.chartStyles;
+    	      this.chartTypes = defaults.chartTypes;
     	      this.colors = defaults.colors;
     	      this.column = defaults.column;
     	      this.dataFormats = defaults.dataFormats;
+    	      this.description = defaults.description;
     	      this.facetShowOtherSeries = defaults.facetShowOtherSeries;
     	      this.formulas = defaults.formulas;
     	      this.height = defaults.height;
@@ -316,6 +258,7 @@ public final class OneDashboardPageWidgetArea {
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
     	      this.initialSorting = defaults.initialSorting;
     	      this.legendEnabled = defaults.legendEnabled;
+    	      this.link = defaults.link;
     	      this.nrqlQueries = defaults.nrqlQueries;
     	      this.nullValues = defaults.nullValues;
     	      this.refreshRate = defaults.refreshRate;
@@ -323,6 +266,7 @@ public final class OneDashboardPageWidgetArea {
     	      this.title = defaults.title;
     	      this.tooltip = defaults.tooltip;
     	      this.units = defaults.units;
+    	      this.unstableChartTypes = defaults.unstableChartTypes;
     	      this.width = defaults.width;
     	      this.yAxisLeftMax = defaults.yAxisLeftMax;
     	      this.yAxisLeftMin = defaults.yAxisLeftMin;
@@ -332,6 +276,12 @@ public final class OneDashboardPageWidgetArea {
         public Builder chartStyles(@Nullable OneDashboardPageWidgetAreaChartStyles chartStyles) {
 
             this.chartStyles = chartStyles;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder chartTypes(@Nullable OneDashboardPageWidgetAreaChartTypes chartTypes) {
+
+            this.chartTypes = chartTypes;
             return this;
         }
         @CustomType.Setter
@@ -359,6 +309,12 @@ public final class OneDashboardPageWidgetArea {
         }
         public Builder dataFormats(OneDashboardPageWidgetAreaDataFormat... dataFormats) {
             return dataFormats(List.of(dataFormats));
+        }
+        @CustomType.Setter
+        public Builder description(@Nullable String description) {
+
+            this.description = description;
+            return this;
         }
         @CustomType.Setter
         public Builder facetShowOtherSeries(@Nullable Boolean facetShowOtherSeries) {
@@ -403,6 +359,12 @@ public final class OneDashboardPageWidgetArea {
         public Builder legendEnabled(@Nullable Boolean legendEnabled) {
 
             this.legendEnabled = legendEnabled;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder link(@Nullable String link) {
+
+            this.link = link;
             return this;
         }
         @CustomType.Setter
@@ -463,6 +425,12 @@ public final class OneDashboardPageWidgetArea {
             return units(List.of(units));
         }
         @CustomType.Setter
+        public Builder unstableChartTypes(@Nullable OneDashboardPageWidgetAreaUnstableChartTypes unstableChartTypes) {
+
+            this.unstableChartTypes = unstableChartTypes;
+            return this;
+        }
+        @CustomType.Setter
         public Builder width(@Nullable Integer width) {
 
             this.width = width;
@@ -483,9 +451,11 @@ public final class OneDashboardPageWidgetArea {
         public OneDashboardPageWidgetArea build() {
             final var _resultValue = new OneDashboardPageWidgetArea();
             _resultValue.chartStyles = chartStyles;
+            _resultValue.chartTypes = chartTypes;
             _resultValue.colors = colors;
             _resultValue.column = column;
             _resultValue.dataFormats = dataFormats;
+            _resultValue.description = description;
             _resultValue.facetShowOtherSeries = facetShowOtherSeries;
             _resultValue.formulas = formulas;
             _resultValue.height = height;
@@ -493,6 +463,7 @@ public final class OneDashboardPageWidgetArea {
             _resultValue.ignoreTimeRange = ignoreTimeRange;
             _resultValue.initialSorting = initialSorting;
             _resultValue.legendEnabled = legendEnabled;
+            _resultValue.link = link;
             _resultValue.nrqlQueries = nrqlQueries;
             _resultValue.nullValues = nullValues;
             _resultValue.refreshRate = refreshRate;
@@ -500,6 +471,7 @@ public final class OneDashboardPageWidgetArea {
             _resultValue.title = title;
             _resultValue.tooltip = tooltip;
             _resultValue.units = units;
+            _resultValue.unstableChartTypes = unstableChartTypes;
             _resultValue.width = width;
             _resultValue.yAxisLeftMax = yAxisLeftMax;
             _resultValue.yAxisLeftMin = yAxisLeftMin;

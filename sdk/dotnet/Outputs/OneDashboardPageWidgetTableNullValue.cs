@@ -13,13 +13,7 @@ namespace Pulumi.NewRelic.Outputs
     [OutputType]
     public sealed class OneDashboardPageWidgetTableNullValue
     {
-        /// <summary>
-        /// Choose an option in displaying null values. Accepted values are `Default`, `Remove`, `Preserve`, or `Zero`.
-        /// </summary>
         public readonly string? NullValue;
-        /// <summary>
-        /// (Optional) A Nested block which will take two string attributes `Color` and `SeriesName`. This nested block is used to customize colors of individual.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTableNullValueSeriesOverride> SeriesOverrides;
 
         [OutputConstructor]

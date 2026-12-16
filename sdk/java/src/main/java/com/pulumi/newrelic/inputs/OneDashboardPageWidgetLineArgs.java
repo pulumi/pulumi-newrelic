@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartTypesArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineColorArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineDataFormatArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineFormulaArgs;
@@ -16,6 +17,7 @@ import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineNullValueArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineThresholdArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineTooltipArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineUnitArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineUnstableChartTypesArgs;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineYAxisRightArgs;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -32,14 +34,14 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
     public static final OneDashboardPageWidgetLineArgs Empty = new OneDashboardPageWidgetLineArgs();
 
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     @Import(name="chartStyles")
     private @Nullable Output<OneDashboardPageWidgetLineChartStylesArgs> chartStyles;
 
     /**
-     * @return (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * @return Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetLineChartStylesArgs>> chartStyles() {
@@ -47,61 +49,59 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
     }
 
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      * 
      */
+    @Import(name="chartTypes")
+    private @Nullable Output<OneDashboardPageWidgetLineChartTypesArgs> chartTypes;
+
+    /**
+     * @return Combo chart type overrides per series.
+     * 
+     */
+    public Optional<Output<OneDashboardPageWidgetLineChartTypesArgs>> chartTypes() {
+        return Optional.ofNullable(this.chartTypes);
+    }
+
     @Import(name="colors")
     private @Nullable Output<List<OneDashboardPageWidgetLineColorArgs>> colors;
 
-    /**
-     * @return (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineColorArgs>>> colors() {
         return Optional.ofNullable(this.colors);
     }
 
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     @Import(name="column", required=true)
     private Output<Integer> column;
 
-    /**
-     * @return (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     public Output<Integer> column() {
         return this.column;
     }
 
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     @Import(name="dataFormats")
     private @Nullable Output<List<OneDashboardPageWidgetLineDataFormatArgs>> dataFormats;
 
-    /**
-     * @return (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineDataFormatArgs>>> dataFormats() {
         return Optional.ofNullable(this.dataFormats);
     }
 
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      * 
      */
+    @Import(name="description")
+    private @Nullable Output<String> description;
+
+    /**
+     * @return A brief description of the widget.
+     * 
+     */
+    public Optional<Output<String>> description() {
+        return Optional.ofNullable(this.description);
+    }
+
     @Import(name="facetShowOtherSeries")
     private @Nullable Output<Boolean> facetShowOtherSeries;
 
-    /**
-     * @return (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-     * 
-     */
     public Optional<Output<Boolean>> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
     }
@@ -121,17 +121,9 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.formulas);
     }
 
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     @Import(name="height")
     private @Nullable Output<Integer> height;
 
-    /**
-     * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     public Optional<Output<Integer>> height() {
         return Optional.ofNullable(this.height);
     }
@@ -151,150 +143,101 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.id);
     }
 
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     @Import(name="ignoreTimeRange")
     private @Nullable Output<Boolean> ignoreTimeRange;
 
-    /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     public Optional<Output<Boolean>> ignoreTimeRange() {
         return Optional.ofNullable(this.ignoreTimeRange);
     }
 
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     @Import(name="initialSorting")
     private @Nullable Output<OneDashboardPageWidgetLineInitialSortingArgs> initialSorting;
 
-    /**
-     * @return (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     public Optional<Output<OneDashboardPageWidgetLineInitialSortingArgs>> initialSorting() {
         return Optional.ofNullable(this.initialSorting);
     }
 
     /**
-     * (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+     * Specified if the label should be visible in the graph created when specified with thresholds.
      * 
      */
     @Import(name="isLabelVisible")
     private @Nullable Output<Boolean> isLabelVisible;
 
     /**
-     * @return (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+     * @return Specified if the label should be visible in the graph created when specified with thresholds.
      * 
      */
     public Optional<Output<Boolean>> isLabelVisible() {
         return Optional.ofNullable(this.isLabelVisible);
     }
 
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     @Import(name="legendEnabled")
     private @Nullable Output<Boolean> legendEnabled;
 
-    /**
-     * @return (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     public Optional<Output<Boolean>> legendEnabled() {
         return Optional.ofNullable(this.legendEnabled);
     }
 
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * A URL that the widget title links to.
      * 
      */
+    @Import(name="link")
+    private @Nullable Output<String> link;
+
+    /**
+     * @return A URL that the widget title links to.
+     * 
+     */
+    public Optional<Output<String>> link() {
+        return Optional.ofNullable(this.link);
+    }
+
     @Import(name="nrqlQueries", required=true)
     private Output<List<OneDashboardPageWidgetLineNrqlQueryArgs>> nrqlQueries;
 
-    /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
-     * 
-     */
     public Output<List<OneDashboardPageWidgetLineNrqlQueryArgs>> nrqlQueries() {
         return this.nrqlQueries;
     }
 
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     * 
-     */
     @Import(name="nullValues")
     private @Nullable Output<List<OneDashboardPageWidgetLineNullValueArgs>> nullValues;
 
-    /**
-     * @return (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineNullValueArgs>>> nullValues() {
         return Optional.ofNullable(this.nullValues);
     }
 
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     @Import(name="refreshRate")
     private @Nullable Output<String> refreshRate;
 
-    /**
-     * @return (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     public Optional<Output<String>> refreshRate() {
         return Optional.ofNullable(this.refreshRate);
     }
 
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     @Import(name="row", required=true)
     private Output<Integer> row;
 
-    /**
-     * @return (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     public Output<Integer> row() {
         return this.row;
     }
 
-    /**
-     * (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     @Import(name="thresholds")
     private @Nullable Output<List<OneDashboardPageWidgetLineThresholdArgs>> thresholds;
 
-    /**
-     * @return (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineThresholdArgs>>> thresholds() {
         return Optional.ofNullable(this.thresholds);
     }
 
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      * 
      */
     @Import(name="title", required=true)
     private Output<String> title;
 
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A title for the widget.
      * 
      */
     public Output<String> title() {
@@ -302,46 +245,51 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
     }
 
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      * 
      */
     @Import(name="tooltip")
     private @Nullable Output<OneDashboardPageWidgetLineTooltipArgs> tooltip;
 
     /**
-     * @return (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * @return Tooltip configuration for the widget.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetLineTooltipArgs>> tooltip() {
         return Optional.ofNullable(this.tooltip);
     }
 
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     @Import(name="units")
     private @Nullable Output<List<OneDashboardPageWidgetLineUnitArgs>> units;
 
-    /**
-     * @return (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineUnitArgs>>> units() {
         return Optional.ofNullable(this.units);
     }
 
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     * 
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      * 
      */
+    @Deprecated
+    @Import(name="unstableChartTypes")
+    private @Nullable Output<OneDashboardPageWidgetLineUnstableChartTypesArgs> unstableChartTypes;
+
+    /**
+     * @return Combo chart type overrides per series.
+     * 
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
+     * 
+     */
+    @Deprecated
+    public Optional<Output<OneDashboardPageWidgetLineUnstableChartTypesArgs>> unstableChartTypes() {
+        return Optional.ofNullable(this.unstableChartTypes);
+    }
+
     @Import(name="width")
     private @Nullable Output<Integer> width;
 
-    /**
-     * @return (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     * 
-     */
     public Optional<Output<Integer>> width() {
         return Optional.ofNullable(this.width);
     }
@@ -353,47 +301,46 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.yAxisLeftMax);
     }
 
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     @Import(name="yAxisLeftMin")
     private @Nullable Output<Double> yAxisLeftMin;
 
-    /**
-     * @return , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     public Optional<Output<Double>> yAxisLeftMin() {
         return Optional.ofNullable(this.yAxisLeftMin);
     }
 
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+     * Y-axis left scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    @Import(name="yAxisLeftScale")
+    private @Nullable Output<String> yAxisLeftScale;
+
+    /**
+     * @return Y-axis left scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    public Optional<Output<String>> yAxisLeftScale() {
+        return Optional.ofNullable(this.yAxisLeftScale);
+    }
+
+    /**
+     * Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
      * 
      */
     @Import(name="yAxisLeftZero")
     private @Nullable Output<Boolean> yAxisLeftZero;
 
     /**
-     * @return (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+     * @return Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
      * 
      */
     public Optional<Output<Boolean>> yAxisLeftZero() {
         return Optional.ofNullable(this.yAxisLeftZero);
     }
 
-    /**
-     * (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-     * 
-     */
     @Import(name="yAxisRight")
     private @Nullable Output<OneDashboardPageWidgetLineYAxisRightArgs> yAxisRight;
 
-    /**
-     * @return (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-     * 
-     */
     public Optional<Output<OneDashboardPageWidgetLineYAxisRightArgs>> yAxisRight() {
         return Optional.ofNullable(this.yAxisRight);
     }
@@ -402,9 +349,11 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
 
     private OneDashboardPageWidgetLineArgs(OneDashboardPageWidgetLineArgs $) {
         this.chartStyles = $.chartStyles;
+        this.chartTypes = $.chartTypes;
         this.colors = $.colors;
         this.column = $.column;
         this.dataFormats = $.dataFormats;
+        this.description = $.description;
         this.facetShowOtherSeries = $.facetShowOtherSeries;
         this.formulas = $.formulas;
         this.height = $.height;
@@ -413,6 +362,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         this.initialSorting = $.initialSorting;
         this.isLabelVisible = $.isLabelVisible;
         this.legendEnabled = $.legendEnabled;
+        this.link = $.link;
         this.nrqlQueries = $.nrqlQueries;
         this.nullValues = $.nullValues;
         this.refreshRate = $.refreshRate;
@@ -421,9 +371,11 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         this.title = $.title;
         this.tooltip = $.tooltip;
         this.units = $.units;
+        this.unstableChartTypes = $.unstableChartTypes;
         this.width = $.width;
         this.yAxisLeftMax = $.yAxisLeftMax;
         this.yAxisLeftMin = $.yAxisLeftMin;
+        this.yAxisLeftScale = $.yAxisLeftScale;
         this.yAxisLeftZero = $.yAxisLeftZero;
         this.yAxisRight = $.yAxisRight;
     }
@@ -447,7 +399,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param chartStyles (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+         * @param chartStyles Chart styling configuration including line interpolation and gradient settings.
          * 
          * @return builder
          * 
@@ -458,7 +410,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param chartStyles (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+         * @param chartStyles Chart styling configuration including line interpolation and gradient settings.
          * 
          * @return builder
          * 
@@ -468,105 +420,87 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+         * @param chartTypes Combo chart type overrides per series.
          * 
          * @return builder
          * 
          */
+        public Builder chartTypes(@Nullable Output<OneDashboardPageWidgetLineChartTypesArgs> chartTypes) {
+            $.chartTypes = chartTypes;
+            return this;
+        }
+
+        /**
+         * @param chartTypes Combo chart type overrides per series.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder chartTypes(OneDashboardPageWidgetLineChartTypesArgs chartTypes) {
+            return chartTypes(Output.of(chartTypes));
+        }
+
         public Builder colors(@Nullable Output<List<OneDashboardPageWidgetLineColorArgs>> colors) {
             $.colors = colors;
             return this;
         }
 
-        /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder colors(List<OneDashboardPageWidgetLineColorArgs> colors) {
             return colors(Output.of(colors));
         }
 
-        /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder colors(OneDashboardPageWidgetLineColorArgs... colors) {
             return colors(List.of(colors));
         }
 
-        /**
-         * @param column (Required) Column position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder column(Output<Integer> column) {
             $.column = column;
             return this;
         }
 
-        /**
-         * @param column (Required) Column position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder column(Integer column) {
             return column(Output.of(column));
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(@Nullable Output<List<OneDashboardPageWidgetLineDataFormatArgs>> dataFormats) {
             $.dataFormats = dataFormats;
             return this;
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(List<OneDashboardPageWidgetLineDataFormatArgs> dataFormats) {
             return dataFormats(Output.of(dataFormats));
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(OneDashboardPageWidgetLineDataFormatArgs... dataFormats) {
             return dataFormats(List.of(dataFormats));
         }
 
         /**
-         * @param facetShowOtherSeries (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+         * @param description A brief description of the widget.
          * 
          * @return builder
          * 
          */
+        public Builder description(@Nullable Output<String> description) {
+            $.description = description;
+            return this;
+        }
+
+        /**
+         * @param description A brief description of the widget.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(String description) {
+            return description(Output.of(description));
+        }
+
         public Builder facetShowOtherSeries(@Nullable Output<Boolean> facetShowOtherSeries) {
             $.facetShowOtherSeries = facetShowOtherSeries;
             return this;
         }
 
-        /**
-         * @param facetShowOtherSeries (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-         * 
-         * @return builder
-         * 
-         */
         public Builder facetShowOtherSeries(Boolean facetShowOtherSeries) {
             return facetShowOtherSeries(Output.of(facetShowOtherSeries));
         }
@@ -602,23 +536,11 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return formulas(List.of(formulas));
         }
 
-        /**
-         * @param height (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder height(@Nullable Output<Integer> height) {
             $.height = height;
             return this;
         }
 
-        /**
-         * @param height (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder height(Integer height) {
             return height(Output.of(height));
         }
@@ -644,50 +566,26 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return id(Output.of(id));
         }
 
-        /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-         * 
-         * @return builder
-         * 
-         */
         public Builder ignoreTimeRange(@Nullable Output<Boolean> ignoreTimeRange) {
             $.ignoreTimeRange = ignoreTimeRange;
             return this;
         }
 
-        /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-         * 
-         * @return builder
-         * 
-         */
         public Builder ignoreTimeRange(Boolean ignoreTimeRange) {
             return ignoreTimeRange(Output.of(ignoreTimeRange));
         }
 
-        /**
-         * @param initialSorting (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder initialSorting(@Nullable Output<OneDashboardPageWidgetLineInitialSortingArgs> initialSorting) {
             $.initialSorting = initialSorting;
             return this;
         }
 
-        /**
-         * @param initialSorting (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder initialSorting(OneDashboardPageWidgetLineInitialSortingArgs initialSorting) {
             return initialSorting(Output.of(initialSorting));
         }
 
         /**
-         * @param isLabelVisible (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+         * @param isLabelVisible Specified if the label should be visible in the graph created when specified with thresholds.
          * 
          * @return builder
          * 
@@ -698,7 +596,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param isLabelVisible (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+         * @param isLabelVisible Specified if the label should be visible in the graph created when specified with thresholds.
          * 
          * @return builder
          * 
@@ -707,164 +605,95 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return isLabelVisible(Output.of(isLabelVisible));
         }
 
-        /**
-         * @param legendEnabled (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder legendEnabled(@Nullable Output<Boolean> legendEnabled) {
             $.legendEnabled = legendEnabled;
             return this;
         }
 
-        /**
-         * @param legendEnabled (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder legendEnabled(Boolean legendEnabled) {
             return legendEnabled(Output.of(legendEnabled));
         }
 
         /**
-         * @param nrqlQueries (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+         * @param link A URL that the widget title links to.
          * 
          * @return builder
          * 
          */
+        public Builder link(@Nullable Output<String> link) {
+            $.link = link;
+            return this;
+        }
+
+        /**
+         * @param link A URL that the widget title links to.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(String link) {
+            return link(Output.of(link));
+        }
+
         public Builder nrqlQueries(Output<List<OneDashboardPageWidgetLineNrqlQueryArgs>> nrqlQueries) {
             $.nrqlQueries = nrqlQueries;
             return this;
         }
 
-        /**
-         * @param nrqlQueries (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nrqlQueries(List<OneDashboardPageWidgetLineNrqlQueryArgs> nrqlQueries) {
             return nrqlQueries(Output.of(nrqlQueries));
         }
 
-        /**
-         * @param nrqlQueries (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nrqlQueries(OneDashboardPageWidgetLineNrqlQueryArgs... nrqlQueries) {
             return nrqlQueries(List.of(nrqlQueries));
         }
 
-        /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValues(@Nullable Output<List<OneDashboardPageWidgetLineNullValueArgs>> nullValues) {
             $.nullValues = nullValues;
             return this;
         }
 
-        /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValues(List<OneDashboardPageWidgetLineNullValueArgs> nullValues) {
             return nullValues(Output.of(nullValues));
         }
 
-        /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValues(OneDashboardPageWidgetLineNullValueArgs... nullValues) {
             return nullValues(List.of(nullValues));
         }
 
-        /**
-         * @param refreshRate (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-         * 
-         * @return builder
-         * 
-         */
         public Builder refreshRate(@Nullable Output<String> refreshRate) {
             $.refreshRate = refreshRate;
             return this;
         }
 
-        /**
-         * @param refreshRate (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-         * 
-         * @return builder
-         * 
-         */
         public Builder refreshRate(String refreshRate) {
             return refreshRate(Output.of(refreshRate));
         }
 
-        /**
-         * @param row (Required) Row position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder row(Output<Integer> row) {
             $.row = row;
             return this;
         }
 
-        /**
-         * @param row (Required) Row position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder row(Integer row) {
             return row(Output.of(row));
         }
 
-        /**
-         * @param thresholds (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder thresholds(@Nullable Output<List<OneDashboardPageWidgetLineThresholdArgs>> thresholds) {
             $.thresholds = thresholds;
             return this;
         }
 
-        /**
-         * @param thresholds (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder thresholds(List<OneDashboardPageWidgetLineThresholdArgs> thresholds) {
             return thresholds(Output.of(thresholds));
         }
 
-        /**
-         * @param thresholds (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder thresholds(OneDashboardPageWidgetLineThresholdArgs... thresholds) {
             return thresholds(List.of(thresholds));
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A title for the widget.
          * 
          * @return builder
          * 
@@ -875,7 +704,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A title for the widget.
          * 
          * @return builder
          * 
@@ -885,7 +714,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param tooltip (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+         * @param tooltip Tooltip configuration for the widget.
          * 
          * @return builder
          * 
@@ -896,7 +725,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param tooltip (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+         * @param tooltip Tooltip configuration for the widget.
          * 
          * @return builder
          * 
@@ -905,54 +734,51 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return tooltip(Output.of(tooltip));
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(@Nullable Output<List<OneDashboardPageWidgetLineUnitArgs>> units) {
             $.units = units;
             return this;
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(List<OneDashboardPageWidgetLineUnitArgs> units) {
             return units(Output.of(units));
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(OneDashboardPageWidgetLineUnitArgs... units) {
             return units(List.of(units));
         }
 
         /**
-         * @param width (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+         * @param unstableChartTypes Combo chart type overrides per series.
          * 
          * @return builder
          * 
+         * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
+         * 
          */
+        @Deprecated
+        public Builder unstableChartTypes(@Nullable Output<OneDashboardPageWidgetLineUnstableChartTypesArgs> unstableChartTypes) {
+            $.unstableChartTypes = unstableChartTypes;
+            return this;
+        }
+
+        /**
+         * @param unstableChartTypes Combo chart type overrides per series.
+         * 
+         * @return builder
+         * 
+         * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
+         * 
+         */
+        @Deprecated
+        public Builder unstableChartTypes(OneDashboardPageWidgetLineUnstableChartTypesArgs unstableChartTypes) {
+            return unstableChartTypes(Output.of(unstableChartTypes));
+        }
+
         public Builder width(@Nullable Output<Integer> width) {
             $.width = width;
             return this;
         }
 
-        /**
-         * @param width (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder width(Integer width) {
             return width(Output.of(width));
         }
@@ -966,29 +792,38 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return yAxisLeftMax(Output.of(yAxisLeftMax));
         }
 
-        /**
-         * @param yAxisLeftMin , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisLeftMin(@Nullable Output<Double> yAxisLeftMin) {
             $.yAxisLeftMin = yAxisLeftMin;
             return this;
         }
 
-        /**
-         * @param yAxisLeftMin , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisLeftMin(Double yAxisLeftMin) {
             return yAxisLeftMin(Output.of(yAxisLeftMin));
         }
 
         /**
-         * @param yAxisLeftZero (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+         * @param yAxisLeftScale Y-axis left scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder yAxisLeftScale(@Nullable Output<String> yAxisLeftScale) {
+            $.yAxisLeftScale = yAxisLeftScale;
+            return this;
+        }
+
+        /**
+         * @param yAxisLeftScale Y-axis left scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder yAxisLeftScale(String yAxisLeftScale) {
+            return yAxisLeftScale(Output.of(yAxisLeftScale));
+        }
+
+        /**
+         * @param yAxisLeftZero Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
          * 
          * @return builder
          * 
@@ -999,7 +834,7 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param yAxisLeftZero (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+         * @param yAxisLeftZero Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
          * 
          * @return builder
          * 
@@ -1008,23 +843,11 @@ public final class OneDashboardPageWidgetLineArgs extends com.pulumi.resources.R
             return yAxisLeftZero(Output.of(yAxisLeftZero));
         }
 
-        /**
-         * @param yAxisRight (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisRight(@Nullable Output<OneDashboardPageWidgetLineYAxisRightArgs> yAxisRight) {
             $.yAxisRight = yAxisRight;
             return this;
         }
 
-        /**
-         * @param yAxisRight (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisRight(OneDashboardPageWidgetLineYAxisRightArgs yAxisRight) {
             return yAxisRight(Output.of(yAxisRight));
         }

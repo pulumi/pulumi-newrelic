@@ -15,14 +15,14 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
     public static final OneDashboardPageWidgetBillboardInitialSortingArgs Empty = new OneDashboardPageWidgetBillboardInitialSortingArgs();
 
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      * 
      */
     @Import(name="direction", required=true)
     private Output<String> direction;
 
     /**
-     * @return (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * @return Defines the sort order. Either ascending or descending.
      * 
      */
     public Output<String> direction() {
@@ -30,14 +30,14 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
     }
 
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     public Output<String> name() {
@@ -70,7 +70,7 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
         }
 
         /**
-         * @param direction (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+         * @param direction Defines the sort order. Either ascending or descending.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
         }
 
         /**
-         * @param direction (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+         * @param direction Defines the sort order. Either ascending or descending.
          * 
          * @return builder
          * 
@@ -91,7 +91,7 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The column name to be sorted
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class OneDashboardPageWidgetBillboardInitialSortingArgs extends com
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The column name to be sorted
          * 
          * @return builder
          * 

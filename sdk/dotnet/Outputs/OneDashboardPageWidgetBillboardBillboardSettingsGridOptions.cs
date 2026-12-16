@@ -14,15 +14,15 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions
     {
         /// <summary>
-        /// (Optional) Number of columns to use for the grid layout.
+        /// Number of columns in the grid.
         /// </summary>
         public readonly int? Columns;
         /// <summary>
-        /// (Optional) Grid configuration for label.
+        /// Grid label setting.
         /// </summary>
         public readonly int? Label;
         /// <summary>
-        /// (Required) A possible variable value
+        /// Grid value setting.
         /// </summary>
         public readonly int? Value;
 

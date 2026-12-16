@@ -6,6 +6,8 @@ package com.pulumi.newrelic.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesGradientArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesLineWidthsArgs;
+import com.pulumi.newrelic.inputs.OneDashboardPageWidgetLineChartStylesPointTypesArgs;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,14 +19,14 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
     public static final OneDashboardPageWidgetLineChartStylesArgs Empty = new OneDashboardPageWidgetLineChartStylesArgs();
 
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     @Import(name="gradient")
     private @Nullable Output<OneDashboardPageWidgetLineChartStylesGradientArgs> gradient;
 
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetLineChartStylesGradientArgs>> gradient() {
@@ -32,18 +34,48 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
     }
 
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     @Import(name="lineInterpolation")
     private @Nullable Output<String> lineInterpolation;
 
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     public Optional<Output<String>> lineInterpolation() {
         return Optional.ofNullable(this.lineInterpolation);
+    }
+
+    /**
+     * Global line width and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    @Import(name="lineWidths")
+    private @Nullable Output<OneDashboardPageWidgetLineChartStylesLineWidthsArgs> lineWidths;
+
+    /**
+     * @return Global line width and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    public Optional<Output<OneDashboardPageWidgetLineChartStylesLineWidthsArgs>> lineWidths() {
+        return Optional.ofNullable(this.lineWidths);
+    }
+
+    /**
+     * Global point type and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    @Import(name="pointTypes")
+    private @Nullable Output<OneDashboardPageWidgetLineChartStylesPointTypesArgs> pointTypes;
+
+    /**
+     * @return Global point type and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    public Optional<Output<OneDashboardPageWidgetLineChartStylesPointTypesArgs>> pointTypes() {
+        return Optional.ofNullable(this.pointTypes);
     }
 
     private OneDashboardPageWidgetLineChartStylesArgs() {}
@@ -51,6 +83,8 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
     private OneDashboardPageWidgetLineChartStylesArgs(OneDashboardPageWidgetLineChartStylesArgs $) {
         this.gradient = $.gradient;
         this.lineInterpolation = $.lineInterpolation;
+        this.lineWidths = $.lineWidths;
+        this.pointTypes = $.pointTypes;
     }
 
     public static Builder builder() {
@@ -72,7 +106,7 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
@@ -83,7 +117,7 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
@@ -93,7 +127,7 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
         }
 
         /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+         * @param lineInterpolation Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
          * 
          * @return builder
          * 
@@ -104,13 +138,55 @@ public final class OneDashboardPageWidgetLineChartStylesArgs extends com.pulumi.
         }
 
         /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+         * @param lineInterpolation Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
          * 
          * @return builder
          * 
          */
         public Builder lineInterpolation(String lineInterpolation) {
             return lineInterpolation(Output.of(lineInterpolation));
+        }
+
+        /**
+         * @param lineWidths Global line width and per-series overrides. Applicable to line and area widgets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lineWidths(@Nullable Output<OneDashboardPageWidgetLineChartStylesLineWidthsArgs> lineWidths) {
+            $.lineWidths = lineWidths;
+            return this;
+        }
+
+        /**
+         * @param lineWidths Global line width and per-series overrides. Applicable to line and area widgets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lineWidths(OneDashboardPageWidgetLineChartStylesLineWidthsArgs lineWidths) {
+            return lineWidths(Output.of(lineWidths));
+        }
+
+        /**
+         * @param pointTypes Global point type and per-series overrides. Applicable to line and area widgets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pointTypes(@Nullable Output<OneDashboardPageWidgetLineChartStylesPointTypesArgs> pointTypes) {
+            $.pointTypes = pointTypes;
+            return this;
+        }
+
+        /**
+         * @param pointTypes Global point type and per-series overrides. Applicable to line and area widgets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pointTypes(OneDashboardPageWidgetLineChartStylesPointTypesArgs pointTypes) {
+            return pointTypes(Output.of(pointTypes));
         }
 
         public OneDashboardPageWidgetLineChartStylesArgs build() {

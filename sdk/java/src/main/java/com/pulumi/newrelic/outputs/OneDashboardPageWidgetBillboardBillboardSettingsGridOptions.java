@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions {
     /**
-     * @return (Optional) Number of columns to use for the grid layout.
+     * @return Number of columns in the grid.
      * 
      */
     private @Nullable Integer columns;
     /**
-     * @return (Optional) Grid configuration for label.
+     * @return Grid label setting.
      * 
      */
     private @Nullable Integer label;
     /**
-     * @return (Required) A possible variable value
+     * @return Grid value setting.
      * 
      */
     private @Nullable Integer value;
 
     private OneDashboardPageWidgetBillboardBillboardSettingsGridOptions() {}
     /**
-     * @return (Optional) Number of columns to use for the grid layout.
+     * @return Number of columns in the grid.
      * 
      */
     public Optional<Integer> columns() {
         return Optional.ofNullable(this.columns);
     }
     /**
-     * @return (Optional) Grid configuration for label.
+     * @return Grid label setting.
      * 
      */
     public Optional<Integer> label() {
         return Optional.ofNullable(this.label);
     }
     /**
-     * @return (Required) A possible variable value
+     * @return Grid value setting.
      * 
      */
     public Optional<Integer> value() {

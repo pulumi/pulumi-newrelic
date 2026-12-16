@@ -14,11 +14,11 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsVisual
     {
         /// <summary>
-        /// (Optional) Controls the alignment of the billboard content. Accepted values are `Inline` or `Stacked`.
+        /// Billboard alignment type.
         /// </summary>
         public readonly string? Alignment;
         /// <summary>
-        /// (Optional) Controls how the billboard content is displayed. Accepted values are `Auto`, `All`, `None`, `Label` or `Value`.
+        /// Billboard display type.
         /// </summary>
         public readonly string? Display;
 

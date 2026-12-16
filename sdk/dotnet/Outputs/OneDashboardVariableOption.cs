@@ -14,15 +14,19 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardVariableOption
     {
         /// <summary>
-        /// (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `False`.
+        /// Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
         /// </summary>
         public readonly bool? Excluded;
         /// <summary>
-        /// (Optional) An argument with a boolean value that is supported only by variables of `Type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+        /// When set to true, the variable will be hidden from the variables bar on the dashboard.
+        /// </summary>
+        public readonly bool? HiddenOnVariablesBar;
+        /// <summary>
+        /// Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
         /// </summary>
         public readonly bool? IgnoreTimeRange;
         /// <summary>
-        /// (Optional) When multi-selection is enabled (`IsMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+        /// Show apply button when multi-selecting
         /// </summary>
         public readonly bool? ShowApplyAction;
 
@@ -30,11 +34,14 @@ namespace Pulumi.NewRelic.Outputs
         private OneDashboardVariableOption(
             bool? excluded,
 
+            bool? hiddenOnVariablesBar,
+
             bool? ignoreTimeRange,
 
             bool? showApplyAction)
         {
             Excluded = excluded;
+            HiddenOnVariablesBar = hiddenOnVariablesBar;
             IgnoreTimeRange = ignoreTimeRange;
             ShowApplyAction = showApplyAction;
         }

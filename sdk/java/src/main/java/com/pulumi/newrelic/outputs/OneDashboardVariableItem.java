@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardVariableItem {
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A human-friendly display string for this value.
      * 
      */
     private @Nullable String title;
     /**
-     * @return (Required) A possible variable value
+     * @return A possible variable value
      * 
      */
     private String value;
 
     private OneDashboardVariableItem() {}
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A human-friendly display string for this value.
      * 
      */
     public Optional<String> title() {
         return Optional.ofNullable(this.title);
     }
     /**
-     * @return (Required) A possible variable value
+     * @return A possible variable value
      * 
      */
     public String value() {

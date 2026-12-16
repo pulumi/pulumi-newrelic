@@ -13,25 +13,25 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetTableThresholdGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the column in the table, to which the threshold would need to be applied.
+        /// Name of the column in the table, to which the threshold would be applied.
         /// </summary>
         [Input("columnName")]
         public Input<string>? ColumnName { get; set; }
 
         /// <summary>
-        /// The value 'from' which the threshold would need to be applied.
+        /// The number from which the range starts in thresholds.
         /// </summary>
         [Input("from")]
         public Input<string>? From { get; set; }
 
         /// <summary>
-        /// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `Warning`, `Severe`, `Critical`, `Success`, `Unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+        /// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
         /// </summary>
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// The value until which the threshold would need to be applied.
+        /// The number at which the range ends in thresholds.
         /// </summary>
         [Input("to")]
         public Input<string>? To { get; set; }

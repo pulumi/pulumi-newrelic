@@ -13,29 +13,13 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class OneDashboardPageWidgetBarUnit {
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     private @Nullable List<OneDashboardPageWidgetBarUnitSeriesOverride> seriesOverrides;
-    /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     * 
-     */
     private @Nullable String unit;
 
     private OneDashboardPageWidgetBarUnit() {}
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     public List<OneDashboardPageWidgetBarUnitSeriesOverride> seriesOverrides() {
         return this.seriesOverrides == null ? List.of() : this.seriesOverrides;
     }
-    /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     * 
-     */
     public Optional<String> unit() {
         return Optional.ofNullable(this.unit);
     }

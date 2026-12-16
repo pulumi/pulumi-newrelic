@@ -13,19 +13,19 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `False`.
+        /// Whether to open the link in a new tab.
         /// </summary>
         [Input("newTab")]
         public Input<bool>? NewTab { get; set; }
 
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// The title for the link.
         /// </summary>
         [Input("title")]
         public Input<string>? Title { get; set; }
 
         /// <summary>
-        /// (Optional) The URL to navigate to when the billboard is clicked.
+        /// The URL for the link.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }

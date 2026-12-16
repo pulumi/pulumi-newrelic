@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetFunnelColorSeriesOverrideArgs extends c
     public static final OneDashboardPageWidgetFunnelColorSeriesOverrideArgs Empty = new OneDashboardPageWidgetFunnelColorSeriesOverrideArgs();
 
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      * 
      */
     @Import(name="color")
     private @Nullable Output<String> color;
 
     /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * @return Color code
      * 
      */
     public Optional<Output<String>> color() {
@@ -71,7 +71,7 @@ public final class OneDashboardPageWidgetFunnelColorSeriesOverrideArgs extends c
         }
 
         /**
-         * @param color (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+         * @param color Color code
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class OneDashboardPageWidgetFunnelColorSeriesOverrideArgs extends c
         }
 
         /**
-         * @param color (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+         * @param color Color code
          * 
          * @return builder
          * 

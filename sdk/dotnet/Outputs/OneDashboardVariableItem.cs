@@ -14,11 +14,11 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardVariableItem
     {
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// A human-friendly display string for this value.
         /// </summary>
         public readonly string? Title;
         /// <summary>
-        /// (Required) A possible variable value
+        /// A possible variable value
         /// </summary>
         public readonly string Value;
 

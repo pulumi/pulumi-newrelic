@@ -13,19 +13,19 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) Number of columns to use for the grid layout.
+        /// Number of columns in the grid.
         /// </summary>
         [Input("columns")]
         public Input<int>? Columns { get; set; }
 
         /// <summary>
-        /// (Optional) Grid configuration for label.
+        /// Grid label setting.
         /// </summary>
         [Input("label")]
         public Input<int>? Label { get; set; }
 
         /// <summary>
-        /// (Required) A possible variable value
+        /// Grid value setting.
         /// </summary>
         [Input("value")]
         public Input<int>? Value { get; set; }

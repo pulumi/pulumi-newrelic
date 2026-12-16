@@ -18,110 +18,110 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardVariable {
     /**
-     * @return (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+     * @return Default values for this variable.
      * 
      */
     private @Nullable List<String> defaultValues;
     /**
-     * @return (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * @return Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      * 
      */
     private @Nullable Boolean isMultiSelection;
     /**
-     * @return (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * @return List of possible values for variables of type ENUM
      * 
      */
     private @Nullable List<OneDashboardVariableItem> items;
     /**
-     * @return The title of the dashboard.
+     * @return The variable identifier.
      * 
      */
     private String name;
     /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * @return Configuration for variables of type NRQL.
      * 
      */
     private @Nullable OneDashboardVariableNrqlQuery nrqlQuery;
     /**
-     * @return (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * @return Options applied to the variable.
      * 
      */
     private @Nullable List<OneDashboardVariableOption> options;
     /**
-     * @return (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * @return Indicates the strategy to apply when replacing a variable in a NRQL query.
      * 
      */
     private String replacementStrategy;
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return Human-friendly display string for this variable.
      * 
      */
     private String title;
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Specifies the data type of the variable and where its possible values may come from.
      * 
      */
     private String type;
 
     private OneDashboardVariable() {}
     /**
-     * @return (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+     * @return Default values for this variable.
      * 
      */
     public List<String> defaultValues() {
         return this.defaultValues == null ? List.of() : this.defaultValues;
     }
     /**
-     * @return (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * @return Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      * 
      */
     public Optional<Boolean> isMultiSelection() {
         return Optional.ofNullable(this.isMultiSelection);
     }
     /**
-     * @return (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * @return List of possible values for variables of type ENUM
      * 
      */
     public List<OneDashboardVariableItem> items() {
         return this.items == null ? List.of() : this.items;
     }
     /**
-     * @return The title of the dashboard.
+     * @return The variable identifier.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * @return Configuration for variables of type NRQL.
      * 
      */
     public Optional<OneDashboardVariableNrqlQuery> nrqlQuery() {
         return Optional.ofNullable(this.nrqlQuery);
     }
     /**
-     * @return (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * @return Options applied to the variable.
      * 
      */
     public List<OneDashboardVariableOption> options() {
         return this.options == null ? List.of() : this.options;
     }
     /**
-     * @return (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * @return Indicates the strategy to apply when replacing a variable in a NRQL query.
      * 
      */
     public String replacementStrategy() {
         return this.replacementStrategy;
     }
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return Human-friendly display string for this variable.
      * 
      */
     public String title() {
         return this.title;
     }
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Specifies the data type of the variable and where its possible values may come from.
      * 
      */
     public String type() {

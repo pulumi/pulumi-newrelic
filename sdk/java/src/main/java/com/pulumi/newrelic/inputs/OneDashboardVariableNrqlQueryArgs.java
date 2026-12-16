@@ -18,14 +18,14 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
     public static final OneDashboardVariableNrqlQueryArgs Empty = new OneDashboardVariableNrqlQueryArgs();
 
     /**
-     * (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      * 
      */
     @Import(name="accountIds")
     private @Nullable Output<List<String>> accountIds;
 
     /**
-     * @return (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * @return New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      * 
      */
     public Optional<Output<List<String>>> accountIds() {
@@ -33,14 +33,14 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
     }
 
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * NRQL formatted query.
      * 
      */
     @Import(name="query", required=true)
     private Output<String> query;
 
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return NRQL formatted query.
      * 
      */
     public Output<String> query() {
@@ -73,7 +73,7 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
         }
 
         /**
-         * @param accountIds (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+         * @param accountIds New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
         }
 
         /**
-         * @param accountIds (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+         * @param accountIds New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
         }
 
         /**
-         * @param accountIds (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+         * @param accountIds New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
         }
 
         /**
-         * @param query (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+         * @param query NRQL formatted query.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class OneDashboardVariableNrqlQueryArgs extends com.pulumi.resource
         }
 
         /**
-         * @param query (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+         * @param query NRQL formatted query.
          * 
          * @return builder
          * 

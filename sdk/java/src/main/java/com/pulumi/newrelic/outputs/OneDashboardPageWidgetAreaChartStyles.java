@@ -5,6 +5,7 @@ package com.pulumi.newrelic.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaChartStylesGradient;
+import com.pulumi.newrelic.outputs.OneDashboardPageWidgetAreaChartStylesPointTypes;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -13,30 +14,42 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetAreaChartStyles {
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     private @Nullable OneDashboardPageWidgetAreaChartStylesGradient gradient;
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     private @Nullable String lineInterpolation;
+    /**
+     * @return Global point type and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    private @Nullable OneDashboardPageWidgetAreaChartStylesPointTypes pointTypes;
 
     private OneDashboardPageWidgetAreaChartStyles() {}
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     public Optional<OneDashboardPageWidgetAreaChartStylesGradient> gradient() {
         return Optional.ofNullable(this.gradient);
     }
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     public Optional<String> lineInterpolation() {
         return Optional.ofNullable(this.lineInterpolation);
+    }
+    /**
+     * @return Global point type and per-series overrides. Applicable to line and area widgets.
+     * 
+     */
+    public Optional<OneDashboardPageWidgetAreaChartStylesPointTypes> pointTypes() {
+        return Optional.ofNullable(this.pointTypes);
     }
 
     public static Builder builder() {
@@ -50,11 +63,13 @@ public final class OneDashboardPageWidgetAreaChartStyles {
     public static final class Builder {
         private @Nullable OneDashboardPageWidgetAreaChartStylesGradient gradient;
         private @Nullable String lineInterpolation;
+        private @Nullable OneDashboardPageWidgetAreaChartStylesPointTypes pointTypes;
         public Builder() {}
         public Builder(OneDashboardPageWidgetAreaChartStyles defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.gradient = defaults.gradient;
     	      this.lineInterpolation = defaults.lineInterpolation;
+    	      this.pointTypes = defaults.pointTypes;
         }
 
         @CustomType.Setter
@@ -69,10 +84,17 @@ public final class OneDashboardPageWidgetAreaChartStyles {
             this.lineInterpolation = lineInterpolation;
             return this;
         }
+        @CustomType.Setter
+        public Builder pointTypes(@Nullable OneDashboardPageWidgetAreaChartStylesPointTypes pointTypes) {
+
+            this.pointTypes = pointTypes;
+            return this;
+        }
         public OneDashboardPageWidgetAreaChartStyles build() {
             final var _resultValue = new OneDashboardPageWidgetAreaChartStyles();
             _resultValue.gradient = gradient;
             _resultValue.lineInterpolation = lineInterpolation;
+            _resultValue.pointTypes = pointTypes;
             return _resultValue;
         }
     }

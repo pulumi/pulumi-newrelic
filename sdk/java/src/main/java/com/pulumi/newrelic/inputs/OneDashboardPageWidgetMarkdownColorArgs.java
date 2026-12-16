@@ -17,32 +17,31 @@ public final class OneDashboardPageWidgetMarkdownColorArgs extends com.pulumi.re
 
     public static final OneDashboardPageWidgetMarkdownColorArgs Empty = new OneDashboardPageWidgetMarkdownColorArgs();
 
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     * 
-     */
     @Import(name="color")
     private @Nullable Output<String> color;
 
-    /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     * 
-     */
     public Optional<Output<String>> color() {
         return Optional.ofNullable(this.color);
     }
 
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
      * 
      */
+    @Import(name="colorPalette")
+    private @Nullable Output<String> colorPalette;
+
+    /**
+     * @return Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
+     * 
+     */
+    public Optional<Output<String>> colorPalette() {
+        return Optional.ofNullable(this.colorPalette);
+    }
+
     @Import(name="seriesOverrides")
     private @Nullable Output<List<OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs>> seriesOverrides;
 
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs>>> seriesOverrides() {
         return Optional.ofNullable(this.seriesOverrides);
     }
@@ -51,6 +50,7 @@ public final class OneDashboardPageWidgetMarkdownColorArgs extends com.pulumi.re
 
     private OneDashboardPageWidgetMarkdownColorArgs(OneDashboardPageWidgetMarkdownColorArgs $) {
         this.color = $.color;
+        this.colorPalette = $.colorPalette;
         this.seriesOverrides = $.seriesOverrides;
     }
 
@@ -72,54 +72,45 @@ public final class OneDashboardPageWidgetMarkdownColorArgs extends com.pulumi.re
             $ = new OneDashboardPageWidgetMarkdownColorArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param color (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-         * 
-         * @return builder
-         * 
-         */
         public Builder color(@Nullable Output<String> color) {
             $.color = color;
             return this;
         }
 
-        /**
-         * @param color (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-         * 
-         * @return builder
-         * 
-         */
         public Builder color(String color) {
             return color(Output.of(color));
         }
 
         /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+         * @param colorPalette Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
          * 
          * @return builder
          * 
          */
+        public Builder colorPalette(@Nullable Output<String> colorPalette) {
+            $.colorPalette = colorPalette;
+            return this;
+        }
+
+        /**
+         * @param colorPalette Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder colorPalette(String colorPalette) {
+            return colorPalette(Output.of(colorPalette));
+        }
+
         public Builder seriesOverrides(@Nullable Output<List<OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs>> seriesOverrides) {
             $.seriesOverrides = seriesOverrides;
             return this;
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(List<OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs> seriesOverrides) {
             return seriesOverrides(Output.of(seriesOverrides));
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs... seriesOverrides) {
             return seriesOverrides(List.of(seriesOverrides));
         }

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class OneDashboardPageWidgetBulletInitialSorting {
     /**
-     * @return (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * @return Defines the sort order. Either ascending or descending.
      * 
      */
     private String direction;
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     private String name;
 
     private OneDashboardPageWidgetBulletInitialSorting() {}
     /**
-     * @return (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * @return Defines the sort order. Either ascending or descending.
      * 
      */
     public String direction() {
         return this.direction;
     }
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     public String name() {

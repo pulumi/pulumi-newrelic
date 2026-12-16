@@ -12,38 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardVariableOption {
     /**
-     * @return (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * @return Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      * 
      */
     private @Nullable Boolean excluded;
     /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * @return When set to true, the variable will be hidden from the variables bar on the dashboard.
+     * 
+     */
+    private @Nullable Boolean hiddenOnVariablesBar;
+    /**
+     * @return Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      * 
      */
     private @Nullable Boolean ignoreTimeRange;
     /**
-     * @return (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+     * @return Show apply button when multi-selecting
      * 
      */
     private @Nullable Boolean showApplyAction;
 
     private OneDashboardVariableOption() {}
     /**
-     * @return (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * @return Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      * 
      */
     public Optional<Boolean> excluded() {
         return Optional.ofNullable(this.excluded);
     }
     /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * @return When set to true, the variable will be hidden from the variables bar on the dashboard.
+     * 
+     */
+    public Optional<Boolean> hiddenOnVariablesBar() {
+        return Optional.ofNullable(this.hiddenOnVariablesBar);
+    }
+    /**
+     * @return Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      * 
      */
     public Optional<Boolean> ignoreTimeRange() {
         return Optional.ofNullable(this.ignoreTimeRange);
     }
     /**
-     * @return (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+     * @return Show apply button when multi-selecting
      * 
      */
     public Optional<Boolean> showApplyAction() {
@@ -60,12 +72,14 @@ public final class OneDashboardVariableOption {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean excluded;
+        private @Nullable Boolean hiddenOnVariablesBar;
         private @Nullable Boolean ignoreTimeRange;
         private @Nullable Boolean showApplyAction;
         public Builder() {}
         public Builder(OneDashboardVariableOption defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.excluded = defaults.excluded;
+    	      this.hiddenOnVariablesBar = defaults.hiddenOnVariablesBar;
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
     	      this.showApplyAction = defaults.showApplyAction;
         }
@@ -74,6 +88,12 @@ public final class OneDashboardVariableOption {
         public Builder excluded(@Nullable Boolean excluded) {
 
             this.excluded = excluded;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder hiddenOnVariablesBar(@Nullable Boolean hiddenOnVariablesBar) {
+
+            this.hiddenOnVariablesBar = hiddenOnVariablesBar;
             return this;
         }
         @CustomType.Setter
@@ -91,6 +111,7 @@ public final class OneDashboardVariableOption {
         public OneDashboardVariableOption build() {
             final var _resultValue = new OneDashboardVariableOption();
             _resultValue.excluded = excluded;
+            _resultValue.hiddenOnVariablesBar = hiddenOnVariablesBar;
             _resultValue.ignoreTimeRange = ignoreTimeRange;
             _resultValue.showApplyAction = showApplyAction;
             return _resultValue;

@@ -14,39 +14,39 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardVariable
     {
         /// <summary>
-        /// (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+        /// Default values for this variable.
         /// </summary>
         public readonly ImmutableArray<string> DefaultValues;
         /// <summary>
-        /// (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `Nrql` or `Enum`.
+        /// Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
         /// </summary>
         public readonly bool? IsMultiSelection;
         /// <summary>
-        /// (Optional) List of possible values for variables of type `Enum`. See Nested item blocks below for details.
+        /// List of possible values for variables of type ENUM
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardVariableItem> Items;
         /// <summary>
-        /// The title of the dashboard.
+        /// The variable identifier.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Optional) Configuration for variables of type `Nrql`. See Nested nrql\_query blocks for Variables for details.
+        /// Configuration for variables of type NRQL.
         /// </summary>
         public readonly Outputs.OneDashboardVariableNrqlQuery? NrqlQuery;
         /// <summary>
-        /// (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+        /// Options applied to the variable.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardVariableOption> Options;
         /// <summary>
-        /// (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `Default`, `Identifier`, `Number` or `String`.
+        /// Indicates the strategy to apply when replacing a variable in a NRQL query.
         /// </summary>
         public readonly string ReplacementStrategy;
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// Human-friendly display string for this variable.
         /// </summary>
         public readonly string Title;
         /// <summary>
-        /// (Required) Specifies the data type of the variable and where its possible values may come from. One of `Enum`, `Nrql` or `String`
+        /// Specifies the data type of the variable and where its possible values may come from.
         /// </summary>
         public readonly string Type;
 

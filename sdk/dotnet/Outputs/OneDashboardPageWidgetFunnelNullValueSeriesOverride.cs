@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetFunnelNullValueSeriesOverride
     {
         /// <summary>
-        /// Choose an option in displaying null values. Accepted values are `Default`, `Remove`, `Preserve`, or `Zero`.
+        /// Null value
         /// </summary>
         public readonly string? NullValue;
         /// <summary>

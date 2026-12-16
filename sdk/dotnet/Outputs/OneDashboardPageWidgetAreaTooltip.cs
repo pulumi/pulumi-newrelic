@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetAreaTooltip
     {
         /// <summary>
-        /// (Required) The tooltip display mode. Valid values are:
+        /// Tooltip display mode.
         /// </summary>
         public readonly string Mode;
 

@@ -14,22 +14,29 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetAreaChartStyles
     {
         /// <summary>
-        /// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        /// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetAreaChartStylesGradient? Gradient;
         /// <summary>
-        /// (Optional) Controls how data points are connected in line/area charts. Valid values are: `Linear`, `Smooth`, `stepBefore`, `stepAfter`
+        /// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         /// </summary>
         public readonly string? LineInterpolation;
+        /// <summary>
+        /// Global point type and per-series overrides. Applicable to line and area widgets.
+        /// </summary>
+        public readonly Outputs.OneDashboardPageWidgetAreaChartStylesPointTypes? PointTypes;
 
         [OutputConstructor]
         private OneDashboardPageWidgetAreaChartStyles(
             Outputs.OneDashboardPageWidgetAreaChartStylesGradient? gradient,
 
-            string? lineInterpolation)
+            string? lineInterpolation,
+
+            Outputs.OneDashboardPageWidgetAreaChartStylesPointTypes? pointTypes)
         {
             Gradient = gradient;
             LineInterpolation = lineInterpolation;
+            PointTypes = pointTypes;
         }
     }
 }

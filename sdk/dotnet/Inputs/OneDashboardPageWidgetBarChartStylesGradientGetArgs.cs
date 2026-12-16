@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBarChartStylesGradientGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Required) Boolean value to enable or disable gradient effect.
+        /// Enable or disable gradient effect.
         /// </summary>
         [Input("enabled", required: true)]
         public Input<bool> Enabled { get; set; } = null!;

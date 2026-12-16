@@ -17,32 +17,16 @@ public final class OneDashboardPageWidgetStackedBarUnitArgs extends com.pulumi.r
 
     public static final OneDashboardPageWidgetStackedBarUnitArgs Empty = new OneDashboardPageWidgetStackedBarUnitArgs();
 
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     @Import(name="seriesOverrides")
     private @Nullable Output<List<OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs>> seriesOverrides;
 
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs>>> seriesOverrides() {
         return Optional.ofNullable(this.seriesOverrides);
     }
 
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     * 
-     */
     @Import(name="unit")
     private @Nullable Output<String> unit;
 
-    /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     * 
-     */
     public Optional<Output<String>> unit() {
         return Optional.ofNullable(this.unit);
     }
@@ -72,54 +56,24 @@ public final class OneDashboardPageWidgetStackedBarUnitArgs extends com.pulumi.r
             $ = new OneDashboardPageWidgetStackedBarUnitArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(@Nullable Output<List<OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs>> seriesOverrides) {
             $.seriesOverrides = seriesOverrides;
             return this;
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(List<OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs> seriesOverrides) {
             return seriesOverrides(Output.of(seriesOverrides));
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs... seriesOverrides) {
             return seriesOverrides(List.of(seriesOverrides));
         }
 
-        /**
-         * @param unit (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-         * 
-         * @return builder
-         * 
-         */
         public Builder unit(@Nullable Output<String> unit) {
             $.unit = unit;
             return this;
         }
 
-        /**
-         * @param unit (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-         * 
-         * @return builder
-         * 
-         */
         public Builder unit(String unit) {
             return unit(Output.of(unit));
         }

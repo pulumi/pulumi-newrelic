@@ -14,15 +14,15 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettings
     {
         /// <summary>
-        /// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+        /// Grid options configuration for the billboard widget.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptions? GridOptions;
         /// <summary>
-        /// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+        /// Link configuration for the billboard widget.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetBillboardBillboardSettingsLink? Link;
         /// <summary>
-        /// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+        /// Visual configuration for the billboard widget.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetBillboardBillboardSettingsVisual? Visual;
 
