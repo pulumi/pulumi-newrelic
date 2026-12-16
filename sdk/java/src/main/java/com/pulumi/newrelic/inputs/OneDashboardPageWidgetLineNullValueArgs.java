@@ -17,32 +17,16 @@ public final class OneDashboardPageWidgetLineNullValueArgs extends com.pulumi.re
 
     public static final OneDashboardPageWidgetLineNullValueArgs Empty = new OneDashboardPageWidgetLineNullValueArgs();
 
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     * 
-     */
     @Import(name="nullValue")
     private @Nullable Output<String> nullValue;
 
-    /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     * 
-     */
     public Optional<Output<String>> nullValue() {
         return Optional.ofNullable(this.nullValue);
     }
 
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     @Import(name="seriesOverrides")
     private @Nullable Output<List<OneDashboardPageWidgetLineNullValueSeriesOverrideArgs>> seriesOverrides;
 
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetLineNullValueSeriesOverrideArgs>>> seriesOverrides() {
         return Optional.ofNullable(this.seriesOverrides);
     }
@@ -72,54 +56,24 @@ public final class OneDashboardPageWidgetLineNullValueArgs extends com.pulumi.re
             $ = new OneDashboardPageWidgetLineNullValueArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param nullValue Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValue(@Nullable Output<String> nullValue) {
             $.nullValue = nullValue;
             return this;
         }
 
-        /**
-         * @param nullValue Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValue(String nullValue) {
             return nullValue(Output.of(nullValue));
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(@Nullable Output<List<OneDashboardPageWidgetLineNullValueSeriesOverrideArgs>> seriesOverrides) {
             $.seriesOverrides = seriesOverrides;
             return this;
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(List<OneDashboardPageWidgetLineNullValueSeriesOverrideArgs> seriesOverrides) {
             return seriesOverrides(Output.of(seriesOverrides));
         }
 
-        /**
-         * @param seriesOverrides (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-         * 
-         * @return builder
-         * 
-         */
         public Builder seriesOverrides(OneDashboardPageWidgetLineNullValueSeriesOverrideArgs... seriesOverrides) {
             return seriesOverrides(List.of(seriesOverrides));
         }

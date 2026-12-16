@@ -6,7 +6,6 @@ package com.pulumi.newrelic.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.newrelic.inputs.OneDashboardPageWidgetStackedBarChartStylesGradientArgs;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,40 +16,24 @@ public final class OneDashboardPageWidgetStackedBarChartStylesArgs extends com.p
     public static final OneDashboardPageWidgetStackedBarChartStylesArgs Empty = new OneDashboardPageWidgetStackedBarChartStylesArgs();
 
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     @Import(name="gradient")
     private @Nullable Output<OneDashboardPageWidgetStackedBarChartStylesGradientArgs> gradient;
 
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetStackedBarChartStylesGradientArgs>> gradient() {
         return Optional.ofNullable(this.gradient);
     }
 
-    /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-     * 
-     */
-    @Import(name="lineInterpolation")
-    private @Nullable Output<String> lineInterpolation;
-
-    /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-     * 
-     */
-    public Optional<Output<String>> lineInterpolation() {
-        return Optional.ofNullable(this.lineInterpolation);
-    }
-
     private OneDashboardPageWidgetStackedBarChartStylesArgs() {}
 
     private OneDashboardPageWidgetStackedBarChartStylesArgs(OneDashboardPageWidgetStackedBarChartStylesArgs $) {
         this.gradient = $.gradient;
-        this.lineInterpolation = $.lineInterpolation;
     }
 
     public static Builder builder() {
@@ -72,7 +55,7 @@ public final class OneDashboardPageWidgetStackedBarChartStylesArgs extends com.p
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
@@ -83,34 +66,13 @@ public final class OneDashboardPageWidgetStackedBarChartStylesArgs extends com.p
         }
 
         /**
-         * @param gradient (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+         * @param gradient Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
          * 
          * @return builder
          * 
          */
         public Builder gradient(OneDashboardPageWidgetStackedBarChartStylesGradientArgs gradient) {
             return gradient(Output.of(gradient));
-        }
-
-        /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lineInterpolation(@Nullable Output<String> lineInterpolation) {
-            $.lineInterpolation = lineInterpolation;
-            return this;
-        }
-
-        /**
-         * @param lineInterpolation (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lineInterpolation(String lineInterpolation) {
-            return lineInterpolation(Output.of(lineInterpolation));
         }
 
         public OneDashboardPageWidgetStackedBarChartStylesArgs build() {

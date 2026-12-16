@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetJsonColorSeriesOverrideGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        /// Color code
         /// </summary>
         [Input("color")]
         public Input<string>? Color { get; set; }

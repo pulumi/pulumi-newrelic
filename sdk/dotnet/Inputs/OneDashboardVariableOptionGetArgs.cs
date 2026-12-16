@@ -13,19 +13,25 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardVariableOptionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `False`.
+        /// Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
         /// </summary>
         [Input("excluded")]
         public Input<bool>? Excluded { get; set; }
 
         /// <summary>
-        /// (Optional) An argument with a boolean value that is supported only by variables of `Type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+        /// When set to true, the variable will be hidden from the variables bar on the dashboard.
+        /// </summary>
+        [Input("hiddenOnVariablesBar")]
+        public Input<bool>? HiddenOnVariablesBar { get; set; }
+
+        /// <summary>
+        /// Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
         /// </summary>
         [Input("ignoreTimeRange")]
         public Input<bool>? IgnoreTimeRange { get; set; }
 
         /// <summary>
-        /// (Optional) When multi-selection is enabled (`IsMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+        /// Show apply button when multi-selecting
         /// </summary>
         [Input("showApplyAction")]
         public Input<bool>? ShowApplyAction { get; set; }

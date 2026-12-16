@@ -13,29 +13,25 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class OneDashboardPageWidgetFunnelColor {
-    /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     * 
-     */
     private @Nullable String color;
     /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * @return Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
      * 
      */
+    private @Nullable String colorPalette;
     private @Nullable List<OneDashboardPageWidgetFunnelColorSeriesOverride> seriesOverrides;
 
     private OneDashboardPageWidgetFunnelColor() {}
-    /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     * 
-     */
     public Optional<String> color() {
         return Optional.ofNullable(this.color);
     }
     /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * @return Color palette to use. Valid values: &#39;consistent&#39;, &#39;dynamic&#39;, &#39;sequentialBlue&#39;.
      * 
      */
+    public Optional<String> colorPalette() {
+        return Optional.ofNullable(this.colorPalette);
+    }
     public List<OneDashboardPageWidgetFunnelColorSeriesOverride> seriesOverrides() {
         return this.seriesOverrides == null ? List.of() : this.seriesOverrides;
     }
@@ -50,11 +46,13 @@ public final class OneDashboardPageWidgetFunnelColor {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String color;
+        private @Nullable String colorPalette;
         private @Nullable List<OneDashboardPageWidgetFunnelColorSeriesOverride> seriesOverrides;
         public Builder() {}
         public Builder(OneDashboardPageWidgetFunnelColor defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.color = defaults.color;
+    	      this.colorPalette = defaults.colorPalette;
     	      this.seriesOverrides = defaults.seriesOverrides;
         }
 
@@ -62,6 +60,12 @@ public final class OneDashboardPageWidgetFunnelColor {
         public Builder color(@Nullable String color) {
 
             this.color = color;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder colorPalette(@Nullable String colorPalette) {
+
+            this.colorPalette = colorPalette;
             return this;
         }
         @CustomType.Setter
@@ -76,6 +80,7 @@ public final class OneDashboardPageWidgetFunnelColor {
         public OneDashboardPageWidgetFunnelColor build() {
             final var _resultValue = new OneDashboardPageWidgetFunnelColor();
             _resultValue.color = color;
+            _resultValue.colorPalette = colorPalette;
             _resultValue.seriesOverrides = seriesOverrides;
             return _resultValue;
         }

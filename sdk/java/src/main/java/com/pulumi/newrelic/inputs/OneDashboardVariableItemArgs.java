@@ -17,14 +17,14 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
     public static final OneDashboardVariableItemArgs Empty = new OneDashboardVariableItemArgs();
 
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A human-friendly display string for this value.
      * 
      */
     @Import(name="title")
     private @Nullable Output<String> title;
 
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A human-friendly display string for this value.
      * 
      */
     public Optional<Output<String>> title() {
@@ -32,14 +32,14 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * (Required) A possible variable value
+     * A possible variable value
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return (Required) A possible variable value
+     * @return A possible variable value
      * 
      */
     public Output<String> value() {
@@ -72,7 +72,7 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A human-friendly display string for this value.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A human-friendly display string for this value.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param value (Required) A possible variable value
+         * @param value A possible variable value
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class OneDashboardVariableItemArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param value (Required) A possible variable value
+         * @param value A possible variable value
          * 
          * @return builder
          * 

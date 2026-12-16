@@ -14,112 +14,86 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLine
     {
         /// <summary>
-        /// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested ChartStyles blocks below for details.
+        /// Chart styling configuration including line interpolation and gradient settings.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLineChartStyles? ChartStyles;
         /// <summary>
-        /// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+        /// Combo chart type overrides per series.
         /// </summary>
+        public readonly Outputs.OneDashboardPageWidgetLineChartTypes? ChartTypes;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineColor> Colors;
-        /// <summary>
-        /// (Required) Column position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Column;
-        /// <summary>
-        /// (Optional) A nested block that describes data format. See Nested DataFormat blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineDataFormat> DataFormats;
         /// <summary>
-        /// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `False`
+        /// A brief description of the widget.
         /// </summary>
+        public readonly string? Description;
         public readonly bool? FacetShowOtherSeries;
         /// <summary>
         /// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineFormula> Formulas;
-        /// <summary>
-        /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        /// </summary>
         public readonly int? Height;
         /// <summary>
         /// The ID of the widget.
         /// </summary>
         public readonly string? Id;
-        /// <summary>
-        /// (Optional) An argument with a boolean value that is supported only by variables of `Type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        /// </summary>
         public readonly bool? IgnoreTimeRange;
-        /// <summary>
-        /// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLineInitialSorting? InitialSorting;
         /// <summary>
-        /// (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+        /// Specified if the label should be visible in the graph created when specified with thresholds.
         /// </summary>
         public readonly bool? IsLabelVisible;
-        /// <summary>
-        /// (Optional) With this turned on, the legend will be displayed. Defaults to `True`.
-        /// </summary>
         public readonly bool? LegendEnabled;
         /// <summary>
-        /// (Optional) Configuration for variables of type `Nrql`. See Nested nrql\_query blocks for Variables for details.
+        /// A URL that the widget title links to.
         /// </summary>
+        public readonly string? Link;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineNrqlQuery> NrqlQueries;
-        /// <summary>
-        /// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineNullValue> NullValues;
-        /// <summary>
-        /// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `Auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        /// </summary>
         public readonly string? RefreshRate;
-        /// <summary>
-        /// (Required) Row position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Row;
-        /// <summary>
-        /// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `Threshold` attribute requires specifying the following attributes in a nested block -
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineThreshold> Thresholds;
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// A title for the widget.
         /// </summary>
         public readonly string Title;
         /// <summary>
-        /// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+        /// Tooltip configuration for the widget.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLineTooltip? Tooltip;
-        /// <summary>
-        /// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineUnit> Units;
         /// <summary>
-        /// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+        /// Combo chart type overrides per series.
         /// </summary>
+        [Obsolete(@"Use ChartTypes instead. This attribute will be removed in a future release.")]
+        public readonly Outputs.OneDashboardPageWidgetLineUnstableChartTypes? UnstableChartTypes;
         public readonly int? Width;
         public readonly double? YAxisLeftMax;
-        /// <summary>
-        /// , `YAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        /// </summary>
         public readonly double? YAxisLeftMin;
         /// <summary>
-        /// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `YAxisLeftMin` (or 0 if it is not defined) to `YAxisLeftMax`. Use `YAxisLeftZero = true` with a combination of `YAxisLeftMin` and `YAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `YAxisLeftZero = false` to fit the graph to scale.
+        /// Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+        /// </summary>
+        public readonly string? YAxisLeftScale;
+        /// <summary>
+        /// Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
         /// </summary>
         public readonly bool? YAxisLeftZero;
-        /// <summary>
-        /// (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-        /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLineYAxisRight? YAxisRight;
 
         [OutputConstructor]
         private OneDashboardPageWidgetLine(
             Outputs.OneDashboardPageWidgetLineChartStyles? chartStyles,
 
+            Outputs.OneDashboardPageWidgetLineChartTypes? chartTypes,
+
             ImmutableArray<Outputs.OneDashboardPageWidgetLineColor> colors,
 
             int column,
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLineDataFormat> dataFormats,
+
+            string? description,
 
             bool? facetShowOtherSeries,
 
@@ -137,6 +111,8 @@ namespace Pulumi.NewRelic.Outputs
 
             bool? legendEnabled,
 
+            string? link,
+
             ImmutableArray<Outputs.OneDashboardPageWidgetLineNrqlQuery> nrqlQueries,
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLineNullValue> nullValues,
@@ -153,20 +129,26 @@ namespace Pulumi.NewRelic.Outputs
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLineUnit> units,
 
+            Outputs.OneDashboardPageWidgetLineUnstableChartTypes? unstableChartTypes,
+
             int? width,
 
             double? yAxisLeftMax,
 
             double? yAxisLeftMin,
 
+            string? yAxisLeftScale,
+
             bool? yAxisLeftZero,
 
             Outputs.OneDashboardPageWidgetLineYAxisRight? yAxisRight)
         {
             ChartStyles = chartStyles;
+            ChartTypes = chartTypes;
             Colors = colors;
             Column = column;
             DataFormats = dataFormats;
+            Description = description;
             FacetShowOtherSeries = facetShowOtherSeries;
             Formulas = formulas;
             Height = height;
@@ -175,6 +157,7 @@ namespace Pulumi.NewRelic.Outputs
             InitialSorting = initialSorting;
             IsLabelVisible = isLabelVisible;
             LegendEnabled = legendEnabled;
+            Link = link;
             NrqlQueries = nrqlQueries;
             NullValues = nullValues;
             RefreshRate = refreshRate;
@@ -183,9 +166,13 @@ namespace Pulumi.NewRelic.Outputs
             Title = title;
             Tooltip = tooltip;
             Units = units;
+#pragma warning disable CS0618
+            UnstableChartTypes = unstableChartTypes;
+#pragma warning restore CS0618
             Width = width;
             YAxisLeftMax = yAxisLeftMax;
             YAxisLeftMin = yAxisLeftMin;
+            YAxisLeftScale = yAxisLeftScale;
             YAxisLeftZero = yAxisLeftZero;
             YAxisRight = yAxisRight;
         }

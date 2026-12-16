@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetBillboardBillboardSettings {
     /**
-     * @return (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * @return Grid options configuration for the billboard widget.
      * 
      */
     private @Nullable OneDashboardPageWidgetBillboardBillboardSettingsGridOptions gridOptions;
     /**
-     * @return (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * @return Link configuration for the billboard widget.
      * 
      */
     private @Nullable OneDashboardPageWidgetBillboardBillboardSettingsLink link;
     /**
-     * @return (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * @return Visual configuration for the billboard widget.
      * 
      */
     private @Nullable OneDashboardPageWidgetBillboardBillboardSettingsVisual visual;
 
     private OneDashboardPageWidgetBillboardBillboardSettings() {}
     /**
-     * @return (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * @return Grid options configuration for the billboard widget.
      * 
      */
     public Optional<OneDashboardPageWidgetBillboardBillboardSettingsGridOptions> gridOptions() {
         return Optional.ofNullable(this.gridOptions);
     }
     /**
-     * @return (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * @return Link configuration for the billboard widget.
      * 
      */
     public Optional<OneDashboardPageWidgetBillboardBillboardSettingsLink> link() {
         return Optional.ofNullable(this.link);
     }
     /**
-     * @return (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * @return Visual configuration for the billboard widget.
      * 
      */
     public Optional<OneDashboardPageWidgetBillboardBillboardSettingsVisual> visual() {

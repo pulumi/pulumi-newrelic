@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class OneDashboardPageWidgetLogTableChartStylesGradient {
     /**
-     * @return (Required) Boolean value to enable or disable gradient effect.
+     * @return Enable or disable gradient effect.
      * 
      */
     private Boolean enabled;
 
     private OneDashboardPageWidgetLogTableChartStylesGradient() {}
     /**
-     * @return (Required) Boolean value to enable or disable gradient effect.
+     * @return Enable or disable gradient effect.
      * 
      */
     public Boolean enabled() {

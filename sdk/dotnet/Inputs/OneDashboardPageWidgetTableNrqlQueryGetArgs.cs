@@ -13,13 +13,13 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetTableNrqlQueryGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        /// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        /// The NRQL query.
         /// </summary>
         [Input("query", required: true)]
         public Input<string> Query { get; set; } = null!;

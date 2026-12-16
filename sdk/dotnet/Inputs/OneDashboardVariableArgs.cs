@@ -16,7 +16,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<string>? _defaultValues;
 
         /// <summary>
-        /// (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+        /// Default values for this variable.
         /// </summary>
         public InputList<string> DefaultValues
         {
@@ -25,7 +25,7 @@ namespace Pulumi.NewRelic.Inputs
         }
 
         /// <summary>
-        /// (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `Nrql` or `Enum`.
+        /// Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
         /// </summary>
         [Input("isMultiSelection")]
         public Input<bool>? IsMultiSelection { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardVariableItemArgs>? _items;
 
         /// <summary>
-        /// (Optional) List of possible values for variables of type `Enum`. See Nested item blocks below for details.
+        /// List of possible values for variables of type ENUM
         /// </summary>
         public InputList<Inputs.OneDashboardVariableItemArgs> Items
         {
@@ -43,13 +43,13 @@ namespace Pulumi.NewRelic.Inputs
         }
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The variable identifier.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// (Optional) Configuration for variables of type `Nrql`. See Nested nrql\_query blocks for Variables for details.
+        /// Configuration for variables of type NRQL.
         /// </summary>
         [Input("nrqlQuery")]
         public Input<Inputs.OneDashboardVariableNrqlQueryArgs>? NrqlQuery { get; set; }
@@ -58,7 +58,7 @@ namespace Pulumi.NewRelic.Inputs
         private InputList<Inputs.OneDashboardVariableOptionArgs>? _options;
 
         /// <summary>
-        /// (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+        /// Options applied to the variable.
         /// </summary>
         public InputList<Inputs.OneDashboardVariableOptionArgs> Options
         {
@@ -67,19 +67,19 @@ namespace Pulumi.NewRelic.Inputs
         }
 
         /// <summary>
-        /// (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `Default`, `Identifier`, `Number` or `String`.
+        /// Indicates the strategy to apply when replacing a variable in a NRQL query.
         /// </summary>
         [Input("replacementStrategy", required: true)]
         public Input<string> ReplacementStrategy { get; set; } = null!;
 
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// Human-friendly display string for this variable.
         /// </summary>
         [Input("title", required: true)]
         public Input<string> Title { get; set; } = null!;
 
         /// <summary>
-        /// (Required) Specifies the data type of the variable and where its possible values may come from. One of `Enum`, `Nrql` or `String`
+        /// Specifies the data type of the variable and where its possible values may come from.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

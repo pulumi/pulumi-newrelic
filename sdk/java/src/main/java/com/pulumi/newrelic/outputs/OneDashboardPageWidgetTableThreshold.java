@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetTableThreshold {
     /**
-     * @return The name of the column in the table, to which the threshold would need to be applied.
+     * @return Name of the column in the table, to which the threshold would be applied.
      * 
      */
     private @Nullable String columnName;
     /**
-     * @return The value &#39;from&#39; which the threshold would need to be applied.
+     * @return The number from which the range starts in thresholds.
      * 
      */
     private @Nullable String from;
     /**
-     * @return The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * @return Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return The value until which the threshold would need to be applied.
+     * @return The number at which the range ends in thresholds.
      * 
      */
     private @Nullable String to;
 
     private OneDashboardPageWidgetTableThreshold() {}
     /**
-     * @return The name of the column in the table, to which the threshold would need to be applied.
+     * @return Name of the column in the table, to which the threshold would be applied.
      * 
      */
     public Optional<String> columnName() {
         return Optional.ofNullable(this.columnName);
     }
     /**
-     * @return The value &#39;from&#39; which the threshold would need to be applied.
+     * @return The number from which the range starts in thresholds.
      * 
      */
     public Optional<String> from() {
         return Optional.ofNullable(this.from);
     }
     /**
-     * @return The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * @return Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return The value until which the threshold would need to be applied.
+     * @return The number at which the range ends in thresholds.
      * 
      */
     public Optional<String> to() {

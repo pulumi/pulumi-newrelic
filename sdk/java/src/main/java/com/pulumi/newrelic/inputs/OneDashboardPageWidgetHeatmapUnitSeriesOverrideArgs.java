@@ -31,14 +31,14 @@ public final class OneDashboardPageWidgetHeatmapUnitSeriesOverrideArgs extends c
     }
 
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      * 
      */
     @Import(name="unit")
     private @Nullable Output<String> unit;
 
     /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * @return Unit name
      * 
      */
     public Optional<Output<String>> unit() {
@@ -92,7 +92,7 @@ public final class OneDashboardPageWidgetHeatmapUnitSeriesOverrideArgs extends c
         }
 
         /**
-         * @param unit (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+         * @param unit Unit name
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class OneDashboardPageWidgetHeatmapUnitSeriesOverrideArgs extends c
         }
 
         /**
-         * @param unit (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+         * @param unit Unit name
          * 
          * @return builder
          * 

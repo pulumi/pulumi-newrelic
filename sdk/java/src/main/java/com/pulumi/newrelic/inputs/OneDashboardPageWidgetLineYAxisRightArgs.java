@@ -34,14 +34,14 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
     }
 
     /**
-     * , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      * 
      */
     @Import(name="yAxisRightMin")
     private @Nullable Output<Double> yAxisRightMin;
 
     /**
-     * @return , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * @return Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      * 
      */
     public Optional<Output<Double>> yAxisRightMin() {
@@ -49,14 +49,29 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
     }
 
     /**
-     * (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    @Import(name="yAxisRightScale")
+    private @Nullable Output<String> yAxisRightScale;
+
+    /**
+     * @return Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+     * 
+     */
+    public Optional<Output<String>> yAxisRightScale() {
+        return Optional.ofNullable(this.yAxisRightScale);
+    }
+
+    /**
+     * A set of series that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     @Import(name="yAxisRightSeries")
     private @Nullable Output<List<String>> yAxisRightSeries;
 
     /**
-     * @return (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * @return A set of series that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     public Optional<Output<List<String>>> yAxisRightSeries() {
@@ -64,14 +79,14 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
     }
 
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * An attribute that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     @Import(name="yAxisRightZero")
     private @Nullable Output<Boolean> yAxisRightZero;
 
     /**
-     * @return (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * @return An attribute that helps specify the Y-Axis on the right of the line widget.
      * 
      */
     public Optional<Output<Boolean>> yAxisRightZero() {
@@ -83,6 +98,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
     private OneDashboardPageWidgetLineYAxisRightArgs(OneDashboardPageWidgetLineYAxisRightArgs $) {
         this.yAxisRightMax = $.yAxisRightMax;
         this.yAxisRightMin = $.yAxisRightMin;
+        this.yAxisRightScale = $.yAxisRightScale;
         this.yAxisRightSeries = $.yAxisRightSeries;
         this.yAxisRightZero = $.yAxisRightZero;
     }
@@ -127,7 +143,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightMin , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+         * @param yAxisRightMin Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -138,7 +154,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightMin , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+         * @param yAxisRightMin Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -148,7 +164,28 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightSeries (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+         * @param yAxisRightScale Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder yAxisRightScale(@Nullable Output<String> yAxisRightScale) {
+            $.yAxisRightScale = yAxisRightScale;
+            return this;
+        }
+
+        /**
+         * @param yAxisRightScale Y-axis right scale type. Valid values: &#39;linear&#39;, &#39;logarithmic&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder yAxisRightScale(String yAxisRightScale) {
+            return yAxisRightScale(Output.of(yAxisRightScale));
+        }
+
+        /**
+         * @param yAxisRightSeries A set of series that helps specify the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -159,7 +196,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightSeries (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+         * @param yAxisRightSeries A set of series that helps specify the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -169,7 +206,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightSeries (Optional) An attribute which takes a list of strings, specifying a selection of series&#39; displayed in the line chart to be adjusted against the values of the right Y-axis.
+         * @param yAxisRightSeries A set of series that helps specify the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -179,7 +216,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightZero (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+         * @param yAxisRightZero An attribute that helps specify the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 
@@ -190,7 +227,7 @@ public final class OneDashboardPageWidgetLineYAxisRightArgs extends com.pulumi.r
         }
 
         /**
-         * @param yAxisRightZero (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+         * @param yAxisRightZero An attribute that helps specify the Y-Axis on the right of the line widget.
          * 
          * @return builder
          * 

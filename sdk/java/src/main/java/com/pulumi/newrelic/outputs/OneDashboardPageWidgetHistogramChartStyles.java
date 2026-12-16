@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetHistogramChartStyles {
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     private @Nullable OneDashboardPageWidgetHistogramChartStylesGradient gradient;
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     private @Nullable String lineInterpolation;
 
     private OneDashboardPageWidgetHistogramChartStyles() {}
     /**
-     * @return (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * @return Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      * 
      */
     public Optional<OneDashboardPageWidgetHistogramChartStylesGradient> gradient() {
         return Optional.ofNullable(this.gradient);
     }
     /**
-     * @return (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * @return Line interpolation style. Valid values: &#39;linear&#39;, &#39;smooth&#39;, &#39;stepBefore&#39;, &#39;stepAfter&#39;. Applicable to line widgets.
      * 
      */
     public Optional<String> lineInterpolation() {

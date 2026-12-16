@@ -13,13 +13,13 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardVariableItemArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// A human-friendly display string for this value.
         /// </summary>
         [Input("title")]
         public Input<string>? Title { get; set; }
 
         /// <summary>
-        /// (Required) A possible variable value
+        /// A possible variable value
         /// </summary>
         [Input("value", required: true)]
         public Input<string> Value { get; set; } = null!;

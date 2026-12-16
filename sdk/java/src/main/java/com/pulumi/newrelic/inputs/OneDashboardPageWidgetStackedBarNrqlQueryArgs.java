@@ -17,14 +17,14 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
     public static final OneDashboardPageWidgetStackedBarNrqlQueryArgs Empty = new OneDashboardPageWidgetStackedBarNrqlQueryArgs();
 
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * @return The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -32,14 +32,14 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
     }
 
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      * 
      */
     @Import(name="query", required=true)
     private Output<String> query;
 
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return The NRQL query.
      * 
      */
     public Output<String> query() {
@@ -72,7 +72,7 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
         }
 
         /**
-         * @param accountId Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+         * @param accountId The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
         }
 
         /**
-         * @param accountId Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+         * @param accountId The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
         }
 
         /**
-         * @param query (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+         * @param query The NRQL query.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class OneDashboardPageWidgetStackedBarNrqlQueryArgs extends com.pul
         }
 
         /**
-         * @param query (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+         * @param query The NRQL query.
          * 
          * @return builder
          * 

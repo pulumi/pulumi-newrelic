@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class OneDashboardPageWidgetLineTooltip {
     /**
-     * @return (Required) The tooltip display mode. Valid values are:
+     * @return Tooltip display mode.
      * 
      */
     private String mode;
 
     private OneDashboardPageWidgetLineTooltip() {}
     /**
-     * @return (Required) The tooltip display mode. Valid values are:
+     * @return Tooltip display mode.
      * 
      */
     public String mode() {

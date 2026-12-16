@@ -13,13 +13,13 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBarInitialSortingGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Required) Defines the sort order. Accepted values are `Asc` for ascending or `Desc` for descending.
+        /// Defines the sort order. Either ascending or descending.
         /// </summary>
         [Input("direction", required: true)]
         public Input<string> Direction { get; set; } = null!;
 
         /// <summary>
-        /// The title of the dashboard.
+        /// The column name to be sorted
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

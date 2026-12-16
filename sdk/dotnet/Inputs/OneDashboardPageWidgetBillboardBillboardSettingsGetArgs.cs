@@ -13,19 +13,19 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBillboardBillboardSettingsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+        /// Grid options configuration for the billboard widget.
         /// </summary>
         [Input("gridOptions")]
         public Input<Inputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsGetArgs>? GridOptions { get; set; }
 
         /// <summary>
-        /// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+        /// Link configuration for the billboard widget.
         /// </summary>
         [Input("link")]
         public Input<Inputs.OneDashboardPageWidgetBillboardBillboardSettingsLinkGetArgs>? Link { get; set; }
 
         /// <summary>
-        /// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+        /// Visual configuration for the billboard widget.
         /// </summary>
         [Input("visual")]
         public Input<Inputs.OneDashboardPageWidgetBillboardBillboardSettingsVisualGetArgs>? Visual { get; set; }

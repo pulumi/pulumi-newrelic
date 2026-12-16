@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetBulletNullValueSeriesOverrideArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Choose an option in displaying null values. Accepted values are `Default`, `Remove`, `Preserve`, or `Zero`.
+        /// Null value
         /// </summary>
         [Input("nullValue")]
         public Input<string>? NullValue { get; set; }

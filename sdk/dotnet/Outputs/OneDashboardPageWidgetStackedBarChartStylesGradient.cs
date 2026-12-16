@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetStackedBarChartStylesGradient
     {
         /// <summary>
-        /// (Required) Boolean value to enable or disable gradient effect.
+        /// Enable or disable gradient effect.
         /// </summary>
         public readonly bool Enabled;
 

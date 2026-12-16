@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
     public static final OneDashboardPageWidgetTableThresholdArgs Empty = new OneDashboardPageWidgetTableThresholdArgs();
 
     /**
-     * The name of the column in the table, to which the threshold would need to be applied.
+     * Name of the column in the table, to which the threshold would be applied.
      * 
      */
     @Import(name="columnName")
     private @Nullable Output<String> columnName;
 
     /**
-     * @return The name of the column in the table, to which the threshold would need to be applied.
+     * @return Name of the column in the table, to which the threshold would be applied.
      * 
      */
     public Optional<Output<String>> columnName() {
@@ -31,14 +31,14 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
     }
 
     /**
-     * The value &#39;from&#39; which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      * 
      */
     @Import(name="from")
     private @Nullable Output<String> from;
 
     /**
-     * @return The value &#39;from&#39; which the threshold would need to be applied.
+     * @return The number from which the range starts in thresholds.
      * 
      */
     public Optional<Output<String>> from() {
@@ -46,14 +46,14 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
     }
 
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * @return Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -61,14 +61,14 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
     }
 
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      * 
      */
     @Import(name="to")
     private @Nullable Output<String> to;
 
     /**
-     * @return The value until which the threshold would need to be applied.
+     * @return The number at which the range ends in thresholds.
      * 
      */
     public Optional<Output<String>> to() {
@@ -103,7 +103,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param columnName The name of the column in the table, to which the threshold would need to be applied.
+         * @param columnName Name of the column in the table, to which the threshold would be applied.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param columnName The name of the column in the table, to which the threshold would need to be applied.
+         * @param columnName Name of the column in the table, to which the threshold would be applied.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param from The value &#39;from&#39; which the threshold would need to be applied.
+         * @param from The number from which the range starts in thresholds.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param from The value &#39;from&#39; which the threshold would need to be applied.
+         * @param from The number from which the range starts in thresholds.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param severity The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+         * @param severity Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param severity The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+         * @param severity Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param to The value until which the threshold would need to be applied.
+         * @param to The number at which the range ends in thresholds.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class OneDashboardPageWidgetTableThresholdArgs extends com.pulumi.r
         }
 
         /**
-         * @param to The value until which the threshold would need to be applied.
+         * @param to The number at which the range ends in thresholds.
          * 
          * @return builder
          * 

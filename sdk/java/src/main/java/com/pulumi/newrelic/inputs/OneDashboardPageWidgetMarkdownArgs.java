@@ -27,91 +27,66 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
     public static final OneDashboardPageWidgetMarkdownArgs Empty = new OneDashboardPageWidgetMarkdownArgs();
 
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     @Import(name="chartStyles")
     private @Nullable Output<OneDashboardPageWidgetMarkdownChartStylesArgs> chartStyles;
 
     /**
-     * @return (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * @return Chart styling configuration including line interpolation and gradient settings.
      * 
      */
     public Optional<Output<OneDashboardPageWidgetMarkdownChartStylesArgs>> chartStyles() {
         return Optional.ofNullable(this.chartStyles);
     }
 
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     * 
-     */
     @Import(name="colors")
     private @Nullable Output<List<OneDashboardPageWidgetMarkdownColorArgs>> colors;
 
-    /**
-     * @return (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetMarkdownColorArgs>>> colors() {
         return Optional.ofNullable(this.colors);
     }
 
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     @Import(name="column", required=true)
     private Output<Integer> column;
 
-    /**
-     * @return (Required) Column position of widget from top left, starting at `1`.
-     * 
-     */
     public Output<Integer> column() {
         return this.column;
     }
 
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     @Import(name="dataFormats")
     private @Nullable Output<List<OneDashboardPageWidgetMarkdownDataFormatArgs>> dataFormats;
 
-    /**
-     * @return (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetMarkdownDataFormatArgs>>> dataFormats() {
         return Optional.ofNullable(this.dataFormats);
     }
 
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      * 
      */
+    @Import(name="description")
+    private @Nullable Output<String> description;
+
+    /**
+     * @return A brief description of the widget.
+     * 
+     */
+    public Optional<Output<String>> description() {
+        return Optional.ofNullable(this.description);
+    }
+
     @Import(name="facetShowOtherSeries")
     private @Nullable Output<Boolean> facetShowOtherSeries;
 
-    /**
-     * @return (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-     * 
-     */
     public Optional<Output<Boolean>> facetShowOtherSeries() {
         return Optional.ofNullable(this.facetShowOtherSeries);
     }
 
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     @Import(name="height")
     private @Nullable Output<Integer> height;
 
-    /**
-     * @return (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     * 
-     */
     public Optional<Output<Integer>> height() {
         return Optional.ofNullable(this.height);
     }
@@ -131,152 +106,95 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         return Optional.ofNullable(this.id);
     }
 
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     @Import(name="ignoreTimeRange")
     private @Nullable Output<Boolean> ignoreTimeRange;
 
-    /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     * 
-     */
     public Optional<Output<Boolean>> ignoreTimeRange() {
         return Optional.ofNullable(this.ignoreTimeRange);
     }
 
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     @Import(name="initialSorting")
     private @Nullable Output<OneDashboardPageWidgetMarkdownInitialSortingArgs> initialSorting;
 
-    /**
-     * @return (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     * 
-     */
     public Optional<Output<OneDashboardPageWidgetMarkdownInitialSortingArgs>> initialSorting() {
         return Optional.ofNullable(this.initialSorting);
     }
 
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     @Import(name="legendEnabled")
     private @Nullable Output<Boolean> legendEnabled;
 
-    /**
-     * @return (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     * 
-     */
     public Optional<Output<Boolean>> legendEnabled() {
         return Optional.ofNullable(this.legendEnabled);
     }
 
     /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
+     * A URL that the widget title links to.
      * 
      */
+    @Import(name="link")
+    private @Nullable Output<String> link;
+
+    /**
+     * @return A URL that the widget title links to.
+     * 
+     */
+    public Optional<Output<String>> link() {
+        return Optional.ofNullable(this.link);
+    }
+
     @Import(name="nullValues")
     private @Nullable Output<List<OneDashboardPageWidgetMarkdownNullValueArgs>> nullValues;
 
-    /**
-     * @return (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetMarkdownNullValueArgs>>> nullValues() {
         return Optional.ofNullable(this.nullValues);
     }
 
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     @Import(name="refreshRate")
     private @Nullable Output<String> refreshRate;
 
-    /**
-     * @return (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     * 
-     */
     public Optional<Output<String>> refreshRate() {
         return Optional.ofNullable(this.refreshRate);
     }
 
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     @Import(name="row", required=true)
     private Output<Integer> row;
 
-    /**
-     * @return (Required) Row position of widget from top left, starting at `1`.
-     * 
-     */
     public Output<Integer> row() {
         return this.row;
     }
 
-    /**
-     * (Required) The markdown source to be rendered in the widget.
-     * 
-     */
     @Import(name="text", required=true)
     private Output<String> text;
 
-    /**
-     * @return (Required) The markdown source to be rendered in the widget.
-     * 
-     */
     public Output<String> text() {
         return this.text;
     }
 
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      * 
      */
     @Import(name="title", required=true)
     private Output<String> title;
 
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return A title for the widget.
      * 
      */
     public Output<String> title() {
         return this.title;
     }
 
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     @Import(name="units")
     private @Nullable Output<List<OneDashboardPageWidgetMarkdownUnitArgs>> units;
 
-    /**
-     * @return (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     * 
-     */
     public Optional<Output<List<OneDashboardPageWidgetMarkdownUnitArgs>>> units() {
         return Optional.ofNullable(this.units);
     }
 
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     * 
-     */
     @Import(name="width")
     private @Nullable Output<Integer> width;
 
-    /**
-     * @return (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     * 
-     */
     public Optional<Output<Integer>> width() {
         return Optional.ofNullable(this.width);
     }
@@ -288,17 +206,9 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         return Optional.ofNullable(this.yAxisLeftMax);
     }
 
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     @Import(name="yAxisLeftMin")
     private @Nullable Output<Double> yAxisLeftMin;
 
-    /**
-     * @return , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     * 
-     */
     public Optional<Output<Double>> yAxisLeftMin() {
         return Optional.ofNullable(this.yAxisLeftMin);
     }
@@ -310,12 +220,14 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         this.colors = $.colors;
         this.column = $.column;
         this.dataFormats = $.dataFormats;
+        this.description = $.description;
         this.facetShowOtherSeries = $.facetShowOtherSeries;
         this.height = $.height;
         this.id = $.id;
         this.ignoreTimeRange = $.ignoreTimeRange;
         this.initialSorting = $.initialSorting;
         this.legendEnabled = $.legendEnabled;
+        this.link = $.link;
         this.nullValues = $.nullValues;
         this.refreshRate = $.refreshRate;
         this.row = $.row;
@@ -346,7 +258,7 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param chartStyles (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+         * @param chartStyles Chart styling configuration including line interpolation and gradient settings.
          * 
          * @return builder
          * 
@@ -357,7 +269,7 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param chartStyles (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+         * @param chartStyles Chart styling configuration including line interpolation and gradient settings.
          * 
          * @return builder
          * 
@@ -366,127 +278,76 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
             return chartStyles(Output.of(chartStyles));
         }
 
-        /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder colors(@Nullable Output<List<OneDashboardPageWidgetMarkdownColorArgs>> colors) {
             $.colors = colors;
             return this;
         }
 
-        /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder colors(List<OneDashboardPageWidgetMarkdownColorArgs> colors) {
             return colors(Output.of(colors));
         }
 
-        /**
-         * @param colors (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder colors(OneDashboardPageWidgetMarkdownColorArgs... colors) {
             return colors(List.of(colors));
         }
 
-        /**
-         * @param column (Required) Column position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder column(Output<Integer> column) {
             $.column = column;
             return this;
         }
 
-        /**
-         * @param column (Required) Column position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder column(Integer column) {
             return column(Output.of(column));
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(@Nullable Output<List<OneDashboardPageWidgetMarkdownDataFormatArgs>> dataFormats) {
             $.dataFormats = dataFormats;
             return this;
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(List<OneDashboardPageWidgetMarkdownDataFormatArgs> dataFormats) {
             return dataFormats(Output.of(dataFormats));
         }
 
-        /**
-         * @param dataFormats (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder dataFormats(OneDashboardPageWidgetMarkdownDataFormatArgs... dataFormats) {
             return dataFormats(List.of(dataFormats));
         }
 
         /**
-         * @param facetShowOtherSeries (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+         * @param description A brief description of the widget.
          * 
          * @return builder
          * 
          */
+        public Builder description(@Nullable Output<String> description) {
+            $.description = description;
+            return this;
+        }
+
+        /**
+         * @param description A brief description of the widget.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(String description) {
+            return description(Output.of(description));
+        }
+
         public Builder facetShowOtherSeries(@Nullable Output<Boolean> facetShowOtherSeries) {
             $.facetShowOtherSeries = facetShowOtherSeries;
             return this;
         }
 
-        /**
-         * @param facetShowOtherSeries (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-         * 
-         * @return builder
-         * 
-         */
         public Builder facetShowOtherSeries(Boolean facetShowOtherSeries) {
             return facetShowOtherSeries(Output.of(facetShowOtherSeries));
         }
 
-        /**
-         * @param height (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder height(@Nullable Output<Integer> height) {
             $.height = height;
             return this;
         }
 
-        /**
-         * @param height (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder height(Integer height) {
             return height(Output.of(height));
         }
@@ -512,165 +373,96 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
             return id(Output.of(id));
         }
 
-        /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-         * 
-         * @return builder
-         * 
-         */
         public Builder ignoreTimeRange(@Nullable Output<Boolean> ignoreTimeRange) {
             $.ignoreTimeRange = ignoreTimeRange;
             return this;
         }
 
-        /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-         * 
-         * @return builder
-         * 
-         */
         public Builder ignoreTimeRange(Boolean ignoreTimeRange) {
             return ignoreTimeRange(Output.of(ignoreTimeRange));
         }
 
-        /**
-         * @param initialSorting (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder initialSorting(@Nullable Output<OneDashboardPageWidgetMarkdownInitialSortingArgs> initialSorting) {
             $.initialSorting = initialSorting;
             return this;
         }
 
-        /**
-         * @param initialSorting (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-         * 
-         * @return builder
-         * 
-         */
         public Builder initialSorting(OneDashboardPageWidgetMarkdownInitialSortingArgs initialSorting) {
             return initialSorting(Output.of(initialSorting));
         }
 
-        /**
-         * @param legendEnabled (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder legendEnabled(@Nullable Output<Boolean> legendEnabled) {
             $.legendEnabled = legendEnabled;
             return this;
         }
 
-        /**
-         * @param legendEnabled (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder legendEnabled(Boolean legendEnabled) {
             return legendEnabled(Output.of(legendEnabled));
         }
 
         /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
+         * @param link A URL that the widget title links to.
          * 
          * @return builder
          * 
          */
+        public Builder link(@Nullable Output<String> link) {
+            $.link = link;
+            return this;
+        }
+
+        /**
+         * @param link A URL that the widget title links to.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(String link) {
+            return link(Output.of(link));
+        }
+
         public Builder nullValues(@Nullable Output<List<OneDashboardPageWidgetMarkdownNullValueArgs>> nullValues) {
             $.nullValues = nullValues;
             return this;
         }
 
-        /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValues(List<OneDashboardPageWidgetMarkdownNullValueArgs> nullValues) {
             return nullValues(Output.of(nullValues));
         }
 
-        /**
-         * @param nullValues (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder nullValues(OneDashboardPageWidgetMarkdownNullValueArgs... nullValues) {
             return nullValues(List.of(nullValues));
         }
 
-        /**
-         * @param refreshRate (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-         * 
-         * @return builder
-         * 
-         */
         public Builder refreshRate(@Nullable Output<String> refreshRate) {
             $.refreshRate = refreshRate;
             return this;
         }
 
-        /**
-         * @param refreshRate (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-         * 
-         * @return builder
-         * 
-         */
         public Builder refreshRate(String refreshRate) {
             return refreshRate(Output.of(refreshRate));
         }
 
-        /**
-         * @param row (Required) Row position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder row(Output<Integer> row) {
             $.row = row;
             return this;
         }
 
-        /**
-         * @param row (Required) Row position of widget from top left, starting at `1`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder row(Integer row) {
             return row(Output.of(row));
         }
 
-        /**
-         * @param text (Required) The markdown source to be rendered in the widget.
-         * 
-         * @return builder
-         * 
-         */
         public Builder text(Output<String> text) {
             $.text = text;
             return this;
         }
 
-        /**
-         * @param text (Required) The markdown source to be rendered in the widget.
-         * 
-         * @return builder
-         * 
-         */
         public Builder text(String text) {
             return text(Output.of(text));
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A title for the widget.
          * 
          * @return builder
          * 
@@ -681,7 +473,7 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title A title for the widget.
          * 
          * @return builder
          * 
@@ -690,54 +482,24 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
             return title(Output.of(title));
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(@Nullable Output<List<OneDashboardPageWidgetMarkdownUnitArgs>> units) {
             $.units = units;
             return this;
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(List<OneDashboardPageWidgetMarkdownUnitArgs> units) {
             return units(Output.of(units));
         }
 
-        /**
-         * @param units (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-         * 
-         * @return builder
-         * 
-         */
         public Builder units(OneDashboardPageWidgetMarkdownUnitArgs... units) {
             return units(List.of(units));
         }
 
-        /**
-         * @param width (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder width(@Nullable Output<Integer> width) {
             $.width = width;
             return this;
         }
 
-        /**
-         * @param width (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder width(Integer width) {
             return width(Output.of(width));
         }
@@ -751,23 +513,11 @@ public final class OneDashboardPageWidgetMarkdownArgs extends com.pulumi.resourc
             return yAxisLeftMax(Output.of(yAxisLeftMax));
         }
 
-        /**
-         * @param yAxisLeftMin , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisLeftMin(@Nullable Output<Double> yAxisLeftMin) {
             $.yAxisLeftMin = yAxisLeftMin;
             return this;
         }
 
-        /**
-         * @param yAxisLeftMin , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-         * 
-         * @return builder
-         * 
-         */
         public Builder yAxisLeftMin(Double yAxisLeftMin) {
             return yAxisLeftMin(Output.of(yAxisLeftMin));
         }

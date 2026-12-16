@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
     public static final OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs Empty = new OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs();
 
     /**
-     * (Optional) Number of columns to use for the grid layout.
+     * Number of columns in the grid.
      * 
      */
     @Import(name="columns")
     private @Nullable Output<Integer> columns;
 
     /**
-     * @return (Optional) Number of columns to use for the grid layout.
+     * @return Number of columns in the grid.
      * 
      */
     public Optional<Output<Integer>> columns() {
@@ -31,14 +31,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
     }
 
     /**
-     * (Optional) Grid configuration for label.
+     * Grid label setting.
      * 
      */
     @Import(name="label")
     private @Nullable Output<Integer> label;
 
     /**
-     * @return (Optional) Grid configuration for label.
+     * @return Grid label setting.
      * 
      */
     public Optional<Output<Integer>> label() {
@@ -46,14 +46,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
     }
 
     /**
-     * (Required) A possible variable value
+     * Grid value setting.
      * 
      */
     @Import(name="value")
     private @Nullable Output<Integer> value;
 
     /**
-     * @return (Required) A possible variable value
+     * @return Grid value setting.
      * 
      */
     public Optional<Output<Integer>> value() {
@@ -87,7 +87,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param columns (Optional) Number of columns to use for the grid layout.
+         * @param columns Number of columns in the grid.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param columns (Optional) Number of columns to use for the grid layout.
+         * @param columns Number of columns in the grid.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param label (Optional) Grid configuration for label.
+         * @param label Grid label setting.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param label (Optional) Grid configuration for label.
+         * @param label Grid label setting.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param value (Required) A possible variable value
+         * @param value Grid value setting.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsAr
         }
 
         /**
-         * @param value (Required) A possible variable value
+         * @param value Grid value setting.
          * 
          * @return builder
          * 

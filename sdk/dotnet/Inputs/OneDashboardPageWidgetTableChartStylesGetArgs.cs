@@ -13,13 +13,13 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetTableChartStylesGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        /// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         /// </summary>
         [Input("gradient")]
         public Input<Inputs.OneDashboardPageWidgetTableChartStylesGradientGetArgs>? Gradient { get; set; }
 
         /// <summary>
-        /// (Optional) Controls how data points are connected in line/area charts. Valid values are: `Linear`, `Smooth`, `stepBefore`, `stepAfter`
+        /// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         /// </summary>
         [Input("lineInterpolation")]
         public Input<string>? LineInterpolation { get; set; }

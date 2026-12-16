@@ -16,14 +16,14 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
     public static final OneDashboardVariableOptionArgs Empty = new OneDashboardVariableOptionArgs();
 
     /**
-     * (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      * 
      */
     @Import(name="excluded")
     private @Nullable Output<Boolean> excluded;
 
     /**
-     * @return (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * @return Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      * 
      */
     public Optional<Output<Boolean>> excluded() {
@@ -31,14 +31,29 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * When set to true, the variable will be hidden from the variables bar on the dashboard.
+     * 
+     */
+    @Import(name="hiddenOnVariablesBar")
+    private @Nullable Output<Boolean> hiddenOnVariablesBar;
+
+    /**
+     * @return When set to true, the variable will be hidden from the variables bar on the dashboard.
+     * 
+     */
+    public Optional<Output<Boolean>> hiddenOnVariablesBar() {
+        return Optional.ofNullable(this.hiddenOnVariablesBar);
+    }
+
+    /**
+     * Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      * 
      */
     @Import(name="ignoreTimeRange")
     private @Nullable Output<Boolean> ignoreTimeRange;
 
     /**
-     * @return (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * @return Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      * 
      */
     public Optional<Output<Boolean>> ignoreTimeRange() {
@@ -46,14 +61,14 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+     * Show apply button when multi-selecting
      * 
      */
     @Import(name="showApplyAction")
     private @Nullable Output<Boolean> showApplyAction;
 
     /**
-     * @return (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+     * @return Show apply button when multi-selecting
      * 
      */
     public Optional<Output<Boolean>> showApplyAction() {
@@ -64,6 +79,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
 
     private OneDashboardVariableOptionArgs(OneDashboardVariableOptionArgs $) {
         this.excluded = $.excluded;
+        this.hiddenOnVariablesBar = $.hiddenOnVariablesBar;
         this.ignoreTimeRange = $.ignoreTimeRange;
         this.showApplyAction = $.showApplyAction;
     }
@@ -87,7 +103,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param excluded (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+         * @param excluded Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
          * 
          * @return builder
          * 
@@ -98,7 +114,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param excluded (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+         * @param excluded Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
          * 
          * @return builder
          * 
@@ -108,7 +124,28 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+         * @param hiddenOnVariablesBar When set to true, the variable will be hidden from the variables bar on the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hiddenOnVariablesBar(@Nullable Output<Boolean> hiddenOnVariablesBar) {
+            $.hiddenOnVariablesBar = hiddenOnVariablesBar;
+            return this;
+        }
+
+        /**
+         * @param hiddenOnVariablesBar When set to true, the variable will be hidden from the variables bar on the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hiddenOnVariablesBar(Boolean hiddenOnVariablesBar) {
+            return hiddenOnVariablesBar(Output.of(hiddenOnVariablesBar));
+        }
+
+        /**
+         * @param ignoreTimeRange Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
          * 
          * @return builder
          * 
@@ -119,7 +156,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param ignoreTimeRange (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+         * @param ignoreTimeRange Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
          * 
          * @return builder
          * 
@@ -129,7 +166,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param showApplyAction (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+         * @param showApplyAction Show apply button when multi-selecting
          * 
          * @return builder
          * 
@@ -140,7 +177,7 @@ public final class OneDashboardVariableOptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param showApplyAction (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an &#34;Apply&#34; button that allows users to confirm and apply their selected values to the dashboard.
+         * @param showApplyAction Show apply button when multi-selecting
          * 
          * @return builder
          * 

@@ -18,14 +18,14 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
     public static final OneDashboardPageWidgetBarDataFormatArgs Empty = new OneDashboardPageWidgetBarDataFormatArgs();
 
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      * 
      */
     @Import(name="format")
     private @Nullable Output<String> format;
 
     /**
-     * @return (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * @return Defines the format of the mentioned type
      * 
      */
     public Optional<Output<String>> format() {
@@ -33,14 +33,14 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
     }
 
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The column name to be sorted
      * 
      */
     public Output<String> name() {
@@ -48,14 +48,14 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
     }
 
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      * 
      */
     @Import(name="precision")
     private @Nullable Output<Integer> precision;
 
     /**
-     * @return (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * @return The precision of the type
      * 
      */
     public Optional<Output<Integer>> precision() {
@@ -63,14 +63,14 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
     }
 
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Defines the type of the mentioned column
      * 
      */
     public Output<String> type() {
@@ -105,7 +105,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param format (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+         * @param format Defines the format of the mentioned type
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param format (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+         * @param format Defines the format of the mentioned type
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The column name to be sorted
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The column name to be sorted
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param precision (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+         * @param precision The precision of the type
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param precision (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+         * @param precision The precision of the type
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param type (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+         * @param type Defines the type of the mentioned column
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class OneDashboardPageWidgetBarDataFormatArgs extends com.pulumi.re
         }
 
         /**
-         * @param type (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+         * @param type Defines the type of the mentioned column
          * 
          * @return builder
          * 

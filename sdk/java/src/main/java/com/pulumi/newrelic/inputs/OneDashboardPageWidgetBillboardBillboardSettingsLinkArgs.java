@@ -17,14 +17,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
     public static final OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs Empty = new OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs();
 
     /**
-     * (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * Whether to open the link in a new tab.
      * 
      */
     @Import(name="newTab")
     private @Nullable Output<Boolean> newTab;
 
     /**
-     * @return (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * @return Whether to open the link in a new tab.
      * 
      */
     public Optional<Output<Boolean>> newTab() {
@@ -32,14 +32,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
     }
 
     /**
-     * (Optional) A human-friendly display string for this value.
+     * The title for the link.
      * 
      */
     @Import(name="title")
     private @Nullable Output<String> title;
 
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return The title for the link.
      * 
      */
     public Optional<Output<String>> title() {
@@ -47,14 +47,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
     }
 
     /**
-     * (Optional) The URL to navigate to when the billboard is clicked.
+     * The URL for the link.
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return (Optional) The URL to navigate to when the billboard is clicked.
+     * @return The URL for the link.
      * 
      */
     public Optional<Output<String>> url() {
@@ -88,7 +88,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param newTab (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+         * @param newTab Whether to open the link in a new tab.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param newTab (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+         * @param newTab Whether to open the link in a new tab.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title The title for the link.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title The title for the link.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param url (Optional) The URL to navigate to when the billboard is clicked.
+         * @param url The URL for the link.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs exte
         }
 
         /**
-         * @param url (Optional) The URL to navigate to when the billboard is clicked.
+         * @param url The URL for the link.
          * 
          * @return builder
          * 

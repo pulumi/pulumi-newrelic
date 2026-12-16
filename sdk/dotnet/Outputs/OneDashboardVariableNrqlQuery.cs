@@ -14,11 +14,11 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardVariableNrqlQuery
     {
         /// <summary>
-        /// (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+        /// New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
         /// </summary>
         public readonly ImmutableArray<string> AccountIds;
         /// <summary>
-        /// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        /// NRQL formatted query.
         /// </summary>
         public readonly string Query;
 

@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
     public static final OneDashboardPageWidgetLineThresholdArgs Empty = new OneDashboardPageWidgetLineThresholdArgs();
 
     /**
-     * The value &#39;from&#39; which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      * 
      */
     @Import(name="from")
     private @Nullable Output<String> from;
 
     /**
-     * @return The value &#39;from&#39; which the threshold would need to be applied.
+     * @return The number from which the range starts in thresholds.
      * 
      */
     public Optional<Output<String>> from() {
@@ -31,14 +31,14 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
     }
 
     /**
-     * The title of the dashboard.
+     * Name of the threshold created.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return Name of the threshold created.
      * 
      */
     public Optional<Output<String>> name() {
@@ -46,14 +46,14 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
     }
 
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * @return Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -61,14 +61,14 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
     }
 
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      * 
      */
     @Import(name="to")
     private @Nullable Output<String> to;
 
     /**
-     * @return The value until which the threshold would need to be applied.
+     * @return The number at which the range ends in thresholds.
      * 
      */
     public Optional<Output<String>> to() {
@@ -103,7 +103,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param from The value &#39;from&#39; which the threshold would need to be applied.
+         * @param from The number from which the range starts in thresholds.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param from The value &#39;from&#39; which the threshold would need to be applied.
+         * @param from The number from which the range starts in thresholds.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name Name of the threshold created.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name Name of the threshold created.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param severity The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+         * @param severity Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param severity The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+         * @param severity Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param to The value until which the threshold would need to be applied.
+         * @param to The number at which the range ends in thresholds.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class OneDashboardPageWidgetLineThresholdArgs extends com.pulumi.re
         }
 
         /**
-         * @param to The value until which the threshold would need to be applied.
+         * @param to The number at which the range ends in thresholds.
          * 
          * @return builder
          * 

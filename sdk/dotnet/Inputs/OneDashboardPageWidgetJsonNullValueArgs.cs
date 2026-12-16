@@ -12,18 +12,11 @@ namespace Pulumi.NewRelic.Inputs
 
     public sealed class OneDashboardPageWidgetJsonNullValueArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Choose an option in displaying null values. Accepted values are `Default`, `Remove`, `Preserve`, or `Zero`.
-        /// </summary>
         [Input("nullValue")]
         public Input<string>? NullValue { get; set; }
 
         [Input("seriesOverrides")]
         private InputList<Inputs.OneDashboardPageWidgetJsonNullValueSeriesOverrideArgs>? _seriesOverrides;
-
-        /// <summary>
-        /// (Optional) A Nested block which will take two string attributes `Color` and `SeriesName`. This nested block is used to customize colors of individual.
-        /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetJsonNullValueSeriesOverrideArgs> SeriesOverrides
         {
             get => _seriesOverrides ?? (_seriesOverrides = new InputList<Inputs.OneDashboardPageWidgetJsonNullValueSeriesOverrideArgs>());

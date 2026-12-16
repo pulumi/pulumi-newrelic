@@ -14,22 +14,14 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetStackedBarChartStyles
     {
         /// <summary>
-        /// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        /// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetStackedBarChartStylesGradient? Gradient;
-        /// <summary>
-        /// (Optional) Controls how data points are connected in line/area charts. Valid values are: `Linear`, `Smooth`, `stepBefore`, `stepAfter`
-        /// </summary>
-        public readonly string? LineInterpolation;
 
         [OutputConstructor]
-        private OneDashboardPageWidgetStackedBarChartStyles(
-            Outputs.OneDashboardPageWidgetStackedBarChartStylesGradient? gradient,
-
-            string? lineInterpolation)
+        private OneDashboardPageWidgetStackedBarChartStyles(Outputs.OneDashboardPageWidgetStackedBarChartStylesGradient? gradient)
         {
             Gradient = gradient;
-            LineInterpolation = lineInterpolation;
         }
     }
 }

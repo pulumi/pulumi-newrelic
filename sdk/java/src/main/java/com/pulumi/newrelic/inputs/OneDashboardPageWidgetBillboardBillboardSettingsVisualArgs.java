@@ -16,14 +16,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
     public static final OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs Empty = new OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs();
 
     /**
-     * (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * Billboard alignment type.
      * 
      */
     @Import(name="alignment")
     private @Nullable Output<String> alignment;
 
     /**
-     * @return (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * @return Billboard alignment type.
      * 
      */
     public Optional<Output<String>> alignment() {
@@ -31,14 +31,14 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
     }
 
     /**
-     * (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * Billboard display type.
      * 
      */
     @Import(name="display")
     private @Nullable Output<String> display;
 
     /**
-     * @return (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * @return Billboard display type.
      * 
      */
     public Optional<Output<String>> display() {
@@ -71,7 +71,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
         }
 
         /**
-         * @param alignment (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+         * @param alignment Billboard alignment type.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
         }
 
         /**
-         * @param alignment (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+         * @param alignment Billboard alignment type.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
         }
 
         /**
-         * @param display (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+         * @param display Billboard display type.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs ex
         }
 
         /**
-         * @param display (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+         * @param display Billboard display type.
          * 
          * @return builder
          * 

@@ -14,19 +14,19 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetTableThreshold
     {
         /// <summary>
-        /// The name of the column in the table, to which the threshold would need to be applied.
+        /// Name of the column in the table, to which the threshold would be applied.
         /// </summary>
         public readonly string? ColumnName;
         /// <summary>
-        /// The value 'from' which the threshold would need to be applied.
+        /// The number from which the range starts in thresholds.
         /// </summary>
         public readonly string? From;
         /// <summary>
-        /// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `Warning`, `Severe`, `Critical`, `Success`, `Unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+        /// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// The value until which the threshold would need to be applied.
+        /// The number at which the range ends in thresholds.
         /// </summary>
         public readonly string? To;
 

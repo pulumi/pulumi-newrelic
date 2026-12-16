@@ -14,77 +14,40 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLogTable
     {
         /// <summary>
-        /// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested ChartStyles blocks below for details.
+        /// Chart styling configuration including line interpolation and gradient settings.
         /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLogTableChartStyles? ChartStyles;
-        /// <summary>
-        /// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLogTableColor> Colors;
-        /// <summary>
-        /// (Required) Column position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Column;
-        /// <summary>
-        /// (Optional) A nested block that describes data format. See Nested DataFormat blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLogTableDataFormat> DataFormats;
         /// <summary>
-        /// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `False`
+        /// A brief description of the widget.
         /// </summary>
+        public readonly string? Description;
         public readonly bool? FacetShowOtherSeries;
-        /// <summary>
-        /// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        /// </summary>
         public readonly int? Height;
         /// <summary>
         /// The ID of the widget.
         /// </summary>
         public readonly string? Id;
-        /// <summary>
-        /// (Optional) An argument with a boolean value that is supported only by variables of `Type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        /// </summary>
         public readonly bool? IgnoreTimeRange;
-        /// <summary>
-        /// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        /// </summary>
         public readonly Outputs.OneDashboardPageWidgetLogTableInitialSorting? InitialSorting;
-        /// <summary>
-        /// (Optional) With this turned on, the legend will be displayed. Defaults to `True`.
-        /// </summary>
         public readonly bool? LegendEnabled;
         /// <summary>
-        /// (Optional) Configuration for variables of type `Nrql`. See Nested nrql\_query blocks for Variables for details.
+        /// A URL that the widget title links to.
         /// </summary>
+        public readonly string? Link;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLogTableNrqlQuery> NrqlQueries;
-        /// <summary>
-        /// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLogTableNullValue> NullValues;
-        /// <summary>
-        /// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `Auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        /// </summary>
         public readonly string? RefreshRate;
-        /// <summary>
-        /// (Required) Row position of widget from top left, starting at `1`.
-        /// </summary>
         public readonly int Row;
         /// <summary>
-        /// (Optional) A human-friendly display string for this value.
+        /// A title for the widget.
         /// </summary>
         public readonly string Title;
-        /// <summary>
-        /// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLogTableUnit> Units;
-        /// <summary>
-        /// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        /// </summary>
         public readonly int? Width;
         public readonly double? YAxisLeftMax;
-        /// <summary>
-        /// , `YAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        /// </summary>
         public readonly double? YAxisLeftMin;
 
         [OutputConstructor]
@@ -97,6 +60,8 @@ namespace Pulumi.NewRelic.Outputs
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLogTableDataFormat> dataFormats,
 
+            string? description,
+
             bool? facetShowOtherSeries,
 
             int? height,
@@ -108,6 +73,8 @@ namespace Pulumi.NewRelic.Outputs
             Outputs.OneDashboardPageWidgetLogTableInitialSorting? initialSorting,
 
             bool? legendEnabled,
+
+            string? link,
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLogTableNrqlQuery> nrqlQueries,
 
@@ -131,12 +98,14 @@ namespace Pulumi.NewRelic.Outputs
             Colors = colors;
             Column = column;
             DataFormats = dataFormats;
+            Description = description;
             FacetShowOtherSeries = facetShowOtherSeries;
             Height = height;
             Id = id;
             IgnoreTimeRange = ignoreTimeRange;
             InitialSorting = initialSorting;
             LegendEnabled = legendEnabled;
+            Link = link;
             NrqlQueries = nrqlQueries;
             NullValues = nullValues;
             RefreshRate = refreshRate;

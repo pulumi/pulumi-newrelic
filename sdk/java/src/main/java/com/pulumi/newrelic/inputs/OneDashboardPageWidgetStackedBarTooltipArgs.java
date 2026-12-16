@@ -15,14 +15,14 @@ public final class OneDashboardPageWidgetStackedBarTooltipArgs extends com.pulum
     public static final OneDashboardPageWidgetStackedBarTooltipArgs Empty = new OneDashboardPageWidgetStackedBarTooltipArgs();
 
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      * 
      */
     @Import(name="mode", required=true)
     private Output<String> mode;
 
     /**
-     * @return (Required) The tooltip display mode. Valid values are:
+     * @return Tooltip display mode.
      * 
      */
     public Output<String> mode() {
@@ -54,7 +54,7 @@ public final class OneDashboardPageWidgetStackedBarTooltipArgs extends com.pulum
         }
 
         /**
-         * @param mode (Required) The tooltip display mode. Valid values are:
+         * @param mode Tooltip display mode.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class OneDashboardPageWidgetStackedBarTooltipArgs extends com.pulum
         }
 
         /**
-         * @param mode (Required) The tooltip display mode. Valid values are:
+         * @param mode Tooltip display mode.
          * 
          * @return builder
          * 

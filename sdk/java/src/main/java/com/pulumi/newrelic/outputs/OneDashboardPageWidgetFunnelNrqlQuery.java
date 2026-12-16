@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetFunnelNrqlQuery {
     /**
-     * @return Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * @return The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      * 
      */
     private @Nullable String accountId;
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return The NRQL query.
      * 
      */
     private String query;
 
     private OneDashboardPageWidgetFunnelNrqlQuery() {}
     /**
-     * @return Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * @return The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      * 
      */
     public Optional<String> accountId() {
         return Optional.ofNullable(this.accountId);
     }
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return The NRQL query.
      * 
      */
     public String query() {

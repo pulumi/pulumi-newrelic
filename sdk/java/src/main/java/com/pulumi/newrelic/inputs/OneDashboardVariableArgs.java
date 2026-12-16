@@ -22,14 +22,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     public static final OneDashboardVariableArgs Empty = new OneDashboardVariableArgs();
 
     /**
-     * (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+     * Default values for this variable.
      * 
      */
     @Import(name="defaultValues")
     private @Nullable Output<List<String>> defaultValues;
 
     /**
-     * @return (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+     * @return Default values for this variable.
      * 
      */
     public Optional<Output<List<String>>> defaultValues() {
@@ -37,14 +37,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      * 
      */
     @Import(name="isMultiSelection")
     private @Nullable Output<Boolean> isMultiSelection;
 
     /**
-     * @return (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * @return Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      * 
      */
     public Optional<Output<Boolean>> isMultiSelection() {
@@ -52,14 +52,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * List of possible values for variables of type ENUM
      * 
      */
     @Import(name="items")
     private @Nullable Output<List<OneDashboardVariableItemArgs>> items;
 
     /**
-     * @return (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * @return List of possible values for variables of type ENUM
      * 
      */
     public Optional<Output<List<OneDashboardVariableItemArgs>>> items() {
@@ -67,14 +67,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The title of the dashboard.
+     * The variable identifier.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The title of the dashboard.
+     * @return The variable identifier.
      * 
      */
     public Output<String> name() {
@@ -82,14 +82,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * Configuration for variables of type NRQL.
      * 
      */
     @Import(name="nrqlQuery")
     private @Nullable Output<OneDashboardVariableNrqlQueryArgs> nrqlQuery;
 
     /**
-     * @return (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+     * @return Configuration for variables of type NRQL.
      * 
      */
     public Optional<Output<OneDashboardVariableNrqlQueryArgs>> nrqlQuery() {
@@ -97,14 +97,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * Options applied to the variable.
      * 
      */
     @Import(name="options")
     private @Nullable Output<List<OneDashboardVariableOptionArgs>> options;
 
     /**
-     * @return (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * @return Options applied to the variable.
      * 
      */
     public Optional<Output<List<OneDashboardVariableOptionArgs>>> options() {
@@ -112,14 +112,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * Indicates the strategy to apply when replacing a variable in a NRQL query.
      * 
      */
     @Import(name="replacementStrategy", required=true)
     private Output<String> replacementStrategy;
 
     /**
-     * @return (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * @return Indicates the strategy to apply when replacing a variable in a NRQL query.
      * 
      */
     public Output<String> replacementStrategy() {
@@ -127,14 +127,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Optional) A human-friendly display string for this value.
+     * Human-friendly display string for this variable.
      * 
      */
     @Import(name="title", required=true)
     private Output<String> title;
 
     /**
-     * @return (Optional) A human-friendly display string for this value.
+     * @return Human-friendly display string for this variable.
      * 
      */
     public Output<String> title() {
@@ -142,14 +142,14 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Specifies the data type of the variable and where its possible values may come from.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * @return Specifies the data type of the variable and where its possible values may come from.
      * 
      */
     public Output<String> type() {
@@ -189,7 +189,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param defaultValues (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+         * @param defaultValues Default values for this variable.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param defaultValues (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+         * @param defaultValues Default values for this variable.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param defaultValues (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `[&#34;*&#34;]`.
+         * @param defaultValues Default values for this variable.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param isMultiSelection (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+         * @param isMultiSelection Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param isMultiSelection (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+         * @param isMultiSelection Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param items (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+         * @param items List of possible values for variables of type ENUM
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param items (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+         * @param items List of possible values for variables of type ENUM
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param items (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+         * @param items List of possible values for variables of type ENUM
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The variable identifier.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The title of the dashboard.
+         * @param name The variable identifier.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nrqlQuery (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+         * @param nrqlQuery Configuration for variables of type NRQL.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nrqlQuery (Optional) Configuration for variables of type `nrql`. See Nested nrql&#92;_query blocks for Variables for details.
+         * @param nrqlQuery Configuration for variables of type NRQL.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param options (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+         * @param options Options applied to the variable.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param options (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+         * @param options Options applied to the variable.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param options (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+         * @param options Options applied to the variable.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param replacementStrategy (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+         * @param replacementStrategy Indicates the strategy to apply when replacing a variable in a NRQL query.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param replacementStrategy (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+         * @param replacementStrategy Indicates the strategy to apply when replacing a variable in a NRQL query.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title Human-friendly display string for this variable.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param title (Optional) A human-friendly display string for this value.
+         * @param title Human-friendly display string for this variable.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+         * @param type Specifies the data type of the variable and where its possible values may come from.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class OneDashboardVariableArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+         * @param type Specifies the data type of the variable and where its possible values may come from.
          * 
          * @return builder
          * 

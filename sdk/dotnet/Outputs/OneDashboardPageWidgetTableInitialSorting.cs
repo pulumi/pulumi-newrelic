@@ -14,11 +14,11 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetTableInitialSorting
     {
         /// <summary>
-        /// (Required) Defines the sort order. Accepted values are `Asc` for ascending or `Desc` for descending.
+        /// Defines the sort order. Either ascending or descending.
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// The title of the dashboard.
+        /// The column name to be sorted
         /// </summary>
         public readonly string Name;
 

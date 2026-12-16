@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetMarkdownColorSeriesOverride {
     /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * @return Color code
      * 
      */
     private @Nullable String color;
@@ -24,7 +24,7 @@ public final class OneDashboardPageWidgetMarkdownColorSeriesOverride {
 
     private OneDashboardPageWidgetMarkdownColorSeriesOverride() {}
     /**
-     * @return (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * @return Color code
      * 
      */
     public Optional<String> color() {

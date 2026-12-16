@@ -85,6 +85,10 @@ __all__ = [
     'OneDashboardPageWidgetArea',
     'OneDashboardPageWidgetAreaChartStyles',
     'OneDashboardPageWidgetAreaChartStylesGradient',
+    'OneDashboardPageWidgetAreaChartStylesPointTypes',
+    'OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride',
+    'OneDashboardPageWidgetAreaChartTypes',
+    'OneDashboardPageWidgetAreaChartTypesSeriesOverride',
     'OneDashboardPageWidgetAreaColor',
     'OneDashboardPageWidgetAreaColorSeriesOverride',
     'OneDashboardPageWidgetAreaDataFormat',
@@ -96,6 +100,8 @@ __all__ = [
     'OneDashboardPageWidgetAreaTooltip',
     'OneDashboardPageWidgetAreaUnit',
     'OneDashboardPageWidgetAreaUnitSeriesOverride',
+    'OneDashboardPageWidgetAreaUnstableChartTypes',
+    'OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride',
     'OneDashboardPageWidgetBar',
     'OneDashboardPageWidgetBarChartStyles',
     'OneDashboardPageWidgetBarChartStylesGradient',
@@ -189,6 +195,12 @@ __all__ = [
     'OneDashboardPageWidgetLine',
     'OneDashboardPageWidgetLineChartStyles',
     'OneDashboardPageWidgetLineChartStylesGradient',
+    'OneDashboardPageWidgetLineChartStylesLineWidths',
+    'OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride',
+    'OneDashboardPageWidgetLineChartStylesPointTypes',
+    'OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride',
+    'OneDashboardPageWidgetLineChartTypes',
+    'OneDashboardPageWidgetLineChartTypesSeriesOverride',
     'OneDashboardPageWidgetLineColor',
     'OneDashboardPageWidgetLineColorSeriesOverride',
     'OneDashboardPageWidgetLineDataFormat',
@@ -201,6 +213,8 @@ __all__ = [
     'OneDashboardPageWidgetLineTooltip',
     'OneDashboardPageWidgetLineUnit',
     'OneDashboardPageWidgetLineUnitSeriesOverride',
+    'OneDashboardPageWidgetLineUnstableChartTypes',
+    'OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride',
     'OneDashboardPageWidgetLineYAxisRight',
     'OneDashboardPageWidgetLogTable',
     'OneDashboardPageWidgetLogTableChartStyles',
@@ -241,6 +255,8 @@ __all__ = [
     'OneDashboardPageWidgetStackedBar',
     'OneDashboardPageWidgetStackedBarChartStyles',
     'OneDashboardPageWidgetStackedBarChartStylesGradient',
+    'OneDashboardPageWidgetStackedBarChartTypes',
+    'OneDashboardPageWidgetStackedBarChartTypesSeriesOverride',
     'OneDashboardPageWidgetStackedBarColor',
     'OneDashboardPageWidgetStackedBarColorSeriesOverride',
     'OneDashboardPageWidgetStackedBarDataFormat',
@@ -252,12 +268,15 @@ __all__ = [
     'OneDashboardPageWidgetStackedBarTooltip',
     'OneDashboardPageWidgetStackedBarUnit',
     'OneDashboardPageWidgetStackedBarUnitSeriesOverride',
+    'OneDashboardPageWidgetStackedBarUnstableChartTypes',
+    'OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride',
     'OneDashboardPageWidgetTable',
     'OneDashboardPageWidgetTableChartStyles',
     'OneDashboardPageWidgetTableChartStylesGradient',
     'OneDashboardPageWidgetTableColor',
     'OneDashboardPageWidgetTableColorSeriesOverride',
     'OneDashboardPageWidgetTableDataFormat',
+    'OneDashboardPageWidgetTableHiddenColumn',
     'OneDashboardPageWidgetTableInitialSorting',
     'OneDashboardPageWidgetTableNrqlQuery',
     'OneDashboardPageWidgetTableNullValue',
@@ -265,6 +284,16 @@ __all__ = [
     'OneDashboardPageWidgetTableThreshold',
     'OneDashboardPageWidgetTableUnit',
     'OneDashboardPageWidgetTableUnitSeriesOverride',
+    'OneDashboardPageWidgetTreemap',
+    'OneDashboardPageWidgetTreemapColor',
+    'OneDashboardPageWidgetTreemapColorSeriesOverride',
+    'OneDashboardPageWidgetTreemapDataFormat',
+    'OneDashboardPageWidgetTreemapInitialSorting',
+    'OneDashboardPageWidgetTreemapNrqlQuery',
+    'OneDashboardPageWidgetTreemapNullValue',
+    'OneDashboardPageWidgetTreemapNullValueSeriesOverride',
+    'OneDashboardPageWidgetTreemapUnit',
+    'OneDashboardPageWidgetTreemapUnitSeriesOverride',
     'OneDashboardRawPage',
     'OneDashboardRawPageWidget',
     'OneDashboardVariable',
@@ -3877,6 +3906,8 @@ class OneDashboardPage(dict):
             suggest = "widget_stacked_bars"
         elif key == "widgetTables":
             suggest = "widget_tables"
+        elif key == "widgetTreemaps":
+            suggest = "widget_treemaps"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OneDashboardPage. Access the value via the '{suggest}' property getter instead.")
@@ -3906,25 +3937,27 @@ class OneDashboardPage(dict):
                  widget_markdowns: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdown']] = None,
                  widget_pies: Optional[Sequence['outputs.OneDashboardPageWidgetPy']] = None,
                  widget_stacked_bars: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBar']] = None,
-                 widget_tables: Optional[Sequence['outputs.OneDashboardPageWidgetTable']] = None):
+                 widget_tables: Optional[Sequence['outputs.OneDashboardPageWidgetTable']] = None,
+                 widget_treemaps: Optional[Sequence['outputs.OneDashboardPageWidgetTreemap']] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str description: Brief text describing the dashboard.
+        :param _builtins.str name: The dashboard page's name.
+        :param _builtins.str description: The dashboard page's description.
         :param _builtins.str guid: The unique entity identifier of the dashboard page in New Relic.
-        :param Sequence['OneDashboardPageWidgetAreaArgs'] widget_areas: Supports both `line_interpolation` and `gradient`
+        :param Sequence['OneDashboardPageWidgetAreaArgs'] widget_areas: An area widget.
         :param Sequence['OneDashboardPageWidgetBarArgs'] widget_bars: A bar widget.
-        :param Sequence['OneDashboardPageWidgetBillboardArgs'] widget_billboards: Supports `line_interpolation` only
+        :param Sequence['OneDashboardPageWidgetBillboardArgs'] widget_billboards: A billboard widget.
         :param Sequence['OneDashboardPageWidgetBulletArgs'] widget_bullets: A bullet widget.
         :param Sequence['OneDashboardPageWidgetFunnelArgs'] widget_funnels: A funnel widget.
         :param Sequence['OneDashboardPageWidgetHeatmapArgs'] widget_heatmaps: A heatmap widget.
-        :param Sequence['OneDashboardPageWidgetHistogramArgs'] widget_histograms: Supports `gradient` only
+        :param Sequence['OneDashboardPageWidgetHistogramArgs'] widget_histograms: A histogram widget.
         :param Sequence['OneDashboardPageWidgetJsonArgs'] widget_jsons: A JSON widget.
-        :param Sequence['OneDashboardPageWidgetLineArgs'] widget_lines: Supports `line_interpolation` only
+        :param Sequence['OneDashboardPageWidgetLineArgs'] widget_lines: A line widget.
         :param Sequence['OneDashboardPageWidgetLogTableArgs'] widget_log_tables: A log table widget.
         :param Sequence['OneDashboardPageWidgetMarkdownArgs'] widget_markdowns: A markdown widget.
-        :param Sequence['OneDashboardPageWidgetPyArgs'] widget_pies: Supports `gradient` only
-        :param Sequence['OneDashboardPageWidgetStackedBarArgs'] widget_stacked_bars: Supports `gradient` only
+        :param Sequence['OneDashboardPageWidgetPyArgs'] widget_pies: A pie widget.
+        :param Sequence['OneDashboardPageWidgetStackedBarArgs'] widget_stacked_bars: A stacked bar widget.
         :param Sequence['OneDashboardPageWidgetTableArgs'] widget_tables: A table widget.
+        :param Sequence['OneDashboardPageWidgetTreemapArgs'] widget_treemaps: A treemap widget.
         """
         pulumi.set(__self__, "name", name)
         if description is not None:
@@ -3959,12 +3992,14 @@ class OneDashboardPage(dict):
             pulumi.set(__self__, "widget_stacked_bars", widget_stacked_bars)
         if widget_tables is not None:
             pulumi.set(__self__, "widget_tables", widget_tables)
+        if widget_treemaps is not None:
+            pulumi.set(__self__, "widget_treemaps", widget_treemaps)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The dashboard page's name.
         """
         return pulumi.get(self, "name")
 
@@ -3972,7 +4007,7 @@ class OneDashboardPage(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        Brief text describing the dashboard.
+        The dashboard page's description.
         """
         return pulumi.get(self, "description")
 
@@ -3988,7 +4023,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetAreas")
     def widget_areas(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetArea']]:
         """
-        Supports both `line_interpolation` and `gradient`
+        An area widget.
         """
         return pulumi.get(self, "widget_areas")
 
@@ -4004,7 +4039,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetBillboards")
     def widget_billboards(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboard']]:
         """
-        Supports `line_interpolation` only
+        A billboard widget.
         """
         return pulumi.get(self, "widget_billboards")
 
@@ -4036,7 +4071,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetHistograms")
     def widget_histograms(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogram']]:
         """
-        Supports `gradient` only
+        A histogram widget.
         """
         return pulumi.get(self, "widget_histograms")
 
@@ -4052,7 +4087,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetLines")
     def widget_lines(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLine']]:
         """
-        Supports `line_interpolation` only
+        A line widget.
         """
         return pulumi.get(self, "widget_lines")
 
@@ -4076,7 +4111,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetPies")
     def widget_pies(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPy']]:
         """
-        Supports `gradient` only
+        A pie widget.
         """
         return pulumi.get(self, "widget_pies")
 
@@ -4084,7 +4119,7 @@ class OneDashboardPage(dict):
     @pulumi.getter(name="widgetStackedBars")
     def widget_stacked_bars(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBar']]:
         """
-        Supports `gradient` only
+        A stacked bar widget.
         """
         return pulumi.get(self, "widget_stacked_bars")
 
@@ -4096,6 +4131,14 @@ class OneDashboardPage(dict):
         """
         return pulumi.get(self, "widget_tables")
 
+    @_builtins.property
+    @pulumi.getter(name="widgetTreemaps")
+    def widget_treemaps(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemap']]:
+        """
+        A treemap widget.
+        """
+        return pulumi.get(self, "widget_treemaps")
+
 
 @pulumi.output_type
 class OneDashboardPageWidgetArea(dict):
@@ -4106,6 +4149,8 @@ class OneDashboardPageWidgetArea(dict):
             suggest = "nrql_queries"
         elif key == "chartStyles":
             suggest = "chart_styles"
+        elif key == "chartTypes":
+            suggest = "chart_types"
         elif key == "dataFormats":
             suggest = "data_formats"
         elif key == "facetShowOtherSeries":
@@ -4120,6 +4165,8 @@ class OneDashboardPageWidgetArea(dict):
             suggest = "null_values"
         elif key == "refreshRate":
             suggest = "refresh_rate"
+        elif key == "unstableChartTypes":
+            suggest = "unstable_chart_types"
         elif key == "yAxisLeftMax":
             suggest = "y_axis_left_max"
         elif key == "yAxisLeftMin":
@@ -4142,8 +4189,10 @@ class OneDashboardPageWidgetArea(dict):
                  row: _builtins.int,
                  title: _builtins.str,
                  chart_styles: Optional['outputs.OneDashboardPageWidgetAreaChartStyles'] = None,
+                 chart_types: Optional['outputs.OneDashboardPageWidgetAreaChartTypes'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetAreaColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetAreaDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetAreaFormula']] = None,
                  height: Optional[_builtins.int] = None,
@@ -4151,34 +4200,25 @@ class OneDashboardPageWidgetArea(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetAreaInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetAreaNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  tooltip: Optional['outputs.OneDashboardPageWidgetAreaTooltip'] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnit']] = None,
+                 unstable_chart_types: Optional['outputs.OneDashboardPageWidgetAreaUnstableChartTypes'] = None,
                  width: Optional[_builtins.int] = None,
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetAreaNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetAreaChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetAreaColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetAreaDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetAreaChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param 'OneDashboardPageWidgetAreaChartTypesArgs' chart_types: Combo chart type overrides per series.
+        :param _builtins.str description: A brief description of the widget.
         :param Sequence['OneDashboardPageWidgetAreaFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetAreaInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetAreaNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param 'OneDashboardPageWidgetAreaTooltipArgs' tooltip: (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
-        :param Sequence['OneDashboardPageWidgetAreaUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param 'OneDashboardPageWidgetAreaTooltipArgs' tooltip: Tooltip configuration for the widget.
+        :param 'OneDashboardPageWidgetAreaUnstableChartTypesArgs' unstable_chart_types: Combo chart type overrides per series.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -4186,10 +4226,14 @@ class OneDashboardPageWidgetArea(dict):
         pulumi.set(__self__, "title", title)
         if chart_styles is not None:
             pulumi.set(__self__, "chart_styles", chart_styles)
+        if chart_types is not None:
+            pulumi.set(__self__, "chart_types", chart_types)
         if colors is not None:
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if formulas is not None:
@@ -4204,6 +4248,8 @@ class OneDashboardPageWidgetArea(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -4212,6 +4258,8 @@ class OneDashboardPageWidgetArea(dict):
             pulumi.set(__self__, "tooltip", tooltip)
         if units is not None:
             pulumi.set(__self__, "units", units)
+        if unstable_chart_types is not None:
+            pulumi.set(__self__, "unstable_chart_types", unstable_chart_types)
         if width is not None:
             pulumi.set(__self__, "width", width)
         if y_axis_left_max is not None:
@@ -4222,32 +4270,23 @@ class OneDashboardPageWidgetArea(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetAreaNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -4255,32 +4294,39 @@ class OneDashboardPageWidgetArea(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetAreaChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
+    @pulumi.getter(name="chartTypes")
+    def chart_types(self) -> Optional['outputs.OneDashboardPageWidgetAreaChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "chart_types")
+
+    @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
@@ -4294,9 +4340,6 @@ class OneDashboardPageWidgetArea(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -4310,65 +4353,61 @@ class OneDashboardPageWidgetArea(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetAreaInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def tooltip(self) -> Optional['outputs.OneDashboardPageWidgetAreaTooltip']:
         """
-        (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+        Tooltip configuration for the widget.
         """
         return pulumi.get(self, "tooltip")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
+
+    @_builtins.property
+    @pulumi.getter(name="unstableChartTypes")
+    @_utilities.deprecated("""Use chart_types instead. This attribute will be removed in a future release.""")
+    def unstable_chart_types(self) -> Optional['outputs.OneDashboardPageWidgetAreaUnstableChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "unstable_chart_types")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -4379,9 +4418,6 @@ class OneDashboardPageWidgetArea(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -4392,6 +4428,8 @@ class OneDashboardPageWidgetAreaChartStyles(dict):
         suggest = None
         if key == "lineInterpolation":
             suggest = "line_interpolation"
+        elif key == "pointTypes":
+            suggest = "point_types"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaChartStyles. Access the value via the '{suggest}' property getter instead.")
@@ -4406,21 +4444,25 @@ class OneDashboardPageWidgetAreaChartStyles(dict):
 
     def __init__(__self__, *,
                  gradient: Optional['outputs.OneDashboardPageWidgetAreaChartStylesGradient'] = None,
-                 line_interpolation: Optional[_builtins.str] = None):
+                 line_interpolation: Optional[_builtins.str] = None,
+                 point_types: Optional['outputs.OneDashboardPageWidgetAreaChartStylesPointTypes'] = None):
         """
-        :param 'OneDashboardPageWidgetAreaChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetAreaChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
+        :param 'OneDashboardPageWidgetAreaChartStylesPointTypesArgs' point_types: Global point type and per-series overrides. Applicable to line and area widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
         if line_interpolation is not None:
             pulumi.set(__self__, "line_interpolation", line_interpolation)
+        if point_types is not None:
+            pulumi.set(__self__, "point_types", point_types)
 
     @_builtins.property
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetAreaChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -4428,9 +4470,17 @@ class OneDashboardPageWidgetAreaChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
+
+    @_builtins.property
+    @pulumi.getter(name="pointTypes")
+    def point_types(self) -> Optional['outputs.OneDashboardPageWidgetAreaChartStylesPointTypes']:
+        """
+        Global point type and per-series overrides. Applicable to line and area widgets.
+        """
+        return pulumi.get(self, "point_types")
 
 
 @pulumi.output_type
@@ -4438,7 +4488,7 @@ class OneDashboardPageWidgetAreaChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -4446,9 +4496,184 @@ class OneDashboardPageWidgetAreaChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaChartStylesPointTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pointType":
+            suggest = "point_type"
+        elif key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaChartStylesPointTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaChartStylesPointTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaChartStylesPointTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 point_type: Optional[_builtins.str] = None,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride']] = None):
+        """
+        :param _builtins.str point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        if point_type is not None:
+            pulumi.set(__self__, "point_type", point_type)
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="pointType")
+    def point_type(self) -> Optional[_builtins.str]:
+        """
+        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        return pulumi.get(self, "point_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesName":
+            suggest = "series_name"
+        elif key == "pointType":
+            suggest = "point_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_name: _builtins.str,
+                 point_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str series_name: Series name to override.
+        :param _builtins.str point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        pulumi.set(__self__, "series_name", series_name)
+        if point_type is not None:
+            pulumi.set(__self__, "point_type", point_type)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> _builtins.str:
+        """
+        Series name to override.
+        """
+        return pulumi.get(self, "series_name")
+
+    @_builtins.property
+    @pulumi.getter(name="pointType")
+    def point_type(self) -> Optional[_builtins.str]:
+        """
+        Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        return pulumi.get(self, "point_type")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -4456,7 +4681,9 @@ class OneDashboardPageWidgetAreaColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -4472,30 +4699,34 @@ class OneDashboardPageWidgetAreaColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetAreaColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -4522,7 +4753,7 @@ class OneDashboardPageWidgetAreaColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -4534,7 +4765,7 @@ class OneDashboardPageWidgetAreaColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -4555,10 +4786,10 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -4571,7 +4802,7 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -4579,7 +4810,7 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -4587,7 +4818,7 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -4595,7 +4826,7 @@ class OneDashboardPageWidgetAreaDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -4636,8 +4867,8 @@ class OneDashboardPageWidgetAreaInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -4646,7 +4877,7 @@ class OneDashboardPageWidgetAreaInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -4654,7 +4885,7 @@ class OneDashboardPageWidgetAreaInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -4682,8 +4913,8 @@ class OneDashboardPageWidgetAreaNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -4693,7 +4924,7 @@ class OneDashboardPageWidgetAreaNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -4701,7 +4932,7 @@ class OneDashboardPageWidgetAreaNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -4730,10 +4961,6 @@ class OneDashboardPageWidgetAreaNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetAreaNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -4742,17 +4969,11 @@ class OneDashboardPageWidgetAreaNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -4781,7 +5002,7 @@ class OneDashboardPageWidgetAreaNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -4793,7 +5014,7 @@ class OneDashboardPageWidgetAreaNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -4811,7 +5032,7 @@ class OneDashboardPageWidgetAreaTooltip(dict):
     def __init__(__self__, *,
                  mode: _builtins.str):
         """
-        :param _builtins.str mode: (Required) The tooltip display mode. Valid values are:
+        :param _builtins.str mode: Tooltip display mode.
         """
         pulumi.set(__self__, "mode", mode)
 
@@ -4819,7 +5040,7 @@ class OneDashboardPageWidgetAreaTooltip(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        (Required) The tooltip display mode. Valid values are:
+        Tooltip display mode.
         """
         return pulumi.get(self, "mode")
 
@@ -4846,10 +5067,6 @@ class OneDashboardPageWidgetAreaUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetAreaUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -4858,17 +5075,11 @@ class OneDashboardPageWidgetAreaUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -4896,7 +5107,7 @@ class OneDashboardPageWidgetAreaUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -4915,9 +5126,89 @@ class OneDashboardPageWidgetAreaUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaUnstableChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaUnstableChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaUnstableChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaUnstableChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -4971,6 +5262,7 @@ class OneDashboardPageWidgetBar(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetBarChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetBarColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetBarDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetBarFormula']] = None,
@@ -4979,6 +5271,7 @@ class OneDashboardPageWidgetBar(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetBarInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  linked_entity_guids: Optional[Sequence[_builtins.str]] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetBarNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
@@ -4987,27 +5280,14 @@ class OneDashboardPageWidgetBar(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetBarNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetBarChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetBarColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetBarDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetBarChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
+        :param _builtins.bool filter_current_dashboard: Use this item to filter the current dashboard
         :param Sequence['OneDashboardPageWidgetBarFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetBarInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence[_builtins.str] linked_entity_guids: (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-        :param Sequence['OneDashboardPageWidgetBarNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetBarUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param Sequence[_builtins.str] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -5019,6 +5299,8 @@ class OneDashboardPageWidgetBar(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
@@ -5035,6 +5317,8 @@ class OneDashboardPageWidgetBar(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
             pulumi.set(__self__, "linked_entity_guids", linked_entity_guids)
         if null_values is not None:
@@ -5053,32 +5337,23 @@ class OneDashboardPageWidgetBar(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetBarNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -5086,39 +5361,38 @@ class OneDashboardPageWidgetBar(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetBarChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter(name="filterCurrentDashboard")
     def filter_current_dashboard(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Use this item to filter the current dashboard.
+        Use this item to filter the current dashboard
         """
         return pulumi.get(self, "filter_current_dashboard")
 
@@ -5133,9 +5407,6 @@ class OneDashboardPageWidgetBar(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -5149,65 +5420,52 @@ class OneDashboardPageWidgetBar(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetBarInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="linkedEntityGuids")
     def linked_entity_guids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+        Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         return pulumi.get(self, "linked_entity_guids")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -5218,9 +5476,6 @@ class OneDashboardPageWidgetBar(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -5247,8 +5502,8 @@ class OneDashboardPageWidgetBarChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetBarChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetBarChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetBarChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -5259,7 +5514,7 @@ class OneDashboardPageWidgetBarChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetBarChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -5267,7 +5522,7 @@ class OneDashboardPageWidgetBarChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -5277,7 +5532,7 @@ class OneDashboardPageWidgetBarChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -5285,7 +5540,7 @@ class OneDashboardPageWidgetBarChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -5295,7 +5550,9 @@ class OneDashboardPageWidgetBarColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -5311,30 +5568,34 @@ class OneDashboardPageWidgetBarColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBarColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetBarColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -5361,7 +5622,7 @@ class OneDashboardPageWidgetBarColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -5373,7 +5634,7 @@ class OneDashboardPageWidgetBarColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -5394,10 +5655,10 @@ class OneDashboardPageWidgetBarDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -5410,7 +5671,7 @@ class OneDashboardPageWidgetBarDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -5418,7 +5679,7 @@ class OneDashboardPageWidgetBarDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -5426,7 +5687,7 @@ class OneDashboardPageWidgetBarDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -5434,7 +5695,7 @@ class OneDashboardPageWidgetBarDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -5475,8 +5736,8 @@ class OneDashboardPageWidgetBarInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -5485,7 +5746,7 @@ class OneDashboardPageWidgetBarInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -5493,7 +5754,7 @@ class OneDashboardPageWidgetBarInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -5521,8 +5782,8 @@ class OneDashboardPageWidgetBarNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -5532,7 +5793,7 @@ class OneDashboardPageWidgetBarNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -5540,7 +5801,7 @@ class OneDashboardPageWidgetBarNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -5569,10 +5830,6 @@ class OneDashboardPageWidgetBarNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBarNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetBarNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -5581,17 +5838,11 @@ class OneDashboardPageWidgetBarNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -5620,7 +5871,7 @@ class OneDashboardPageWidgetBarNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -5632,7 +5883,7 @@ class OneDashboardPageWidgetBarNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -5667,10 +5918,6 @@ class OneDashboardPageWidgetBarUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBarUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetBarUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -5679,17 +5926,11 @@ class OneDashboardPageWidgetBarUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBarUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -5717,7 +5958,7 @@ class OneDashboardPageWidgetBarUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -5736,7 +5977,7 @@ class OneDashboardPageWidgetBarUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -5792,6 +6033,7 @@ class OneDashboardPageWidgetBillboard(dict):
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardColor']] = None,
                  critical: Optional[_builtins.str] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardFormula']] = None,
                  height: Optional[_builtins.int] = None,
@@ -5799,6 +6041,7 @@ class OneDashboardPageWidgetBillboard(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetBillboardInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardUnit']] = None,
@@ -5807,28 +6050,15 @@ class OneDashboardPageWidgetBillboard(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetBillboardNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetBillboardBillboardSettingsArgs' billboard_settings: (Optional) A nested block that describes billboard specific settings. See Nested billboard\\_settings blocks below for details.
-        :param 'OneDashboardPageWidgetBillboardChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetBillboardColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param _builtins.str critical: (Optional) Threshold above which the displayed value will be styled with a red color.
-        :param Sequence['OneDashboardPageWidgetBillboardDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetBillboardBillboardSettingsArgs' billboard_settings: Billboard settings configuration for the widget.
+        :param 'OneDashboardPageWidgetBillboardChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str critical: The critical threshold value.
+        :param _builtins.str description: A brief description of the widget.
         :param Sequence['OneDashboardPageWidgetBillboardFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetBillboardInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetBillboardNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetBillboardUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.str warning: (Optional) Threshold above which the displayed value will be styled with a yellow color.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param _builtins.str warning: The warning threshold value.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -5844,6 +6074,8 @@ class OneDashboardPageWidgetBillboard(dict):
             pulumi.set(__self__, "critical", critical)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if formulas is not None:
@@ -5858,6 +6090,8 @@ class OneDashboardPageWidgetBillboard(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -5876,32 +6110,23 @@ class OneDashboardPageWidgetBillboard(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetBillboardNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -5909,7 +6134,7 @@ class OneDashboardPageWidgetBillboard(dict):
     @pulumi.getter(name="billboardSettings")
     def billboard_settings(self) -> Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettings']:
         """
-        (Optional) A nested block that describes billboard specific settings. See Nested billboard\\_settings blocks below for details.
+        Billboard settings configuration for the widget.
         """
         return pulumi.get(self, "billboard_settings")
 
@@ -5917,40 +6142,39 @@ class OneDashboardPageWidgetBillboard(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetBillboardChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter
     def critical(self) -> Optional[_builtins.str]:
         """
-        (Optional) Threshold above which the displayed value will be styled with a red color.
+        The critical threshold value.
         """
         return pulumi.get(self, "critical")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
@@ -5964,9 +6188,6 @@ class OneDashboardPageWidgetBillboard(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -5980,65 +6201,52 @@ class OneDashboardPageWidgetBillboard(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetBillboardInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def warning(self) -> Optional[_builtins.str]:
         """
-        (Optional) Threshold above which the displayed value will be styled with a yellow color.
+        The warning threshold value.
         """
         return pulumi.get(self, "warning")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -6049,9 +6257,6 @@ class OneDashboardPageWidgetBillboard(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -6079,9 +6284,9 @@ class OneDashboardPageWidgetBillboardBillboardSettings(dict):
                  link: Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettingsLink'] = None,
                  visual: Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettingsVisual'] = None):
         """
-        :param 'OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs' grid_options: (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
-        :param 'OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs' link: (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
-        :param 'OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs' visual: (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+        :param 'OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs' grid_options: Grid options configuration for the billboard widget.
+        :param 'OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs' link: Link configuration for the billboard widget.
+        :param 'OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs' visual: Visual configuration for the billboard widget.
         """
         if grid_options is not None:
             pulumi.set(__self__, "grid_options", grid_options)
@@ -6094,7 +6299,7 @@ class OneDashboardPageWidgetBillboardBillboardSettings(dict):
     @pulumi.getter(name="gridOptions")
     def grid_options(self) -> Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptions']:
         """
-        (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+        Grid options configuration for the billboard widget.
         """
         return pulumi.get(self, "grid_options")
 
@@ -6102,7 +6307,7 @@ class OneDashboardPageWidgetBillboardBillboardSettings(dict):
     @pulumi.getter
     def link(self) -> Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettingsLink']:
         """
-        (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+        Link configuration for the billboard widget.
         """
         return pulumi.get(self, "link")
 
@@ -6110,7 +6315,7 @@ class OneDashboardPageWidgetBillboardBillboardSettings(dict):
     @pulumi.getter
     def visual(self) -> Optional['outputs.OneDashboardPageWidgetBillboardBillboardSettingsVisual']:
         """
-        (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+        Visual configuration for the billboard widget.
         """
         return pulumi.get(self, "visual")
 
@@ -6122,9 +6327,9 @@ class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions(dict):
                  label: Optional[_builtins.int] = None,
                  value: Optional[_builtins.int] = None):
         """
-        :param _builtins.int columns: (Optional) Number of columns to use for the grid layout.
-        :param _builtins.int label: (Optional) Grid configuration for label.
-        :param _builtins.int value: (Required) A possible variable value
+        :param _builtins.int columns: Number of columns in the grid.
+        :param _builtins.int label: Grid label setting.
+        :param _builtins.int value: Grid value setting.
         """
         if columns is not None:
             pulumi.set(__self__, "columns", columns)
@@ -6137,7 +6342,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions(dict):
     @pulumi.getter
     def columns(self) -> Optional[_builtins.int]:
         """
-        (Optional) Number of columns to use for the grid layout.
+        Number of columns in the grid.
         """
         return pulumi.get(self, "columns")
 
@@ -6145,7 +6350,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions(dict):
     @pulumi.getter
     def label(self) -> Optional[_builtins.int]:
         """
-        (Optional) Grid configuration for label.
+        Grid label setting.
         """
         return pulumi.get(self, "label")
 
@@ -6153,7 +6358,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsGridOptions(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.int]:
         """
-        (Required) A possible variable value
+        Grid value setting.
         """
         return pulumi.get(self, "value")
 
@@ -6182,9 +6387,9 @@ class OneDashboardPageWidgetBillboardBillboardSettingsLink(dict):
                  title: Optional[_builtins.str] = None,
                  url: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool new_tab: (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param _builtins.str url: (Optional) The URL to navigate to when the billboard is clicked.
+        :param _builtins.bool new_tab: Whether to open the link in a new tab.
+        :param _builtins.str title: The title for the link.
+        :param _builtins.str url: The URL for the link.
         """
         if new_tab is not None:
             pulumi.set(__self__, "new_tab", new_tab)
@@ -6197,7 +6402,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsLink(dict):
     @pulumi.getter(name="newTab")
     def new_tab(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+        Whether to open the link in a new tab.
         """
         return pulumi.get(self, "new_tab")
 
@@ -6205,7 +6410,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsLink(dict):
     @pulumi.getter
     def title(self) -> Optional[_builtins.str]:
         """
-        (Optional) A human-friendly display string for this value.
+        The title for the link.
         """
         return pulumi.get(self, "title")
 
@@ -6213,7 +6418,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsLink(dict):
     @pulumi.getter
     def url(self) -> Optional[_builtins.str]:
         """
-        (Optional) The URL to navigate to when the billboard is clicked.
+        The URL for the link.
         """
         return pulumi.get(self, "url")
 
@@ -6224,8 +6429,8 @@ class OneDashboardPageWidgetBillboardBillboardSettingsVisual(dict):
                  alignment: Optional[_builtins.str] = None,
                  display: Optional[_builtins.str] = None):
         """
-        :param _builtins.str alignment: (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
-        :param _builtins.str display: (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+        :param _builtins.str alignment: Billboard alignment type.
+        :param _builtins.str display: Billboard display type.
         """
         if alignment is not None:
             pulumi.set(__self__, "alignment", alignment)
@@ -6236,7 +6441,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsVisual(dict):
     @pulumi.getter
     def alignment(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+        Billboard alignment type.
         """
         return pulumi.get(self, "alignment")
 
@@ -6244,7 +6449,7 @@ class OneDashboardPageWidgetBillboardBillboardSettingsVisual(dict):
     @pulumi.getter
     def display(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+        Billboard display type.
         """
         return pulumi.get(self, "display")
 
@@ -6272,8 +6477,8 @@ class OneDashboardPageWidgetBillboardChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetBillboardChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetBillboardChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetBillboardChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -6284,7 +6489,7 @@ class OneDashboardPageWidgetBillboardChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetBillboardChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -6292,7 +6497,7 @@ class OneDashboardPageWidgetBillboardChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -6302,7 +6507,7 @@ class OneDashboardPageWidgetBillboardChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -6310,7 +6515,7 @@ class OneDashboardPageWidgetBillboardChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -6320,7 +6525,9 @@ class OneDashboardPageWidgetBillboardColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -6336,30 +6543,34 @@ class OneDashboardPageWidgetBillboardColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetBillboardColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -6386,7 +6597,7 @@ class OneDashboardPageWidgetBillboardColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -6398,7 +6609,7 @@ class OneDashboardPageWidgetBillboardColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -6419,10 +6630,10 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -6435,7 +6646,7 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -6443,7 +6654,7 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -6451,7 +6662,7 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -6459,7 +6670,7 @@ class OneDashboardPageWidgetBillboardDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -6500,8 +6711,8 @@ class OneDashboardPageWidgetBillboardInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -6510,7 +6721,7 @@ class OneDashboardPageWidgetBillboardInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -6518,7 +6729,7 @@ class OneDashboardPageWidgetBillboardInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -6546,8 +6757,8 @@ class OneDashboardPageWidgetBillboardNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -6557,7 +6768,7 @@ class OneDashboardPageWidgetBillboardNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -6565,7 +6776,7 @@ class OneDashboardPageWidgetBillboardNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -6594,10 +6805,6 @@ class OneDashboardPageWidgetBillboardNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetBillboardNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -6606,17 +6813,11 @@ class OneDashboardPageWidgetBillboardNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -6645,7 +6846,7 @@ class OneDashboardPageWidgetBillboardNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -6657,7 +6858,7 @@ class OneDashboardPageWidgetBillboardNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -6692,10 +6893,6 @@ class OneDashboardPageWidgetBillboardUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBillboardUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetBillboardUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -6704,17 +6901,11 @@ class OneDashboardPageWidgetBillboardUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBillboardUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -6742,7 +6933,7 @@ class OneDashboardPageWidgetBillboardUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -6761,7 +6952,7 @@ class OneDashboardPageWidgetBillboardUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -6814,12 +7005,14 @@ class OneDashboardPageWidgetBullet(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetBulletChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetBulletColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetBulletDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetBulletInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetBulletNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetBulletUnit']] = None,
@@ -6827,25 +7020,12 @@ class OneDashboardPageWidgetBullet(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param _builtins.float limit: (Required) Visualization limit for the widget.
-        :param Sequence['OneDashboardPageWidgetBulletNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetBulletChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetBulletColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetBulletDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.float limit: The maximum value for the visualization
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetBulletChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetBulletInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetBulletNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetBulletUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "limit", limit)
@@ -6858,6 +7038,8 @@ class OneDashboardPageWidgetBullet(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -6870,6 +7052,8 @@ class OneDashboardPageWidgetBullet(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -6886,40 +7070,31 @@ class OneDashboardPageWidgetBullet(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter
     def limit(self) -> _builtins.float:
         """
-        (Required) Visualization limit for the widget.
+        The maximum value for the visualization
         """
         return pulumi.get(self, "limit")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetBulletNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -6927,40 +7102,36 @@ class OneDashboardPageWidgetBullet(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetBulletChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -6974,57 +7145,44 @@ class OneDashboardPageWidgetBullet(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetBulletInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -7035,9 +7193,6 @@ class OneDashboardPageWidgetBullet(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -7064,8 +7219,8 @@ class OneDashboardPageWidgetBulletChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetBulletChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetBulletChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetBulletChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -7076,7 +7231,7 @@ class OneDashboardPageWidgetBulletChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetBulletChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -7084,7 +7239,7 @@ class OneDashboardPageWidgetBulletChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -7094,7 +7249,7 @@ class OneDashboardPageWidgetBulletChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -7102,7 +7257,7 @@ class OneDashboardPageWidgetBulletChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -7112,7 +7267,9 @@ class OneDashboardPageWidgetBulletColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -7128,30 +7285,34 @@ class OneDashboardPageWidgetBulletColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBulletColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetBulletColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -7178,7 +7339,7 @@ class OneDashboardPageWidgetBulletColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -7190,7 +7351,7 @@ class OneDashboardPageWidgetBulletColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -7211,10 +7372,10 @@ class OneDashboardPageWidgetBulletDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -7227,7 +7388,7 @@ class OneDashboardPageWidgetBulletDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -7235,7 +7396,7 @@ class OneDashboardPageWidgetBulletDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -7243,7 +7404,7 @@ class OneDashboardPageWidgetBulletDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -7251,7 +7412,7 @@ class OneDashboardPageWidgetBulletDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -7262,8 +7423,8 @@ class OneDashboardPageWidgetBulletInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -7272,7 +7433,7 @@ class OneDashboardPageWidgetBulletInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -7280,7 +7441,7 @@ class OneDashboardPageWidgetBulletInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -7308,8 +7469,8 @@ class OneDashboardPageWidgetBulletNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -7319,7 +7480,7 @@ class OneDashboardPageWidgetBulletNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -7327,7 +7488,7 @@ class OneDashboardPageWidgetBulletNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -7356,10 +7517,6 @@ class OneDashboardPageWidgetBulletNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBulletNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetBulletNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -7368,17 +7525,11 @@ class OneDashboardPageWidgetBulletNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -7407,7 +7558,7 @@ class OneDashboardPageWidgetBulletNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -7419,7 +7570,7 @@ class OneDashboardPageWidgetBulletNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -7454,10 +7605,6 @@ class OneDashboardPageWidgetBulletUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetBulletUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetBulletUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -7466,17 +7613,11 @@ class OneDashboardPageWidgetBulletUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetBulletUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -7504,7 +7645,7 @@ class OneDashboardPageWidgetBulletUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -7523,7 +7664,7 @@ class OneDashboardPageWidgetBulletUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -7575,12 +7716,14 @@ class OneDashboardPageWidgetFunnel(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetFunnelChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetFunnelInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelUnit']] = None,
@@ -7588,24 +7731,11 @@ class OneDashboardPageWidgetFunnel(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetFunnelNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetFunnelChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetFunnelColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetFunnelDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetFunnelChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetFunnelInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetFunnelNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetFunnelUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -7617,6 +7747,8 @@ class OneDashboardPageWidgetFunnel(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -7629,6 +7761,8 @@ class OneDashboardPageWidgetFunnel(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -7645,32 +7779,23 @@ class OneDashboardPageWidgetFunnel(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetFunnelNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -7678,40 +7803,36 @@ class OneDashboardPageWidgetFunnel(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetFunnelChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -7725,57 +7846,44 @@ class OneDashboardPageWidgetFunnel(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetFunnelInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -7786,9 +7894,6 @@ class OneDashboardPageWidgetFunnel(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -7815,8 +7920,8 @@ class OneDashboardPageWidgetFunnelChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetFunnelChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetFunnelChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetFunnelChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -7827,7 +7932,7 @@ class OneDashboardPageWidgetFunnelChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetFunnelChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -7835,7 +7940,7 @@ class OneDashboardPageWidgetFunnelChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -7845,7 +7950,7 @@ class OneDashboardPageWidgetFunnelChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -7853,7 +7958,7 @@ class OneDashboardPageWidgetFunnelChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -7863,7 +7968,9 @@ class OneDashboardPageWidgetFunnelColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -7879,30 +7986,34 @@ class OneDashboardPageWidgetFunnelColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetFunnelColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -7929,7 +8040,7 @@ class OneDashboardPageWidgetFunnelColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -7941,7 +8052,7 @@ class OneDashboardPageWidgetFunnelColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -7962,10 +8073,10 @@ class OneDashboardPageWidgetFunnelDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -7978,7 +8089,7 @@ class OneDashboardPageWidgetFunnelDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -7986,7 +8097,7 @@ class OneDashboardPageWidgetFunnelDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -7994,7 +8105,7 @@ class OneDashboardPageWidgetFunnelDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -8002,7 +8113,7 @@ class OneDashboardPageWidgetFunnelDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -8013,8 +8124,8 @@ class OneDashboardPageWidgetFunnelInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -8023,7 +8134,7 @@ class OneDashboardPageWidgetFunnelInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -8031,7 +8142,7 @@ class OneDashboardPageWidgetFunnelInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -8059,8 +8170,8 @@ class OneDashboardPageWidgetFunnelNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -8070,7 +8181,7 @@ class OneDashboardPageWidgetFunnelNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -8078,7 +8189,7 @@ class OneDashboardPageWidgetFunnelNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -8107,10 +8218,6 @@ class OneDashboardPageWidgetFunnelNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetFunnelNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -8119,17 +8226,11 @@ class OneDashboardPageWidgetFunnelNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -8158,7 +8259,7 @@ class OneDashboardPageWidgetFunnelNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -8170,7 +8271,7 @@ class OneDashboardPageWidgetFunnelNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -8205,10 +8306,6 @@ class OneDashboardPageWidgetFunnelUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetFunnelUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetFunnelUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -8217,17 +8314,11 @@ class OneDashboardPageWidgetFunnelUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetFunnelUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -8255,7 +8346,7 @@ class OneDashboardPageWidgetFunnelUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -8274,7 +8365,7 @@ class OneDashboardPageWidgetFunnelUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -8330,6 +8421,7 @@ class OneDashboardPageWidgetHeatmap(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetHeatmapChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
@@ -8337,6 +8429,7 @@ class OneDashboardPageWidgetHeatmap(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetHeatmapInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  linked_entity_guids: Optional[Sequence[_builtins.str]] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
@@ -8345,26 +8438,13 @@ class OneDashboardPageWidgetHeatmap(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetHeatmapNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetHeatmapChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetHeatmapColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetHeatmapDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetHeatmapChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
+        :param _builtins.bool filter_current_dashboard: Use this item to filter the current dashboard
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetHeatmapInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence[_builtins.str] linked_entity_guids: (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-        :param Sequence['OneDashboardPageWidgetHeatmapNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetHeatmapUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param Sequence[_builtins.str] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -8376,6 +8456,8 @@ class OneDashboardPageWidgetHeatmap(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
@@ -8390,6 +8472,8 @@ class OneDashboardPageWidgetHeatmap(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
             pulumi.set(__self__, "linked_entity_guids", linked_entity_guids)
         if null_values is not None:
@@ -8408,32 +8492,23 @@ class OneDashboardPageWidgetHeatmap(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetHeatmapNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -8441,48 +8516,44 @@ class OneDashboardPageWidgetHeatmap(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetHeatmapChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter(name="filterCurrentDashboard")
     def filter_current_dashboard(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Use this item to filter the current dashboard.
+        Use this item to filter the current dashboard
         """
         return pulumi.get(self, "filter_current_dashboard")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -8496,65 +8567,52 @@ class OneDashboardPageWidgetHeatmap(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetHeatmapInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="linkedEntityGuids")
     def linked_entity_guids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+        Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         return pulumi.get(self, "linked_entity_guids")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -8565,9 +8623,6 @@ class OneDashboardPageWidgetHeatmap(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -8594,8 +8649,8 @@ class OneDashboardPageWidgetHeatmapChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetHeatmapChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetHeatmapChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetHeatmapChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -8606,7 +8661,7 @@ class OneDashboardPageWidgetHeatmapChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetHeatmapChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -8614,7 +8669,7 @@ class OneDashboardPageWidgetHeatmapChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -8624,7 +8679,7 @@ class OneDashboardPageWidgetHeatmapChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -8632,7 +8687,7 @@ class OneDashboardPageWidgetHeatmapChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -8642,7 +8697,9 @@ class OneDashboardPageWidgetHeatmapColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -8658,30 +8715,34 @@ class OneDashboardPageWidgetHeatmapColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetHeatmapColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -8708,7 +8769,7 @@ class OneDashboardPageWidgetHeatmapColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -8720,7 +8781,7 @@ class OneDashboardPageWidgetHeatmapColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -8741,10 +8802,10 @@ class OneDashboardPageWidgetHeatmapDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -8757,7 +8818,7 @@ class OneDashboardPageWidgetHeatmapDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -8765,7 +8826,7 @@ class OneDashboardPageWidgetHeatmapDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -8773,7 +8834,7 @@ class OneDashboardPageWidgetHeatmapDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -8781,7 +8842,7 @@ class OneDashboardPageWidgetHeatmapDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -8792,8 +8853,8 @@ class OneDashboardPageWidgetHeatmapInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -8802,7 +8863,7 @@ class OneDashboardPageWidgetHeatmapInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -8810,7 +8871,7 @@ class OneDashboardPageWidgetHeatmapInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -8838,8 +8899,8 @@ class OneDashboardPageWidgetHeatmapNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -8849,7 +8910,7 @@ class OneDashboardPageWidgetHeatmapNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -8857,7 +8918,7 @@ class OneDashboardPageWidgetHeatmapNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -8886,10 +8947,6 @@ class OneDashboardPageWidgetHeatmapNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetHeatmapNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -8898,17 +8955,11 @@ class OneDashboardPageWidgetHeatmapNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -8937,7 +8988,7 @@ class OneDashboardPageWidgetHeatmapNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -8949,7 +9000,7 @@ class OneDashboardPageWidgetHeatmapNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -8984,10 +9035,6 @@ class OneDashboardPageWidgetHeatmapUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetHeatmapUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -8996,17 +9043,11 @@ class OneDashboardPageWidgetHeatmapUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHeatmapUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -9034,7 +9075,7 @@ class OneDashboardPageWidgetHeatmapUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -9053,7 +9094,7 @@ class OneDashboardPageWidgetHeatmapUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -9105,12 +9146,14 @@ class OneDashboardPageWidgetHistogram(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetHistogramChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetHistogramInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramUnit']] = None,
@@ -9118,24 +9161,11 @@ class OneDashboardPageWidgetHistogram(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetHistogramNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetHistogramChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetHistogramColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetHistogramDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetHistogramChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetHistogramInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetHistogramNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetHistogramUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -9147,6 +9177,8 @@ class OneDashboardPageWidgetHistogram(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -9159,6 +9191,8 @@ class OneDashboardPageWidgetHistogram(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -9175,32 +9209,23 @@ class OneDashboardPageWidgetHistogram(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetHistogramNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -9208,40 +9233,36 @@ class OneDashboardPageWidgetHistogram(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetHistogramChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -9255,57 +9276,44 @@ class OneDashboardPageWidgetHistogram(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetHistogramInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -9316,9 +9324,6 @@ class OneDashboardPageWidgetHistogram(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -9345,8 +9350,8 @@ class OneDashboardPageWidgetHistogramChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetHistogramChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetHistogramChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetHistogramChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -9357,7 +9362,7 @@ class OneDashboardPageWidgetHistogramChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetHistogramChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -9365,7 +9370,7 @@ class OneDashboardPageWidgetHistogramChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -9375,7 +9380,7 @@ class OneDashboardPageWidgetHistogramChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -9383,7 +9388,7 @@ class OneDashboardPageWidgetHistogramChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -9393,7 +9398,9 @@ class OneDashboardPageWidgetHistogramColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -9409,30 +9416,34 @@ class OneDashboardPageWidgetHistogramColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetHistogramColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -9459,7 +9470,7 @@ class OneDashboardPageWidgetHistogramColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -9471,7 +9482,7 @@ class OneDashboardPageWidgetHistogramColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -9492,10 +9503,10 @@ class OneDashboardPageWidgetHistogramDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -9508,7 +9519,7 @@ class OneDashboardPageWidgetHistogramDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -9516,7 +9527,7 @@ class OneDashboardPageWidgetHistogramDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -9524,7 +9535,7 @@ class OneDashboardPageWidgetHistogramDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -9532,7 +9543,7 @@ class OneDashboardPageWidgetHistogramDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -9543,8 +9554,8 @@ class OneDashboardPageWidgetHistogramInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -9553,7 +9564,7 @@ class OneDashboardPageWidgetHistogramInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -9561,7 +9572,7 @@ class OneDashboardPageWidgetHistogramInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -9589,8 +9600,8 @@ class OneDashboardPageWidgetHistogramNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -9600,7 +9611,7 @@ class OneDashboardPageWidgetHistogramNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -9608,7 +9619,7 @@ class OneDashboardPageWidgetHistogramNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -9637,10 +9648,6 @@ class OneDashboardPageWidgetHistogramNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetHistogramNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -9649,17 +9656,11 @@ class OneDashboardPageWidgetHistogramNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -9688,7 +9689,7 @@ class OneDashboardPageWidgetHistogramNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -9700,7 +9701,7 @@ class OneDashboardPageWidgetHistogramNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -9735,10 +9736,6 @@ class OneDashboardPageWidgetHistogramUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetHistogramUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetHistogramUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -9747,17 +9744,11 @@ class OneDashboardPageWidgetHistogramUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetHistogramUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -9785,7 +9776,7 @@ class OneDashboardPageWidgetHistogramUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -9804,7 +9795,7 @@ class OneDashboardPageWidgetHistogramUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -9856,12 +9847,14 @@ class OneDashboardPageWidgetJson(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetJsonChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetJsonColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetJsonDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetJsonInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetJsonNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetJsonUnit']] = None,
@@ -9869,24 +9862,11 @@ class OneDashboardPageWidgetJson(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetJsonNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetJsonChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetJsonColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetJsonDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetJsonChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetJsonInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetJsonNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetJsonUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -9898,6 +9878,8 @@ class OneDashboardPageWidgetJson(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -9910,6 +9892,8 @@ class OneDashboardPageWidgetJson(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -9926,32 +9910,23 @@ class OneDashboardPageWidgetJson(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetJsonNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -9959,40 +9934,36 @@ class OneDashboardPageWidgetJson(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetJsonChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -10006,57 +9977,44 @@ class OneDashboardPageWidgetJson(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetJsonInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -10067,9 +10025,6 @@ class OneDashboardPageWidgetJson(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -10096,8 +10051,8 @@ class OneDashboardPageWidgetJsonChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetJsonChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetJsonChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetJsonChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -10108,7 +10063,7 @@ class OneDashboardPageWidgetJsonChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetJsonChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -10116,7 +10071,7 @@ class OneDashboardPageWidgetJsonChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -10126,7 +10081,7 @@ class OneDashboardPageWidgetJsonChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -10134,7 +10089,7 @@ class OneDashboardPageWidgetJsonChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -10144,7 +10099,9 @@ class OneDashboardPageWidgetJsonColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -10160,30 +10117,34 @@ class OneDashboardPageWidgetJsonColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetJsonColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetJsonColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -10210,7 +10171,7 @@ class OneDashboardPageWidgetJsonColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -10222,7 +10183,7 @@ class OneDashboardPageWidgetJsonColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -10243,10 +10204,10 @@ class OneDashboardPageWidgetJsonDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -10259,7 +10220,7 @@ class OneDashboardPageWidgetJsonDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -10267,7 +10228,7 @@ class OneDashboardPageWidgetJsonDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -10275,7 +10236,7 @@ class OneDashboardPageWidgetJsonDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -10283,7 +10244,7 @@ class OneDashboardPageWidgetJsonDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -10294,8 +10255,8 @@ class OneDashboardPageWidgetJsonInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -10304,7 +10265,7 @@ class OneDashboardPageWidgetJsonInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -10312,7 +10273,7 @@ class OneDashboardPageWidgetJsonInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -10340,8 +10301,8 @@ class OneDashboardPageWidgetJsonNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -10351,7 +10312,7 @@ class OneDashboardPageWidgetJsonNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -10359,7 +10320,7 @@ class OneDashboardPageWidgetJsonNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -10388,10 +10349,6 @@ class OneDashboardPageWidgetJsonNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetJsonNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetJsonNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -10400,17 +10357,11 @@ class OneDashboardPageWidgetJsonNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -10439,7 +10390,7 @@ class OneDashboardPageWidgetJsonNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -10451,7 +10402,7 @@ class OneDashboardPageWidgetJsonNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -10486,10 +10437,6 @@ class OneDashboardPageWidgetJsonUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetJsonUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetJsonUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -10498,17 +10445,11 @@ class OneDashboardPageWidgetJsonUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetJsonUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -10536,7 +10477,7 @@ class OneDashboardPageWidgetJsonUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -10555,7 +10496,7 @@ class OneDashboardPageWidgetJsonUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -10569,6 +10510,8 @@ class OneDashboardPageWidgetLine(dict):
             suggest = "nrql_queries"
         elif key == "chartStyles":
             suggest = "chart_styles"
+        elif key == "chartTypes":
+            suggest = "chart_types"
         elif key == "dataFormats":
             suggest = "data_formats"
         elif key == "facetShowOtherSeries":
@@ -10585,10 +10528,14 @@ class OneDashboardPageWidgetLine(dict):
             suggest = "null_values"
         elif key == "refreshRate":
             suggest = "refresh_rate"
+        elif key == "unstableChartTypes":
+            suggest = "unstable_chart_types"
         elif key == "yAxisLeftMax":
             suggest = "y_axis_left_max"
         elif key == "yAxisLeftMin":
             suggest = "y_axis_left_min"
+        elif key == "yAxisLeftScale":
+            suggest = "y_axis_left_scale"
         elif key == "yAxisLeftZero":
             suggest = "y_axis_left_zero"
         elif key == "yAxisRight":
@@ -10611,8 +10558,10 @@ class OneDashboardPageWidgetLine(dict):
                  row: _builtins.int,
                  title: _builtins.str,
                  chart_styles: Optional['outputs.OneDashboardPageWidgetLineChartStyles'] = None,
+                 chart_types: Optional['outputs.OneDashboardPageWidgetLineChartTypes'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetLineColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetLineDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetLineFormula']] = None,
                  height: Optional[_builtins.int] = None,
@@ -10621,41 +10570,32 @@ class OneDashboardPageWidgetLine(dict):
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetLineInitialSorting'] = None,
                  is_label_visible: Optional[_builtins.bool] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetLineNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  thresholds: Optional[Sequence['outputs.OneDashboardPageWidgetLineThreshold']] = None,
                  tooltip: Optional['outputs.OneDashboardPageWidgetLineTooltip'] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetLineUnit']] = None,
+                 unstable_chart_types: Optional['outputs.OneDashboardPageWidgetLineUnstableChartTypes'] = None,
                  width: Optional[_builtins.int] = None,
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None,
+                 y_axis_left_scale: Optional[_builtins.str] = None,
                  y_axis_left_zero: Optional[_builtins.bool] = None,
                  y_axis_right: Optional['outputs.OneDashboardPageWidgetLineYAxisRight'] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetLineNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetLineChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetLineColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetLineDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetLineChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param 'OneDashboardPageWidgetLineChartTypesArgs' chart_types: Combo chart type overrides per series.
+        :param _builtins.str description: A brief description of the widget.
         :param Sequence['OneDashboardPageWidgetLineFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetLineInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool is_label_visible: (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetLineNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetLineThresholdArgs'] thresholds: (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-        :param 'OneDashboardPageWidgetLineTooltipArgs' tooltip: (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
-        :param Sequence['OneDashboardPageWidgetLineUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        :param _builtins.bool y_axis_left_zero: (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `y_axis_left_min` (or 0 if it is not defined) to `y_axis_left_max`. Use `y_axis_left_zero = true` with a combination of `y_axis_left_min` and `y_axis_left_max` to render values from 0 or the specified minimum to the maximum, and `y_axis_left_zero = false` to fit the graph to scale.
-        :param 'OneDashboardPageWidgetLineYAxisRightArgs' y_axis_right: (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
+        :param _builtins.bool is_label_visible: Specified if the label should be visible in the graph created when specified with thresholds.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param 'OneDashboardPageWidgetLineTooltipArgs' tooltip: Tooltip configuration for the widget.
+        :param 'OneDashboardPageWidgetLineUnstableChartTypesArgs' unstable_chart_types: Combo chart type overrides per series.
+        :param _builtins.str y_axis_left_scale: Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+        :param _builtins.bool y_axis_left_zero: Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -10663,10 +10603,14 @@ class OneDashboardPageWidgetLine(dict):
         pulumi.set(__self__, "title", title)
         if chart_styles is not None:
             pulumi.set(__self__, "chart_styles", chart_styles)
+        if chart_types is not None:
+            pulumi.set(__self__, "chart_types", chart_types)
         if colors is not None:
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if formulas is not None:
@@ -10683,6 +10627,8 @@ class OneDashboardPageWidgetLine(dict):
             pulumi.set(__self__, "is_label_visible", is_label_visible)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -10693,12 +10639,16 @@ class OneDashboardPageWidgetLine(dict):
             pulumi.set(__self__, "tooltip", tooltip)
         if units is not None:
             pulumi.set(__self__, "units", units)
+        if unstable_chart_types is not None:
+            pulumi.set(__self__, "unstable_chart_types", unstable_chart_types)
         if width is not None:
             pulumi.set(__self__, "width", width)
         if y_axis_left_max is not None:
             pulumi.set(__self__, "y_axis_left_max", y_axis_left_max)
         if y_axis_left_min is not None:
             pulumi.set(__self__, "y_axis_left_min", y_axis_left_min)
+        if y_axis_left_scale is not None:
+            pulumi.set(__self__, "y_axis_left_scale", y_axis_left_scale)
         if y_axis_left_zero is not None:
             pulumi.set(__self__, "y_axis_left_zero", y_axis_left_zero)
         if y_axis_right is not None:
@@ -10707,32 +10657,23 @@ class OneDashboardPageWidgetLine(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetLineNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -10740,32 +10681,39 @@ class OneDashboardPageWidgetLine(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetLineChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
+    @pulumi.getter(name="chartTypes")
+    def chart_types(self) -> Optional['outputs.OneDashboardPageWidgetLineChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "chart_types")
+
+    @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
@@ -10779,9 +10727,6 @@ class OneDashboardPageWidgetLine(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -10795,81 +10740,74 @@ class OneDashboardPageWidgetLine(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetLineInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="isLabelVisible")
     def is_label_visible(self) -> Optional[_builtins.bool]:
         """
-        (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+        Specified if the label should be visible in the graph created when specified with thresholds.
         """
         return pulumi.get(self, "is_label_visible")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def thresholds(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineThreshold']]:
-        """
-        (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "thresholds")
 
     @_builtins.property
     @pulumi.getter
     def tooltip(self) -> Optional['outputs.OneDashboardPageWidgetLineTooltip']:
         """
-        (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+        Tooltip configuration for the widget.
         """
         return pulumi.get(self, "tooltip")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
+
+    @_builtins.property
+    @pulumi.getter(name="unstableChartTypes")
+    @_utilities.deprecated("""Use chart_types instead. This attribute will be removed in a future release.""")
+    def unstable_chart_types(self) -> Optional['outputs.OneDashboardPageWidgetLineUnstableChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "unstable_chart_types")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -10880,25 +10818,27 @@ class OneDashboardPageWidgetLine(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
+
+    @_builtins.property
+    @pulumi.getter(name="yAxisLeftScale")
+    def y_axis_left_scale(self) -> Optional[_builtins.str]:
+        """
+        Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+        """
+        return pulumi.get(self, "y_axis_left_scale")
 
     @_builtins.property
     @pulumi.getter(name="yAxisLeftZero")
     def y_axis_left_zero(self) -> Optional[_builtins.bool]:
         """
-        (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `y_axis_left_min` (or 0 if it is not defined) to `y_axis_left_max`. Use `y_axis_left_zero = true` with a combination of `y_axis_left_min` and `y_axis_left_max` to render values from 0 or the specified minimum to the maximum, and `y_axis_left_zero = false` to fit the graph to scale.
+        Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
         """
         return pulumi.get(self, "y_axis_left_zero")
 
     @_builtins.property
     @pulumi.getter(name="yAxisRight")
     def y_axis_right(self) -> Optional['outputs.OneDashboardPageWidgetLineYAxisRight']:
-        """
-        (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-        """
         return pulumi.get(self, "y_axis_right")
 
 
@@ -10909,6 +10849,10 @@ class OneDashboardPageWidgetLineChartStyles(dict):
         suggest = None
         if key == "lineInterpolation":
             suggest = "line_interpolation"
+        elif key == "lineWidths":
+            suggest = "line_widths"
+        elif key == "pointTypes":
+            suggest = "point_types"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartStyles. Access the value via the '{suggest}' property getter instead.")
@@ -10923,21 +10867,29 @@ class OneDashboardPageWidgetLineChartStyles(dict):
 
     def __init__(__self__, *,
                  gradient: Optional['outputs.OneDashboardPageWidgetLineChartStylesGradient'] = None,
-                 line_interpolation: Optional[_builtins.str] = None):
+                 line_interpolation: Optional[_builtins.str] = None,
+                 line_widths: Optional['outputs.OneDashboardPageWidgetLineChartStylesLineWidths'] = None,
+                 point_types: Optional['outputs.OneDashboardPageWidgetLineChartStylesPointTypes'] = None):
         """
-        :param 'OneDashboardPageWidgetLineChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetLineChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
+        :param 'OneDashboardPageWidgetLineChartStylesLineWidthsArgs' line_widths: Global line width and per-series overrides. Applicable to line and area widgets.
+        :param 'OneDashboardPageWidgetLineChartStylesPointTypesArgs' point_types: Global point type and per-series overrides. Applicable to line and area widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
         if line_interpolation is not None:
             pulumi.set(__self__, "line_interpolation", line_interpolation)
+        if line_widths is not None:
+            pulumi.set(__self__, "line_widths", line_widths)
+        if point_types is not None:
+            pulumi.set(__self__, "point_types", point_types)
 
     @_builtins.property
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetLineChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -10945,9 +10897,25 @@ class OneDashboardPageWidgetLineChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
+
+    @_builtins.property
+    @pulumi.getter(name="lineWidths")
+    def line_widths(self) -> Optional['outputs.OneDashboardPageWidgetLineChartStylesLineWidths']:
+        """
+        Global line width and per-series overrides. Applicable to line and area widgets.
+        """
+        return pulumi.get(self, "line_widths")
+
+    @_builtins.property
+    @pulumi.getter(name="pointTypes")
+    def point_types(self) -> Optional['outputs.OneDashboardPageWidgetLineChartStylesPointTypes']:
+        """
+        Global point type and per-series overrides. Applicable to line and area widgets.
+        """
+        return pulumi.get(self, "point_types")
 
 
 @pulumi.output_type
@@ -10955,7 +10923,7 @@ class OneDashboardPageWidgetLineChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -10963,9 +10931,279 @@ class OneDashboardPageWidgetLineChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartStylesLineWidths(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lineWidth":
+            suggest = "line_width"
+        elif key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartStylesLineWidths. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartStylesLineWidths.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartStylesLineWidths.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 line_width: Optional[_builtins.int] = None,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride']] = None):
+        """
+        :param _builtins.int line_width: Global line width for all series. Accepted values are 1, 2, 3, 4.
+        """
+        if line_width is not None:
+            pulumi.set(__self__, "line_width", line_width)
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="lineWidth")
+    def line_width(self) -> Optional[_builtins.int]:
+        """
+        Global line width for all series. Accepted values are 1, 2, 3, 4.
+        """
+        return pulumi.get(self, "line_width")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesName":
+            suggest = "series_name"
+        elif key == "lineWidth":
+            suggest = "line_width"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_name: _builtins.str,
+                 line_width: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str series_name: Series name to override.
+        :param _builtins.int line_width: Line width for this series. Accepted values are 1, 2, 3, 4.
+        """
+        pulumi.set(__self__, "series_name", series_name)
+        if line_width is not None:
+            pulumi.set(__self__, "line_width", line_width)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> _builtins.str:
+        """
+        Series name to override.
+        """
+        return pulumi.get(self, "series_name")
+
+    @_builtins.property
+    @pulumi.getter(name="lineWidth")
+    def line_width(self) -> Optional[_builtins.int]:
+        """
+        Line width for this series. Accepted values are 1, 2, 3, 4.
+        """
+        return pulumi.get(self, "line_width")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartStylesPointTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pointType":
+            suggest = "point_type"
+        elif key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartStylesPointTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartStylesPointTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartStylesPointTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 point_type: Optional[_builtins.str] = None,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride']] = None):
+        """
+        :param _builtins.str point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        if point_type is not None:
+            pulumi.set(__self__, "point_type", point_type)
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="pointType")
+    def point_type(self) -> Optional[_builtins.str]:
+        """
+        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        return pulumi.get(self, "point_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesName":
+            suggest = "series_name"
+        elif key == "pointType":
+            suggest = "point_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_name: _builtins.str,
+                 point_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str series_name: Series name to override.
+        :param _builtins.str point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        pulumi.set(__self__, "series_name", series_name)
+        if point_type is not None:
+            pulumi.set(__self__, "point_type", point_type)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> _builtins.str:
+        """
+        Series name to override.
+        """
+        return pulumi.get(self, "series_name")
+
+    @_builtins.property
+    @pulumi.getter(name="pointType")
+    def point_type(self) -> Optional[_builtins.str]:
+        """
+        Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        """
+        return pulumi.get(self, "point_type")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -10973,7 +11211,9 @@ class OneDashboardPageWidgetLineColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -10989,30 +11229,34 @@ class OneDashboardPageWidgetLineColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetLineColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -11039,7 +11283,7 @@ class OneDashboardPageWidgetLineColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -11051,7 +11295,7 @@ class OneDashboardPageWidgetLineColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -11072,10 +11316,10 @@ class OneDashboardPageWidgetLineDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -11088,7 +11332,7 @@ class OneDashboardPageWidgetLineDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -11096,7 +11340,7 @@ class OneDashboardPageWidgetLineDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -11104,7 +11348,7 @@ class OneDashboardPageWidgetLineDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -11112,7 +11356,7 @@ class OneDashboardPageWidgetLineDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -11153,8 +11397,8 @@ class OneDashboardPageWidgetLineInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -11163,7 +11407,7 @@ class OneDashboardPageWidgetLineInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -11171,7 +11415,7 @@ class OneDashboardPageWidgetLineInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -11199,8 +11443,8 @@ class OneDashboardPageWidgetLineNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -11210,7 +11454,7 @@ class OneDashboardPageWidgetLineNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -11218,7 +11462,7 @@ class OneDashboardPageWidgetLineNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -11247,10 +11491,6 @@ class OneDashboardPageWidgetLineNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetLineNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -11259,17 +11499,11 @@ class OneDashboardPageWidgetLineNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -11298,7 +11532,7 @@ class OneDashboardPageWidgetLineNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -11310,7 +11544,7 @@ class OneDashboardPageWidgetLineNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -11348,10 +11582,10 @@ class OneDashboardPageWidgetLineThreshold(dict):
                  severity: Optional[_builtins.str] = None,
                  to: Optional[_builtins.str] = None):
         """
-        :param _builtins.str from_: The value 'from' which the threshold would need to be applied.
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str severity: The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
-        :param _builtins.str to: The value until which the threshold would need to be applied.
+        :param _builtins.str from_: The number from which the range starts in thresholds.
+        :param _builtins.str name: Name of the threshold created.
+        :param _builtins.str severity: Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
+        :param _builtins.str to: The number at which the range ends in thresholds.
         """
         if from_ is not None:
             pulumi.set(__self__, "from_", from_)
@@ -11366,7 +11600,7 @@ class OneDashboardPageWidgetLineThreshold(dict):
     @pulumi.getter(name="from")
     def from_(self) -> Optional[_builtins.str]:
         """
-        The value 'from' which the threshold would need to be applied.
+        The number from which the range starts in thresholds.
         """
         return pulumi.get(self, "from_")
 
@@ -11374,7 +11608,7 @@ class OneDashboardPageWidgetLineThreshold(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The title of the dashboard.
+        Name of the threshold created.
         """
         return pulumi.get(self, "name")
 
@@ -11382,7 +11616,7 @@ class OneDashboardPageWidgetLineThreshold(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+        Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
         """
         return pulumi.get(self, "severity")
 
@@ -11390,7 +11624,7 @@ class OneDashboardPageWidgetLineThreshold(dict):
     @pulumi.getter
     def to(self) -> Optional[_builtins.str]:
         """
-        The value until which the threshold would need to be applied.
+        The number at which the range ends in thresholds.
         """
         return pulumi.get(self, "to")
 
@@ -11400,7 +11634,7 @@ class OneDashboardPageWidgetLineTooltip(dict):
     def __init__(__self__, *,
                  mode: _builtins.str):
         """
-        :param _builtins.str mode: (Required) The tooltip display mode. Valid values are:
+        :param _builtins.str mode: Tooltip display mode.
         """
         pulumi.set(__self__, "mode", mode)
 
@@ -11408,7 +11642,7 @@ class OneDashboardPageWidgetLineTooltip(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        (Required) The tooltip display mode. Valid values are:
+        Tooltip display mode.
         """
         return pulumi.get(self, "mode")
 
@@ -11435,10 +11669,6 @@ class OneDashboardPageWidgetLineUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetLineUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -11447,17 +11677,11 @@ class OneDashboardPageWidgetLineUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -11485,7 +11709,7 @@ class OneDashboardPageWidgetLineUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -11504,9 +11728,89 @@ class OneDashboardPageWidgetLineUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineUnstableChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineUnstableChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineUnstableChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineUnstableChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -11518,6 +11822,8 @@ class OneDashboardPageWidgetLineYAxisRight(dict):
             suggest = "y_axis_right_max"
         elif key == "yAxisRightMin":
             suggest = "y_axis_right_min"
+        elif key == "yAxisRightScale":
+            suggest = "y_axis_right_scale"
         elif key == "yAxisRightSeries":
             suggest = "y_axis_right_series"
         elif key == "yAxisRightZero":
@@ -11537,18 +11843,22 @@ class OneDashboardPageWidgetLineYAxisRight(dict):
     def __init__(__self__, *,
                  y_axis_right_max: Optional[_builtins.float] = None,
                  y_axis_right_min: Optional[_builtins.float] = None,
+                 y_axis_right_scale: Optional[_builtins.str] = None,
                  y_axis_right_series: Optional[Sequence[_builtins.str]] = None,
                  y_axis_right_zero: Optional[_builtins.bool] = None):
         """
         :param _builtins.float y_axis_right_max: Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
-        :param _builtins.float y_axis_right_min: , `y_axis_right_max` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
-        :param Sequence[_builtins.str] y_axis_right_series: (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
-        :param _builtins.bool y_axis_right_zero: (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `y_axis_right_min` (or 0 if it is not defined) to `y_axis_right_max`. Use `y_axis_right_zero = true` with a combination of `y_axis_right_min` and `y_axis_right_max` to render values from 0 or the specified minimum to the maximum, and `y_axis_right_zero = false` to fit the graph to scale.
+        :param _builtins.float y_axis_right_min: Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
+        :param _builtins.str y_axis_right_scale: Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+        :param Sequence[_builtins.str] y_axis_right_series: A set of series that helps specify the Y-Axis on the right of the line widget.
+        :param _builtins.bool y_axis_right_zero: An attribute that helps specify the Y-Axis on the right of the line widget.
         """
         if y_axis_right_max is not None:
             pulumi.set(__self__, "y_axis_right_max", y_axis_right_max)
         if y_axis_right_min is not None:
             pulumi.set(__self__, "y_axis_right_min", y_axis_right_min)
+        if y_axis_right_scale is not None:
+            pulumi.set(__self__, "y_axis_right_scale", y_axis_right_scale)
         if y_axis_right_series is not None:
             pulumi.set(__self__, "y_axis_right_series", y_axis_right_series)
         if y_axis_right_zero is not None:
@@ -11566,15 +11876,23 @@ class OneDashboardPageWidgetLineYAxisRight(dict):
     @pulumi.getter(name="yAxisRightMin")
     def y_axis_right_min(self) -> Optional[_builtins.float]:
         """
-        , `y_axis_right_max` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+        Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
         """
         return pulumi.get(self, "y_axis_right_min")
+
+    @_builtins.property
+    @pulumi.getter(name="yAxisRightScale")
+    def y_axis_right_scale(self) -> Optional[_builtins.str]:
+        """
+        Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+        """
+        return pulumi.get(self, "y_axis_right_scale")
 
     @_builtins.property
     @pulumi.getter(name="yAxisRightSeries")
     def y_axis_right_series(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+        A set of series that helps specify the Y-Axis on the right of the line widget.
         """
         return pulumi.get(self, "y_axis_right_series")
 
@@ -11582,7 +11900,7 @@ class OneDashboardPageWidgetLineYAxisRight(dict):
     @pulumi.getter(name="yAxisRightZero")
     def y_axis_right_zero(self) -> Optional[_builtins.bool]:
         """
-        (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `y_axis_right_min` (or 0 if it is not defined) to `y_axis_right_max`. Use `y_axis_right_zero = true` with a combination of `y_axis_right_min` and `y_axis_right_max` to render values from 0 or the specified minimum to the maximum, and `y_axis_right_zero = false` to fit the graph to scale.
+        An attribute that helps specify the Y-Axis on the right of the line widget.
         """
         return pulumi.get(self, "y_axis_right_zero")
 
@@ -11634,12 +11952,14 @@ class OneDashboardPageWidgetLogTable(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetLogTableChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetLogTableInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableUnit']] = None,
@@ -11647,24 +11967,11 @@ class OneDashboardPageWidgetLogTable(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetLogTableNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetLogTableChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetLogTableColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetLogTableDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetLogTableChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetLogTableInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetLogTableNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetLogTableUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -11676,6 +11983,8 @@ class OneDashboardPageWidgetLogTable(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -11688,6 +11997,8 @@ class OneDashboardPageWidgetLogTable(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -11704,32 +12015,23 @@ class OneDashboardPageWidgetLogTable(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetLogTableNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -11737,40 +12039,36 @@ class OneDashboardPageWidgetLogTable(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetLogTableChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -11784,57 +12082,44 @@ class OneDashboardPageWidgetLogTable(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetLogTableInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -11845,9 +12130,6 @@ class OneDashboardPageWidgetLogTable(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -11874,8 +12156,8 @@ class OneDashboardPageWidgetLogTableChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetLogTableChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetLogTableChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetLogTableChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -11886,7 +12168,7 @@ class OneDashboardPageWidgetLogTableChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetLogTableChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -11894,7 +12176,7 @@ class OneDashboardPageWidgetLogTableChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -11904,7 +12186,7 @@ class OneDashboardPageWidgetLogTableChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -11912,7 +12194,7 @@ class OneDashboardPageWidgetLogTableChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -11922,7 +12204,9 @@ class OneDashboardPageWidgetLogTableColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -11938,30 +12222,34 @@ class OneDashboardPageWidgetLogTableColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetLogTableColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -11988,7 +12276,7 @@ class OneDashboardPageWidgetLogTableColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -12000,7 +12288,7 @@ class OneDashboardPageWidgetLogTableColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -12021,10 +12309,10 @@ class OneDashboardPageWidgetLogTableDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -12037,7 +12325,7 @@ class OneDashboardPageWidgetLogTableDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -12045,7 +12333,7 @@ class OneDashboardPageWidgetLogTableDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -12053,7 +12341,7 @@ class OneDashboardPageWidgetLogTableDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -12061,7 +12349,7 @@ class OneDashboardPageWidgetLogTableDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -12072,8 +12360,8 @@ class OneDashboardPageWidgetLogTableInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -12082,7 +12370,7 @@ class OneDashboardPageWidgetLogTableInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -12090,7 +12378,7 @@ class OneDashboardPageWidgetLogTableInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -12118,8 +12406,8 @@ class OneDashboardPageWidgetLogTableNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -12129,7 +12417,7 @@ class OneDashboardPageWidgetLogTableNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -12137,7 +12425,7 @@ class OneDashboardPageWidgetLogTableNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -12166,10 +12454,6 @@ class OneDashboardPageWidgetLogTableNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -12178,17 +12462,11 @@ class OneDashboardPageWidgetLogTableNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -12217,7 +12495,7 @@ class OneDashboardPageWidgetLogTableNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -12229,7 +12507,7 @@ class OneDashboardPageWidgetLogTableNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -12264,10 +12542,6 @@ class OneDashboardPageWidgetLogTableUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetLogTableUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetLogTableUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -12276,17 +12550,11 @@ class OneDashboardPageWidgetLogTableUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetLogTableUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -12314,7 +12582,7 @@ class OneDashboardPageWidgetLogTableUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -12333,7 +12601,7 @@ class OneDashboardPageWidgetLogTableUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -12383,12 +12651,14 @@ class OneDashboardPageWidgetMarkdown(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetMarkdownChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetMarkdownInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownUnit']] = None,
@@ -12396,24 +12666,11 @@ class OneDashboardPageWidgetMarkdown(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str text: (Required) The markdown source to be rendered in the widget.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetMarkdownChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetMarkdownColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetMarkdownDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetMarkdownChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetMarkdownInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetMarkdownNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetMarkdownUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "row", row)
@@ -12425,6 +12682,8 @@ class OneDashboardPageWidgetMarkdown(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if height is not None:
@@ -12437,6 +12696,8 @@ class OneDashboardPageWidgetMarkdown(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -12453,32 +12714,23 @@ class OneDashboardPageWidgetMarkdown(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def text(self) -> _builtins.str:
-        """
-        (Required) The markdown source to be rendered in the widget.
-        """
         return pulumi.get(self, "text")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -12486,40 +12738,36 @@ class OneDashboardPageWidgetMarkdown(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetMarkdownChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -12533,57 +12781,44 @@ class OneDashboardPageWidgetMarkdown(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetMarkdownInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -12594,9 +12829,6 @@ class OneDashboardPageWidgetMarkdown(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -12623,8 +12855,8 @@ class OneDashboardPageWidgetMarkdownChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetMarkdownChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetMarkdownChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetMarkdownChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -12635,7 +12867,7 @@ class OneDashboardPageWidgetMarkdownChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetMarkdownChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -12643,7 +12875,7 @@ class OneDashboardPageWidgetMarkdownChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -12653,7 +12885,7 @@ class OneDashboardPageWidgetMarkdownChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -12661,7 +12893,7 @@ class OneDashboardPageWidgetMarkdownChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -12671,7 +12903,9 @@ class OneDashboardPageWidgetMarkdownColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -12687,30 +12921,34 @@ class OneDashboardPageWidgetMarkdownColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -12737,7 +12975,7 @@ class OneDashboardPageWidgetMarkdownColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -12749,7 +12987,7 @@ class OneDashboardPageWidgetMarkdownColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -12770,10 +13008,10 @@ class OneDashboardPageWidgetMarkdownDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -12786,7 +13024,7 @@ class OneDashboardPageWidgetMarkdownDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -12794,7 +13032,7 @@ class OneDashboardPageWidgetMarkdownDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -12802,7 +13040,7 @@ class OneDashboardPageWidgetMarkdownDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -12810,7 +13048,7 @@ class OneDashboardPageWidgetMarkdownDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -12821,8 +13059,8 @@ class OneDashboardPageWidgetMarkdownInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -12831,7 +13069,7 @@ class OneDashboardPageWidgetMarkdownInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -12839,7 +13077,7 @@ class OneDashboardPageWidgetMarkdownInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -12868,10 +13106,6 @@ class OneDashboardPageWidgetMarkdownNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetMarkdownNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -12880,17 +13114,11 @@ class OneDashboardPageWidgetMarkdownNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -12919,7 +13147,7 @@ class OneDashboardPageWidgetMarkdownNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -12931,7 +13159,7 @@ class OneDashboardPageWidgetMarkdownNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -12966,10 +13194,6 @@ class OneDashboardPageWidgetMarkdownUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetMarkdownUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -12978,17 +13202,11 @@ class OneDashboardPageWidgetMarkdownUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetMarkdownUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -13016,7 +13234,7 @@ class OneDashboardPageWidgetMarkdownUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -13035,7 +13253,7 @@ class OneDashboardPageWidgetMarkdownUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -13091,6 +13309,7 @@ class OneDashboardPageWidgetPy(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetPyChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetPyColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetPyDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetPyFormula']] = None,
@@ -13099,6 +13318,7 @@ class OneDashboardPageWidgetPy(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetPyInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  linked_entity_guids: Optional[Sequence[_builtins.str]] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetPyNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
@@ -13107,27 +13327,14 @@ class OneDashboardPageWidgetPy(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetPyNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetPyChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetPyColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetPyDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetPyChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
+        :param _builtins.bool filter_current_dashboard: Use this item to filter the current dashboard
         :param Sequence['OneDashboardPageWidgetPyFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetPyInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence[_builtins.str] linked_entity_guids: (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-        :param Sequence['OneDashboardPageWidgetPyNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetPyUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param Sequence[_builtins.str] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -13139,6 +13346,8 @@ class OneDashboardPageWidgetPy(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
@@ -13155,6 +13364,8 @@ class OneDashboardPageWidgetPy(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
             pulumi.set(__self__, "linked_entity_guids", linked_entity_guids)
         if null_values is not None:
@@ -13173,32 +13384,23 @@ class OneDashboardPageWidgetPy(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetPyNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -13206,39 +13408,38 @@ class OneDashboardPageWidgetPy(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetPyChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter(name="filterCurrentDashboard")
     def filter_current_dashboard(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Use this item to filter the current dashboard.
+        Use this item to filter the current dashboard
         """
         return pulumi.get(self, "filter_current_dashboard")
 
@@ -13253,9 +13454,6 @@ class OneDashboardPageWidgetPy(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -13269,65 +13467,52 @@ class OneDashboardPageWidgetPy(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetPyInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="linkedEntityGuids")
     def linked_entity_guids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+        Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         return pulumi.get(self, "linked_entity_guids")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -13338,9 +13523,6 @@ class OneDashboardPageWidgetPy(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -13367,8 +13549,8 @@ class OneDashboardPageWidgetPyChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetPyChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetPyChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetPyChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -13379,7 +13561,7 @@ class OneDashboardPageWidgetPyChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetPyChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -13387,7 +13569,7 @@ class OneDashboardPageWidgetPyChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -13397,7 +13579,7 @@ class OneDashboardPageWidgetPyChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -13405,7 +13587,7 @@ class OneDashboardPageWidgetPyChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -13415,7 +13597,9 @@ class OneDashboardPageWidgetPyColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -13431,30 +13615,34 @@ class OneDashboardPageWidgetPyColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetPyColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetPyColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -13481,7 +13669,7 @@ class OneDashboardPageWidgetPyColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -13493,7 +13681,7 @@ class OneDashboardPageWidgetPyColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -13514,10 +13702,10 @@ class OneDashboardPageWidgetPyDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -13530,7 +13718,7 @@ class OneDashboardPageWidgetPyDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -13538,7 +13726,7 @@ class OneDashboardPageWidgetPyDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -13546,7 +13734,7 @@ class OneDashboardPageWidgetPyDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -13554,7 +13742,7 @@ class OneDashboardPageWidgetPyDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -13595,8 +13783,8 @@ class OneDashboardPageWidgetPyInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -13605,7 +13793,7 @@ class OneDashboardPageWidgetPyInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -13613,7 +13801,7 @@ class OneDashboardPageWidgetPyInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -13641,8 +13829,8 @@ class OneDashboardPageWidgetPyNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -13652,7 +13840,7 @@ class OneDashboardPageWidgetPyNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -13660,7 +13848,7 @@ class OneDashboardPageWidgetPyNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -13689,10 +13877,6 @@ class OneDashboardPageWidgetPyNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetPyNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetPyNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -13701,17 +13885,11 @@ class OneDashboardPageWidgetPyNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -13740,7 +13918,7 @@ class OneDashboardPageWidgetPyNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -13752,7 +13930,7 @@ class OneDashboardPageWidgetPyNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -13787,10 +13965,6 @@ class OneDashboardPageWidgetPyUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetPyUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetPyUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -13799,17 +13973,11 @@ class OneDashboardPageWidgetPyUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetPyUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -13837,7 +14005,7 @@ class OneDashboardPageWidgetPyUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -13856,7 +14024,7 @@ class OneDashboardPageWidgetPyUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -13870,6 +14038,8 @@ class OneDashboardPageWidgetStackedBar(dict):
             suggest = "nrql_queries"
         elif key == "chartStyles":
             suggest = "chart_styles"
+        elif key == "chartTypes":
+            suggest = "chart_types"
         elif key == "dataFormats":
             suggest = "data_formats"
         elif key == "facetShowOtherSeries":
@@ -13884,6 +14054,8 @@ class OneDashboardPageWidgetStackedBar(dict):
             suggest = "null_values"
         elif key == "refreshRate":
             suggest = "refresh_rate"
+        elif key == "unstableChartTypes":
+            suggest = "unstable_chart_types"
         elif key == "yAxisLeftMax":
             suggest = "y_axis_left_max"
         elif key == "yAxisLeftMin":
@@ -13906,8 +14078,10 @@ class OneDashboardPageWidgetStackedBar(dict):
                  row: _builtins.int,
                  title: _builtins.str,
                  chart_styles: Optional['outputs.OneDashboardPageWidgetStackedBarChartStyles'] = None,
+                 chart_types: Optional['outputs.OneDashboardPageWidgetStackedBarChartTypes'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  formulas: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarFormula']] = None,
                  height: Optional[_builtins.int] = None,
@@ -13915,34 +14089,25 @@ class OneDashboardPageWidgetStackedBar(dict):
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetStackedBarInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
                  tooltip: Optional['outputs.OneDashboardPageWidgetStackedBarTooltip'] = None,
                  units: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnit']] = None,
+                 unstable_chart_types: Optional['outputs.OneDashboardPageWidgetStackedBarUnstableChartTypes'] = None,
                  width: Optional[_builtins.int] = None,
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetStackedBarNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetStackedBarChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetStackedBarColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetStackedBarDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetStackedBarChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param 'OneDashboardPageWidgetStackedBarChartTypesArgs' chart_types: Combo chart type overrides per series.
+        :param _builtins.str description: A brief description of the widget.
         :param Sequence['OneDashboardPageWidgetStackedBarFormulaArgs'] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetStackedBarInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence['OneDashboardPageWidgetStackedBarNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param 'OneDashboardPageWidgetStackedBarTooltipArgs' tooltip: (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
-        :param Sequence['OneDashboardPageWidgetStackedBarUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param 'OneDashboardPageWidgetStackedBarTooltipArgs' tooltip: Tooltip configuration for the widget.
+        :param 'OneDashboardPageWidgetStackedBarUnstableChartTypesArgs' unstable_chart_types: Combo chart type overrides per series.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -13950,10 +14115,14 @@ class OneDashboardPageWidgetStackedBar(dict):
         pulumi.set(__self__, "title", title)
         if chart_styles is not None:
             pulumi.set(__self__, "chart_styles", chart_styles)
+        if chart_types is not None:
+            pulumi.set(__self__, "chart_types", chart_types)
         if colors is not None:
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if formulas is not None:
@@ -13968,6 +14137,8 @@ class OneDashboardPageWidgetStackedBar(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if null_values is not None:
             pulumi.set(__self__, "null_values", null_values)
         if refresh_rate is not None:
@@ -13976,6 +14147,8 @@ class OneDashboardPageWidgetStackedBar(dict):
             pulumi.set(__self__, "tooltip", tooltip)
         if units is not None:
             pulumi.set(__self__, "units", units)
+        if unstable_chart_types is not None:
+            pulumi.set(__self__, "unstable_chart_types", unstable_chart_types)
         if width is not None:
             pulumi.set(__self__, "width", width)
         if y_axis_left_max is not None:
@@ -13986,32 +14159,23 @@ class OneDashboardPageWidgetStackedBar(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetStackedBarNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -14019,32 +14183,39 @@ class OneDashboardPageWidgetStackedBar(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
+    @pulumi.getter(name="chartTypes")
+    def chart_types(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "chart_types")
+
+    @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
@@ -14058,9 +14229,6 @@ class OneDashboardPageWidgetStackedBar(dict):
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
 
     @_builtins.property
@@ -14074,65 +14242,61 @@ class OneDashboardPageWidgetStackedBar(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def tooltip(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarTooltip']:
         """
-        (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+        Tooltip configuration for the widget.
         """
         return pulumi.get(self, "tooltip")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
+
+    @_builtins.property
+    @pulumi.getter(name="unstableChartTypes")
+    @_utilities.deprecated("""Use chart_types instead. This attribute will be removed in a future release.""")
+    def unstable_chart_types(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarUnstableChartTypes']:
+        """
+        Combo chart type overrides per series.
+        """
+        return pulumi.get(self, "unstable_chart_types")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -14143,58 +14307,26 @@ class OneDashboardPageWidgetStackedBar(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
 @pulumi.output_type
 class OneDashboardPageWidgetStackedBarChartStyles(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "lineInterpolation":
-            suggest = "line_interpolation"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetStackedBarChartStyles. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OneDashboardPageWidgetStackedBarChartStyles.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OneDashboardPageWidgetStackedBarChartStyles.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
-                 gradient: Optional['outputs.OneDashboardPageWidgetStackedBarChartStylesGradient'] = None,
-                 line_interpolation: Optional[_builtins.str] = None):
+                 gradient: Optional['outputs.OneDashboardPageWidgetStackedBarChartStylesGradient'] = None):
         """
-        :param 'OneDashboardPageWidgetStackedBarChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetStackedBarChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
-        if line_interpolation is not None:
-            pulumi.set(__self__, "line_interpolation", line_interpolation)
 
     @_builtins.property
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetStackedBarChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
-
-    @_builtins.property
-    @pulumi.getter(name="lineInterpolation")
-    def line_interpolation(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-        """
-        return pulumi.get(self, "line_interpolation")
 
 
 @pulumi.output_type
@@ -14202,7 +14334,7 @@ class OneDashboardPageWidgetStackedBarChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -14210,9 +14342,89 @@ class OneDashboardPageWidgetStackedBarChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetStackedBarChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetStackedBarChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetStackedBarChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetStackedBarChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetStackedBarChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetStackedBarChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetStackedBarChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetStackedBarChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -14220,7 +14432,9 @@ class OneDashboardPageWidgetStackedBarColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -14236,30 +14450,34 @@ class OneDashboardPageWidgetStackedBarColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetStackedBarColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -14286,7 +14504,7 @@ class OneDashboardPageWidgetStackedBarColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -14298,7 +14516,7 @@ class OneDashboardPageWidgetStackedBarColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -14319,10 +14537,10 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -14335,7 +14553,7 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -14343,7 +14561,7 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -14351,7 +14569,7 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -14359,7 +14577,7 @@ class OneDashboardPageWidgetStackedBarDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
 
@@ -14400,8 +14618,8 @@ class OneDashboardPageWidgetStackedBarInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -14410,7 +14628,7 @@ class OneDashboardPageWidgetStackedBarInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -14418,7 +14636,7 @@ class OneDashboardPageWidgetStackedBarInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -14446,8 +14664,8 @@ class OneDashboardPageWidgetStackedBarNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -14457,7 +14675,7 @@ class OneDashboardPageWidgetStackedBarNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -14465,7 +14683,7 @@ class OneDashboardPageWidgetStackedBarNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -14494,10 +14712,6 @@ class OneDashboardPageWidgetStackedBarNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetStackedBarNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -14506,17 +14720,11 @@ class OneDashboardPageWidgetStackedBarNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -14545,7 +14753,7 @@ class OneDashboardPageWidgetStackedBarNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -14557,7 +14765,7 @@ class OneDashboardPageWidgetStackedBarNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -14575,7 +14783,7 @@ class OneDashboardPageWidgetStackedBarTooltip(dict):
     def __init__(__self__, *,
                  mode: _builtins.str):
         """
-        :param _builtins.str mode: (Required) The tooltip display mode. Valid values are:
+        :param _builtins.str mode: Tooltip display mode.
         """
         pulumi.set(__self__, "mode", mode)
 
@@ -14583,7 +14791,7 @@ class OneDashboardPageWidgetStackedBarTooltip(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        (Required) The tooltip display mode. Valid values are:
+        Tooltip display mode.
         """
         return pulumi.get(self, "mode")
 
@@ -14610,10 +14818,6 @@ class OneDashboardPageWidgetStackedBarUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -14622,17 +14826,11 @@ class OneDashboardPageWidgetStackedBarUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -14660,7 +14858,7 @@ class OneDashboardPageWidgetStackedBarUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -14679,9 +14877,89 @@ class OneDashboardPageWidgetStackedBarUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
         """
         return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetStackedBarUnstableChartTypes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetStackedBarUnstableChartTypes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetStackedBarUnstableChartTypes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetStackedBarUnstableChartTypes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride']] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chartType":
+            suggest = "chart_type"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chart_type: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str chart_type: Chart type for this series. Valid values: 'line', 'area'.
+        :param _builtins.str series_name: Series name.
+        """
+        if chart_type is not None:
+            pulumi.set(__self__, "chart_type", chart_type)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="chartType")
+    def chart_type(self) -> Optional[_builtins.str]:
+        """
+        Chart type for this series. Valid values: 'line', 'area'.
+        """
+        return pulumi.get(self, "chart_type")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name.
+        """
+        return pulumi.get(self, "series_name")
 
 
 @pulumi.output_type
@@ -14699,6 +14977,8 @@ class OneDashboardPageWidgetTable(dict):
             suggest = "facet_show_other_series"
         elif key == "filterCurrentDashboard":
             suggest = "filter_current_dashboard"
+        elif key == "hiddenColumns":
+            suggest = "hidden_columns"
         elif key == "ignoreTimeRange":
             suggest = "ignore_time_range"
         elif key == "initialSorting":
@@ -14735,13 +15015,16 @@ class OneDashboardPageWidgetTable(dict):
                  chart_styles: Optional['outputs.OneDashboardPageWidgetTableChartStyles'] = None,
                  colors: Optional[Sequence['outputs.OneDashboardPageWidgetTableColor']] = None,
                  data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetTableDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
                  facet_show_other_series: Optional[_builtins.bool] = None,
                  filter_current_dashboard: Optional[_builtins.bool] = None,
                  height: Optional[_builtins.int] = None,
+                 hidden_columns: Optional[Sequence['outputs.OneDashboardPageWidgetTableHiddenColumn']] = None,
                  id: Optional[_builtins.str] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  initial_sorting: Optional['outputs.OneDashboardPageWidgetTableInitialSorting'] = None,
                  legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
                  linked_entity_guids: Optional[Sequence[_builtins.str]] = None,
                  null_values: Optional[Sequence['outputs.OneDashboardPageWidgetTableNullValue']] = None,
                  refresh_rate: Optional[_builtins.str] = None,
@@ -14751,27 +15034,14 @@ class OneDashboardPageWidgetTable(dict):
                  y_axis_left_max: Optional[_builtins.float] = None,
                  y_axis_left_min: Optional[_builtins.float] = None):
         """
-        :param _builtins.int column: (Required) Column position of widget from top left, starting at `1`.
-        :param Sequence['OneDashboardPageWidgetTableNrqlQueryArgs'] nrql_queries: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param _builtins.int row: (Required) Row position of widget from top left, starting at `1`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param 'OneDashboardPageWidgetTableChartStylesArgs' chart_styles: (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
-        :param Sequence['OneDashboardPageWidgetTableColorArgs'] colors: (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        :param Sequence['OneDashboardPageWidgetTableDataFormatArgs'] data_formats: (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        :param _builtins.bool facet_show_other_series: (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        :param _builtins.bool filter_current_dashboard: (Optional) Use this item to filter the current dashboard.
-        :param _builtins.int height: (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
+        :param _builtins.str title: A title for the widget.
+        :param 'OneDashboardPageWidgetTableChartStylesArgs' chart_styles: Chart styling configuration including line interpolation and gradient settings.
+        :param _builtins.str description: A brief description of the widget.
+        :param _builtins.bool filter_current_dashboard: Use this item to filter the current dashboard
+        :param Sequence['OneDashboardPageWidgetTableHiddenColumnArgs'] hidden_columns: Columns to hide in the table widget.
         :param _builtins.str id: The ID of the widget.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param 'OneDashboardPageWidgetTableInitialSortingArgs' initial_sorting: (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        :param _builtins.bool legend_enabled: (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        :param Sequence[_builtins.str] linked_entity_guids: (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-        :param Sequence['OneDashboardPageWidgetTableNullValueArgs'] null_values: (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        :param _builtins.str refresh_rate: (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        :param Sequence['OneDashboardPageWidgetTableThresholdArgs'] thresholds: (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-        :param Sequence['OneDashboardPageWidgetTableUnitArgs'] units: (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        :param _builtins.int width: (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        :param _builtins.float y_axis_left_min: , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
+        :param _builtins.str link: A URL that the widget title links to.
+        :param Sequence[_builtins.str] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         pulumi.set(__self__, "column", column)
         pulumi.set(__self__, "nrql_queries", nrql_queries)
@@ -14783,12 +15053,16 @@ class OneDashboardPageWidgetTable(dict):
             pulumi.set(__self__, "colors", colors)
         if data_formats is not None:
             pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if facet_show_other_series is not None:
             pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
         if filter_current_dashboard is not None:
             pulumi.set(__self__, "filter_current_dashboard", filter_current_dashboard)
         if height is not None:
             pulumi.set(__self__, "height", height)
+        if hidden_columns is not None:
+            pulumi.set(__self__, "hidden_columns", hidden_columns)
         if id is not None:
             pulumi.set(__self__, "id", id)
         if ignore_time_range is not None:
@@ -14797,6 +15071,8 @@ class OneDashboardPageWidgetTable(dict):
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
             pulumi.set(__self__, "linked_entity_guids", linked_entity_guids)
         if null_values is not None:
@@ -14817,32 +15093,23 @@ class OneDashboardPageWidgetTable(dict):
     @_builtins.property
     @pulumi.getter
     def column(self) -> _builtins.int:
-        """
-        (Required) Column position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "column")
 
     @_builtins.property
     @pulumi.getter(name="nrqlQueries")
     def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetTableNrqlQuery']:
-        """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        """
         return pulumi.get(self, "nrql_queries")
 
     @_builtins.property
     @pulumi.getter
     def row(self) -> _builtins.int:
-        """
-        (Required) Row position of widget from top left, starting at `1`.
-        """
         return pulumi.get(self, "row")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        A title for the widget.
         """
         return pulumi.get(self, "title")
 
@@ -14850,49 +15117,53 @@ class OneDashboardPageWidgetTable(dict):
     @pulumi.getter(name="chartStyles")
     def chart_styles(self) -> Optional['outputs.OneDashboardPageWidgetTableChartStyles']:
         """
-        (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chart_styles blocks below for details.
+        Chart styling configuration including line interpolation and gradient settings.
         """
         return pulumi.get(self, "chart_styles")
 
     @_builtins.property
     @pulumi.getter
     def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableColor']]:
-        """
-        (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-        """
         return pulumi.get(self, "colors")
 
     @_builtins.property
     @pulumi.getter(name="dataFormats")
     def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableDataFormat']]:
-        """
-        (Optional) A nested block that describes data format. See Nested data_format blocks below for details.
-        """
         return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="facetShowOtherSeries")
     def facet_show_other_series(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-        """
         return pulumi.get(self, "facet_show_other_series")
 
     @_builtins.property
     @pulumi.getter(name="filterCurrentDashboard")
     def filter_current_dashboard(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Use this item to filter the current dashboard.
+        Use this item to filter the current dashboard
         """
         return pulumi.get(self, "filter_current_dashboard")
 
     @_builtins.property
     @pulumi.getter
     def height(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-        """
         return pulumi.get(self, "height")
+
+    @_builtins.property
+    @pulumi.getter(name="hiddenColumns")
+    def hidden_columns(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableHiddenColumn']]:
+        """
+        Columns to hide in the table widget.
+        """
+        return pulumi.get(self, "hidden_columns")
 
     @_builtins.property
     @pulumi.getter
@@ -14905,73 +15176,57 @@ class OneDashboardPageWidgetTable(dict):
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        """
         return pulumi.get(self, "ignore_time_range")
 
     @_builtins.property
     @pulumi.getter(name="initialSorting")
     def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetTableInitialSorting']:
-        """
-        (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "initial_sorting")
 
     @_builtins.property
     @pulumi.getter(name="legendEnabled")
     def legend_enabled(self) -> Optional[_builtins.bool]:
-        """
-        (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-        """
         return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter(name="linkedEntityGuids")
     def linked_entity_guids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+        Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
         return pulumi.get(self, "linked_entity_guids")
 
     @_builtins.property
     @pulumi.getter(name="nullValues")
     def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableNullValue']]:
-        """
-        (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-        """
         return pulumi.get(self, "null_values")
 
     @_builtins.property
     @pulumi.getter(name="refreshRate")
     def refresh_rate(self) -> Optional[_builtins.str]:
-        """
-        (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-        """
         return pulumi.get(self, "refresh_rate")
 
     @_builtins.property
     @pulumi.getter
     def thresholds(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableThreshold']]:
-        """
-        (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-        """
         return pulumi.get(self, "thresholds")
 
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableUnit']]:
-        """
-        (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-        """
         return pulumi.get(self, "units")
 
     @_builtins.property
     @pulumi.getter
     def width(self) -> Optional[_builtins.int]:
-        """
-        (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-        """
         return pulumi.get(self, "width")
 
     @_builtins.property
@@ -14982,9 +15237,6 @@ class OneDashboardPageWidgetTable(dict):
     @_builtins.property
     @pulumi.getter(name="yAxisLeftMin")
     def y_axis_left_min(self) -> Optional[_builtins.float]:
-        """
-        , `y_axis_left_max` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-        """
         return pulumi.get(self, "y_axis_left_min")
 
 
@@ -15011,8 +15263,8 @@ class OneDashboardPageWidgetTableChartStyles(dict):
                  gradient: Optional['outputs.OneDashboardPageWidgetTableChartStylesGradient'] = None,
                  line_interpolation: Optional[_builtins.str] = None):
         """
-        :param 'OneDashboardPageWidgetTableChartStylesGradientArgs' gradient: (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
-        :param _builtins.str line_interpolation: (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        :param 'OneDashboardPageWidgetTableChartStylesGradientArgs' gradient: Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
+        :param _builtins.str line_interpolation: Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         if gradient is not None:
             pulumi.set(__self__, "gradient", gradient)
@@ -15023,7 +15275,7 @@ class OneDashboardPageWidgetTableChartStyles(dict):
     @pulumi.getter
     def gradient(self) -> Optional['outputs.OneDashboardPageWidgetTableChartStylesGradient']:
         """
-        (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+        Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
         """
         return pulumi.get(self, "gradient")
 
@@ -15031,7 +15283,7 @@ class OneDashboardPageWidgetTableChartStyles(dict):
     @pulumi.getter(name="lineInterpolation")
     def line_interpolation(self) -> Optional[_builtins.str]:
         """
-        (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+        Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
         """
         return pulumi.get(self, "line_interpolation")
 
@@ -15041,7 +15293,7 @@ class OneDashboardPageWidgetTableChartStylesGradient(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: (Required) Boolean value to enable or disable gradient effect.
+        :param _builtins.bool enabled: Enable or disable gradient effect.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -15049,7 +15301,7 @@ class OneDashboardPageWidgetTableChartStylesGradient(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        (Required) Boolean value to enable or disable gradient effect.
+        Enable or disable gradient effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -15059,7 +15311,9 @@ class OneDashboardPageWidgetTableColor(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "seriesOverrides":
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "seriesOverrides":
             suggest = "series_overrides"
 
         if suggest:
@@ -15075,30 +15329,34 @@ class OneDashboardPageWidgetTableColor(dict):
 
     def __init__(__self__, *,
                  color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTableColorSeriesOverride']] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        :param Sequence['OneDashboardPageWidgetTableColorSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
+        :param _builtins.str color_palette: Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         """
         if color is not None:
             pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
 
     @_builtins.property
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        """
         return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableColorSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -15125,7 +15383,7 @@ class OneDashboardPageWidgetTableColorSeriesOverride(dict):
                  color: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str color: (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        :param _builtins.str color: Color code
         :param _builtins.str series_name: Series name
         """
         if color is not None:
@@ -15137,7 +15395,7 @@ class OneDashboardPageWidgetTableColorSeriesOverride(dict):
     @pulumi.getter
     def color(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+        Color code
         """
         return pulumi.get(self, "color")
 
@@ -15158,10 +15416,10 @@ class OneDashboardPageWidgetTableDataFormat(dict):
                  format: Optional[_builtins.str] = None,
                  precision: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param _builtins.str format: (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
-        :param _builtins.int precision: (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -15174,7 +15432,7 @@ class OneDashboardPageWidgetTableDataFormat(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -15182,7 +15440,7 @@ class OneDashboardPageWidgetTableDataFormat(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Defines the type of the mentioned column
         """
         return pulumi.get(self, "type")
 
@@ -15190,7 +15448,7 @@ class OneDashboardPageWidgetTableDataFormat(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+        Defines the format of the mentioned type
         """
         return pulumi.get(self, "format")
 
@@ -15198,9 +15456,44 @@ class OneDashboardPageWidgetTableDataFormat(dict):
     @pulumi.getter
     def precision(self) -> Optional[_builtins.int]:
         """
-        (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+        The precision of the type
         """
         return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTableHiddenColumn(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "columnName":
+            suggest = "column_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTableHiddenColumn. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTableHiddenColumn.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTableHiddenColumn.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 column_name: _builtins.str):
+        """
+        :param _builtins.str column_name: The name of the column to hide.
+        """
+        pulumi.set(__self__, "column_name", column_name)
+
+    @_builtins.property
+    @pulumi.getter(name="columnName")
+    def column_name(self) -> _builtins.str:
+        """
+        The name of the column to hide.
+        """
+        return pulumi.get(self, "column_name")
 
 
 @pulumi.output_type
@@ -15209,8 +15502,8 @@ class OneDashboardPageWidgetTableInitialSorting(dict):
                  direction: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str direction: (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
-        :param _builtins.str name: The title of the dashboard.
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "name", name)
@@ -15219,7 +15512,7 @@ class OneDashboardPageWidgetTableInitialSorting(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+        Defines the sort order. Either ascending or descending.
         """
         return pulumi.get(self, "direction")
 
@@ -15227,7 +15520,7 @@ class OneDashboardPageWidgetTableInitialSorting(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The column name to be sorted
         """
         return pulumi.get(self, "name")
 
@@ -15255,8 +15548,8 @@ class OneDashboardPageWidgetTableNrqlQuery(dict):
                  query: _builtins.str,
                  account_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param _builtins.str account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         pulumi.set(__self__, "query", query)
         if account_id is not None:
@@ -15266,7 +15559,7 @@ class OneDashboardPageWidgetTableNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        The NRQL query.
         """
         return pulumi.get(self, "query")
 
@@ -15274,7 +15567,7 @@ class OneDashboardPageWidgetTableNrqlQuery(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> Optional[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
         """
         return pulumi.get(self, "account_id")
 
@@ -15303,10 +15596,6 @@ class OneDashboardPageWidgetTableNullValue(dict):
     def __init__(__self__, *,
                  null_value: Optional[_builtins.str] = None,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTableNullValueSeriesOverride']] = None):
-        """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        :param Sequence['OneDashboardPageWidgetTableNullValueSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         if null_value is not None:
             pulumi.set(__self__, "null_value", null_value)
         if series_overrides is not None:
@@ -15315,17 +15604,11 @@ class OneDashboardPageWidgetTableNullValue(dict):
     @_builtins.property
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
-        """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-        """
         return pulumi.get(self, "null_value")
 
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableNullValueSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
 
@@ -15354,7 +15637,7 @@ class OneDashboardPageWidgetTableNullValueSeriesOverride(dict):
                  null_value: Optional[_builtins.str] = None,
                  series_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str null_value: Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        :param _builtins.str null_value: Null value
         :param _builtins.str series_name: Series name
         """
         if null_value is not None:
@@ -15366,7 +15649,7 @@ class OneDashboardPageWidgetTableNullValueSeriesOverride(dict):
     @pulumi.getter(name="nullValue")
     def null_value(self) -> Optional[_builtins.str]:
         """
-        Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+        Null value
         """
         return pulumi.get(self, "null_value")
 
@@ -15406,10 +15689,10 @@ class OneDashboardPageWidgetTableThreshold(dict):
                  severity: Optional[_builtins.str] = None,
                  to: Optional[_builtins.str] = None):
         """
-        :param _builtins.str column_name: The name of the column in the table, to which the threshold would need to be applied.
-        :param _builtins.str from_: The value 'from' which the threshold would need to be applied.
-        :param _builtins.str severity: The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
-        :param _builtins.str to: The value until which the threshold would need to be applied.
+        :param _builtins.str column_name: Name of the column in the table, to which the threshold would be applied.
+        :param _builtins.str from_: The number from which the range starts in thresholds.
+        :param _builtins.str severity: Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
+        :param _builtins.str to: The number at which the range ends in thresholds.
         """
         if column_name is not None:
             pulumi.set(__self__, "column_name", column_name)
@@ -15424,7 +15707,7 @@ class OneDashboardPageWidgetTableThreshold(dict):
     @pulumi.getter(name="columnName")
     def column_name(self) -> Optional[_builtins.str]:
         """
-        The name of the column in the table, to which the threshold would need to be applied.
+        Name of the column in the table, to which the threshold would be applied.
         """
         return pulumi.get(self, "column_name")
 
@@ -15432,7 +15715,7 @@ class OneDashboardPageWidgetTableThreshold(dict):
     @pulumi.getter(name="from")
     def from_(self) -> Optional[_builtins.str]:
         """
-        The value 'from' which the threshold would need to be applied.
+        The number from which the range starts in thresholds.
         """
         return pulumi.get(self, "from_")
 
@@ -15440,7 +15723,7 @@ class OneDashboardPageWidgetTableThreshold(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+        Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
         """
         return pulumi.get(self, "severity")
 
@@ -15448,7 +15731,7 @@ class OneDashboardPageWidgetTableThreshold(dict):
     @pulumi.getter
     def to(self) -> Optional[_builtins.str]:
         """
-        The value until which the threshold would need to be applied.
+        The number at which the range ends in thresholds.
         """
         return pulumi.get(self, "to")
 
@@ -15475,10 +15758,6 @@ class OneDashboardPageWidgetTableUnit(dict):
     def __init__(__self__, *,
                  series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTableUnitSeriesOverride']] = None,
                  unit: Optional[_builtins.str] = None):
-        """
-        :param Sequence['OneDashboardPageWidgetTableUnitSeriesOverrideArgs'] series_overrides: (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         if series_overrides is not None:
             pulumi.set(__self__, "series_overrides", series_overrides)
         if unit is not None:
@@ -15487,17 +15766,11 @@ class OneDashboardPageWidgetTableUnit(dict):
     @_builtins.property
     @pulumi.getter(name="seriesOverrides")
     def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTableUnitSeriesOverride']]:
-        """
-        (Optional) A Nested block which will take two string attributes `color` and `series_name`. This nested block is used to customize colors of individual.
-        """
         return pulumi.get(self, "series_overrides")
 
     @_builtins.property
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
-        """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        """
         return pulumi.get(self, "unit")
 
 
@@ -15525,7 +15798,7 @@ class OneDashboardPageWidgetTableUnitSeriesOverride(dict):
                  unit: Optional[_builtins.str] = None):
         """
         :param _builtins.str series_name: Series name
-        :param _builtins.str unit: (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        :param _builtins.str unit: Unit name
         """
         if series_name is not None:
             pulumi.set(__self__, "series_name", series_name)
@@ -15544,7 +15817,642 @@ class OneDashboardPageWidgetTableUnitSeriesOverride(dict):
     @pulumi.getter
     def unit(self) -> Optional[_builtins.str]:
         """
-        (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        Unit name
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemap(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nrqlQueries":
+            suggest = "nrql_queries"
+        elif key == "dataFormats":
+            suggest = "data_formats"
+        elif key == "facetShowOtherSeries":
+            suggest = "facet_show_other_series"
+        elif key == "ignoreTimeRange":
+            suggest = "ignore_time_range"
+        elif key == "initialSorting":
+            suggest = "initial_sorting"
+        elif key == "legendEnabled":
+            suggest = "legend_enabled"
+        elif key == "nullValues":
+            suggest = "null_values"
+        elif key == "refreshRate":
+            suggest = "refresh_rate"
+        elif key == "yAxisLeftMax":
+            suggest = "y_axis_left_max"
+        elif key == "yAxisLeftMin":
+            suggest = "y_axis_left_min"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemap. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemap.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemap.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 column: _builtins.int,
+                 nrql_queries: Sequence['outputs.OneDashboardPageWidgetTreemapNrqlQuery'],
+                 row: _builtins.int,
+                 title: _builtins.str,
+                 colors: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapColor']] = None,
+                 data_formats: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapDataFormat']] = None,
+                 description: Optional[_builtins.str] = None,
+                 facet_show_other_series: Optional[_builtins.bool] = None,
+                 height: Optional[_builtins.int] = None,
+                 id: Optional[_builtins.str] = None,
+                 ignore_time_range: Optional[_builtins.bool] = None,
+                 initial_sorting: Optional['outputs.OneDashboardPageWidgetTreemapInitialSorting'] = None,
+                 legend_enabled: Optional[_builtins.bool] = None,
+                 link: Optional[_builtins.str] = None,
+                 null_values: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapNullValue']] = None,
+                 refresh_rate: Optional[_builtins.str] = None,
+                 units: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapUnit']] = None,
+                 width: Optional[_builtins.int] = None,
+                 y_axis_left_max: Optional[_builtins.float] = None,
+                 y_axis_left_min: Optional[_builtins.float] = None):
+        """
+        :param _builtins.str title: A title for the widget.
+        :param _builtins.str description: A brief description of the widget.
+        :param _builtins.str id: The ID of the widget.
+        :param _builtins.str link: A URL that the widget title links to.
+        """
+        pulumi.set(__self__, "column", column)
+        pulumi.set(__self__, "nrql_queries", nrql_queries)
+        pulumi.set(__self__, "row", row)
+        pulumi.set(__self__, "title", title)
+        if colors is not None:
+            pulumi.set(__self__, "colors", colors)
+        if data_formats is not None:
+            pulumi.set(__self__, "data_formats", data_formats)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if facet_show_other_series is not None:
+            pulumi.set(__self__, "facet_show_other_series", facet_show_other_series)
+        if height is not None:
+            pulumi.set(__self__, "height", height)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ignore_time_range is not None:
+            pulumi.set(__self__, "ignore_time_range", ignore_time_range)
+        if initial_sorting is not None:
+            pulumi.set(__self__, "initial_sorting", initial_sorting)
+        if legend_enabled is not None:
+            pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
+        if null_values is not None:
+            pulumi.set(__self__, "null_values", null_values)
+        if refresh_rate is not None:
+            pulumi.set(__self__, "refresh_rate", refresh_rate)
+        if units is not None:
+            pulumi.set(__self__, "units", units)
+        if width is not None:
+            pulumi.set(__self__, "width", width)
+        if y_axis_left_max is not None:
+            pulumi.set(__self__, "y_axis_left_max", y_axis_left_max)
+        if y_axis_left_min is not None:
+            pulumi.set(__self__, "y_axis_left_min", y_axis_left_min)
+
+    @_builtins.property
+    @pulumi.getter
+    def column(self) -> _builtins.int:
+        return pulumi.get(self, "column")
+
+    @_builtins.property
+    @pulumi.getter(name="nrqlQueries")
+    def nrql_queries(self) -> Sequence['outputs.OneDashboardPageWidgetTreemapNrqlQuery']:
+        return pulumi.get(self, "nrql_queries")
+
+    @_builtins.property
+    @pulumi.getter
+    def row(self) -> _builtins.int:
+        return pulumi.get(self, "row")
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> _builtins.str:
+        """
+        A title for the widget.
+        """
+        return pulumi.get(self, "title")
+
+    @_builtins.property
+    @pulumi.getter
+    def colors(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapColor']]:
+        return pulumi.get(self, "colors")
+
+    @_builtins.property
+    @pulumi.getter(name="dataFormats")
+    def data_formats(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapDataFormat']]:
+        return pulumi.get(self, "data_formats")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A brief description of the widget.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="facetShowOtherSeries")
+    def facet_show_other_series(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "facet_show_other_series")
+
+    @_builtins.property
+    @pulumi.getter
+    def height(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "height")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the widget.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ignoreTimeRange")
+    def ignore_time_range(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "ignore_time_range")
+
+    @_builtins.property
+    @pulumi.getter(name="initialSorting")
+    def initial_sorting(self) -> Optional['outputs.OneDashboardPageWidgetTreemapInitialSorting']:
+        return pulumi.get(self, "initial_sorting")
+
+    @_builtins.property
+    @pulumi.getter(name="legendEnabled")
+    def legend_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "legend_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> Optional[_builtins.str]:
+        """
+        A URL that the widget title links to.
+        """
+        return pulumi.get(self, "link")
+
+    @_builtins.property
+    @pulumi.getter(name="nullValues")
+    def null_values(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapNullValue']]:
+        return pulumi.get(self, "null_values")
+
+    @_builtins.property
+    @pulumi.getter(name="refreshRate")
+    def refresh_rate(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "refresh_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def units(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapUnit']]:
+        return pulumi.get(self, "units")
+
+    @_builtins.property
+    @pulumi.getter
+    def width(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "width")
+
+    @_builtins.property
+    @pulumi.getter(name="yAxisLeftMax")
+    def y_axis_left_max(self) -> Optional[_builtins.float]:
+        return pulumi.get(self, "y_axis_left_max")
+
+    @_builtins.property
+    @pulumi.getter(name="yAxisLeftMin")
+    def y_axis_left_min(self) -> Optional[_builtins.float]:
+        return pulumi.get(self, "y_axis_left_min")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapColor(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "colorPalette":
+            suggest = "color_palette"
+        elif key == "groupColorMode":
+            suggest = "group_color_mode"
+        elif key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapColor. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapColor.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapColor.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color: Optional[_builtins.str] = None,
+                 color_palette: Optional[_builtins.str] = None,
+                 group_color_mode: Optional[_builtins.str] = None,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapColorSeriesOverride']] = None):
+        """
+        :param _builtins.str color_palette: Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        :param _builtins.str group_color_mode: Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+        """
+        if color is not None:
+            pulumi.set(__self__, "color", color)
+        if color_palette is not None:
+            pulumi.set(__self__, "color_palette", color_palette)
+        if group_color_mode is not None:
+            pulumi.set(__self__, "group_color_mode", group_color_mode)
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter
+    def color(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="colorPalette")
+    def color_palette(self) -> Optional[_builtins.str]:
+        """
+        Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        """
+        return pulumi.get(self, "color_palette")
+
+    @_builtins.property
+    @pulumi.getter(name="groupColorMode")
+    def group_color_mode(self) -> Optional[_builtins.str]:
+        """
+        Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+        """
+        return pulumi.get(self, "group_color_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapColorSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapColorSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapColorSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapColorSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapColorSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str color: Color code
+        :param _builtins.str series_name: Series name
+        """
+        if color is not None:
+            pulumi.set(__self__, "color", color)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def color(self) -> Optional[_builtins.str]:
+        """
+        Color code
+        """
+        return pulumi.get(self, "color")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name
+        """
+        return pulumi.get(self, "series_name")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapDataFormat(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 format: Optional[_builtins.str] = None,
+                 precision: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str name: The column name to be sorted
+        :param _builtins.str type: Defines the type of the mentioned column
+        :param _builtins.str format: Defines the format of the mentioned type
+        :param _builtins.int precision: The precision of the type
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        if format is not None:
+            pulumi.set(__self__, "format", format)
+        if precision is not None:
+            pulumi.set(__self__, "precision", precision)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The column name to be sorted
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Defines the type of the mentioned column
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> Optional[_builtins.str]:
+        """
+        Defines the format of the mentioned type
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter
+    def precision(self) -> Optional[_builtins.int]:
+        """
+        The precision of the type
+        """
+        return pulumi.get(self, "precision")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapInitialSorting(dict):
+    def __init__(__self__, *,
+                 direction: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str direction: Defines the sort order. Either ascending or descending.
+        :param _builtins.str name: The column name to be sorted
+        """
+        pulumi.set(__self__, "direction", direction)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> _builtins.str:
+        """
+        Defines the sort order. Either ascending or descending.
+        """
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The column name to be sorted
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapNrqlQuery(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountId":
+            suggest = "account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapNrqlQuery. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapNrqlQuery.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapNrqlQuery.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 query: _builtins.str,
+                 account_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str query: The NRQL query.
+        :param _builtins.str account_id: The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+        """
+        pulumi.set(__self__, "query", query)
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        The NRQL query.
+        """
+        return pulumi.get(self, "query")
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> Optional[_builtins.str]:
+        """
+        The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+        """
+        return pulumi.get(self, "account_id")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapNullValue(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nullValue":
+            suggest = "null_value"
+        elif key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapNullValue. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapNullValue.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapNullValue.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 null_value: Optional[_builtins.str] = None,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapNullValueSeriesOverride']] = None):
+        if null_value is not None:
+            pulumi.set(__self__, "null_value", null_value)
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="nullValue")
+    def null_value(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "null_value")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapNullValueSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapNullValueSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nullValue":
+            suggest = "null_value"
+        elif key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapNullValueSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapNullValueSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapNullValueSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 null_value: Optional[_builtins.str] = None,
+                 series_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str null_value: Null value
+        :param _builtins.str series_name: Series name
+        """
+        if null_value is not None:
+            pulumi.set(__self__, "null_value", null_value)
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+
+    @_builtins.property
+    @pulumi.getter(name="nullValue")
+    def null_value(self) -> Optional[_builtins.str]:
+        """
+        Null value
+        """
+        return pulumi.get(self, "null_value")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name
+        """
+        return pulumi.get(self, "series_name")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapUnit(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesOverrides":
+            suggest = "series_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapUnit. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapUnit.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapUnit.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_overrides: Optional[Sequence['outputs.OneDashboardPageWidgetTreemapUnitSeriesOverride']] = None,
+                 unit: Optional[_builtins.str] = None):
+        if series_overrides is not None:
+            pulumi.set(__self__, "series_overrides", series_overrides)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesOverrides")
+    def series_overrides(self) -> Optional[Sequence['outputs.OneDashboardPageWidgetTreemapUnitSeriesOverride']]:
+        return pulumi.get(self, "series_overrides")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class OneDashboardPageWidgetTreemapUnitSeriesOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "seriesName":
+            suggest = "series_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OneDashboardPageWidgetTreemapUnitSeriesOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OneDashboardPageWidgetTreemapUnitSeriesOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OneDashboardPageWidgetTreemapUnitSeriesOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 series_name: Optional[_builtins.str] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str series_name: Series name
+        :param _builtins.str unit: Unit name
+        """
+        if series_name is not None:
+            pulumi.set(__self__, "series_name", series_name)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter(name="seriesName")
+    def series_name(self) -> Optional[_builtins.str]:
+        """
+        Series name
+        """
+        return pulumi.get(self, "series_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        Unit name
         """
         return pulumi.get(self, "unit")
 
@@ -15768,15 +16676,15 @@ class OneDashboardVariable(dict):
                  nrql_query: Optional['outputs.OneDashboardVariableNrqlQuery'] = None,
                  options: Optional[Sequence['outputs.OneDashboardVariableOption']] = None):
         """
-        :param _builtins.str name: The title of the dashboard.
-        :param _builtins.str replacement_strategy: (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
-        :param _builtins.str type: (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
-        :param Sequence[_builtins.str] default_values: (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
-        :param _builtins.bool is_multi_selection: (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
-        :param Sequence['OneDashboardVariableItemArgs'] items: (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
-        :param 'OneDashboardVariableNrqlQueryArgs' nrql_query: (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
-        :param Sequence['OneDashboardVariableOptionArgs'] options: (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+        :param _builtins.str name: The variable identifier.
+        :param _builtins.str replacement_strategy: Indicates the strategy to apply when replacing a variable in a NRQL query.
+        :param _builtins.str title: Human-friendly display string for this variable.
+        :param _builtins.str type: Specifies the data type of the variable and where its possible values may come from.
+        :param Sequence[_builtins.str] default_values: Default values for this variable.
+        :param _builtins.bool is_multi_selection: Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
+        :param Sequence['OneDashboardVariableItemArgs'] items: List of possible values for variables of type ENUM
+        :param 'OneDashboardVariableNrqlQueryArgs' nrql_query: Configuration for variables of type NRQL.
+        :param Sequence['OneDashboardVariableOptionArgs'] options: Options applied to the variable.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "replacement_strategy", replacement_strategy)
@@ -15797,7 +16705,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The title of the dashboard.
+        The variable identifier.
         """
         return pulumi.get(self, "name")
 
@@ -15805,7 +16713,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter(name="replacementStrategy")
     def replacement_strategy(self) -> _builtins.str:
         """
-        (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+        Indicates the strategy to apply when replacing a variable in a NRQL query.
         """
         return pulumi.get(self, "replacement_strategy")
 
@@ -15813,7 +16721,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        (Optional) A human-friendly display string for this value.
+        Human-friendly display string for this variable.
         """
         return pulumi.get(self, "title")
 
@@ -15821,7 +16729,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+        Specifies the data type of the variable and where its possible values may come from.
         """
         return pulumi.get(self, "type")
 
@@ -15829,7 +16737,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter(name="defaultValues")
     def default_values(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+        Default values for this variable.
         """
         return pulumi.get(self, "default_values")
 
@@ -15837,7 +16745,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter(name="isMultiSelection")
     def is_multi_selection(self) -> Optional[_builtins.bool]:
         """
-        (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+        Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
         """
         return pulumi.get(self, "is_multi_selection")
 
@@ -15845,7 +16753,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter
     def items(self) -> Optional[Sequence['outputs.OneDashboardVariableItem']]:
         """
-        (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+        List of possible values for variables of type ENUM
         """
         return pulumi.get(self, "items")
 
@@ -15853,7 +16761,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter(name="nrqlQuery")
     def nrql_query(self) -> Optional['outputs.OneDashboardVariableNrqlQuery']:
         """
-        (Optional) Configuration for variables of type `nrql`. See Nested nrql\\_query blocks for Variables for details.
+        Configuration for variables of type NRQL.
         """
         return pulumi.get(self, "nrql_query")
 
@@ -15861,7 +16769,7 @@ class OneDashboardVariable(dict):
     @pulumi.getter
     def options(self) -> Optional[Sequence['outputs.OneDashboardVariableOption']]:
         """
-        (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+        Options applied to the variable.
         """
         return pulumi.get(self, "options")
 
@@ -15872,8 +16780,8 @@ class OneDashboardVariableItem(dict):
                  value: _builtins.str,
                  title: Optional[_builtins.str] = None):
         """
-        :param _builtins.str value: (Required) A possible variable value
-        :param _builtins.str title: (Optional) A human-friendly display string for this value.
+        :param _builtins.str value: A possible variable value
+        :param _builtins.str title: A human-friendly display string for this value.
         """
         pulumi.set(__self__, "value", value)
         if title is not None:
@@ -15883,7 +16791,7 @@ class OneDashboardVariableItem(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        (Required) A possible variable value
+        A possible variable value
         """
         return pulumi.get(self, "value")
 
@@ -15891,7 +16799,7 @@ class OneDashboardVariableItem(dict):
     @pulumi.getter
     def title(self) -> Optional[_builtins.str]:
         """
-        (Optional) A human-friendly display string for this value.
+        A human-friendly display string for this value.
         """
         return pulumi.get(self, "title")
 
@@ -15919,8 +16827,8 @@ class OneDashboardVariableNrqlQuery(dict):
                  query: _builtins.str,
                  account_ids: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str query: (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
-        :param Sequence[_builtins.str] account_ids: (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+        :param _builtins.str query: NRQL formatted query.
+        :param Sequence[_builtins.str] account_ids: New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
         """
         pulumi.set(__self__, "query", query)
         if account_ids is not None:
@@ -15930,7 +16838,7 @@ class OneDashboardVariableNrqlQuery(dict):
     @pulumi.getter
     def query(self) -> _builtins.str:
         """
-        (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+        NRQL formatted query.
         """
         return pulumi.get(self, "query")
 
@@ -15938,7 +16846,7 @@ class OneDashboardVariableNrqlQuery(dict):
     @pulumi.getter(name="accountIds")
     def account_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+        New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
         """
         return pulumi.get(self, "account_ids")
 
@@ -15948,7 +16856,9 @@ class OneDashboardVariableOption(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "ignoreTimeRange":
+        if key == "hiddenOnVariablesBar":
+            suggest = "hidden_on_variables_bar"
+        elif key == "ignoreTimeRange":
             suggest = "ignore_time_range"
         elif key == "showApplyAction":
             suggest = "show_apply_action"
@@ -15966,15 +16876,19 @@ class OneDashboardVariableOption(dict):
 
     def __init__(__self__, *,
                  excluded: Optional[_builtins.bool] = None,
+                 hidden_on_variables_bar: Optional[_builtins.bool] = None,
                  ignore_time_range: Optional[_builtins.bool] = None,
                  show_apply_action: Optional[_builtins.bool] = None):
         """
-        :param _builtins.bool excluded: (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
-        :param _builtins.bool ignore_time_range: (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-        :param _builtins.bool show_apply_action: (Optional) When multi-selection is enabled (`is_multi_selection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+        :param _builtins.bool excluded: Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
+        :param _builtins.bool hidden_on_variables_bar: When set to true, the variable will be hidden from the variables bar on the dashboard.
+        :param _builtins.bool ignore_time_range: Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
+        :param _builtins.bool show_apply_action: Show apply button when multi-selecting
         """
         if excluded is not None:
             pulumi.set(__self__, "excluded", excluded)
+        if hidden_on_variables_bar is not None:
+            pulumi.set(__self__, "hidden_on_variables_bar", hidden_on_variables_bar)
         if ignore_time_range is not None:
             pulumi.set(__self__, "ignore_time_range", ignore_time_range)
         if show_apply_action is not None:
@@ -15984,15 +16898,23 @@ class OneDashboardVariableOption(dict):
     @pulumi.getter
     def excluded(self) -> Optional[_builtins.bool]:
         """
-        (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+        Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
         """
         return pulumi.get(self, "excluded")
+
+    @_builtins.property
+    @pulumi.getter(name="hiddenOnVariablesBar")
+    def hidden_on_variables_bar(self) -> Optional[_builtins.bool]:
+        """
+        When set to true, the variable will be hidden from the variables bar on the dashboard.
+        """
+        return pulumi.get(self, "hidden_on_variables_bar")
 
     @_builtins.property
     @pulumi.getter(name="ignoreTimeRange")
     def ignore_time_range(self) -> Optional[_builtins.bool]:
         """
-        (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+        Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
         """
         return pulumi.get(self, "ignore_time_range")
 
@@ -16000,7 +16922,7 @@ class OneDashboardVariableOption(dict):
     @pulumi.getter(name="showApplyAction")
     def show_apply_action(self) -> Optional[_builtins.bool]:
         """
-        (Optional) When multi-selection is enabled (`is_multi_selection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+        Show apply button when multi-selecting
         """
         return pulumi.get(self, "show_apply_action")
 

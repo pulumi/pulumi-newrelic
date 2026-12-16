@@ -19,7 +19,7 @@ namespace Pulumi.NewRelic.Inputs
         public Input<string>? SeriesName { get; set; }
 
         /// <summary>
-        /// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+        /// Unit name
         /// </summary>
         [Input("unit")]
         public Input<string>? Unit { get; set; }

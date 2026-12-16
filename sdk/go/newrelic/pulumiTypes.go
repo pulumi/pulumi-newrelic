@@ -10013,17 +10013,17 @@ func (o ObfuscationRuleActionArrayOutput) Index(i pulumi.IntInput) ObfuscationRu
 }
 
 type OneDashboardPage struct {
-	// Brief text describing the dashboard.
+	// The dashboard page's description.
 	Description *string `pulumi:"description"`
 	// The unique entity identifier of the dashboard page in New Relic.
 	Guid *string `pulumi:"guid"`
-	// The title of the dashboard.
+	// The dashboard page's name.
 	Name string `pulumi:"name"`
-	// Supports both `lineInterpolation` and `gradient`
+	// An area widget.
 	WidgetAreas []OneDashboardPageWidgetArea `pulumi:"widgetAreas"`
 	// A bar widget.
 	WidgetBars []OneDashboardPageWidgetBar `pulumi:"widgetBars"`
-	// Supports `lineInterpolation` only
+	// A billboard widget.
 	WidgetBillboards []OneDashboardPageWidgetBillboard `pulumi:"widgetBillboards"`
 	// A bullet widget.
 	WidgetBullets []OneDashboardPageWidgetBullet `pulumi:"widgetBullets"`
@@ -10031,22 +10031,24 @@ type OneDashboardPage struct {
 	WidgetFunnels []OneDashboardPageWidgetFunnel `pulumi:"widgetFunnels"`
 	// A heatmap widget.
 	WidgetHeatmaps []OneDashboardPageWidgetHeatmap `pulumi:"widgetHeatmaps"`
-	// Supports `gradient` only
+	// A histogram widget.
 	WidgetHistograms []OneDashboardPageWidgetHistogram `pulumi:"widgetHistograms"`
 	// A JSON widget.
 	WidgetJsons []OneDashboardPageWidgetJson `pulumi:"widgetJsons"`
-	// Supports `lineInterpolation` only
+	// A line widget.
 	WidgetLines []OneDashboardPageWidgetLine `pulumi:"widgetLines"`
 	// A log table widget.
 	WidgetLogTables []OneDashboardPageWidgetLogTable `pulumi:"widgetLogTables"`
 	// A markdown widget.
 	WidgetMarkdowns []OneDashboardPageWidgetMarkdown `pulumi:"widgetMarkdowns"`
-	// Supports `gradient` only
+	// A pie widget.
 	WidgetPies []OneDashboardPageWidgetPy `pulumi:"widgetPies"`
-	// Supports `gradient` only
+	// A stacked bar widget.
 	WidgetStackedBars []OneDashboardPageWidgetStackedBar `pulumi:"widgetStackedBars"`
 	// A table widget.
 	WidgetTables []OneDashboardPageWidgetTable `pulumi:"widgetTables"`
+	// A treemap widget.
+	WidgetTreemaps []OneDashboardPageWidgetTreemap `pulumi:"widgetTreemaps"`
 }
 
 // OneDashboardPageInput is an input type that accepts OneDashboardPageArgs and OneDashboardPageOutput values.
@@ -10061,17 +10063,17 @@ type OneDashboardPageInput interface {
 }
 
 type OneDashboardPageArgs struct {
-	// Brief text describing the dashboard.
+	// The dashboard page's description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// The unique entity identifier of the dashboard page in New Relic.
 	Guid pulumi.StringPtrInput `pulumi:"guid"`
-	// The title of the dashboard.
+	// The dashboard page's name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Supports both `lineInterpolation` and `gradient`
+	// An area widget.
 	WidgetAreas OneDashboardPageWidgetAreaArrayInput `pulumi:"widgetAreas"`
 	// A bar widget.
 	WidgetBars OneDashboardPageWidgetBarArrayInput `pulumi:"widgetBars"`
-	// Supports `lineInterpolation` only
+	// A billboard widget.
 	WidgetBillboards OneDashboardPageWidgetBillboardArrayInput `pulumi:"widgetBillboards"`
 	// A bullet widget.
 	WidgetBullets OneDashboardPageWidgetBulletArrayInput `pulumi:"widgetBullets"`
@@ -10079,22 +10081,24 @@ type OneDashboardPageArgs struct {
 	WidgetFunnels OneDashboardPageWidgetFunnelArrayInput `pulumi:"widgetFunnels"`
 	// A heatmap widget.
 	WidgetHeatmaps OneDashboardPageWidgetHeatmapArrayInput `pulumi:"widgetHeatmaps"`
-	// Supports `gradient` only
+	// A histogram widget.
 	WidgetHistograms OneDashboardPageWidgetHistogramArrayInput `pulumi:"widgetHistograms"`
 	// A JSON widget.
 	WidgetJsons OneDashboardPageWidgetJsonArrayInput `pulumi:"widgetJsons"`
-	// Supports `lineInterpolation` only
+	// A line widget.
 	WidgetLines OneDashboardPageWidgetLineArrayInput `pulumi:"widgetLines"`
 	// A log table widget.
 	WidgetLogTables OneDashboardPageWidgetLogTableArrayInput `pulumi:"widgetLogTables"`
 	// A markdown widget.
 	WidgetMarkdowns OneDashboardPageWidgetMarkdownArrayInput `pulumi:"widgetMarkdowns"`
-	// Supports `gradient` only
+	// A pie widget.
 	WidgetPies OneDashboardPageWidgetPyArrayInput `pulumi:"widgetPies"`
-	// Supports `gradient` only
+	// A stacked bar widget.
 	WidgetStackedBars OneDashboardPageWidgetStackedBarArrayInput `pulumi:"widgetStackedBars"`
 	// A table widget.
 	WidgetTables OneDashboardPageWidgetTableArrayInput `pulumi:"widgetTables"`
+	// A treemap widget.
+	WidgetTreemaps OneDashboardPageWidgetTreemapArrayInput `pulumi:"widgetTreemaps"`
 }
 
 func (OneDashboardPageArgs) ElementType() reflect.Type {
@@ -10148,7 +10152,7 @@ func (o OneDashboardPageOutput) ToOneDashboardPageOutputWithContext(ctx context.
 	return o
 }
 
-// Brief text describing the dashboard.
+// The dashboard page's description.
 func (o OneDashboardPageOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPage) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -10158,12 +10162,12 @@ func (o OneDashboardPageOutput) Guid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPage) *string { return v.Guid }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The dashboard page's name.
 func (o OneDashboardPageOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPage) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Supports both `lineInterpolation` and `gradient`
+// An area widget.
 func (o OneDashboardPageOutput) WidgetAreas() OneDashboardPageWidgetAreaArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetArea { return v.WidgetAreas }).(OneDashboardPageWidgetAreaArrayOutput)
 }
@@ -10173,7 +10177,7 @@ func (o OneDashboardPageOutput) WidgetBars() OneDashboardPageWidgetBarArrayOutpu
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetBar { return v.WidgetBars }).(OneDashboardPageWidgetBarArrayOutput)
 }
 
-// Supports `lineInterpolation` only
+// A billboard widget.
 func (o OneDashboardPageOutput) WidgetBillboards() OneDashboardPageWidgetBillboardArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetBillboard { return v.WidgetBillboards }).(OneDashboardPageWidgetBillboardArrayOutput)
 }
@@ -10193,7 +10197,7 @@ func (o OneDashboardPageOutput) WidgetHeatmaps() OneDashboardPageWidgetHeatmapAr
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetHeatmap { return v.WidgetHeatmaps }).(OneDashboardPageWidgetHeatmapArrayOutput)
 }
 
-// Supports `gradient` only
+// A histogram widget.
 func (o OneDashboardPageOutput) WidgetHistograms() OneDashboardPageWidgetHistogramArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetHistogram { return v.WidgetHistograms }).(OneDashboardPageWidgetHistogramArrayOutput)
 }
@@ -10203,7 +10207,7 @@ func (o OneDashboardPageOutput) WidgetJsons() OneDashboardPageWidgetJsonArrayOut
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetJson { return v.WidgetJsons }).(OneDashboardPageWidgetJsonArrayOutput)
 }
 
-// Supports `lineInterpolation` only
+// A line widget.
 func (o OneDashboardPageOutput) WidgetLines() OneDashboardPageWidgetLineArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetLine { return v.WidgetLines }).(OneDashboardPageWidgetLineArrayOutput)
 }
@@ -10218,12 +10222,12 @@ func (o OneDashboardPageOutput) WidgetMarkdowns() OneDashboardPageWidgetMarkdown
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetMarkdown { return v.WidgetMarkdowns }).(OneDashboardPageWidgetMarkdownArrayOutput)
 }
 
-// Supports `gradient` only
+// A pie widget.
 func (o OneDashboardPageOutput) WidgetPies() OneDashboardPageWidgetPyArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetPy { return v.WidgetPies }).(OneDashboardPageWidgetPyArrayOutput)
 }
 
-// Supports `gradient` only
+// A stacked bar widget.
 func (o OneDashboardPageOutput) WidgetStackedBars() OneDashboardPageWidgetStackedBarArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetStackedBar { return v.WidgetStackedBars }).(OneDashboardPageWidgetStackedBarArrayOutput)
 }
@@ -10231,6 +10235,11 @@ func (o OneDashboardPageOutput) WidgetStackedBars() OneDashboardPageWidgetStacke
 // A table widget.
 func (o OneDashboardPageOutput) WidgetTables() OneDashboardPageWidgetTableArrayOutput {
 	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetTable { return v.WidgetTables }).(OneDashboardPageWidgetTableArrayOutput)
+}
+
+// A treemap widget.
+func (o OneDashboardPageOutput) WidgetTreemaps() OneDashboardPageWidgetTreemapArrayOutput {
+	return o.ApplyT(func(v OneDashboardPage) []OneDashboardPageWidgetTreemap { return v.WidgetTreemaps }).(OneDashboardPageWidgetTreemapArrayOutput)
 }
 
 type OneDashboardPageArrayOutput struct{ *pulumi.OutputState }
@@ -10254,47 +10263,42 @@ func (o OneDashboardPageArrayOutput) Index(i pulumi.IntInput) OneDashboardPageOu
 }
 
 type OneDashboardPageWidgetArea struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetAreaChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetAreaColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  *OneDashboardPageWidgetAreaChartTypes  `pulumi:"chartTypes"`
+	Colors      []OneDashboardPageWidgetAreaColor      `pulumi:"colors"`
+	Column      int                                    `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetAreaDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetAreaFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                                `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetAreaInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                   `pulumi:"id"`
+	IgnoreTimeRange *bool                                     `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetAreaInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                     `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetAreaNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetAreaNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  []OneDashboardPageWidgetAreaNullValue `pulumi:"nullValues"`
+	RefreshRate *string                               `pulumi:"refreshRate"`
+	Row         int                                   `pulumi:"row"`
+	// A title for the widget.
 	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip *OneDashboardPageWidgetAreaTooltip `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetAreaUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Units   []OneDashboardPageWidgetAreaUnit   `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes *OneDashboardPageWidgetAreaUnstableChartTypes `pulumi:"unstableChartTypes"`
+	Width              *int                                          `pulumi:"width"`
+	YAxisLeftMax       *float64                                      `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       *float64                                      `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetAreaInput is an input type that accepts OneDashboardPageWidgetAreaArgs and OneDashboardPageWidgetAreaOutput values.
@@ -10309,47 +10313,42 @@ type OneDashboardPageWidgetAreaInput interface {
 }
 
 type OneDashboardPageWidgetAreaArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles OneDashboardPageWidgetAreaChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetAreaColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  OneDashboardPageWidgetAreaChartTypesPtrInput   `pulumi:"chartTypes"`
+	Colors      OneDashboardPageWidgetAreaColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetAreaDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetAreaFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                          `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetAreaInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                            `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                              `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetAreaInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                              `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetAreaNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetAreaNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  OneDashboardPageWidgetAreaNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                         `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                               `pulumi:"row"`
+	// A title for the widget.
 	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip OneDashboardPageWidgetAreaTooltipPtrInput `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetAreaUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Units   OneDashboardPageWidgetAreaUnitArrayInput  `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes OneDashboardPageWidgetAreaUnstableChartTypesPtrInput `pulumi:"unstableChartTypes"`
+	Width              pulumi.IntPtrInput                                   `pulumi:"width"`
+	YAxisLeftMax       pulumi.Float64PtrInput                               `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       pulumi.Float64PtrInput                               `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetAreaArgs) ElementType() reflect.Type {
@@ -10403,27 +10402,33 @@ func (o OneDashboardPageWidgetAreaOutput) ToOneDashboardPageWidgetAreaOutputWith
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetAreaOutput) ChartStyles() OneDashboardPageWidgetAreaChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *OneDashboardPageWidgetAreaChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetAreaChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+// Combo chart type overrides per series.
+func (o OneDashboardPageWidgetAreaOutput) ChartTypes() OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) *OneDashboardPageWidgetAreaChartTypes { return v.ChartTypes }).(OneDashboardPageWidgetAreaChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetAreaOutput) Colors() OneDashboardPageWidgetAreaColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaColor { return v.Colors }).(OneDashboardPageWidgetAreaColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetAreaOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetAreaOutput) DataFormats() OneDashboardPageWidgetAreaDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaDataFormat { return v.DataFormats }).(OneDashboardPageWidgetAreaDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetAreaOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetAreaOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
@@ -10433,7 +10438,6 @@ func (o OneDashboardPageWidgetAreaOutput) Formulas() OneDashboardPageWidgetAreaF
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaFormula { return v.Formulas }).(OneDashboardPageWidgetAreaFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetAreaOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -10443,57 +10447,62 @@ func (o OneDashboardPageWidgetAreaOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetAreaOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetAreaOutput) InitialSorting() OneDashboardPageWidgetAreaInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *OneDashboardPageWidgetAreaInitialSorting { return v.InitialSorting }).(OneDashboardPageWidgetAreaInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetAreaOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetAreaOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetAreaOutput) NrqlQueries() OneDashboardPageWidgetAreaNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetAreaNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetAreaOutput) NullValues() OneDashboardPageWidgetAreaNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaNullValue { return v.NullValues }).(OneDashboardPageWidgetAreaNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetAreaOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetAreaOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetAreaOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+// Tooltip configuration for the widget.
 func (o OneDashboardPageWidgetAreaOutput) Tooltip() OneDashboardPageWidgetAreaTooltipPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *OneDashboardPageWidgetAreaTooltip { return v.Tooltip }).(OneDashboardPageWidgetAreaTooltipPtrOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetAreaOutput) Units() OneDashboardPageWidgetAreaUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) []OneDashboardPageWidgetAreaUnit { return v.Units }).(OneDashboardPageWidgetAreaUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+// Combo chart type overrides per series.
+//
+// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+func (o OneDashboardPageWidgetAreaOutput) UnstableChartTypes() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) *OneDashboardPageWidgetAreaUnstableChartTypes {
+		return v.UnstableChartTypes
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetAreaOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -10502,7 +10511,6 @@ func (o OneDashboardPageWidgetAreaOutput) YAxisLeftMax() pulumi.Float64PtrOutput
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetAreaOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -10528,10 +10536,12 @@ func (o OneDashboardPageWidgetAreaArrayOutput) Index(i pulumi.IntInput) OneDashb
 }
 
 type OneDashboardPageWidgetAreaChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetAreaChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
+	// Global point type and per-series overrides. Applicable to line and area widgets.
+	PointTypes *OneDashboardPageWidgetAreaChartStylesPointTypes `pulumi:"pointTypes"`
 }
 
 // OneDashboardPageWidgetAreaChartStylesInput is an input type that accepts OneDashboardPageWidgetAreaChartStylesArgs and OneDashboardPageWidgetAreaChartStylesOutput values.
@@ -10546,10 +10556,12 @@ type OneDashboardPageWidgetAreaChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetAreaChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetAreaChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
+	// Global point type and per-series overrides. Applicable to line and area widgets.
+	PointTypes OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput `pulumi:"pointTypes"`
 }
 
 func (OneDashboardPageWidgetAreaChartStylesArgs) ElementType() reflect.Type {
@@ -10629,16 +10641,23 @@ func (o OneDashboardPageWidgetAreaChartStylesOutput) ToOneDashboardPageWidgetAre
 	}).(OneDashboardPageWidgetAreaChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetAreaChartStylesOutput) Gradient() OneDashboardPageWidgetAreaChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStyles) *OneDashboardPageWidgetAreaChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetAreaChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetAreaChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
+}
+
+// Global point type and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetAreaChartStylesOutput) PointTypes() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStyles) *OneDashboardPageWidgetAreaChartStylesPointTypes {
+		return v.PointTypes
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput)
 }
 
 type OneDashboardPageWidgetAreaChartStylesPtrOutput struct{ *pulumi.OutputState }
@@ -10665,7 +10684,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) Elem() OneDashboardPageW
 	}).(OneDashboardPageWidgetAreaChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) Gradient() OneDashboardPageWidgetAreaChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStyles) *OneDashboardPageWidgetAreaChartStylesGradient {
 		if v == nil {
@@ -10675,7 +10694,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) Gradient() OneDashboardP
 	}).(OneDashboardPageWidgetAreaChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStyles) *string {
 		if v == nil {
@@ -10685,8 +10704,18 @@ func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) LineInterpolation() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
+// Global point type and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetAreaChartStylesPtrOutput) PointTypes() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStyles) *OneDashboardPageWidgetAreaChartStylesPointTypes {
+		if v == nil {
+			return nil
+		}
+		return v.PointTypes
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput)
+}
+
 type OneDashboardPageWidgetAreaChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -10702,7 +10731,7 @@ type OneDashboardPageWidgetAreaChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetAreaChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -10783,7 +10812,7 @@ func (o OneDashboardPageWidgetAreaChartStylesGradientOutput) ToOneDashboardPageW
 	}).(OneDashboardPageWidgetAreaChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetAreaChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -10812,7 +10841,7 @@ func (o OneDashboardPageWidgetAreaChartStylesGradientPtrOutput) Elem() OneDashbo
 	}).(OneDashboardPageWidgetAreaChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetAreaChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStylesGradient) *bool {
 		if v == nil {
@@ -10822,10 +10851,511 @@ func (o OneDashboardPageWidgetAreaChartStylesGradientPtrOutput) Enabled() pulumi
 	}).(pulumi.BoolPtrOutput)
 }
 
+type OneDashboardPageWidgetAreaChartStylesPointTypes struct {
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType       *string                                                         `pulumi:"pointType"`
+	SeriesOverrides []OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetAreaChartStylesPointTypesInput is an input type that accepts OneDashboardPageWidgetAreaChartStylesPointTypesArgs and OneDashboardPageWidgetAreaChartStylesPointTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartStylesPointTypesInput` via:
+//
+//	OneDashboardPageWidgetAreaChartStylesPointTypesArgs{...}
+type OneDashboardPageWidgetAreaChartStylesPointTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesOutput() OneDashboardPageWidgetAreaChartStylesPointTypesOutput
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesOutput
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesArgs struct {
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType       pulumi.StringPtrInput                                                   `pulumi:"pointType"`
+	SeriesOverrides OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesOutput() OneDashboardPageWidgetAreaChartStylesPointTypesOutput {
+	return i.ToOneDashboardPageWidgetAreaChartStylesPointTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartStylesPointTypesOutput)
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartStylesPointTypesOutput).ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput is an input type that accepts OneDashboardPageWidgetAreaChartStylesPointTypesArgs, OneDashboardPageWidgetAreaChartStylesPointTypesPtr and OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetAreaChartStylesPointTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput
+}
+
+type oneDashboardPageWidgetAreaChartStylesPointTypesPtrType OneDashboardPageWidgetAreaChartStylesPointTypesArgs
+
+func OneDashboardPageWidgetAreaChartStylesPointTypesPtr(v *OneDashboardPageWidgetAreaChartStylesPointTypesArgs) OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput {
+	return (*oneDashboardPageWidgetAreaChartStylesPointTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetAreaChartStylesPointTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaChartStylesPointTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetAreaChartStylesPointTypesPtrType) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetAreaChartStylesPointTypesPtrType) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesOutput() OneDashboardPageWidgetAreaChartStylesPointTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetAreaChartStylesPointTypes) *OneDashboardPageWidgetAreaChartStylesPointTypes {
+		return &v
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput)
+}
+
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypes) *string { return v.PointType }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) SeriesOverrides() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypes) []OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaChartStylesPointTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput() OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) Elem() OneDashboardPageWidgetAreaChartStylesPointTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStylesPointTypes) OneDashboardPageWidgetAreaChartStylesPointTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetAreaChartStylesPointTypes
+		return ret
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesOutput)
+}
+
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStylesPointTypes) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PointType
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStylesPointTypes) []OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride struct {
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType *string `pulumi:"pointType"`
+	// Series name to override.
+	SeriesName string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs and OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs struct {
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType pulumi.StringPtrInput `pulumi:"pointType"`
+	// Series name to override.
+	SeriesName pulumi.StringInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray and OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray{ OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray []OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput {
+	return o
+}
+
+// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride) *string { return v.PointType }).(pulumi.StringPtrOutput)
+}
+
+// Series name to override.
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) SeriesName() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride) string { return v.SeriesName }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetAreaChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetAreaChartTypesInput is an input type that accepts OneDashboardPageWidgetAreaChartTypesArgs and OneDashboardPageWidgetAreaChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartTypesInput` via:
+//
+//	OneDashboardPageWidgetAreaChartTypesArgs{...}
+type OneDashboardPageWidgetAreaChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartTypesOutput() OneDashboardPageWidgetAreaChartTypesOutput
+	ToOneDashboardPageWidgetAreaChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartTypesOutput
+}
+
+type OneDashboardPageWidgetAreaChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetAreaChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesArgs) ToOneDashboardPageWidgetAreaChartTypesOutput() OneDashboardPageWidgetAreaChartTypesOutput {
+	return i.ToOneDashboardPageWidgetAreaChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesArgs) ToOneDashboardPageWidgetAreaChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesArgs) ToOneDashboardPageWidgetAreaChartTypesPtrOutput() OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesArgs) ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartTypesOutput).ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetAreaChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetAreaChartTypesArgs, OneDashboardPageWidgetAreaChartTypesPtr and OneDashboardPageWidgetAreaChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetAreaChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetAreaChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartTypesPtrOutput() OneDashboardPageWidgetAreaChartTypesPtrOutput
+	ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetAreaChartTypesPtrType OneDashboardPageWidgetAreaChartTypesArgs
+
+func OneDashboardPageWidgetAreaChartTypesPtr(v *OneDashboardPageWidgetAreaChartTypesArgs) OneDashboardPageWidgetAreaChartTypesPtrInput {
+	return (*oneDashboardPageWidgetAreaChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetAreaChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetAreaChartTypesPtrType) ToOneDashboardPageWidgetAreaChartTypesPtrOutput() OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetAreaChartTypesPtrType) ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesOutput) ToOneDashboardPageWidgetAreaChartTypesOutput() OneDashboardPageWidgetAreaChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesOutput) ToOneDashboardPageWidgetAreaChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesOutput) ToOneDashboardPageWidgetAreaChartTypesPtrOutput() OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesOutput) ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetAreaChartTypes) *OneDashboardPageWidgetAreaChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetAreaChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartTypes) []OneDashboardPageWidgetAreaChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesPtrOutput) ToOneDashboardPageWidgetAreaChartTypesPtrOutput() OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesPtrOutput) ToOneDashboardPageWidgetAreaChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesPtrOutput) Elem() OneDashboardPageWidgetAreaChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartTypes) OneDashboardPageWidgetAreaChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetAreaChartTypes
+		return ret
+	}).(OneDashboardPageWidgetAreaChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartTypes) []OneDashboardPageWidgetAreaChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetAreaChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs and OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray and OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray{ OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray []OneDashboardPageWidgetAreaChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetAreaChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetAreaChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetAreaColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                         `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetAreaColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -10841,9 +11371,9 @@ type OneDashboardPageWidgetAreaColorInput interface {
 }
 
 type OneDashboardPageWidgetAreaColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                   `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetAreaColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -10898,12 +11428,15 @@ func (o OneDashboardPageWidgetAreaColorOutput) ToOneDashboardPageWidgetAreaColor
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetAreaColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetAreaColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetAreaColorOutput) SeriesOverrides() OneDashboardPageWidgetAreaColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaColor) []OneDashboardPageWidgetAreaColorSeriesOverride {
 		return v.SeriesOverrides
@@ -10931,7 +11464,7 @@ func (o OneDashboardPageWidgetAreaColorArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetAreaColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -10949,7 +11482,7 @@ type OneDashboardPageWidgetAreaColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetAreaColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -11006,7 +11539,7 @@ func (o OneDashboardPageWidgetAreaColorSeriesOverrideOutput) ToOneDashboardPageW
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetAreaColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -11037,13 +11570,13 @@ func (o OneDashboardPageWidgetAreaColorSeriesOverrideArrayOutput) Index(i pulumi
 }
 
 type OneDashboardPageWidgetAreaDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -11059,13 +11592,13 @@ type OneDashboardPageWidgetAreaDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetAreaDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -11120,22 +11653,22 @@ func (o OneDashboardPageWidgetAreaDataFormatOutput) ToOneDashboardPageWidgetArea
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetAreaDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetAreaDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetAreaDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetAreaDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -11267,9 +11800,9 @@ func (o OneDashboardPageWidgetAreaFormulaArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetAreaInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -11285,9 +11818,9 @@ type OneDashboardPageWidgetAreaInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetAreaInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -11368,12 +11901,12 @@ func (o OneDashboardPageWidgetAreaInitialSortingOutput) ToOneDashboardPageWidget
 	}).(OneDashboardPageWidgetAreaInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetAreaInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetAreaInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -11402,7 +11935,7 @@ func (o OneDashboardPageWidgetAreaInitialSortingPtrOutput) Elem() OneDashboardPa
 	}).(OneDashboardPageWidgetAreaInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetAreaInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaInitialSorting) *string {
 		if v == nil {
@@ -11412,7 +11945,7 @@ func (o OneDashboardPageWidgetAreaInitialSortingPtrOutput) Direction() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetAreaInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaInitialSorting) *string {
 		if v == nil {
@@ -11423,9 +11956,9 @@ func (o OneDashboardPageWidgetAreaInitialSortingPtrOutput) Name() pulumi.StringP
 }
 
 type OneDashboardPageWidgetAreaNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -11441,9 +11974,9 @@ type OneDashboardPageWidgetAreaNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetAreaNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -11498,12 +12031,12 @@ func (o OneDashboardPageWidgetAreaNrqlQueryOutput) ToOneDashboardPageWidgetAreaN
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetAreaNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetAreaNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -11529,9 +12062,7 @@ func (o OneDashboardPageWidgetAreaNrqlQueryArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetAreaNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                             `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetAreaNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -11547,9 +12078,7 @@ type OneDashboardPageWidgetAreaNullValueInput interface {
 }
 
 type OneDashboardPageWidgetAreaNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                       `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetAreaNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -11604,12 +12133,10 @@ func (o OneDashboardPageWidgetAreaNullValueOutput) ToOneDashboardPageWidgetAreaN
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetAreaNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetAreaNullValueOutput) SeriesOverrides() OneDashboardPageWidgetAreaNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaNullValue) []OneDashboardPageWidgetAreaNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -11637,7 +12164,7 @@ func (o OneDashboardPageWidgetAreaNullValueArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetAreaNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -11655,7 +12182,7 @@ type OneDashboardPageWidgetAreaNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetAreaNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -11712,7 +12239,7 @@ func (o OneDashboardPageWidgetAreaNullValueSeriesOverrideOutput) ToOneDashboardP
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetAreaNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -11743,7 +12270,7 @@ func (o OneDashboardPageWidgetAreaNullValueSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetAreaTooltip struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode string `pulumi:"mode"`
 }
 
@@ -11759,7 +12286,7 @@ type OneDashboardPageWidgetAreaTooltipInput interface {
 }
 
 type OneDashboardPageWidgetAreaTooltipArgs struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode pulumi.StringInput `pulumi:"mode"`
 }
 
@@ -11840,7 +12367,7 @@ func (o OneDashboardPageWidgetAreaTooltipOutput) ToOneDashboardPageWidgetAreaToo
 	}).(OneDashboardPageWidgetAreaTooltipPtrOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetAreaTooltipOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaTooltip) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -11869,7 +12396,7 @@ func (o OneDashboardPageWidgetAreaTooltipPtrOutput) Elem() OneDashboardPageWidge
 	}).(OneDashboardPageWidgetAreaTooltipOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetAreaTooltipPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaTooltip) *string {
 		if v == nil {
@@ -11880,10 +12407,8 @@ func (o OneDashboardPageWidgetAreaTooltipPtrOutput) Mode() pulumi.StringPtrOutpu
 }
 
 type OneDashboardPageWidgetAreaUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetAreaUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                        `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetAreaUnitInput is an input type that accepts OneDashboardPageWidgetAreaUnitArgs and OneDashboardPageWidgetAreaUnitOutput values.
@@ -11898,10 +12423,8 @@ type OneDashboardPageWidgetAreaUnitInput interface {
 }
 
 type OneDashboardPageWidgetAreaUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetAreaUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                  `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetAreaUnitArgs) ElementType() reflect.Type {
@@ -11955,14 +12478,12 @@ func (o OneDashboardPageWidgetAreaUnitOutput) ToOneDashboardPageWidgetAreaUnitOu
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetAreaUnitOutput) SeriesOverrides() OneDashboardPageWidgetAreaUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnit) []OneDashboardPageWidgetAreaUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetAreaUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetAreaUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -11990,7 +12511,7 @@ func (o OneDashboardPageWidgetAreaUnitArrayOutput) Index(i pulumi.IntInput) OneD
 type OneDashboardPageWidgetAreaUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -12008,7 +12529,7 @@ type OneDashboardPageWidgetAreaUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetAreaUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -12068,7 +12589,7 @@ func (o OneDashboardPageWidgetAreaUnitSeriesOverrideOutput) SeriesName() pulumi.
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetAreaUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -12093,50 +12614,280 @@ func (o OneDashboardPageWidgetAreaUnitSeriesOverrideArrayOutput) Index(i pulumi.
 	}).(OneDashboardPageWidgetAreaUnitSeriesOverrideOutput)
 }
 
+type OneDashboardPageWidgetAreaUnstableChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetAreaUnstableChartTypesInput is an input type that accepts OneDashboardPageWidgetAreaUnstableChartTypesArgs and OneDashboardPageWidgetAreaUnstableChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaUnstableChartTypesInput` via:
+//
+//	OneDashboardPageWidgetAreaUnstableChartTypesArgs{...}
+type OneDashboardPageWidgetAreaUnstableChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaUnstableChartTypesOutput() OneDashboardPageWidgetAreaUnstableChartTypesOutput
+	ToOneDashboardPageWidgetAreaUnstableChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetAreaUnstableChartTypesOutput
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesOutput() OneDashboardPageWidgetAreaUnstableChartTypesOutput {
+	return i.ToOneDashboardPageWidgetAreaUnstableChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaUnstableChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutput() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaUnstableChartTypesOutput).ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetAreaUnstableChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetAreaUnstableChartTypesArgs, OneDashboardPageWidgetAreaUnstableChartTypesPtr and OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaUnstableChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetAreaUnstableChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetAreaUnstableChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutput() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput
+	ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetAreaUnstableChartTypesPtrType OneDashboardPageWidgetAreaUnstableChartTypesArgs
+
+func OneDashboardPageWidgetAreaUnstableChartTypesPtr(v *OneDashboardPageWidgetAreaUnstableChartTypesArgs) OneDashboardPageWidgetAreaUnstableChartTypesPtrInput {
+	return (*oneDashboardPageWidgetAreaUnstableChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetAreaUnstableChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaUnstableChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetAreaUnstableChartTypesPtrType) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutput() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetAreaUnstableChartTypesPtrType) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesOutput() OneDashboardPageWidgetAreaUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutput() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetAreaUnstableChartTypes) *OneDashboardPageWidgetAreaUnstableChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnstableChartTypes) []OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetAreaUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutput() OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput) Elem() OneDashboardPageWidgetAreaUnstableChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaUnstableChartTypes) OneDashboardPageWidgetAreaUnstableChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetAreaUnstableChartTypes
+		return ret
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetAreaUnstableChartTypes) []OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs and OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray and OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray{ OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray []OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetBar struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetBarChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetBarColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetBarColor      `pulumi:"colors"`
+	Column      int                                   `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetBarDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetBarFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                               `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetBarInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids []string `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries []OneDashboardPageWidgetBarNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetBarNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetBarUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Id              *string                                  `pulumi:"id"`
+	IgnoreTimeRange *bool                                    `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetBarInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                    `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link *string `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids []string                             `pulumi:"linkedEntityGuids"`
+	NrqlQueries       []OneDashboardPageWidgetBarNrqlQuery `pulumi:"nrqlQueries"`
+	NullValues        []OneDashboardPageWidgetBarNullValue `pulumi:"nullValues"`
+	RefreshRate       *string                              `pulumi:"refreshRate"`
+	Row               int                                  `pulumi:"row"`
+	// A title for the widget.
+	Title        string                          `pulumi:"title"`
+	Units        []OneDashboardPageWidgetBarUnit `pulumi:"units"`
+	Width        *int                            `pulumi:"width"`
+	YAxisLeftMax *float64                        `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                        `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetBarInput is an input type that accepts OneDashboardPageWidgetBarArgs and OneDashboardPageWidgetBarOutput values.
@@ -12151,49 +12902,38 @@ type OneDashboardPageWidgetBarInput interface {
 }
 
 type OneDashboardPageWidgetBarArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetBarChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetBarColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetBarChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetBarColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                               `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetBarDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetBarFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                         `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetBarInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids pulumi.StringArrayInput `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries OneDashboardPageWidgetBarNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetBarNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetBarUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Id              pulumi.StringPtrInput                           `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                             `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetBarInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                             `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids pulumi.StringArrayInput                      `pulumi:"linkedEntityGuids"`
+	NrqlQueries       OneDashboardPageWidgetBarNrqlQueryArrayInput `pulumi:"nrqlQueries"`
+	NullValues        OneDashboardPageWidgetBarNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate       pulumi.StringPtrInput                        `pulumi:"refreshRate"`
+	Row               pulumi.IntInput                              `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                      `pulumi:"title"`
+	Units        OneDashboardPageWidgetBarUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                      `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                  `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                  `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetBarArgs) ElementType() reflect.Type {
@@ -12247,32 +12987,33 @@ func (o OneDashboardPageWidgetBarOutput) ToOneDashboardPageWidgetBarOutputWithCo
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetBarOutput) ChartStyles() OneDashboardPageWidgetBarChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *OneDashboardPageWidgetBarChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetBarChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetBarOutput) Colors() OneDashboardPageWidgetBarColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarColor { return v.Colors }).(OneDashboardPageWidgetBarColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBarOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetBarOutput) DataFormats() OneDashboardPageWidgetBarDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarDataFormat { return v.DataFormats }).(OneDashboardPageWidgetBarDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetBarOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBar) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBarOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Use this item to filter the current dashboard.
+// Use this item to filter the current dashboard
 func (o OneDashboardPageWidgetBarOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
 }
@@ -12282,7 +13023,6 @@ func (o OneDashboardPageWidgetBarOutput) Formulas() OneDashboardPageWidgetBarFor
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarFormula { return v.Formulas }).(OneDashboardPageWidgetBarFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetBarOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -12292,57 +13032,53 @@ func (o OneDashboardPageWidgetBarOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetBarOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetBarOutput) InitialSorting() OneDashboardPageWidgetBarInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *OneDashboardPageWidgetBarInitialSorting { return v.InitialSorting }).(OneDashboardPageWidgetBarInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetBarOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetBarOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBar) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
 func (o OneDashboardPageWidgetBarOutput) LinkedEntityGuids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []string { return v.LinkedEntityGuids }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
 func (o OneDashboardPageWidgetBarOutput) NrqlQueries() OneDashboardPageWidgetBarNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetBarNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetBarOutput) NullValues() OneDashboardPageWidgetBarNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarNullValue { return v.NullValues }).(OneDashboardPageWidgetBarNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetBarOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBarOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetBarOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetBarOutput) Units() OneDashboardPageWidgetBarUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) []OneDashboardPageWidgetBarUnit { return v.Units }).(OneDashboardPageWidgetBarUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetBarOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -12351,7 +13087,6 @@ func (o OneDashboardPageWidgetBarOutput) YAxisLeftMax() pulumi.Float64PtrOutput 
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetBarOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -12377,9 +13112,9 @@ func (o OneDashboardPageWidgetBarArrayOutput) Index(i pulumi.IntInput) OneDashbo
 }
 
 type OneDashboardPageWidgetBarChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetBarChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -12395,9 +13130,9 @@ type OneDashboardPageWidgetBarChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetBarChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetBarChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -12478,14 +13213,14 @@ func (o OneDashboardPageWidgetBarChartStylesOutput) ToOneDashboardPageWidgetBarC
 	}).(OneDashboardPageWidgetBarChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBarChartStylesOutput) Gradient() OneDashboardPageWidgetBarChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarChartStyles) *OneDashboardPageWidgetBarChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetBarChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBarChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -12514,7 +13249,7 @@ func (o OneDashboardPageWidgetBarChartStylesPtrOutput) Elem() OneDashboardPageWi
 	}).(OneDashboardPageWidgetBarChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBarChartStylesPtrOutput) Gradient() OneDashboardPageWidgetBarChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBarChartStyles) *OneDashboardPageWidgetBarChartStylesGradient {
 		if v == nil {
@@ -12524,7 +13259,7 @@ func (o OneDashboardPageWidgetBarChartStylesPtrOutput) Gradient() OneDashboardPa
 	}).(OneDashboardPageWidgetBarChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBarChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBarChartStyles) *string {
 		if v == nil {
@@ -12535,7 +13270,7 @@ func (o OneDashboardPageWidgetBarChartStylesPtrOutput) LineInterpolation() pulum
 }
 
 type OneDashboardPageWidgetBarChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -12551,7 +13286,7 @@ type OneDashboardPageWidgetBarChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetBarChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -12632,7 +13367,7 @@ func (o OneDashboardPageWidgetBarChartStylesGradientOutput) ToOneDashboardPageWi
 	}).(OneDashboardPageWidgetBarChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBarChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -12661,7 +13396,7 @@ func (o OneDashboardPageWidgetBarChartStylesGradientPtrOutput) Elem() OneDashboa
 	}).(OneDashboardPageWidgetBarChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBarChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBarChartStylesGradient) *bool {
 		if v == nil {
@@ -12672,9 +13407,9 @@ func (o OneDashboardPageWidgetBarChartStylesGradientPtrOutput) Enabled() pulumi.
 }
 
 type OneDashboardPageWidgetBarColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                        `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetBarColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -12690,9 +13425,9 @@ type OneDashboardPageWidgetBarColorInput interface {
 }
 
 type OneDashboardPageWidgetBarColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                  `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetBarColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -12747,12 +13482,15 @@ func (o OneDashboardPageWidgetBarColorOutput) ToOneDashboardPageWidgetBarColorOu
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetBarColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetBarColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBarColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBarColorOutput) SeriesOverrides() OneDashboardPageWidgetBarColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarColor) []OneDashboardPageWidgetBarColorSeriesOverride {
 		return v.SeriesOverrides
@@ -12780,7 +13518,7 @@ func (o OneDashboardPageWidgetBarColorArrayOutput) Index(i pulumi.IntInput) OneD
 }
 
 type OneDashboardPageWidgetBarColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -12798,7 +13536,7 @@ type OneDashboardPageWidgetBarColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBarColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -12855,7 +13593,7 @@ func (o OneDashboardPageWidgetBarColorSeriesOverrideOutput) ToOneDashboardPageWi
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetBarColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -12886,13 +13624,13 @@ func (o OneDashboardPageWidgetBarColorSeriesOverrideArrayOutput) Index(i pulumi.
 }
 
 type OneDashboardPageWidgetBarDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -12908,13 +13646,13 @@ type OneDashboardPageWidgetBarDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetBarDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -12969,22 +13707,22 @@ func (o OneDashboardPageWidgetBarDataFormatOutput) ToOneDashboardPageWidgetBarDa
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetBarDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBarDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetBarDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetBarDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -13116,9 +13854,9 @@ func (o OneDashboardPageWidgetBarFormulaArrayOutput) Index(i pulumi.IntInput) On
 }
 
 type OneDashboardPageWidgetBarInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -13134,9 +13872,9 @@ type OneDashboardPageWidgetBarInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetBarInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -13217,12 +13955,12 @@ func (o OneDashboardPageWidgetBarInitialSortingOutput) ToOneDashboardPageWidgetB
 	}).(OneDashboardPageWidgetBarInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBarInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBarInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -13251,7 +13989,7 @@ func (o OneDashboardPageWidgetBarInitialSortingPtrOutput) Elem() OneDashboardPag
 	}).(OneDashboardPageWidgetBarInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBarInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBarInitialSorting) *string {
 		if v == nil {
@@ -13261,7 +13999,7 @@ func (o OneDashboardPageWidgetBarInitialSortingPtrOutput) Direction() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBarInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBarInitialSorting) *string {
 		if v == nil {
@@ -13272,9 +14010,9 @@ func (o OneDashboardPageWidgetBarInitialSortingPtrOutput) Name() pulumi.StringPt
 }
 
 type OneDashboardPageWidgetBarNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -13290,9 +14028,9 @@ type OneDashboardPageWidgetBarNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetBarNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -13347,12 +14085,12 @@ func (o OneDashboardPageWidgetBarNrqlQueryOutput) ToOneDashboardPageWidgetBarNrq
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetBarNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetBarNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -13378,9 +14116,7 @@ func (o OneDashboardPageWidgetBarNrqlQueryArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type OneDashboardPageWidgetBarNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                            `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetBarNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -13396,9 +14132,7 @@ type OneDashboardPageWidgetBarNullValueInput interface {
 }
 
 type OneDashboardPageWidgetBarNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                      `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetBarNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -13453,12 +14187,10 @@ func (o OneDashboardPageWidgetBarNullValueOutput) ToOneDashboardPageWidgetBarNul
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetBarNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBarNullValueOutput) SeriesOverrides() OneDashboardPageWidgetBarNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarNullValue) []OneDashboardPageWidgetBarNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -13486,7 +14218,7 @@ func (o OneDashboardPageWidgetBarNullValueArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type OneDashboardPageWidgetBarNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -13504,7 +14236,7 @@ type OneDashboardPageWidgetBarNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBarNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -13561,7 +14293,7 @@ func (o OneDashboardPageWidgetBarNullValueSeriesOverrideOutput) ToOneDashboardPa
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetBarNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -13592,10 +14324,8 @@ func (o OneDashboardPageWidgetBarNullValueSeriesOverrideArrayOutput) Index(i pul
 }
 
 type OneDashboardPageWidgetBarUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetBarUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                       `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetBarUnitInput is an input type that accepts OneDashboardPageWidgetBarUnitArgs and OneDashboardPageWidgetBarUnitOutput values.
@@ -13610,10 +14340,8 @@ type OneDashboardPageWidgetBarUnitInput interface {
 }
 
 type OneDashboardPageWidgetBarUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetBarUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                 `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetBarUnitArgs) ElementType() reflect.Type {
@@ -13667,14 +14395,12 @@ func (o OneDashboardPageWidgetBarUnitOutput) ToOneDashboardPageWidgetBarUnitOutp
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBarUnitOutput) SeriesOverrides() OneDashboardPageWidgetBarUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarUnit) []OneDashboardPageWidgetBarUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetBarUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetBarUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -13702,7 +14428,7 @@ func (o OneDashboardPageWidgetBarUnitArrayOutput) Index(i pulumi.IntInput) OneDa
 type OneDashboardPageWidgetBarUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -13720,7 +14446,7 @@ type OneDashboardPageWidgetBarUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetBarUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -13780,7 +14506,7 @@ func (o OneDashboardPageWidgetBarUnitSeriesOverrideOutput) SeriesName() pulumi.S
 	return o.ApplyT(func(v OneDashboardPageWidgetBarUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetBarUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBarUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -13806,50 +14532,39 @@ func (o OneDashboardPageWidgetBarUnitSeriesOverrideArrayOutput) Index(i pulumi.I
 }
 
 type OneDashboardPageWidgetBillboard struct {
-	// (Optional) A nested block that describes billboard specific settings. See Nested billboard\_settings blocks below for details.
+	// Billboard settings configuration for the widget.
 	BillboardSettings *OneDashboardPageWidgetBillboardBillboardSettings `pulumi:"billboardSettings"`
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetBillboardChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetBillboardColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) Threshold above which the displayed value will be styled with a red color.
-	Critical *string `pulumi:"critical"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetBillboardColor      `pulumi:"colors"`
+	Column      int                                         `pulumi:"column"`
+	// The critical threshold value.
+	Critical    *string                                     `pulumi:"critical"`
 	DataFormats []OneDashboardPageWidgetBillboardDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetBillboardFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                                     `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetBillboardInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                        `pulumi:"id"`
+	IgnoreTimeRange *bool                                          `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetBillboardInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                          `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                    `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetBillboardNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetBillboardNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
+	NullValues  []OneDashboardPageWidgetBillboardNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                    `pulumi:"refreshRate"`
+	Row         int                                        `pulumi:"row"`
+	// A title for the widget.
+	Title string                                `pulumi:"title"`
 	Units []OneDashboardPageWidgetBillboardUnit `pulumi:"units"`
-	// (Optional) Threshold above which the displayed value will be styled with a yellow color.
-	Warning *string `pulumi:"warning"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+	// The warning threshold value.
+	Warning      *string  `pulumi:"warning"`
 	Width        *int     `pulumi:"width"`
 	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
 }
 
@@ -13865,50 +14580,39 @@ type OneDashboardPageWidgetBillboardInput interface {
 }
 
 type OneDashboardPageWidgetBillboardArgs struct {
-	// (Optional) A nested block that describes billboard specific settings. See Nested billboard\_settings blocks below for details.
+	// Billboard settings configuration for the widget.
 	BillboardSettings OneDashboardPageWidgetBillboardBillboardSettingsPtrInput `pulumi:"billboardSettings"`
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles OneDashboardPageWidgetBillboardChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetBillboardColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) Threshold above which the displayed value will be styled with a red color.
-	Critical pulumi.StringPtrInput `pulumi:"critical"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      OneDashboardPageWidgetBillboardColorArrayInput     `pulumi:"colors"`
+	Column      pulumi.IntInput                                    `pulumi:"column"`
+	// The critical threshold value.
+	Critical    pulumi.StringPtrInput                               `pulumi:"critical"`
 	DataFormats OneDashboardPageWidgetBillboardDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetBillboardFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                               `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetBillboardInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                                 `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                   `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetBillboardInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                   `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                              `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetBillboardNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetBillboardNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
+	NullValues  OneDashboardPageWidgetBillboardNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                              `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                    `pulumi:"row"`
+	// A title for the widget.
+	Title pulumi.StringInput                            `pulumi:"title"`
 	Units OneDashboardPageWidgetBillboardUnitArrayInput `pulumi:"units"`
-	// (Optional) Threshold above which the displayed value will be styled with a yellow color.
-	Warning pulumi.StringPtrInput `pulumi:"warning"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+	// The warning threshold value.
+	Warning      pulumi.StringPtrInput  `pulumi:"warning"`
 	Width        pulumi.IntPtrInput     `pulumi:"width"`
 	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
 }
 
@@ -13963,43 +14667,44 @@ func (o OneDashboardPageWidgetBillboardOutput) ToOneDashboardPageWidgetBillboard
 	return o
 }
 
-// (Optional) A nested block that describes billboard specific settings. See Nested billboard\_settings blocks below for details.
+// Billboard settings configuration for the widget.
 func (o OneDashboardPageWidgetBillboardOutput) BillboardSettings() OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *OneDashboardPageWidgetBillboardBillboardSettings {
 		return v.BillboardSettings
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput)
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetBillboardOutput) ChartStyles() OneDashboardPageWidgetBillboardChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *OneDashboardPageWidgetBillboardChartStyles {
 		return v.ChartStyles
 	}).(OneDashboardPageWidgetBillboardChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetBillboardOutput) Colors() OneDashboardPageWidgetBillboardColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardColor { return v.Colors }).(OneDashboardPageWidgetBillboardColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBillboardOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) Threshold above which the displayed value will be styled with a red color.
+// The critical threshold value.
 func (o OneDashboardPageWidgetBillboardOutput) Critical() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.Critical }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetBillboardOutput) DataFormats() OneDashboardPageWidgetBillboardDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardDataFormat {
 		return v.DataFormats
 	}).(OneDashboardPageWidgetBillboardDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetBillboardOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBillboardOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
@@ -14009,7 +14714,6 @@ func (o OneDashboardPageWidgetBillboardOutput) Formulas() OneDashboardPageWidget
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardFormula { return v.Formulas }).(OneDashboardPageWidgetBillboardFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetBillboardOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -14019,63 +14723,59 @@ func (o OneDashboardPageWidgetBillboardOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetBillboardOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetBillboardOutput) InitialSorting() OneDashboardPageWidgetBillboardInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *OneDashboardPageWidgetBillboardInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetBillboardInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetBillboardOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetBillboardOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBillboardOutput) NrqlQueries() OneDashboardPageWidgetBillboardNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardNrqlQuery {
 		return v.NrqlQueries
 	}).(OneDashboardPageWidgetBillboardNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetBillboardOutput) NullValues() OneDashboardPageWidgetBillboardNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardNullValue {
 		return v.NullValues
 	}).(OneDashboardPageWidgetBillboardNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetBillboardOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBillboardOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetBillboardOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetBillboardOutput) Units() OneDashboardPageWidgetBillboardUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) []OneDashboardPageWidgetBillboardUnit { return v.Units }).(OneDashboardPageWidgetBillboardUnitArrayOutput)
 }
 
-// (Optional) Threshold above which the displayed value will be styled with a yellow color.
+// The warning threshold value.
 func (o OneDashboardPageWidgetBillboardOutput) Warning() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.Warning }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetBillboardOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -14084,7 +14784,6 @@ func (o OneDashboardPageWidgetBillboardOutput) YAxisLeftMax() pulumi.Float64PtrO
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetBillboardOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -14110,11 +14809,11 @@ func (o OneDashboardPageWidgetBillboardArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettings struct {
-	// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+	// Grid options configuration for the billboard widget.
 	GridOptions *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions `pulumi:"gridOptions"`
-	// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+	// Link configuration for the billboard widget.
 	Link *OneDashboardPageWidgetBillboardBillboardSettingsLink `pulumi:"link"`
-	// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+	// Visual configuration for the billboard widget.
 	Visual *OneDashboardPageWidgetBillboardBillboardSettingsVisual `pulumi:"visual"`
 }
 
@@ -14130,11 +14829,11 @@ type OneDashboardPageWidgetBillboardBillboardSettingsInput interface {
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsArgs struct {
-	// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+	// Grid options configuration for the billboard widget.
 	GridOptions OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrInput `pulumi:"gridOptions"`
-	// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+	// Link configuration for the billboard widget.
 	Link OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrInput `pulumi:"link"`
-	// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+	// Visual configuration for the billboard widget.
 	Visual OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrInput `pulumi:"visual"`
 }
 
@@ -14215,21 +14914,21 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsOutput) ToOneDashboardPa
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput)
 }
 
-// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+// Grid options configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsOutput) GridOptions() OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions {
 		return v.GridOptions
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput)
 }
 
-// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+// Link configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsOutput) Link() OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsLink {
 		return v.Link
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput)
 }
 
-// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+// Visual configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsOutput) Visual() OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsVisual {
 		return v.Visual
@@ -14260,7 +14959,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) Elem() OneDas
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsOutput)
 }
 
-// (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+// Grid options configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) GridOptions() OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions {
 		if v == nil {
@@ -14270,7 +14969,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) GridOptions()
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput)
 }
 
-// (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+// Link configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) Link() OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsLink {
 		if v == nil {
@@ -14280,7 +14979,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) Link() OneDas
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput)
 }
 
-// (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+// Visual configuration for the billboard widget.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) Visual() OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettings) *OneDashboardPageWidgetBillboardBillboardSettingsVisual {
 		if v == nil {
@@ -14291,11 +14990,11 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsPtrOutput) Visual() OneD
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsGridOptions struct {
-	// (Optional) Number of columns to use for the grid layout.
+	// Number of columns in the grid.
 	Columns *int `pulumi:"columns"`
-	// (Optional) Grid configuration for label.
+	// Grid label setting.
 	Label *int `pulumi:"label"`
-	// (Required) A possible variable value
+	// Grid value setting.
 	Value *int `pulumi:"value"`
 }
 
@@ -14311,11 +15010,11 @@ type OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsInput interface 
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs struct {
-	// (Optional) Number of columns to use for the grid layout.
+	// Number of columns in the grid.
 	Columns pulumi.IntPtrInput `pulumi:"columns"`
-	// (Optional) Grid configuration for label.
+	// Grid label setting.
 	Label pulumi.IntPtrInput `pulumi:"label"`
-	// (Required) A possible variable value
+	// Grid value setting.
 	Value pulumi.IntPtrInput `pulumi:"value"`
 }
 
@@ -14396,17 +15095,17 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsOutput) ToOne
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput)
 }
 
-// (Optional) Number of columns to use for the grid layout.
+// Number of columns in the grid.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsOutput) Columns() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int { return v.Columns }).(pulumi.IntPtrOutput)
 }
 
-// (Optional) Grid configuration for label.
+// Grid label setting.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsOutput) Label() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int { return v.Label }).(pulumi.IntPtrOutput)
 }
 
-// (Required) A possible variable value
+// Grid value setting.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsOutput) Value() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int { return v.Value }).(pulumi.IntPtrOutput)
 }
@@ -14435,7 +15134,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) El
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsOutput)
 }
 
-// (Optional) Number of columns to use for the grid layout.
+// Number of columns in the grid.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) Columns() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int {
 		if v == nil {
@@ -14445,7 +15144,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) Co
 	}).(pulumi.IntPtrOutput)
 }
 
-// (Optional) Grid configuration for label.
+// Grid label setting.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) Label() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int {
 		if v == nil {
@@ -14455,7 +15154,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) La
 	}).(pulumi.IntPtrOutput)
 }
 
-// (Required) A possible variable value
+// Grid value setting.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) Value() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsGridOptions) *int {
 		if v == nil {
@@ -14466,11 +15165,11 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsPtrOutput) Va
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsLink struct {
-	// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+	// Whether to open the link in a new tab.
 	NewTab *bool `pulumi:"newTab"`
-	// (Optional) A human-friendly display string for this value.
+	// The title for the link.
 	Title *string `pulumi:"title"`
-	// (Optional) The URL to navigate to when the billboard is clicked.
+	// The URL for the link.
 	Url *string `pulumi:"url"`
 }
 
@@ -14486,11 +15185,11 @@ type OneDashboardPageWidgetBillboardBillboardSettingsLinkInput interface {
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs struct {
-	// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+	// Whether to open the link in a new tab.
 	NewTab pulumi.BoolPtrInput `pulumi:"newTab"`
-	// (Optional) A human-friendly display string for this value.
+	// The title for the link.
 	Title pulumi.StringPtrInput `pulumi:"title"`
-	// (Optional) The URL to navigate to when the billboard is clicked.
+	// The URL for the link.
 	Url pulumi.StringPtrInput `pulumi:"url"`
 }
 
@@ -14571,17 +15270,17 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkOutput) ToOneDashboa
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput)
 }
 
-// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+// Whether to open the link in a new tab.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkOutput) NewTab() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsLink) *bool { return v.NewTab }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// The title for the link.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkOutput) Title() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsLink) *string { return v.Title }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) The URL to navigate to when the billboard is clicked.
+// The URL for the link.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsLink) *string { return v.Url }).(pulumi.StringPtrOutput)
 }
@@ -14610,7 +15309,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) Elem() On
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsLinkOutput)
 }
 
-// (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+// Whether to open the link in a new tab.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) NewTab() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsLink) *bool {
 		if v == nil {
@@ -14620,7 +15319,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) NewTab() 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// The title for the link.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) Title() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsLink) *string {
 		if v == nil {
@@ -14630,7 +15329,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) Title() p
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Optional) The URL to navigate to when the billboard is clicked.
+// The URL for the link.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsLink) *string {
 		if v == nil {
@@ -14641,9 +15340,9 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsLinkPtrOutput) Url() pul
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsVisual struct {
-	// (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+	// Billboard alignment type.
 	Alignment *string `pulumi:"alignment"`
-	// (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+	// Billboard display type.
 	Display *string `pulumi:"display"`
 }
 
@@ -14659,9 +15358,9 @@ type OneDashboardPageWidgetBillboardBillboardSettingsVisualInput interface {
 }
 
 type OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs struct {
-	// (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+	// Billboard alignment type.
 	Alignment pulumi.StringPtrInput `pulumi:"alignment"`
-	// (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+	// Billboard display type.
 	Display pulumi.StringPtrInput `pulumi:"display"`
 }
 
@@ -14742,12 +15441,12 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualOutput) ToOneDashb
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput)
 }
 
-// (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+// Billboard alignment type.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualOutput) Alignment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsVisual) *string { return v.Alignment }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+// Billboard display type.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualOutput) Display() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardBillboardSettingsVisual) *string { return v.Display }).(pulumi.StringPtrOutput)
 }
@@ -14776,7 +15475,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput) Elem() 
 	}).(OneDashboardPageWidgetBillboardBillboardSettingsVisualOutput)
 }
 
-// (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+// Billboard alignment type.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput) Alignment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsVisual) *string {
 		if v == nil {
@@ -14786,7 +15485,7 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput) Alignme
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+// Billboard display type.
 func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput) Display() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardBillboardSettingsVisual) *string {
 		if v == nil {
@@ -14797,9 +15496,9 @@ func (o OneDashboardPageWidgetBillboardBillboardSettingsVisualPtrOutput) Display
 }
 
 type OneDashboardPageWidgetBillboardChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetBillboardChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -14815,9 +15514,9 @@ type OneDashboardPageWidgetBillboardChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetBillboardChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetBillboardChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -14898,14 +15597,14 @@ func (o OneDashboardPageWidgetBillboardChartStylesOutput) ToOneDashboardPageWidg
 	}).(OneDashboardPageWidgetBillboardChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBillboardChartStylesOutput) Gradient() OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardChartStyles) *OneDashboardPageWidgetBillboardChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBillboardChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -14934,7 +15633,7 @@ func (o OneDashboardPageWidgetBillboardChartStylesPtrOutput) Elem() OneDashboard
 	}).(OneDashboardPageWidgetBillboardChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBillboardChartStylesPtrOutput) Gradient() OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardChartStyles) *OneDashboardPageWidgetBillboardChartStylesGradient {
 		if v == nil {
@@ -14944,7 +15643,7 @@ func (o OneDashboardPageWidgetBillboardChartStylesPtrOutput) Gradient() OneDashb
 	}).(OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBillboardChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardChartStyles) *string {
 		if v == nil {
@@ -14955,7 +15654,7 @@ func (o OneDashboardPageWidgetBillboardChartStylesPtrOutput) LineInterpolation()
 }
 
 type OneDashboardPageWidgetBillboardChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -14971,7 +15670,7 @@ type OneDashboardPageWidgetBillboardChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetBillboardChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -15052,7 +15751,7 @@ func (o OneDashboardPageWidgetBillboardChartStylesGradientOutput) ToOneDashboard
 	}).(OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBillboardChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -15081,7 +15780,7 @@ func (o OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput) Elem() OneD
 	}).(OneDashboardPageWidgetBillboardChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardChartStylesGradient) *bool {
 		if v == nil {
@@ -15092,9 +15791,9 @@ func (o OneDashboardPageWidgetBillboardChartStylesGradientPtrOutput) Enabled() p
 }
 
 type OneDashboardPageWidgetBillboardColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                              `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetBillboardColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -15110,9 +15809,9 @@ type OneDashboardPageWidgetBillboardColorInput interface {
 }
 
 type OneDashboardPageWidgetBillboardColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                        `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetBillboardColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -15167,12 +15866,15 @@ func (o OneDashboardPageWidgetBillboardColorOutput) ToOneDashboardPageWidgetBill
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetBillboardColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetBillboardColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboardColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBillboardColorOutput) SeriesOverrides() OneDashboardPageWidgetBillboardColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardColor) []OneDashboardPageWidgetBillboardColorSeriesOverride {
 		return v.SeriesOverrides
@@ -15200,7 +15902,7 @@ func (o OneDashboardPageWidgetBillboardColorArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetBillboardColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -15218,7 +15920,7 @@ type OneDashboardPageWidgetBillboardColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBillboardColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -15275,7 +15977,7 @@ func (o OneDashboardPageWidgetBillboardColorSeriesOverrideOutput) ToOneDashboard
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetBillboardColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -15306,13 +16008,13 @@ func (o OneDashboardPageWidgetBillboardColorSeriesOverrideArrayOutput) Index(i p
 }
 
 type OneDashboardPageWidgetBillboardDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -15328,13 +16030,13 @@ type OneDashboardPageWidgetBillboardDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetBillboardDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -15389,22 +16091,22 @@ func (o OneDashboardPageWidgetBillboardDataFormatOutput) ToOneDashboardPageWidge
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetBillboardDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBillboardDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetBillboardDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetBillboardDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -15536,9 +16238,9 @@ func (o OneDashboardPageWidgetBillboardFormulaArrayOutput) Index(i pulumi.IntInp
 }
 
 type OneDashboardPageWidgetBillboardInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -15554,9 +16256,9 @@ type OneDashboardPageWidgetBillboardInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetBillboardInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -15637,12 +16339,12 @@ func (o OneDashboardPageWidgetBillboardInitialSortingOutput) ToOneDashboardPageW
 	}).(OneDashboardPageWidgetBillboardInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBillboardInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBillboardInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -15671,7 +16373,7 @@ func (o OneDashboardPageWidgetBillboardInitialSortingPtrOutput) Elem() OneDashbo
 	}).(OneDashboardPageWidgetBillboardInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBillboardInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardInitialSorting) *string {
 		if v == nil {
@@ -15681,7 +16383,7 @@ func (o OneDashboardPageWidgetBillboardInitialSortingPtrOutput) Direction() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBillboardInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBillboardInitialSorting) *string {
 		if v == nil {
@@ -15692,9 +16394,9 @@ func (o OneDashboardPageWidgetBillboardInitialSortingPtrOutput) Name() pulumi.St
 }
 
 type OneDashboardPageWidgetBillboardNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -15710,9 +16412,9 @@ type OneDashboardPageWidgetBillboardNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetBillboardNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -15767,12 +16469,12 @@ func (o OneDashboardPageWidgetBillboardNrqlQueryOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetBillboardNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetBillboardNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -15798,9 +16500,7 @@ func (o OneDashboardPageWidgetBillboardNrqlQueryArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetBillboardNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                  `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetBillboardNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -15816,9 +16516,7 @@ type OneDashboardPageWidgetBillboardNullValueInput interface {
 }
 
 type OneDashboardPageWidgetBillboardNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                            `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetBillboardNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -15873,12 +16571,10 @@ func (o OneDashboardPageWidgetBillboardNullValueOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetBillboardNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBillboardNullValueOutput) SeriesOverrides() OneDashboardPageWidgetBillboardNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardNullValue) []OneDashboardPageWidgetBillboardNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -15906,7 +16602,7 @@ func (o OneDashboardPageWidgetBillboardNullValueArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetBillboardNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -15924,7 +16620,7 @@ type OneDashboardPageWidgetBillboardNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBillboardNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -15981,7 +16677,7 @@ func (o OneDashboardPageWidgetBillboardNullValueSeriesOverrideOutput) ToOneDashb
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetBillboardNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -16012,10 +16708,8 @@ func (o OneDashboardPageWidgetBillboardNullValueSeriesOverrideArrayOutput) Index
 }
 
 type OneDashboardPageWidgetBillboardUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetBillboardUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                             `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetBillboardUnitInput is an input type that accepts OneDashboardPageWidgetBillboardUnitArgs and OneDashboardPageWidgetBillboardUnitOutput values.
@@ -16030,10 +16724,8 @@ type OneDashboardPageWidgetBillboardUnitInput interface {
 }
 
 type OneDashboardPageWidgetBillboardUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetBillboardUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                       `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetBillboardUnitArgs) ElementType() reflect.Type {
@@ -16087,14 +16779,12 @@ func (o OneDashboardPageWidgetBillboardUnitOutput) ToOneDashboardPageWidgetBillb
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBillboardUnitOutput) SeriesOverrides() OneDashboardPageWidgetBillboardUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardUnit) []OneDashboardPageWidgetBillboardUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetBillboardUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetBillboardUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -16122,7 +16812,7 @@ func (o OneDashboardPageWidgetBillboardUnitArrayOutput) Index(i pulumi.IntInput)
 type OneDashboardPageWidgetBillboardUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -16140,7 +16830,7 @@ type OneDashboardPageWidgetBillboardUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetBillboardUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -16200,7 +16890,7 @@ func (o OneDashboardPageWidgetBillboardUnitSeriesOverrideOutput) SeriesName() pu
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetBillboardUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboardUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -16226,45 +16916,34 @@ func (o OneDashboardPageWidgetBillboardUnitSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetBullet struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetBulletChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetBulletColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetBulletColor      `pulumi:"colors"`
+	Column      int                                      `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetBulletDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetBulletInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Required) Visualization limit for the widget.
+	Id              *string                                     `pulumi:"id"`
+	IgnoreTimeRange *bool                                       `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetBulletInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                       `pulumi:"legendEnabled"`
+	// The maximum value for the visualization
 	Limit float64 `pulumi:"limit"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	// A URL that the widget title links to.
+	Link        *string                                 `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetBulletNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetBulletNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetBulletUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	NullValues  []OneDashboardPageWidgetBulletNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                 `pulumi:"refreshRate"`
+	Row         int                                     `pulumi:"row"`
+	// A title for the widget.
+	Title        string                             `pulumi:"title"`
+	Units        []OneDashboardPageWidgetBulletUnit `pulumi:"units"`
+	Width        *int                               `pulumi:"width"`
+	YAxisLeftMax *float64                           `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                           `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetBulletInput is an input type that accepts OneDashboardPageWidgetBulletArgs and OneDashboardPageWidgetBulletOutput values.
@@ -16279,45 +16958,34 @@ type OneDashboardPageWidgetBulletInput interface {
 }
 
 type OneDashboardPageWidgetBulletArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetBulletChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetBulletColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetBulletChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetBulletColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                  `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetBulletDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetBulletInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Required) Visualization limit for the widget.
+	Id              pulumi.StringPtrInput                              `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetBulletInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                `pulumi:"legendEnabled"`
+	// The maximum value for the visualization
 	Limit pulumi.Float64Input `pulumi:"limit"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                           `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetBulletNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetBulletNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetBulletUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	NullValues  OneDashboardPageWidgetBulletNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                           `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                 `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                         `pulumi:"title"`
+	Units        OneDashboardPageWidgetBulletUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                         `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                     `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                     `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetBulletArgs) ElementType() reflect.Type {
@@ -16371,32 +17039,32 @@ func (o OneDashboardPageWidgetBulletOutput) ToOneDashboardPageWidgetBulletOutput
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetBulletOutput) ChartStyles() OneDashboardPageWidgetBulletChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *OneDashboardPageWidgetBulletChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetBulletChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetBulletOutput) Colors() OneDashboardPageWidgetBulletColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) []OneDashboardPageWidgetBulletColor { return v.Colors }).(OneDashboardPageWidgetBulletColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBulletOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetBulletOutput) DataFormats() OneDashboardPageWidgetBulletDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) []OneDashboardPageWidgetBulletDataFormat { return v.DataFormats }).(OneDashboardPageWidgetBulletDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetBulletOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBulletOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetBulletOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -16406,59 +17074,55 @@ func (o OneDashboardPageWidgetBulletOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetBulletOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetBulletOutput) InitialSorting() OneDashboardPageWidgetBulletInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *OneDashboardPageWidgetBulletInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetBulletInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetBulletOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Required) Visualization limit for the widget.
+// The maximum value for the visualization
 func (o OneDashboardPageWidgetBulletOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) float64 { return v.Limit }).(pulumi.Float64Output)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetBulletOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBulletOutput) NrqlQueries() OneDashboardPageWidgetBulletNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) []OneDashboardPageWidgetBulletNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetBulletNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetBulletOutput) NullValues() OneDashboardPageWidgetBulletNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) []OneDashboardPageWidgetBulletNullValue { return v.NullValues }).(OneDashboardPageWidgetBulletNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetBulletOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetBulletOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetBulletOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetBulletOutput) Units() OneDashboardPageWidgetBulletUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) []OneDashboardPageWidgetBulletUnit { return v.Units }).(OneDashboardPageWidgetBulletUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetBulletOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -16467,7 +17131,6 @@ func (o OneDashboardPageWidgetBulletOutput) YAxisLeftMax() pulumi.Float64PtrOutp
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetBulletOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -16493,9 +17156,9 @@ func (o OneDashboardPageWidgetBulletArrayOutput) Index(i pulumi.IntInput) OneDas
 }
 
 type OneDashboardPageWidgetBulletChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetBulletChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -16511,9 +17174,9 @@ type OneDashboardPageWidgetBulletChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetBulletChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetBulletChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -16594,14 +17257,14 @@ func (o OneDashboardPageWidgetBulletChartStylesOutput) ToOneDashboardPageWidgetB
 	}).(OneDashboardPageWidgetBulletChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBulletChartStylesOutput) Gradient() OneDashboardPageWidgetBulletChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletChartStyles) *OneDashboardPageWidgetBulletChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetBulletChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBulletChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -16630,7 +17293,7 @@ func (o OneDashboardPageWidgetBulletChartStylesPtrOutput) Elem() OneDashboardPag
 	}).(OneDashboardPageWidgetBulletChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetBulletChartStylesPtrOutput) Gradient() OneDashboardPageWidgetBulletChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBulletChartStyles) *OneDashboardPageWidgetBulletChartStylesGradient {
 		if v == nil {
@@ -16640,7 +17303,7 @@ func (o OneDashboardPageWidgetBulletChartStylesPtrOutput) Gradient() OneDashboar
 	}).(OneDashboardPageWidgetBulletChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetBulletChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBulletChartStyles) *string {
 		if v == nil {
@@ -16651,7 +17314,7 @@ func (o OneDashboardPageWidgetBulletChartStylesPtrOutput) LineInterpolation() pu
 }
 
 type OneDashboardPageWidgetBulletChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -16667,7 +17330,7 @@ type OneDashboardPageWidgetBulletChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetBulletChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -16748,7 +17411,7 @@ func (o OneDashboardPageWidgetBulletChartStylesGradientOutput) ToOneDashboardPag
 	}).(OneDashboardPageWidgetBulletChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBulletChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -16777,7 +17440,7 @@ func (o OneDashboardPageWidgetBulletChartStylesGradientPtrOutput) Elem() OneDash
 	}).(OneDashboardPageWidgetBulletChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetBulletChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBulletChartStylesGradient) *bool {
 		if v == nil {
@@ -16788,9 +17451,9 @@ func (o OneDashboardPageWidgetBulletChartStylesGradientPtrOutput) Enabled() pulu
 }
 
 type OneDashboardPageWidgetBulletColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                           `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetBulletColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -16806,9 +17469,9 @@ type OneDashboardPageWidgetBulletColorInput interface {
 }
 
 type OneDashboardPageWidgetBulletColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                     `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetBulletColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -16863,12 +17526,15 @@ func (o OneDashboardPageWidgetBulletColorOutput) ToOneDashboardPageWidgetBulletC
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetBulletColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetBulletColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBulletColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetBulletColorOutput) SeriesOverrides() OneDashboardPageWidgetBulletColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletColor) []OneDashboardPageWidgetBulletColorSeriesOverride {
 		return v.SeriesOverrides
@@ -16896,7 +17562,7 @@ func (o OneDashboardPageWidgetBulletColorArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetBulletColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -16914,7 +17580,7 @@ type OneDashboardPageWidgetBulletColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBulletColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -16971,7 +17637,7 @@ func (o OneDashboardPageWidgetBulletColorSeriesOverrideOutput) ToOneDashboardPag
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetBulletColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -17002,13 +17668,13 @@ func (o OneDashboardPageWidgetBulletColorSeriesOverrideArrayOutput) Index(i pulu
 }
 
 type OneDashboardPageWidgetBulletDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -17024,13 +17690,13 @@ type OneDashboardPageWidgetBulletDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetBulletDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -17085,22 +17751,22 @@ func (o OneDashboardPageWidgetBulletDataFormatOutput) ToOneDashboardPageWidgetBu
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetBulletDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBulletDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetBulletDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetBulletDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -17126,9 +17792,9 @@ func (o OneDashboardPageWidgetBulletDataFormatArrayOutput) Index(i pulumi.IntInp
 }
 
 type OneDashboardPageWidgetBulletInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -17144,9 +17810,9 @@ type OneDashboardPageWidgetBulletInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetBulletInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -17227,12 +17893,12 @@ func (o OneDashboardPageWidgetBulletInitialSortingOutput) ToOneDashboardPageWidg
 	}).(OneDashboardPageWidgetBulletInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBulletInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBulletInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -17261,7 +17927,7 @@ func (o OneDashboardPageWidgetBulletInitialSortingPtrOutput) Elem() OneDashboard
 	}).(OneDashboardPageWidgetBulletInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetBulletInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBulletInitialSorting) *string {
 		if v == nil {
@@ -17271,7 +17937,7 @@ func (o OneDashboardPageWidgetBulletInitialSortingPtrOutput) Direction() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetBulletInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetBulletInitialSorting) *string {
 		if v == nil {
@@ -17282,9 +17948,9 @@ func (o OneDashboardPageWidgetBulletInitialSortingPtrOutput) Name() pulumi.Strin
 }
 
 type OneDashboardPageWidgetBulletNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -17300,9 +17966,9 @@ type OneDashboardPageWidgetBulletNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetBulletNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -17357,12 +18023,12 @@ func (o OneDashboardPageWidgetBulletNrqlQueryOutput) ToOneDashboardPageWidgetBul
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetBulletNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetBulletNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -17388,9 +18054,7 @@ func (o OneDashboardPageWidgetBulletNrqlQueryArrayOutput) Index(i pulumi.IntInpu
 }
 
 type OneDashboardPageWidgetBulletNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                               `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetBulletNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -17406,9 +18070,7 @@ type OneDashboardPageWidgetBulletNullValueInput interface {
 }
 
 type OneDashboardPageWidgetBulletNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                         `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetBulletNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -17463,12 +18125,10 @@ func (o OneDashboardPageWidgetBulletNullValueOutput) ToOneDashboardPageWidgetBul
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetBulletNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBulletNullValueOutput) SeriesOverrides() OneDashboardPageWidgetBulletNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletNullValue) []OneDashboardPageWidgetBulletNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -17496,7 +18156,7 @@ func (o OneDashboardPageWidgetBulletNullValueArrayOutput) Index(i pulumi.IntInpu
 }
 
 type OneDashboardPageWidgetBulletNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -17514,7 +18174,7 @@ type OneDashboardPageWidgetBulletNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetBulletNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -17571,7 +18231,7 @@ func (o OneDashboardPageWidgetBulletNullValueSeriesOverrideOutput) ToOneDashboar
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetBulletNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -17602,10 +18262,8 @@ func (o OneDashboardPageWidgetBulletNullValueSeriesOverrideArrayOutput) Index(i 
 }
 
 type OneDashboardPageWidgetBulletUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetBulletUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                          `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetBulletUnitInput is an input type that accepts OneDashboardPageWidgetBulletUnitArgs and OneDashboardPageWidgetBulletUnitOutput values.
@@ -17620,10 +18278,8 @@ type OneDashboardPageWidgetBulletUnitInput interface {
 }
 
 type OneDashboardPageWidgetBulletUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetBulletUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                    `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetBulletUnitArgs) ElementType() reflect.Type {
@@ -17677,14 +18333,12 @@ func (o OneDashboardPageWidgetBulletUnitOutput) ToOneDashboardPageWidgetBulletUn
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetBulletUnitOutput) SeriesOverrides() OneDashboardPageWidgetBulletUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletUnit) []OneDashboardPageWidgetBulletUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetBulletUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetBulletUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -17712,7 +18366,7 @@ func (o OneDashboardPageWidgetBulletUnitArrayOutput) Index(i pulumi.IntInput) On
 type OneDashboardPageWidgetBulletUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -17730,7 +18384,7 @@ type OneDashboardPageWidgetBulletUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetBulletUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -17790,7 +18444,7 @@ func (o OneDashboardPageWidgetBulletUnitSeriesOverrideOutput) SeriesName() pulum
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetBulletUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBulletUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -17816,43 +18470,32 @@ func (o OneDashboardPageWidgetBulletUnitSeriesOverrideArrayOutput) Index(i pulum
 }
 
 type OneDashboardPageWidgetFunnel struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetFunnelChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetFunnelColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetFunnelColor      `pulumi:"colors"`
+	Column      int                                      `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetFunnelDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetFunnelInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                     `pulumi:"id"`
+	IgnoreTimeRange *bool                                       `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetFunnelInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                       `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                 `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetFunnelNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetFunnelNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetFunnelUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	NullValues  []OneDashboardPageWidgetFunnelNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                 `pulumi:"refreshRate"`
+	Row         int                                     `pulumi:"row"`
+	// A title for the widget.
+	Title        string                             `pulumi:"title"`
+	Units        []OneDashboardPageWidgetFunnelUnit `pulumi:"units"`
+	Width        *int                               `pulumi:"width"`
+	YAxisLeftMax *float64                           `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                           `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetFunnelInput is an input type that accepts OneDashboardPageWidgetFunnelArgs and OneDashboardPageWidgetFunnelOutput values.
@@ -17867,43 +18510,32 @@ type OneDashboardPageWidgetFunnelInput interface {
 }
 
 type OneDashboardPageWidgetFunnelArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetFunnelChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetFunnelColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetFunnelChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetFunnelColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                  `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetFunnelDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetFunnelInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                              `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetFunnelInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                           `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetFunnelNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetFunnelNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetFunnelUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	NullValues  OneDashboardPageWidgetFunnelNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                           `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                 `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                         `pulumi:"title"`
+	Units        OneDashboardPageWidgetFunnelUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                         `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                     `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                     `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetFunnelArgs) ElementType() reflect.Type {
@@ -17957,32 +18589,32 @@ func (o OneDashboardPageWidgetFunnelOutput) ToOneDashboardPageWidgetFunnelOutput
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetFunnelOutput) ChartStyles() OneDashboardPageWidgetFunnelChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *OneDashboardPageWidgetFunnelChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetFunnelChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetFunnelOutput) Colors() OneDashboardPageWidgetFunnelColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) []OneDashboardPageWidgetFunnelColor { return v.Colors }).(OneDashboardPageWidgetFunnelColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetFunnelOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetFunnelOutput) DataFormats() OneDashboardPageWidgetFunnelDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) []OneDashboardPageWidgetFunnelDataFormat { return v.DataFormats }).(OneDashboardPageWidgetFunnelDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetFunnelOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetFunnelOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetFunnelOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -17992,54 +18624,50 @@ func (o OneDashboardPageWidgetFunnelOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetFunnelOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetFunnelOutput) InitialSorting() OneDashboardPageWidgetFunnelInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *OneDashboardPageWidgetFunnelInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetFunnelInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetFunnelOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetFunnelOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetFunnelOutput) NrqlQueries() OneDashboardPageWidgetFunnelNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) []OneDashboardPageWidgetFunnelNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetFunnelNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetFunnelOutput) NullValues() OneDashboardPageWidgetFunnelNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) []OneDashboardPageWidgetFunnelNullValue { return v.NullValues }).(OneDashboardPageWidgetFunnelNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetFunnelOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetFunnelOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetFunnelOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetFunnelOutput) Units() OneDashboardPageWidgetFunnelUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) []OneDashboardPageWidgetFunnelUnit { return v.Units }).(OneDashboardPageWidgetFunnelUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetFunnelOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -18048,7 +18676,6 @@ func (o OneDashboardPageWidgetFunnelOutput) YAxisLeftMax() pulumi.Float64PtrOutp
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetFunnelOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -18074,9 +18701,9 @@ func (o OneDashboardPageWidgetFunnelArrayOutput) Index(i pulumi.IntInput) OneDas
 }
 
 type OneDashboardPageWidgetFunnelChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetFunnelChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -18092,9 +18719,9 @@ type OneDashboardPageWidgetFunnelChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetFunnelChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetFunnelChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -18175,14 +18802,14 @@ func (o OneDashboardPageWidgetFunnelChartStylesOutput) ToOneDashboardPageWidgetF
 	}).(OneDashboardPageWidgetFunnelChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetFunnelChartStylesOutput) Gradient() OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelChartStyles) *OneDashboardPageWidgetFunnelChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetFunnelChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -18211,7 +18838,7 @@ func (o OneDashboardPageWidgetFunnelChartStylesPtrOutput) Elem() OneDashboardPag
 	}).(OneDashboardPageWidgetFunnelChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetFunnelChartStylesPtrOutput) Gradient() OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetFunnelChartStyles) *OneDashboardPageWidgetFunnelChartStylesGradient {
 		if v == nil {
@@ -18221,7 +18848,7 @@ func (o OneDashboardPageWidgetFunnelChartStylesPtrOutput) Gradient() OneDashboar
 	}).(OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetFunnelChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetFunnelChartStyles) *string {
 		if v == nil {
@@ -18232,7 +18859,7 @@ func (o OneDashboardPageWidgetFunnelChartStylesPtrOutput) LineInterpolation() pu
 }
 
 type OneDashboardPageWidgetFunnelChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -18248,7 +18875,7 @@ type OneDashboardPageWidgetFunnelChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetFunnelChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -18329,7 +18956,7 @@ func (o OneDashboardPageWidgetFunnelChartStylesGradientOutput) ToOneDashboardPag
 	}).(OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetFunnelChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -18358,7 +18985,7 @@ func (o OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput) Elem() OneDash
 	}).(OneDashboardPageWidgetFunnelChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetFunnelChartStylesGradient) *bool {
 		if v == nil {
@@ -18369,9 +18996,9 @@ func (o OneDashboardPageWidgetFunnelChartStylesGradientPtrOutput) Enabled() pulu
 }
 
 type OneDashboardPageWidgetFunnelColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                           `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetFunnelColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -18387,9 +19014,9 @@ type OneDashboardPageWidgetFunnelColorInput interface {
 }
 
 type OneDashboardPageWidgetFunnelColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                     `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetFunnelColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -18444,12 +19071,15 @@ func (o OneDashboardPageWidgetFunnelColorOutput) ToOneDashboardPageWidgetFunnelC
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetFunnelColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetFunnelColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetFunnelColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetFunnelColorOutput) SeriesOverrides() OneDashboardPageWidgetFunnelColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelColor) []OneDashboardPageWidgetFunnelColorSeriesOverride {
 		return v.SeriesOverrides
@@ -18477,7 +19107,7 @@ func (o OneDashboardPageWidgetFunnelColorArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetFunnelColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -18495,7 +19125,7 @@ type OneDashboardPageWidgetFunnelColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetFunnelColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -18552,7 +19182,7 @@ func (o OneDashboardPageWidgetFunnelColorSeriesOverrideOutput) ToOneDashboardPag
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetFunnelColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -18583,13 +19213,13 @@ func (o OneDashboardPageWidgetFunnelColorSeriesOverrideArrayOutput) Index(i pulu
 }
 
 type OneDashboardPageWidgetFunnelDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -18605,13 +19235,13 @@ type OneDashboardPageWidgetFunnelDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetFunnelDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -18666,22 +19296,22 @@ func (o OneDashboardPageWidgetFunnelDataFormatOutput) ToOneDashboardPageWidgetFu
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetFunnelDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetFunnelDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetFunnelDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetFunnelDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -18707,9 +19337,9 @@ func (o OneDashboardPageWidgetFunnelDataFormatArrayOutput) Index(i pulumi.IntInp
 }
 
 type OneDashboardPageWidgetFunnelInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -18725,9 +19355,9 @@ type OneDashboardPageWidgetFunnelInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetFunnelInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -18808,12 +19438,12 @@ func (o OneDashboardPageWidgetFunnelInitialSortingOutput) ToOneDashboardPageWidg
 	}).(OneDashboardPageWidgetFunnelInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetFunnelInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetFunnelInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -18842,7 +19472,7 @@ func (o OneDashboardPageWidgetFunnelInitialSortingPtrOutput) Elem() OneDashboard
 	}).(OneDashboardPageWidgetFunnelInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetFunnelInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetFunnelInitialSorting) *string {
 		if v == nil {
@@ -18852,7 +19482,7 @@ func (o OneDashboardPageWidgetFunnelInitialSortingPtrOutput) Direction() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetFunnelInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetFunnelInitialSorting) *string {
 		if v == nil {
@@ -18863,9 +19493,9 @@ func (o OneDashboardPageWidgetFunnelInitialSortingPtrOutput) Name() pulumi.Strin
 }
 
 type OneDashboardPageWidgetFunnelNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -18881,9 +19511,9 @@ type OneDashboardPageWidgetFunnelNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetFunnelNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -18938,12 +19568,12 @@ func (o OneDashboardPageWidgetFunnelNrqlQueryOutput) ToOneDashboardPageWidgetFun
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetFunnelNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetFunnelNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -18969,9 +19599,7 @@ func (o OneDashboardPageWidgetFunnelNrqlQueryArrayOutput) Index(i pulumi.IntInpu
 }
 
 type OneDashboardPageWidgetFunnelNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                               `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetFunnelNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -18987,9 +19615,7 @@ type OneDashboardPageWidgetFunnelNullValueInput interface {
 }
 
 type OneDashboardPageWidgetFunnelNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                         `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetFunnelNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -19044,12 +19670,10 @@ func (o OneDashboardPageWidgetFunnelNullValueOutput) ToOneDashboardPageWidgetFun
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetFunnelNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetFunnelNullValueOutput) SeriesOverrides() OneDashboardPageWidgetFunnelNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelNullValue) []OneDashboardPageWidgetFunnelNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -19077,7 +19701,7 @@ func (o OneDashboardPageWidgetFunnelNullValueArrayOutput) Index(i pulumi.IntInpu
 }
 
 type OneDashboardPageWidgetFunnelNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -19095,7 +19719,7 @@ type OneDashboardPageWidgetFunnelNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetFunnelNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -19152,7 +19776,7 @@ func (o OneDashboardPageWidgetFunnelNullValueSeriesOverrideOutput) ToOneDashboar
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetFunnelNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -19183,10 +19807,8 @@ func (o OneDashboardPageWidgetFunnelNullValueSeriesOverrideArrayOutput) Index(i 
 }
 
 type OneDashboardPageWidgetFunnelUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetFunnelUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                          `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetFunnelUnitInput is an input type that accepts OneDashboardPageWidgetFunnelUnitArgs and OneDashboardPageWidgetFunnelUnitOutput values.
@@ -19201,10 +19823,8 @@ type OneDashboardPageWidgetFunnelUnitInput interface {
 }
 
 type OneDashboardPageWidgetFunnelUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetFunnelUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                    `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetFunnelUnitArgs) ElementType() reflect.Type {
@@ -19258,14 +19878,12 @@ func (o OneDashboardPageWidgetFunnelUnitOutput) ToOneDashboardPageWidgetFunnelUn
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetFunnelUnitOutput) SeriesOverrides() OneDashboardPageWidgetFunnelUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelUnit) []OneDashboardPageWidgetFunnelUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetFunnelUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetFunnelUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -19293,7 +19911,7 @@ func (o OneDashboardPageWidgetFunnelUnitArrayOutput) Index(i pulumi.IntInput) On
 type OneDashboardPageWidgetFunnelUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -19311,7 +19929,7 @@ type OneDashboardPageWidgetFunnelUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetFunnelUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -19371,7 +19989,7 @@ func (o OneDashboardPageWidgetFunnelUnitSeriesOverrideOutput) SeriesName() pulum
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetFunnelUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnelUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -19397,47 +20015,36 @@ func (o OneDashboardPageWidgetFunnelUnitSeriesOverrideArrayOutput) Index(i pulum
 }
 
 type OneDashboardPageWidgetHeatmap struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetHeatmapChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetHeatmapColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetHeatmapColor      `pulumi:"colors"`
+	Column      int                                       `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetHeatmapDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height                 *int  `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetHeatmapInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids []string `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries []OneDashboardPageWidgetHeatmapNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetHeatmapNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetHeatmapUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Id              *string                                      `pulumi:"id"`
+	IgnoreTimeRange *bool                                        `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetHeatmapInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                        `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link *string `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids []string                                 `pulumi:"linkedEntityGuids"`
+	NrqlQueries       []OneDashboardPageWidgetHeatmapNrqlQuery `pulumi:"nrqlQueries"`
+	NullValues        []OneDashboardPageWidgetHeatmapNullValue `pulumi:"nullValues"`
+	RefreshRate       *string                                  `pulumi:"refreshRate"`
+	Row               int                                      `pulumi:"row"`
+	// A title for the widget.
+	Title        string                              `pulumi:"title"`
+	Units        []OneDashboardPageWidgetHeatmapUnit `pulumi:"units"`
+	Width        *int                                `pulumi:"width"`
+	YAxisLeftMax *float64                            `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                            `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetHeatmapInput is an input type that accepts OneDashboardPageWidgetHeatmapArgs and OneDashboardPageWidgetHeatmapOutput values.
@@ -19452,47 +20059,36 @@ type OneDashboardPageWidgetHeatmapInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetHeatmapChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetHeatmapColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetHeatmapChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetHeatmapColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                   `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetHeatmapDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height                 pulumi.IntPtrInput  `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetHeatmapInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids pulumi.StringArrayInput `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries OneDashboardPageWidgetHeatmapNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetHeatmapNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetHeatmapUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Id              pulumi.StringPtrInput                               `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                 `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetHeatmapInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                 `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids pulumi.StringArrayInput                          `pulumi:"linkedEntityGuids"`
+	NrqlQueries       OneDashboardPageWidgetHeatmapNrqlQueryArrayInput `pulumi:"nrqlQueries"`
+	NullValues        OneDashboardPageWidgetHeatmapNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate       pulumi.StringPtrInput                            `pulumi:"refreshRate"`
+	Row               pulumi.IntInput                                  `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                          `pulumi:"title"`
+	Units        OneDashboardPageWidgetHeatmapUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                          `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                      `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                      `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetHeatmapArgs) ElementType() reflect.Type {
@@ -19546,37 +20142,37 @@ func (o OneDashboardPageWidgetHeatmapOutput) ToOneDashboardPageWidgetHeatmapOutp
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetHeatmapOutput) ChartStyles() OneDashboardPageWidgetHeatmapChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *OneDashboardPageWidgetHeatmapChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetHeatmapChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetHeatmapOutput) Colors() OneDashboardPageWidgetHeatmapColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []OneDashboardPageWidgetHeatmapColor { return v.Colors }).(OneDashboardPageWidgetHeatmapColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetHeatmapOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetHeatmapOutput) DataFormats() OneDashboardPageWidgetHeatmapDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []OneDashboardPageWidgetHeatmapDataFormat { return v.DataFormats }).(OneDashboardPageWidgetHeatmapDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetHeatmapOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetHeatmapOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Use this item to filter the current dashboard.
+// Use this item to filter the current dashboard
 func (o OneDashboardPageWidgetHeatmapOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetHeatmapOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -19586,59 +20182,55 @@ func (o OneDashboardPageWidgetHeatmapOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetHeatmapOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetHeatmapOutput) InitialSorting() OneDashboardPageWidgetHeatmapInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *OneDashboardPageWidgetHeatmapInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetHeatmapInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetHeatmapOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetHeatmapOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
 func (o OneDashboardPageWidgetHeatmapOutput) LinkedEntityGuids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []string { return v.LinkedEntityGuids }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
 func (o OneDashboardPageWidgetHeatmapOutput) NrqlQueries() OneDashboardPageWidgetHeatmapNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []OneDashboardPageWidgetHeatmapNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetHeatmapNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetHeatmapOutput) NullValues() OneDashboardPageWidgetHeatmapNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []OneDashboardPageWidgetHeatmapNullValue { return v.NullValues }).(OneDashboardPageWidgetHeatmapNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetHeatmapOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetHeatmapOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetHeatmapOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetHeatmapOutput) Units() OneDashboardPageWidgetHeatmapUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) []OneDashboardPageWidgetHeatmapUnit { return v.Units }).(OneDashboardPageWidgetHeatmapUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetHeatmapOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -19647,7 +20239,6 @@ func (o OneDashboardPageWidgetHeatmapOutput) YAxisLeftMax() pulumi.Float64PtrOut
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetHeatmapOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -19673,9 +20264,9 @@ func (o OneDashboardPageWidgetHeatmapArrayOutput) Index(i pulumi.IntInput) OneDa
 }
 
 type OneDashboardPageWidgetHeatmapChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetHeatmapChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -19691,9 +20282,9 @@ type OneDashboardPageWidgetHeatmapChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetHeatmapChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -19774,14 +20365,14 @@ func (o OneDashboardPageWidgetHeatmapChartStylesOutput) ToOneDashboardPageWidget
 	}).(OneDashboardPageWidgetHeatmapChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetHeatmapChartStylesOutput) Gradient() OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapChartStyles) *OneDashboardPageWidgetHeatmapChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetHeatmapChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -19810,7 +20401,7 @@ func (o OneDashboardPageWidgetHeatmapChartStylesPtrOutput) Elem() OneDashboardPa
 	}).(OneDashboardPageWidgetHeatmapChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetHeatmapChartStylesPtrOutput) Gradient() OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHeatmapChartStyles) *OneDashboardPageWidgetHeatmapChartStylesGradient {
 		if v == nil {
@@ -19820,7 +20411,7 @@ func (o OneDashboardPageWidgetHeatmapChartStylesPtrOutput) Gradient() OneDashboa
 	}).(OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetHeatmapChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHeatmapChartStyles) *string {
 		if v == nil {
@@ -19831,7 +20422,7 @@ func (o OneDashboardPageWidgetHeatmapChartStylesPtrOutput) LineInterpolation() p
 }
 
 type OneDashboardPageWidgetHeatmapChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -19847,7 +20438,7 @@ type OneDashboardPageWidgetHeatmapChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -19928,7 +20519,7 @@ func (o OneDashboardPageWidgetHeatmapChartStylesGradientOutput) ToOneDashboardPa
 	}).(OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetHeatmapChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -19957,7 +20548,7 @@ func (o OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput) Elem() OneDas
 	}).(OneDashboardPageWidgetHeatmapChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHeatmapChartStylesGradient) *bool {
 		if v == nil {
@@ -19968,9 +20559,9 @@ func (o OneDashboardPageWidgetHeatmapChartStylesGradientPtrOutput) Enabled() pul
 }
 
 type OneDashboardPageWidgetHeatmapColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                            `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetHeatmapColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -19986,9 +20577,9 @@ type OneDashboardPageWidgetHeatmapColorInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                      `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetHeatmapColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -20043,12 +20634,15 @@ func (o OneDashboardPageWidgetHeatmapColorOutput) ToOneDashboardPageWidgetHeatma
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetHeatmapColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetHeatmapColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetHeatmapColorOutput) SeriesOverrides() OneDashboardPageWidgetHeatmapColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapColor) []OneDashboardPageWidgetHeatmapColorSeriesOverride {
 		return v.SeriesOverrides
@@ -20076,7 +20670,7 @@ func (o OneDashboardPageWidgetHeatmapColorArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type OneDashboardPageWidgetHeatmapColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -20094,7 +20688,7 @@ type OneDashboardPageWidgetHeatmapColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -20151,7 +20745,7 @@ func (o OneDashboardPageWidgetHeatmapColorSeriesOverrideOutput) ToOneDashboardPa
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetHeatmapColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -20182,13 +20776,13 @@ func (o OneDashboardPageWidgetHeatmapColorSeriesOverrideArrayOutput) Index(i pul
 }
 
 type OneDashboardPageWidgetHeatmapDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -20204,13 +20798,13 @@ type OneDashboardPageWidgetHeatmapDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -20265,22 +20859,22 @@ func (o OneDashboardPageWidgetHeatmapDataFormatOutput) ToOneDashboardPageWidgetH
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetHeatmapDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHeatmapDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetHeatmapDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetHeatmapDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -20306,9 +20900,9 @@ func (o OneDashboardPageWidgetHeatmapDataFormatArrayOutput) Index(i pulumi.IntIn
 }
 
 type OneDashboardPageWidgetHeatmapInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -20324,9 +20918,9 @@ type OneDashboardPageWidgetHeatmapInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -20407,12 +21001,12 @@ func (o OneDashboardPageWidgetHeatmapInitialSortingOutput) ToOneDashboardPageWid
 	}).(OneDashboardPageWidgetHeatmapInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetHeatmapInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHeatmapInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -20441,7 +21035,7 @@ func (o OneDashboardPageWidgetHeatmapInitialSortingPtrOutput) Elem() OneDashboar
 	}).(OneDashboardPageWidgetHeatmapInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetHeatmapInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHeatmapInitialSorting) *string {
 		if v == nil {
@@ -20451,7 +21045,7 @@ func (o OneDashboardPageWidgetHeatmapInitialSortingPtrOutput) Direction() pulumi
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHeatmapInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHeatmapInitialSorting) *string {
 		if v == nil {
@@ -20462,9 +21056,9 @@ func (o OneDashboardPageWidgetHeatmapInitialSortingPtrOutput) Name() pulumi.Stri
 }
 
 type OneDashboardPageWidgetHeatmapNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -20480,9 +21074,9 @@ type OneDashboardPageWidgetHeatmapNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -20537,12 +21131,12 @@ func (o OneDashboardPageWidgetHeatmapNrqlQueryOutput) ToOneDashboardPageWidgetHe
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetHeatmapNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetHeatmapNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -20568,9 +21162,7 @@ func (o OneDashboardPageWidgetHeatmapNrqlQueryArrayOutput) Index(i pulumi.IntInp
 }
 
 type OneDashboardPageWidgetHeatmapNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetHeatmapNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -20586,9 +21178,7 @@ type OneDashboardPageWidgetHeatmapNullValueInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                          `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetHeatmapNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -20643,12 +21233,10 @@ func (o OneDashboardPageWidgetHeatmapNullValueOutput) ToOneDashboardPageWidgetHe
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetHeatmapNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetHeatmapNullValueOutput) SeriesOverrides() OneDashboardPageWidgetHeatmapNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapNullValue) []OneDashboardPageWidgetHeatmapNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -20676,7 +21264,7 @@ func (o OneDashboardPageWidgetHeatmapNullValueArrayOutput) Index(i pulumi.IntInp
 }
 
 type OneDashboardPageWidgetHeatmapNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -20694,7 +21282,7 @@ type OneDashboardPageWidgetHeatmapNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -20751,7 +21339,7 @@ func (o OneDashboardPageWidgetHeatmapNullValueSeriesOverrideOutput) ToOneDashboa
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetHeatmapNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -20782,10 +21370,8 @@ func (o OneDashboardPageWidgetHeatmapNullValueSeriesOverrideArrayOutput) Index(i
 }
 
 type OneDashboardPageWidgetHeatmapUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetHeatmapUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                           `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetHeatmapUnitInput is an input type that accepts OneDashboardPageWidgetHeatmapUnitArgs and OneDashboardPageWidgetHeatmapUnitOutput values.
@@ -20800,10 +21386,8 @@ type OneDashboardPageWidgetHeatmapUnitInput interface {
 }
 
 type OneDashboardPageWidgetHeatmapUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetHeatmapUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                     `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetHeatmapUnitArgs) ElementType() reflect.Type {
@@ -20857,14 +21441,12 @@ func (o OneDashboardPageWidgetHeatmapUnitOutput) ToOneDashboardPageWidgetHeatmap
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetHeatmapUnitOutput) SeriesOverrides() OneDashboardPageWidgetHeatmapUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapUnit) []OneDashboardPageWidgetHeatmapUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetHeatmapUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetHeatmapUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -20892,7 +21474,7 @@ func (o OneDashboardPageWidgetHeatmapUnitArrayOutput) Index(i pulumi.IntInput) O
 type OneDashboardPageWidgetHeatmapUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -20910,7 +21492,7 @@ type OneDashboardPageWidgetHeatmapUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetHeatmapUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -20970,7 +21552,7 @@ func (o OneDashboardPageWidgetHeatmapUnitSeriesOverrideOutput) SeriesName() pulu
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetHeatmapUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmapUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -20996,43 +21578,32 @@ func (o OneDashboardPageWidgetHeatmapUnitSeriesOverrideArrayOutput) Index(i pulu
 }
 
 type OneDashboardPageWidgetHistogram struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetHistogramChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetHistogramColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetHistogramColor      `pulumi:"colors"`
+	Column      int                                         `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetHistogramDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetHistogramInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                        `pulumi:"id"`
+	IgnoreTimeRange *bool                                          `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetHistogramInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                          `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                    `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetHistogramNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetHistogramNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetHistogramUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	NullValues  []OneDashboardPageWidgetHistogramNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                    `pulumi:"refreshRate"`
+	Row         int                                        `pulumi:"row"`
+	// A title for the widget.
+	Title        string                                `pulumi:"title"`
+	Units        []OneDashboardPageWidgetHistogramUnit `pulumi:"units"`
+	Width        *int                                  `pulumi:"width"`
+	YAxisLeftMax *float64                              `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                              `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetHistogramInput is an input type that accepts OneDashboardPageWidgetHistogramArgs and OneDashboardPageWidgetHistogramOutput values.
@@ -21047,43 +21618,32 @@ type OneDashboardPageWidgetHistogramInput interface {
 }
 
 type OneDashboardPageWidgetHistogramArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetHistogramChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetHistogramColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetHistogramChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetHistogramColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                     `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetHistogramDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetHistogramInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                                 `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                   `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetHistogramInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                   `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                              `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetHistogramNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetHistogramNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetHistogramUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	NullValues  OneDashboardPageWidgetHistogramNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                              `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                    `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                            `pulumi:"title"`
+	Units        OneDashboardPageWidgetHistogramUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                            `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                        `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                        `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetHistogramArgs) ElementType() reflect.Type {
@@ -21137,36 +21697,36 @@ func (o OneDashboardPageWidgetHistogramOutput) ToOneDashboardPageWidgetHistogram
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetHistogramOutput) ChartStyles() OneDashboardPageWidgetHistogramChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *OneDashboardPageWidgetHistogramChartStyles {
 		return v.ChartStyles
 	}).(OneDashboardPageWidgetHistogramChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetHistogramOutput) Colors() OneDashboardPageWidgetHistogramColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) []OneDashboardPageWidgetHistogramColor { return v.Colors }).(OneDashboardPageWidgetHistogramColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetHistogramOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetHistogramOutput) DataFormats() OneDashboardPageWidgetHistogramDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) []OneDashboardPageWidgetHistogramDataFormat {
 		return v.DataFormats
 	}).(OneDashboardPageWidgetHistogramDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetHistogramOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetHistogramOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetHistogramOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -21176,58 +21736,54 @@ func (o OneDashboardPageWidgetHistogramOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetHistogramOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetHistogramOutput) InitialSorting() OneDashboardPageWidgetHistogramInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *OneDashboardPageWidgetHistogramInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetHistogramInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetHistogramOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetHistogramOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetHistogramOutput) NrqlQueries() OneDashboardPageWidgetHistogramNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) []OneDashboardPageWidgetHistogramNrqlQuery {
 		return v.NrqlQueries
 	}).(OneDashboardPageWidgetHistogramNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetHistogramOutput) NullValues() OneDashboardPageWidgetHistogramNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) []OneDashboardPageWidgetHistogramNullValue {
 		return v.NullValues
 	}).(OneDashboardPageWidgetHistogramNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetHistogramOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetHistogramOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetHistogramOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetHistogramOutput) Units() OneDashboardPageWidgetHistogramUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) []OneDashboardPageWidgetHistogramUnit { return v.Units }).(OneDashboardPageWidgetHistogramUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetHistogramOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -21236,7 +21792,6 @@ func (o OneDashboardPageWidgetHistogramOutput) YAxisLeftMax() pulumi.Float64PtrO
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetHistogramOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -21262,9 +21817,9 @@ func (o OneDashboardPageWidgetHistogramArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetHistogramChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetHistogramChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -21280,9 +21835,9 @@ type OneDashboardPageWidgetHistogramChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetHistogramChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetHistogramChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -21363,14 +21918,14 @@ func (o OneDashboardPageWidgetHistogramChartStylesOutput) ToOneDashboardPageWidg
 	}).(OneDashboardPageWidgetHistogramChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetHistogramChartStylesOutput) Gradient() OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramChartStyles) *OneDashboardPageWidgetHistogramChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetHistogramChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -21399,7 +21954,7 @@ func (o OneDashboardPageWidgetHistogramChartStylesPtrOutput) Elem() OneDashboard
 	}).(OneDashboardPageWidgetHistogramChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetHistogramChartStylesPtrOutput) Gradient() OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHistogramChartStyles) *OneDashboardPageWidgetHistogramChartStylesGradient {
 		if v == nil {
@@ -21409,7 +21964,7 @@ func (o OneDashboardPageWidgetHistogramChartStylesPtrOutput) Gradient() OneDashb
 	}).(OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetHistogramChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHistogramChartStyles) *string {
 		if v == nil {
@@ -21420,7 +21975,7 @@ func (o OneDashboardPageWidgetHistogramChartStylesPtrOutput) LineInterpolation()
 }
 
 type OneDashboardPageWidgetHistogramChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -21436,7 +21991,7 @@ type OneDashboardPageWidgetHistogramChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetHistogramChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -21517,7 +22072,7 @@ func (o OneDashboardPageWidgetHistogramChartStylesGradientOutput) ToOneDashboard
 	}).(OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetHistogramChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -21546,7 +22101,7 @@ func (o OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput) Elem() OneD
 	}).(OneDashboardPageWidgetHistogramChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHistogramChartStylesGradient) *bool {
 		if v == nil {
@@ -21557,9 +22112,9 @@ func (o OneDashboardPageWidgetHistogramChartStylesGradientPtrOutput) Enabled() p
 }
 
 type OneDashboardPageWidgetHistogramColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                              `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetHistogramColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -21575,9 +22130,9 @@ type OneDashboardPageWidgetHistogramColorInput interface {
 }
 
 type OneDashboardPageWidgetHistogramColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                        `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetHistogramColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -21632,12 +22187,15 @@ func (o OneDashboardPageWidgetHistogramColorOutput) ToOneDashboardPageWidgetHist
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetHistogramColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetHistogramColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHistogramColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetHistogramColorOutput) SeriesOverrides() OneDashboardPageWidgetHistogramColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramColor) []OneDashboardPageWidgetHistogramColorSeriesOverride {
 		return v.SeriesOverrides
@@ -21665,7 +22223,7 @@ func (o OneDashboardPageWidgetHistogramColorArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetHistogramColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -21683,7 +22241,7 @@ type OneDashboardPageWidgetHistogramColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetHistogramColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -21740,7 +22298,7 @@ func (o OneDashboardPageWidgetHistogramColorSeriesOverrideOutput) ToOneDashboard
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetHistogramColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -21771,13 +22329,13 @@ func (o OneDashboardPageWidgetHistogramColorSeriesOverrideArrayOutput) Index(i p
 }
 
 type OneDashboardPageWidgetHistogramDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -21793,13 +22351,13 @@ type OneDashboardPageWidgetHistogramDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetHistogramDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -21854,22 +22412,22 @@ func (o OneDashboardPageWidgetHistogramDataFormatOutput) ToOneDashboardPageWidge
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetHistogramDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHistogramDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetHistogramDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetHistogramDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -21895,9 +22453,9 @@ func (o OneDashboardPageWidgetHistogramDataFormatArrayOutput) Index(i pulumi.Int
 }
 
 type OneDashboardPageWidgetHistogramInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -21913,9 +22471,9 @@ type OneDashboardPageWidgetHistogramInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetHistogramInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -21996,12 +22554,12 @@ func (o OneDashboardPageWidgetHistogramInitialSortingOutput) ToOneDashboardPageW
 	}).(OneDashboardPageWidgetHistogramInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetHistogramInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHistogramInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -22030,7 +22588,7 @@ func (o OneDashboardPageWidgetHistogramInitialSortingPtrOutput) Elem() OneDashbo
 	}).(OneDashboardPageWidgetHistogramInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetHistogramInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHistogramInitialSorting) *string {
 		if v == nil {
@@ -22040,7 +22598,7 @@ func (o OneDashboardPageWidgetHistogramInitialSortingPtrOutput) Direction() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetHistogramInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetHistogramInitialSorting) *string {
 		if v == nil {
@@ -22051,9 +22609,9 @@ func (o OneDashboardPageWidgetHistogramInitialSortingPtrOutput) Name() pulumi.St
 }
 
 type OneDashboardPageWidgetHistogramNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -22069,9 +22627,9 @@ type OneDashboardPageWidgetHistogramNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetHistogramNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -22126,12 +22684,12 @@ func (o OneDashboardPageWidgetHistogramNrqlQueryOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetHistogramNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetHistogramNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -22157,9 +22715,7 @@ func (o OneDashboardPageWidgetHistogramNrqlQueryArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetHistogramNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                  `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetHistogramNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -22175,9 +22731,7 @@ type OneDashboardPageWidgetHistogramNullValueInput interface {
 }
 
 type OneDashboardPageWidgetHistogramNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                            `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetHistogramNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -22232,12 +22786,10 @@ func (o OneDashboardPageWidgetHistogramNullValueOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetHistogramNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetHistogramNullValueOutput) SeriesOverrides() OneDashboardPageWidgetHistogramNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramNullValue) []OneDashboardPageWidgetHistogramNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -22265,7 +22817,7 @@ func (o OneDashboardPageWidgetHistogramNullValueArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetHistogramNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -22283,7 +22835,7 @@ type OneDashboardPageWidgetHistogramNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetHistogramNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -22340,7 +22892,7 @@ func (o OneDashboardPageWidgetHistogramNullValueSeriesOverrideOutput) ToOneDashb
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetHistogramNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -22371,10 +22923,8 @@ func (o OneDashboardPageWidgetHistogramNullValueSeriesOverrideArrayOutput) Index
 }
 
 type OneDashboardPageWidgetHistogramUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetHistogramUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                             `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetHistogramUnitInput is an input type that accepts OneDashboardPageWidgetHistogramUnitArgs and OneDashboardPageWidgetHistogramUnitOutput values.
@@ -22389,10 +22939,8 @@ type OneDashboardPageWidgetHistogramUnitInput interface {
 }
 
 type OneDashboardPageWidgetHistogramUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetHistogramUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                       `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetHistogramUnitArgs) ElementType() reflect.Type {
@@ -22446,14 +22994,12 @@ func (o OneDashboardPageWidgetHistogramUnitOutput) ToOneDashboardPageWidgetHisto
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetHistogramUnitOutput) SeriesOverrides() OneDashboardPageWidgetHistogramUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramUnit) []OneDashboardPageWidgetHistogramUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetHistogramUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetHistogramUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -22481,7 +23027,7 @@ func (o OneDashboardPageWidgetHistogramUnitArrayOutput) Index(i pulumi.IntInput)
 type OneDashboardPageWidgetHistogramUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -22499,7 +23045,7 @@ type OneDashboardPageWidgetHistogramUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetHistogramUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -22559,7 +23105,7 @@ func (o OneDashboardPageWidgetHistogramUnitSeriesOverrideOutput) SeriesName() pu
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetHistogramUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogramUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -22585,43 +23131,32 @@ func (o OneDashboardPageWidgetHistogramUnitSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetJson struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetJsonChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetJsonColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetJsonColor      `pulumi:"colors"`
+	Column      int                                    `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetJsonDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetJsonInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                   `pulumi:"id"`
+	IgnoreTimeRange *bool                                     `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetJsonInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                     `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetJsonNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetJsonNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetJsonUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	NullValues  []OneDashboardPageWidgetJsonNullValue `pulumi:"nullValues"`
+	RefreshRate *string                               `pulumi:"refreshRate"`
+	Row         int                                   `pulumi:"row"`
+	// A title for the widget.
+	Title        string                           `pulumi:"title"`
+	Units        []OneDashboardPageWidgetJsonUnit `pulumi:"units"`
+	Width        *int                             `pulumi:"width"`
+	YAxisLeftMax *float64                         `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                         `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetJsonInput is an input type that accepts OneDashboardPageWidgetJsonArgs and OneDashboardPageWidgetJsonOutput values.
@@ -22636,43 +23171,32 @@ type OneDashboardPageWidgetJsonInput interface {
 }
 
 type OneDashboardPageWidgetJsonArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetJsonChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetJsonColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetJsonChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetJsonColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetJsonDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetJsonInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                            `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                              `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetJsonInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                              `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetJsonNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetJsonNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetJsonUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	NullValues  OneDashboardPageWidgetJsonNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                         `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                               `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                       `pulumi:"title"`
+	Units        OneDashboardPageWidgetJsonUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                       `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                   `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                   `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetJsonArgs) ElementType() reflect.Type {
@@ -22726,32 +23250,32 @@ func (o OneDashboardPageWidgetJsonOutput) ToOneDashboardPageWidgetJsonOutputWith
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetJsonOutput) ChartStyles() OneDashboardPageWidgetJsonChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *OneDashboardPageWidgetJsonChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetJsonChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetJsonOutput) Colors() OneDashboardPageWidgetJsonColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) []OneDashboardPageWidgetJsonColor { return v.Colors }).(OneDashboardPageWidgetJsonColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetJsonOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetJsonOutput) DataFormats() OneDashboardPageWidgetJsonDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) []OneDashboardPageWidgetJsonDataFormat { return v.DataFormats }).(OneDashboardPageWidgetJsonDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetJsonOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetJson) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetJsonOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetJsonOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -22761,52 +23285,48 @@ func (o OneDashboardPageWidgetJsonOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetJsonOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetJsonOutput) InitialSorting() OneDashboardPageWidgetJsonInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *OneDashboardPageWidgetJsonInitialSorting { return v.InitialSorting }).(OneDashboardPageWidgetJsonInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetJsonOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetJsonOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetJson) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetJsonOutput) NrqlQueries() OneDashboardPageWidgetJsonNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) []OneDashboardPageWidgetJsonNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetJsonNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetJsonOutput) NullValues() OneDashboardPageWidgetJsonNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) []OneDashboardPageWidgetJsonNullValue { return v.NullValues }).(OneDashboardPageWidgetJsonNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetJsonOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetJsonOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetJsonOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetJsonOutput) Units() OneDashboardPageWidgetJsonUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) []OneDashboardPageWidgetJsonUnit { return v.Units }).(OneDashboardPageWidgetJsonUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetJsonOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -22815,7 +23335,6 @@ func (o OneDashboardPageWidgetJsonOutput) YAxisLeftMax() pulumi.Float64PtrOutput
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetJsonOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -22841,9 +23360,9 @@ func (o OneDashboardPageWidgetJsonArrayOutput) Index(i pulumi.IntInput) OneDashb
 }
 
 type OneDashboardPageWidgetJsonChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetJsonChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -22859,9 +23378,9 @@ type OneDashboardPageWidgetJsonChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetJsonChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetJsonChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -22942,14 +23461,14 @@ func (o OneDashboardPageWidgetJsonChartStylesOutput) ToOneDashboardPageWidgetJso
 	}).(OneDashboardPageWidgetJsonChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetJsonChartStylesOutput) Gradient() OneDashboardPageWidgetJsonChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonChartStyles) *OneDashboardPageWidgetJsonChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetJsonChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetJsonChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -22978,7 +23497,7 @@ func (o OneDashboardPageWidgetJsonChartStylesPtrOutput) Elem() OneDashboardPageW
 	}).(OneDashboardPageWidgetJsonChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetJsonChartStylesPtrOutput) Gradient() OneDashboardPageWidgetJsonChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetJsonChartStyles) *OneDashboardPageWidgetJsonChartStylesGradient {
 		if v == nil {
@@ -22988,7 +23507,7 @@ func (o OneDashboardPageWidgetJsonChartStylesPtrOutput) Gradient() OneDashboardP
 	}).(OneDashboardPageWidgetJsonChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetJsonChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetJsonChartStyles) *string {
 		if v == nil {
@@ -22999,7 +23518,7 @@ func (o OneDashboardPageWidgetJsonChartStylesPtrOutput) LineInterpolation() pulu
 }
 
 type OneDashboardPageWidgetJsonChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -23015,7 +23534,7 @@ type OneDashboardPageWidgetJsonChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetJsonChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -23096,7 +23615,7 @@ func (o OneDashboardPageWidgetJsonChartStylesGradientOutput) ToOneDashboardPageW
 	}).(OneDashboardPageWidgetJsonChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetJsonChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -23125,7 +23644,7 @@ func (o OneDashboardPageWidgetJsonChartStylesGradientPtrOutput) Elem() OneDashbo
 	}).(OneDashboardPageWidgetJsonChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetJsonChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetJsonChartStylesGradient) *bool {
 		if v == nil {
@@ -23136,9 +23655,9 @@ func (o OneDashboardPageWidgetJsonChartStylesGradientPtrOutput) Enabled() pulumi
 }
 
 type OneDashboardPageWidgetJsonColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                         `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetJsonColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -23154,9 +23673,9 @@ type OneDashboardPageWidgetJsonColorInput interface {
 }
 
 type OneDashboardPageWidgetJsonColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                   `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetJsonColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -23211,12 +23730,15 @@ func (o OneDashboardPageWidgetJsonColorOutput) ToOneDashboardPageWidgetJsonColor
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetJsonColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetJsonColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetJsonColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetJsonColorOutput) SeriesOverrides() OneDashboardPageWidgetJsonColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonColor) []OneDashboardPageWidgetJsonColorSeriesOverride {
 		return v.SeriesOverrides
@@ -23244,7 +23766,7 @@ func (o OneDashboardPageWidgetJsonColorArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetJsonColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -23262,7 +23784,7 @@ type OneDashboardPageWidgetJsonColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetJsonColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -23319,7 +23841,7 @@ func (o OneDashboardPageWidgetJsonColorSeriesOverrideOutput) ToOneDashboardPageW
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetJsonColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -23350,13 +23872,13 @@ func (o OneDashboardPageWidgetJsonColorSeriesOverrideArrayOutput) Index(i pulumi
 }
 
 type OneDashboardPageWidgetJsonDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -23372,13 +23894,13 @@ type OneDashboardPageWidgetJsonDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetJsonDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -23433,22 +23955,22 @@ func (o OneDashboardPageWidgetJsonDataFormatOutput) ToOneDashboardPageWidgetJson
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetJsonDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetJsonDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetJsonDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetJsonDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -23474,9 +23996,9 @@ func (o OneDashboardPageWidgetJsonDataFormatArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetJsonInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -23492,9 +24014,9 @@ type OneDashboardPageWidgetJsonInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetJsonInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -23575,12 +24097,12 @@ func (o OneDashboardPageWidgetJsonInitialSortingOutput) ToOneDashboardPageWidget
 	}).(OneDashboardPageWidgetJsonInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetJsonInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetJsonInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -23609,7 +24131,7 @@ func (o OneDashboardPageWidgetJsonInitialSortingPtrOutput) Elem() OneDashboardPa
 	}).(OneDashboardPageWidgetJsonInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetJsonInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetJsonInitialSorting) *string {
 		if v == nil {
@@ -23619,7 +24141,7 @@ func (o OneDashboardPageWidgetJsonInitialSortingPtrOutput) Direction() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetJsonInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetJsonInitialSorting) *string {
 		if v == nil {
@@ -23630,9 +24152,9 @@ func (o OneDashboardPageWidgetJsonInitialSortingPtrOutput) Name() pulumi.StringP
 }
 
 type OneDashboardPageWidgetJsonNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -23648,9 +24170,9 @@ type OneDashboardPageWidgetJsonNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetJsonNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -23705,12 +24227,12 @@ func (o OneDashboardPageWidgetJsonNrqlQueryOutput) ToOneDashboardPageWidgetJsonN
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetJsonNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetJsonNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -23736,9 +24258,7 @@ func (o OneDashboardPageWidgetJsonNrqlQueryArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetJsonNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                             `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetJsonNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -23754,9 +24274,7 @@ type OneDashboardPageWidgetJsonNullValueInput interface {
 }
 
 type OneDashboardPageWidgetJsonNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                       `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetJsonNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -23811,12 +24329,10 @@ func (o OneDashboardPageWidgetJsonNullValueOutput) ToOneDashboardPageWidgetJsonN
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetJsonNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetJsonNullValueOutput) SeriesOverrides() OneDashboardPageWidgetJsonNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonNullValue) []OneDashboardPageWidgetJsonNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -23844,7 +24360,7 @@ func (o OneDashboardPageWidgetJsonNullValueArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetJsonNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -23862,7 +24378,7 @@ type OneDashboardPageWidgetJsonNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetJsonNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -23919,7 +24435,7 @@ func (o OneDashboardPageWidgetJsonNullValueSeriesOverrideOutput) ToOneDashboardP
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetJsonNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -23950,10 +24466,8 @@ func (o OneDashboardPageWidgetJsonNullValueSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetJsonUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetJsonUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                        `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetJsonUnitInput is an input type that accepts OneDashboardPageWidgetJsonUnitArgs and OneDashboardPageWidgetJsonUnitOutput values.
@@ -23968,10 +24482,8 @@ type OneDashboardPageWidgetJsonUnitInput interface {
 }
 
 type OneDashboardPageWidgetJsonUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetJsonUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                  `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetJsonUnitArgs) ElementType() reflect.Type {
@@ -24025,14 +24537,12 @@ func (o OneDashboardPageWidgetJsonUnitOutput) ToOneDashboardPageWidgetJsonUnitOu
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetJsonUnitOutput) SeriesOverrides() OneDashboardPageWidgetJsonUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonUnit) []OneDashboardPageWidgetJsonUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetJsonUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetJsonUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -24060,7 +24570,7 @@ func (o OneDashboardPageWidgetJsonUnitArrayOutput) Index(i pulumi.IntInput) OneD
 type OneDashboardPageWidgetJsonUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -24078,7 +24588,7 @@ type OneDashboardPageWidgetJsonUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetJsonUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -24138,7 +24648,7 @@ func (o OneDashboardPageWidgetJsonUnitSeriesOverrideOutput) SeriesName() pulumi.
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetJsonUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJsonUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -24164,55 +24674,50 @@ func (o OneDashboardPageWidgetJsonUnitSeriesOverrideArrayOutput) Index(i pulumi.
 }
 
 type OneDashboardPageWidgetLine struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetLineChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetLineColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  *OneDashboardPageWidgetLineChartTypes  `pulumi:"chartTypes"`
+	Colors      []OneDashboardPageWidgetLineColor      `pulumi:"colors"`
+	Column      int                                    `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetLineDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetLineFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                                `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetLineInitialSorting `pulumi:"initialSorting"`
-	// (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+	Id              *string                                   `pulumi:"id"`
+	IgnoreTimeRange *bool                                     `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetLineInitialSorting `pulumi:"initialSorting"`
+	// Specified if the label should be visible in the graph created when specified with thresholds.
 	IsLabelVisible *bool `pulumi:"isLabelVisible"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	LegendEnabled  *bool `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetLineNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetLineNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-	Thresholds []OneDashboardPageWidgetLineThreshold `pulumi:"thresholds"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  []OneDashboardPageWidgetLineNullValue `pulumi:"nullValues"`
+	RefreshRate *string                               `pulumi:"refreshRate"`
+	Row         int                                   `pulumi:"row"`
+	Thresholds  []OneDashboardPageWidgetLineThreshold `pulumi:"thresholds"`
+	// A title for the widget.
 	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip *OneDashboardPageWidgetLineTooltip `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetLineUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
-	// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
-	YAxisLeftZero *bool `pulumi:"yAxisLeftZero"`
-	// (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-	YAxisRight *OneDashboardPageWidgetLineYAxisRight `pulumi:"yAxisRight"`
+	Units   []OneDashboardPageWidgetLineUnit   `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes *OneDashboardPageWidgetLineUnstableChartTypes `pulumi:"unstableChartTypes"`
+	Width              *int                                          `pulumi:"width"`
+	YAxisLeftMax       *float64                                      `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       *float64                                      `pulumi:"yAxisLeftMin"`
+	// Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+	YAxisLeftScale *string `pulumi:"yAxisLeftScale"`
+	// Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
+	YAxisLeftZero *bool                                 `pulumi:"yAxisLeftZero"`
+	YAxisRight    *OneDashboardPageWidgetLineYAxisRight `pulumi:"yAxisRight"`
 }
 
 // OneDashboardPageWidgetLineInput is an input type that accepts OneDashboardPageWidgetLineArgs and OneDashboardPageWidgetLineOutput values.
@@ -24227,55 +24732,50 @@ type OneDashboardPageWidgetLineInput interface {
 }
 
 type OneDashboardPageWidgetLineArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles OneDashboardPageWidgetLineChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetLineColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  OneDashboardPageWidgetLineChartTypesPtrInput   `pulumi:"chartTypes"`
+	Colors      OneDashboardPageWidgetLineColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetLineDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetLineFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                          `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetLineInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+	Id              pulumi.StringPtrInput                            `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                              `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetLineInitialSortingPtrInput `pulumi:"initialSorting"`
+	// Specified if the label should be visible in the graph created when specified with thresholds.
 	IsLabelVisible pulumi.BoolPtrInput `pulumi:"isLabelVisible"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	LegendEnabled  pulumi.BoolPtrInput `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetLineNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetLineNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-	Thresholds OneDashboardPageWidgetLineThresholdArrayInput `pulumi:"thresholds"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  OneDashboardPageWidgetLineNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                         `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                               `pulumi:"row"`
+	Thresholds  OneDashboardPageWidgetLineThresholdArrayInput `pulumi:"thresholds"`
+	// A title for the widget.
 	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip OneDashboardPageWidgetLineTooltipPtrInput `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetLineUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
-	// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
-	YAxisLeftZero pulumi.BoolPtrInput `pulumi:"yAxisLeftZero"`
-	// (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-	YAxisRight OneDashboardPageWidgetLineYAxisRightPtrInput `pulumi:"yAxisRight"`
+	Units   OneDashboardPageWidgetLineUnitArrayInput  `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes OneDashboardPageWidgetLineUnstableChartTypesPtrInput `pulumi:"unstableChartTypes"`
+	Width              pulumi.IntPtrInput                                   `pulumi:"width"`
+	YAxisLeftMax       pulumi.Float64PtrInput                               `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       pulumi.Float64PtrInput                               `pulumi:"yAxisLeftMin"`
+	// Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+	YAxisLeftScale pulumi.StringPtrInput `pulumi:"yAxisLeftScale"`
+	// Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
+	YAxisLeftZero pulumi.BoolPtrInput                          `pulumi:"yAxisLeftZero"`
+	YAxisRight    OneDashboardPageWidgetLineYAxisRightPtrInput `pulumi:"yAxisRight"`
 }
 
 func (OneDashboardPageWidgetLineArgs) ElementType() reflect.Type {
@@ -24329,27 +24829,33 @@ func (o OneDashboardPageWidgetLineOutput) ToOneDashboardPageWidgetLineOutputWith
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetLineOutput) ChartStyles() OneDashboardPageWidgetLineChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetLineChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+// Combo chart type overrides per series.
+func (o OneDashboardPageWidgetLineOutput) ChartTypes() OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineChartTypes { return v.ChartTypes }).(OneDashboardPageWidgetLineChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLineOutput) Colors() OneDashboardPageWidgetLineColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineColor { return v.Colors }).(OneDashboardPageWidgetLineColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetLineOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetLineOutput) DataFormats() OneDashboardPageWidgetLineDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineDataFormat { return v.DataFormats }).(OneDashboardPageWidgetLineDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetLineOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLineOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
@@ -24359,7 +24865,6 @@ func (o OneDashboardPageWidgetLineOutput) Formulas() OneDashboardPageWidgetLineF
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineFormula { return v.Formulas }).(OneDashboardPageWidgetLineFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetLineOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -24369,67 +24874,71 @@ func (o OneDashboardPageWidgetLineOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetLineOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetLineOutput) InitialSorting() OneDashboardPageWidgetLineInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineInitialSorting { return v.InitialSorting }).(OneDashboardPageWidgetLineInitialSortingPtrOutput)
 }
 
-// (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+// Specified if the label should be visible in the graph created when specified with thresholds.
 func (o OneDashboardPageWidgetLineOutput) IsLabelVisible() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.IsLabelVisible }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetLineOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetLineOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLineOutput) NrqlQueries() OneDashboardPageWidgetLineNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetLineNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetLineOutput) NullValues() OneDashboardPageWidgetLineNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineNullValue { return v.NullValues }).(OneDashboardPageWidgetLineNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetLineOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetLineOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetLineOutput) Thresholds() OneDashboardPageWidgetLineThresholdArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineThreshold { return v.Thresholds }).(OneDashboardPageWidgetLineThresholdArrayOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetLineOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+// Tooltip configuration for the widget.
 func (o OneDashboardPageWidgetLineOutput) Tooltip() OneDashboardPageWidgetLineTooltipPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineTooltip { return v.Tooltip }).(OneDashboardPageWidgetLineTooltipPtrOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetLineOutput) Units() OneDashboardPageWidgetLineUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) []OneDashboardPageWidgetLineUnit { return v.Units }).(OneDashboardPageWidgetLineUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+// Combo chart type overrides per series.
+//
+// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+func (o OneDashboardPageWidgetLineOutput) UnstableChartTypes() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineUnstableChartTypes {
+		return v.UnstableChartTypes
+	}).(OneDashboardPageWidgetLineUnstableChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLineOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -24438,17 +24947,20 @@ func (o OneDashboardPageWidgetLineOutput) YAxisLeftMax() pulumi.Float64PtrOutput
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetLineOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
 
-// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+// Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+func (o OneDashboardPageWidgetLineOutput) YAxisLeftScale() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.YAxisLeftScale }).(pulumi.StringPtrOutput)
+}
+
+// Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
 func (o OneDashboardPageWidgetLineOutput) YAxisLeftZero() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.YAxisLeftZero }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
 func (o OneDashboardPageWidgetLineOutput) YAxisRight() OneDashboardPageWidgetLineYAxisRightPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *OneDashboardPageWidgetLineYAxisRight { return v.YAxisRight }).(OneDashboardPageWidgetLineYAxisRightPtrOutput)
 }
@@ -24474,10 +24986,14 @@ func (o OneDashboardPageWidgetLineArrayOutput) Index(i pulumi.IntInput) OneDashb
 }
 
 type OneDashboardPageWidgetLineChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetLineChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
+	// Global line width and per-series overrides. Applicable to line and area widgets.
+	LineWidths *OneDashboardPageWidgetLineChartStylesLineWidths `pulumi:"lineWidths"`
+	// Global point type and per-series overrides. Applicable to line and area widgets.
+	PointTypes *OneDashboardPageWidgetLineChartStylesPointTypes `pulumi:"pointTypes"`
 }
 
 // OneDashboardPageWidgetLineChartStylesInput is an input type that accepts OneDashboardPageWidgetLineChartStylesArgs and OneDashboardPageWidgetLineChartStylesOutput values.
@@ -24492,10 +25008,14 @@ type OneDashboardPageWidgetLineChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetLineChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetLineChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
+	// Global line width and per-series overrides. Applicable to line and area widgets.
+	LineWidths OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput `pulumi:"lineWidths"`
+	// Global point type and per-series overrides. Applicable to line and area widgets.
+	PointTypes OneDashboardPageWidgetLineChartStylesPointTypesPtrInput `pulumi:"pointTypes"`
 }
 
 func (OneDashboardPageWidgetLineChartStylesArgs) ElementType() reflect.Type {
@@ -24575,16 +25095,30 @@ func (o OneDashboardPageWidgetLineChartStylesOutput) ToOneDashboardPageWidgetLin
 	}).(OneDashboardPageWidgetLineChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetLineChartStylesOutput) Gradient() OneDashboardPageWidgetLineChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetLineChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetLineChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
+}
+
+// Global line width and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetLineChartStylesOutput) LineWidths() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesLineWidths {
+		return v.LineWidths
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput)
+}
+
+// Global point type and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetLineChartStylesOutput) PointTypes() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesPointTypes {
+		return v.PointTypes
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput)
 }
 
 type OneDashboardPageWidgetLineChartStylesPtrOutput struct{ *pulumi.OutputState }
@@ -24611,7 +25145,7 @@ func (o OneDashboardPageWidgetLineChartStylesPtrOutput) Elem() OneDashboardPageW
 	}).(OneDashboardPageWidgetLineChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetLineChartStylesPtrOutput) Gradient() OneDashboardPageWidgetLineChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesGradient {
 		if v == nil {
@@ -24621,7 +25155,7 @@ func (o OneDashboardPageWidgetLineChartStylesPtrOutput) Gradient() OneDashboardP
 	}).(OneDashboardPageWidgetLineChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetLineChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStyles) *string {
 		if v == nil {
@@ -24631,8 +25165,28 @@ func (o OneDashboardPageWidgetLineChartStylesPtrOutput) LineInterpolation() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
+// Global line width and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetLineChartStylesPtrOutput) LineWidths() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesLineWidths {
+		if v == nil {
+			return nil
+		}
+		return v.LineWidths
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput)
+}
+
+// Global point type and per-series overrides. Applicable to line and area widgets.
+func (o OneDashboardPageWidgetLineChartStylesPtrOutput) PointTypes() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStyles) *OneDashboardPageWidgetLineChartStylesPointTypes {
+		if v == nil {
+			return nil
+		}
+		return v.PointTypes
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput)
+}
+
 type OneDashboardPageWidgetLineChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -24648,7 +25202,7 @@ type OneDashboardPageWidgetLineChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetLineChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -24729,7 +25283,7 @@ func (o OneDashboardPageWidgetLineChartStylesGradientOutput) ToOneDashboardPageW
 	}).(OneDashboardPageWidgetLineChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetLineChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -24758,7 +25312,7 @@ func (o OneDashboardPageWidgetLineChartStylesGradientPtrOutput) Elem() OneDashbo
 	}).(OneDashboardPageWidgetLineChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetLineChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesGradient) *bool {
 		if v == nil {
@@ -24768,10 +25322,771 @@ func (o OneDashboardPageWidgetLineChartStylesGradientPtrOutput) Enabled() pulumi
 	}).(pulumi.BoolPtrOutput)
 }
 
+type OneDashboardPageWidgetLineChartStylesLineWidths struct {
+	// Global line width for all series. Accepted values are 1, 2, 3, 4.
+	LineWidth       *int                                                            `pulumi:"lineWidth"`
+	SeriesOverrides []OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetLineChartStylesLineWidthsInput is an input type that accepts OneDashboardPageWidgetLineChartStylesLineWidthsArgs and OneDashboardPageWidgetLineChartStylesLineWidthsOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesLineWidthsInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesLineWidthsArgs{...}
+type OneDashboardPageWidgetLineChartStylesLineWidthsInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsOutput() OneDashboardPageWidgetLineChartStylesLineWidthsOutput
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsArgs struct {
+	// Global line width for all series. Accepted values are 1, 2, 3, 4.
+	LineWidth       pulumi.IntPtrInput                                                      `pulumi:"lineWidth"`
+	SeriesOverrides OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidths)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsOutput() OneDashboardPageWidgetLineChartStylesLineWidthsOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesLineWidthsOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesLineWidthsOutput)
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesLineWidthsOutput).ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput is an input type that accepts OneDashboardPageWidgetLineChartStylesLineWidthsArgs, OneDashboardPageWidgetLineChartStylesLineWidthsPtr and OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput` via:
+//
+//	        OneDashboardPageWidgetLineChartStylesLineWidthsArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput
+}
+
+type oneDashboardPageWidgetLineChartStylesLineWidthsPtrType OneDashboardPageWidgetLineChartStylesLineWidthsArgs
+
+func OneDashboardPageWidgetLineChartStylesLineWidthsPtr(v *OneDashboardPageWidgetLineChartStylesLineWidthsArgs) OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput {
+	return (*oneDashboardPageWidgetLineChartStylesLineWidthsPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetLineChartStylesLineWidthsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartStylesLineWidths)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetLineChartStylesLineWidthsPtrType) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetLineChartStylesLineWidthsPtrType) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidths)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsOutput() OneDashboardPageWidgetLineChartStylesLineWidthsOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o.ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetLineChartStylesLineWidths) *OneDashboardPageWidgetLineChartStylesLineWidths {
+		return &v
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput)
+}
+
+// Global line width for all series. Accepted values are 1, 2, 3, 4.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) LineWidth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidths) *int { return v.LineWidth }).(pulumi.IntPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidths) []OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartStylesLineWidths)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput() OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) Elem() OneDashboardPageWidgetLineChartStylesLineWidthsOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesLineWidths) OneDashboardPageWidgetLineChartStylesLineWidths {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetLineChartStylesLineWidths
+		return ret
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsOutput)
+}
+
+// Global line width for all series. Accepted values are 1, 2, 3, 4.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) LineWidth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesLineWidths) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LineWidth
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesLineWidths) []OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride struct {
+	// Line width for this series. Accepted values are 1, 2, 3, 4.
+	LineWidth *int `pulumi:"lineWidth"`
+	// Series name to override.
+	SeriesName string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs and OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs{...}
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs struct {
+	// Line width for this series. Accepted values are 1, 2, 3, 4.
+	LineWidth pulumi.IntPtrInput `pulumi:"lineWidth"`
+	// Series name to override.
+	SeriesName pulumi.StringInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray and OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray{ OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray []OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput {
+	return o
+}
+
+// Line width for this series. Accepted values are 1, 2, 3, 4.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) LineWidth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride) *int { return v.LineWidth }).(pulumi.IntPtrOutput)
+}
+
+// Series name to override.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) SeriesName() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride) string { return v.SeriesName }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypes struct {
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType       *string                                                         `pulumi:"pointType"`
+	SeriesOverrides []OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetLineChartStylesPointTypesInput is an input type that accepts OneDashboardPageWidgetLineChartStylesPointTypesArgs and OneDashboardPageWidgetLineChartStylesPointTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesPointTypesInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesPointTypesArgs{...}
+type OneDashboardPageWidgetLineChartStylesPointTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesPointTypesOutput() OneDashboardPageWidgetLineChartStylesPointTypesOutput
+	ToOneDashboardPageWidgetLineChartStylesPointTypesOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesPointTypesOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesArgs struct {
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType       pulumi.StringPtrInput                                                   `pulumi:"pointType"`
+	SeriesOverrides OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesOutput() OneDashboardPageWidgetLineChartStylesPointTypesOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesPointTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesPointTypesOutput)
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutput() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesPointTypesOutput).ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetLineChartStylesPointTypesPtrInput is an input type that accepts OneDashboardPageWidgetLineChartStylesPointTypesArgs, OneDashboardPageWidgetLineChartStylesPointTypesPtr and OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesPointTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetLineChartStylesPointTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetLineChartStylesPointTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutput() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput
+	ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput
+}
+
+type oneDashboardPageWidgetLineChartStylesPointTypesPtrType OneDashboardPageWidgetLineChartStylesPointTypesArgs
+
+func OneDashboardPageWidgetLineChartStylesPointTypesPtr(v *OneDashboardPageWidgetLineChartStylesPointTypesArgs) OneDashboardPageWidgetLineChartStylesPointTypesPtrInput {
+	return (*oneDashboardPageWidgetLineChartStylesPointTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetLineChartStylesPointTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartStylesPointTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetLineChartStylesPointTypesPtrType) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutput() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetLineChartStylesPointTypesPtrType) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesOutput() OneDashboardPageWidgetLineChartStylesPointTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutput() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetLineChartStylesPointTypes) *OneDashboardPageWidgetLineChartStylesPointTypes {
+		return &v
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput)
+}
+
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypes) *string { return v.PointType }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypes) []OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartStylesPointTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutput() OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) Elem() OneDashboardPageWidgetLineChartStylesPointTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesPointTypes) OneDashboardPageWidgetLineChartStylesPointTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetLineChartStylesPointTypes
+		return ret
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesOutput)
+}
+
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesPointTypes) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PointType
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesPointTypes) []OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride struct {
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType *string `pulumi:"pointType"`
+	// Series name to override.
+	SeriesName string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs and OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs struct {
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	PointType pulumi.StringPtrInput `pulumi:"pointType"`
+	// Series name to override.
+	SeriesName pulumi.StringInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray and OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray{ OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray []OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput {
+	return o
+}
+
+// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) PointType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride) *string { return v.PointType }).(pulumi.StringPtrOutput)
+}
+
+// Series name to override.
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) SeriesName() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride) string { return v.SeriesName }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetLineChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetLineChartTypesInput is an input type that accepts OneDashboardPageWidgetLineChartTypesArgs and OneDashboardPageWidgetLineChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartTypesInput` via:
+//
+//	OneDashboardPageWidgetLineChartTypesArgs{...}
+type OneDashboardPageWidgetLineChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartTypesOutput() OneDashboardPageWidgetLineChartTypesOutput
+	ToOneDashboardPageWidgetLineChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetLineChartTypesOutput
+}
+
+type OneDashboardPageWidgetLineChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetLineChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartTypesArgs) ToOneDashboardPageWidgetLineChartTypesOutput() OneDashboardPageWidgetLineChartTypesOutput {
+	return i.ToOneDashboardPageWidgetLineChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartTypesArgs) ToOneDashboardPageWidgetLineChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetLineChartTypesArgs) ToOneDashboardPageWidgetLineChartTypesPtrOutput() OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartTypesArgs) ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartTypesOutput).ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetLineChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetLineChartTypesArgs, OneDashboardPageWidgetLineChartTypesPtr and OneDashboardPageWidgetLineChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetLineChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetLineChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartTypesPtrOutput() OneDashboardPageWidgetLineChartTypesPtrOutput
+	ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetLineChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetLineChartTypesPtrType OneDashboardPageWidgetLineChartTypesArgs
+
+func OneDashboardPageWidgetLineChartTypesPtr(v *OneDashboardPageWidgetLineChartTypesArgs) OneDashboardPageWidgetLineChartTypesPtrInput {
+	return (*oneDashboardPageWidgetLineChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetLineChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetLineChartTypesPtrType) ToOneDashboardPageWidgetLineChartTypesPtrOutput() OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetLineChartTypesPtrType) ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartTypesOutput) ToOneDashboardPageWidgetLineChartTypesOutput() OneDashboardPageWidgetLineChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesOutput) ToOneDashboardPageWidgetLineChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesOutput) ToOneDashboardPageWidgetLineChartTypesPtrOutput() OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetLineChartTypesOutput) ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetLineChartTypes) *OneDashboardPageWidgetLineChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetLineChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartTypes) []OneDashboardPageWidgetLineChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartTypesPtrOutput) ToOneDashboardPageWidgetLineChartTypesPtrOutput() OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesPtrOutput) ToOneDashboardPageWidgetLineChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesPtrOutput) Elem() OneDashboardPageWidgetLineChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartTypes) OneDashboardPageWidgetLineChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetLineChartTypes
+		return ret
+	}).(OneDashboardPageWidgetLineChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetLineChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartTypes) []OneDashboardPageWidgetLineChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetLineChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs and OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetLineChartTypesSeriesOverrideArray and OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetLineChartTypesSeriesOverrideArray{ OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideArray []OneDashboardPageWidgetLineChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetLineChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetLineChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetLineColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                         `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetLineColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -24787,9 +26102,9 @@ type OneDashboardPageWidgetLineColorInput interface {
 }
 
 type OneDashboardPageWidgetLineColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                   `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetLineColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -24844,12 +26159,15 @@ func (o OneDashboardPageWidgetLineColorOutput) ToOneDashboardPageWidgetLineColor
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetLineColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetLineColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLineColorOutput) SeriesOverrides() OneDashboardPageWidgetLineColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineColor) []OneDashboardPageWidgetLineColorSeriesOverride {
 		return v.SeriesOverrides
@@ -24877,7 +26195,7 @@ func (o OneDashboardPageWidgetLineColorArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetLineColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -24895,7 +26213,7 @@ type OneDashboardPageWidgetLineColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetLineColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -24952,7 +26270,7 @@ func (o OneDashboardPageWidgetLineColorSeriesOverrideOutput) ToOneDashboardPageW
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetLineColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -24983,13 +26301,13 @@ func (o OneDashboardPageWidgetLineColorSeriesOverrideArrayOutput) Index(i pulumi
 }
 
 type OneDashboardPageWidgetLineDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -25005,13 +26323,13 @@ type OneDashboardPageWidgetLineDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetLineDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -25066,22 +26384,22 @@ func (o OneDashboardPageWidgetLineDataFormatOutput) ToOneDashboardPageWidgetLine
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetLineDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLineDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetLineDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetLineDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -25213,9 +26531,9 @@ func (o OneDashboardPageWidgetLineFormulaArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetLineInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -25231,9 +26549,9 @@ type OneDashboardPageWidgetLineInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetLineInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -25314,12 +26632,12 @@ func (o OneDashboardPageWidgetLineInitialSortingOutput) ToOneDashboardPageWidget
 	}).(OneDashboardPageWidgetLineInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetLineInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLineInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -25348,7 +26666,7 @@ func (o OneDashboardPageWidgetLineInitialSortingPtrOutput) Elem() OneDashboardPa
 	}).(OneDashboardPageWidgetLineInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetLineInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineInitialSorting) *string {
 		if v == nil {
@@ -25358,7 +26676,7 @@ func (o OneDashboardPageWidgetLineInitialSortingPtrOutput) Direction() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLineInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineInitialSorting) *string {
 		if v == nil {
@@ -25369,9 +26687,9 @@ func (o OneDashboardPageWidgetLineInitialSortingPtrOutput) Name() pulumi.StringP
 }
 
 type OneDashboardPageWidgetLineNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -25387,9 +26705,9 @@ type OneDashboardPageWidgetLineNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetLineNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -25444,12 +26762,12 @@ func (o OneDashboardPageWidgetLineNrqlQueryOutput) ToOneDashboardPageWidgetLineN
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetLineNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetLineNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -25475,9 +26793,7 @@ func (o OneDashboardPageWidgetLineNrqlQueryArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetLineNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                             `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetLineNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -25493,9 +26809,7 @@ type OneDashboardPageWidgetLineNullValueInput interface {
 }
 
 type OneDashboardPageWidgetLineNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                       `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetLineNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -25550,12 +26864,10 @@ func (o OneDashboardPageWidgetLineNullValueOutput) ToOneDashboardPageWidgetLineN
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetLineNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetLineNullValueOutput) SeriesOverrides() OneDashboardPageWidgetLineNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineNullValue) []OneDashboardPageWidgetLineNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -25583,7 +26895,7 @@ func (o OneDashboardPageWidgetLineNullValueArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetLineNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -25601,7 +26913,7 @@ type OneDashboardPageWidgetLineNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetLineNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -25658,7 +26970,7 @@ func (o OneDashboardPageWidgetLineNullValueSeriesOverrideOutput) ToOneDashboardP
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetLineNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -25689,13 +27001,13 @@ func (o OneDashboardPageWidgetLineNullValueSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetLineThreshold struct {
-	// The value 'from' which the threshold would need to be applied.
+	// The number from which the range starts in thresholds.
 	From *string `pulumi:"from"`
-	// The title of the dashboard.
+	// Name of the threshold created.
 	Name *string `pulumi:"name"`
-	// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+	// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 	Severity *string `pulumi:"severity"`
-	// The value until which the threshold would need to be applied.
+	// The number at which the range ends in thresholds.
 	To *string `pulumi:"to"`
 }
 
@@ -25711,13 +27023,13 @@ type OneDashboardPageWidgetLineThresholdInput interface {
 }
 
 type OneDashboardPageWidgetLineThresholdArgs struct {
-	// The value 'from' which the threshold would need to be applied.
+	// The number from which the range starts in thresholds.
 	From pulumi.StringPtrInput `pulumi:"from"`
-	// The title of the dashboard.
+	// Name of the threshold created.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+	// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// The value until which the threshold would need to be applied.
+	// The number at which the range ends in thresholds.
 	To pulumi.StringPtrInput `pulumi:"to"`
 }
 
@@ -25772,22 +27084,22 @@ func (o OneDashboardPageWidgetLineThresholdOutput) ToOneDashboardPageWidgetLineT
 	return o
 }
 
-// The value 'from' which the threshold would need to be applied.
+// The number from which the range starts in thresholds.
 func (o OneDashboardPageWidgetLineThresholdOutput) From() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineThreshold) *string { return v.From }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// Name of the threshold created.
 func (o OneDashboardPageWidgetLineThresholdOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineThreshold) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 func (o OneDashboardPageWidgetLineThresholdOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineThreshold) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// The value until which the threshold would need to be applied.
+// The number at which the range ends in thresholds.
 func (o OneDashboardPageWidgetLineThresholdOutput) To() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineThreshold) *string { return v.To }).(pulumi.StringPtrOutput)
 }
@@ -25813,7 +27125,7 @@ func (o OneDashboardPageWidgetLineThresholdArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetLineTooltip struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode string `pulumi:"mode"`
 }
 
@@ -25829,7 +27141,7 @@ type OneDashboardPageWidgetLineTooltipInput interface {
 }
 
 type OneDashboardPageWidgetLineTooltipArgs struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode pulumi.StringInput `pulumi:"mode"`
 }
 
@@ -25910,7 +27222,7 @@ func (o OneDashboardPageWidgetLineTooltipOutput) ToOneDashboardPageWidgetLineToo
 	}).(OneDashboardPageWidgetLineTooltipPtrOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetLineTooltipOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineTooltip) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -25939,7 +27251,7 @@ func (o OneDashboardPageWidgetLineTooltipPtrOutput) Elem() OneDashboardPageWidge
 	}).(OneDashboardPageWidgetLineTooltipOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetLineTooltipPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineTooltip) *string {
 		if v == nil {
@@ -25950,10 +27262,8 @@ func (o OneDashboardPageWidgetLineTooltipPtrOutput) Mode() pulumi.StringPtrOutpu
 }
 
 type OneDashboardPageWidgetLineUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetLineUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                        `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetLineUnitInput is an input type that accepts OneDashboardPageWidgetLineUnitArgs and OneDashboardPageWidgetLineUnitOutput values.
@@ -25968,10 +27278,8 @@ type OneDashboardPageWidgetLineUnitInput interface {
 }
 
 type OneDashboardPageWidgetLineUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetLineUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                  `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetLineUnitArgs) ElementType() reflect.Type {
@@ -26025,14 +27333,12 @@ func (o OneDashboardPageWidgetLineUnitOutput) ToOneDashboardPageWidgetLineUnitOu
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetLineUnitOutput) SeriesOverrides() OneDashboardPageWidgetLineUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineUnit) []OneDashboardPageWidgetLineUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetLineUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetLineUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -26060,7 +27366,7 @@ func (o OneDashboardPageWidgetLineUnitArrayOutput) Index(i pulumi.IntInput) OneD
 type OneDashboardPageWidgetLineUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -26078,7 +27384,7 @@ type OneDashboardPageWidgetLineUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetLineUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -26138,7 +27444,7 @@ func (o OneDashboardPageWidgetLineUnitSeriesOverrideOutput) SeriesName() pulumi.
 	return o.ApplyT(func(v OneDashboardPageWidgetLineUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetLineUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -26163,14 +27469,257 @@ func (o OneDashboardPageWidgetLineUnitSeriesOverrideArrayOutput) Index(i pulumi.
 	}).(OneDashboardPageWidgetLineUnitSeriesOverrideOutput)
 }
 
+type OneDashboardPageWidgetLineUnstableChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetLineUnstableChartTypesInput is an input type that accepts OneDashboardPageWidgetLineUnstableChartTypesArgs and OneDashboardPageWidgetLineUnstableChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineUnstableChartTypesInput` via:
+//
+//	OneDashboardPageWidgetLineUnstableChartTypesArgs{...}
+type OneDashboardPageWidgetLineUnstableChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineUnstableChartTypesOutput() OneDashboardPageWidgetLineUnstableChartTypesOutput
+	ToOneDashboardPageWidgetLineUnstableChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetLineUnstableChartTypesOutput
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetLineUnstableChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesArgs) ToOneDashboardPageWidgetLineUnstableChartTypesOutput() OneDashboardPageWidgetLineUnstableChartTypesOutput {
+	return i.ToOneDashboardPageWidgetLineUnstableChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesArgs) ToOneDashboardPageWidgetLineUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineUnstableChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesArgs) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutput() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesArgs) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineUnstableChartTypesOutput).ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetLineUnstableChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetLineUnstableChartTypesArgs, OneDashboardPageWidgetLineUnstableChartTypesPtr and OneDashboardPageWidgetLineUnstableChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineUnstableChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetLineUnstableChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetLineUnstableChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutput() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput
+	ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetLineUnstableChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetLineUnstableChartTypesPtrType OneDashboardPageWidgetLineUnstableChartTypesArgs
+
+func OneDashboardPageWidgetLineUnstableChartTypesPtr(v *OneDashboardPageWidgetLineUnstableChartTypesArgs) OneDashboardPageWidgetLineUnstableChartTypesPtrInput {
+	return (*oneDashboardPageWidgetLineUnstableChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetLineUnstableChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineUnstableChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetLineUnstableChartTypesPtrType) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutput() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetLineUnstableChartTypesPtrType) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineUnstableChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineUnstableChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesOutput) ToOneDashboardPageWidgetLineUnstableChartTypesOutput() OneDashboardPageWidgetLineUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesOutput) ToOneDashboardPageWidgetLineUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesOutput) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutput() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesOutput) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetLineUnstableChartTypes) *OneDashboardPageWidgetLineUnstableChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetLineUnstableChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineUnstableChartTypes) []OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineUnstableChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetLineUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutput() OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetLineUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesPtrOutput) Elem() OneDashboardPageWidgetLineUnstableChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineUnstableChartTypes) OneDashboardPageWidgetLineUnstableChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetLineUnstableChartTypes
+		return ret
+	}).(OneDashboardPageWidgetLineUnstableChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineUnstableChartTypes) []OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs and OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray and OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray{ OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray []OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetLineYAxisRight struct {
 	// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 	YAxisRightMax *float64 `pulumi:"yAxisRightMax"`
-	// , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+	// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 	YAxisRightMin *float64 `pulumi:"yAxisRightMin"`
-	// (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+	// Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+	YAxisRightScale *string `pulumi:"yAxisRightScale"`
+	// A set of series that helps specify the Y-Axis on the right of the line widget.
 	YAxisRightSeries []string `pulumi:"yAxisRightSeries"`
-	// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+	// An attribute that helps specify the Y-Axis on the right of the line widget.
 	YAxisRightZero *bool `pulumi:"yAxisRightZero"`
 }
 
@@ -26188,11 +27737,13 @@ type OneDashboardPageWidgetLineYAxisRightInput interface {
 type OneDashboardPageWidgetLineYAxisRightArgs struct {
 	// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 	YAxisRightMax pulumi.Float64PtrInput `pulumi:"yAxisRightMax"`
-	// , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+	// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 	YAxisRightMin pulumi.Float64PtrInput `pulumi:"yAxisRightMin"`
-	// (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+	// Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+	YAxisRightScale pulumi.StringPtrInput `pulumi:"yAxisRightScale"`
+	// A set of series that helps specify the Y-Axis on the right of the line widget.
 	YAxisRightSeries pulumi.StringArrayInput `pulumi:"yAxisRightSeries"`
-	// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+	// An attribute that helps specify the Y-Axis on the right of the line widget.
 	YAxisRightZero pulumi.BoolPtrInput `pulumi:"yAxisRightZero"`
 }
 
@@ -26278,17 +27829,22 @@ func (o OneDashboardPageWidgetLineYAxisRightOutput) YAxisRightMax() pulumi.Float
 	return o.ApplyT(func(v OneDashboardPageWidgetLineYAxisRight) *float64 { return v.YAxisRightMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightOutput) YAxisRightMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineYAxisRight) *float64 { return v.YAxisRightMin }).(pulumi.Float64PtrOutput)
 }
 
-// (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+// Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+func (o OneDashboardPageWidgetLineYAxisRightOutput) YAxisRightScale() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineYAxisRight) *string { return v.YAxisRightScale }).(pulumi.StringPtrOutput)
+}
+
+// A set of series that helps specify the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightOutput) YAxisRightSeries() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineYAxisRight) []string { return v.YAxisRightSeries }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+// An attribute that helps specify the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightOutput) YAxisRightZero() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineYAxisRight) *bool { return v.YAxisRightZero }).(pulumi.BoolPtrOutput)
 }
@@ -26327,7 +27883,7 @@ func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightMax() pulumi.Fl
 	}).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+// Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineYAxisRight) *float64 {
 		if v == nil {
@@ -26337,7 +27893,17 @@ func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightMin() pulumi.Fl
 	}).(pulumi.Float64PtrOutput)
 }
 
-// (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+// Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightScale() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineYAxisRight) *string {
+		if v == nil {
+			return nil
+		}
+		return v.YAxisRightScale
+	}).(pulumi.StringPtrOutput)
+}
+
+// A set of series that helps specify the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightSeries() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineYAxisRight) []string {
 		if v == nil {
@@ -26347,7 +27913,7 @@ func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightSeries() pulumi
 	}).(pulumi.StringArrayOutput)
 }
 
-// (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+// An attribute that helps specify the Y-Axis on the right of the line widget.
 func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightZero() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineYAxisRight) *bool {
 		if v == nil {
@@ -26358,43 +27924,32 @@ func (o OneDashboardPageWidgetLineYAxisRightPtrOutput) YAxisRightZero() pulumi.B
 }
 
 type OneDashboardPageWidgetLogTable struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetLogTableChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetLogTableColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetLogTableColor      `pulumi:"colors"`
+	Column      int                                        `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetLogTableDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetLogTableInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                       `pulumi:"id"`
+	IgnoreTimeRange *bool                                         `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetLogTableInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                         `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                   `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetLogTableNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetLogTableNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetLogTableUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	NullValues  []OneDashboardPageWidgetLogTableNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                   `pulumi:"refreshRate"`
+	Row         int                                       `pulumi:"row"`
+	// A title for the widget.
+	Title        string                               `pulumi:"title"`
+	Units        []OneDashboardPageWidgetLogTableUnit `pulumi:"units"`
+	Width        *int                                 `pulumi:"width"`
+	YAxisLeftMax *float64                             `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                             `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetLogTableInput is an input type that accepts OneDashboardPageWidgetLogTableArgs and OneDashboardPageWidgetLogTableOutput values.
@@ -26409,43 +27964,32 @@ type OneDashboardPageWidgetLogTableInput interface {
 }
 
 type OneDashboardPageWidgetLogTableArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetLogTableChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetLogTableColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetLogTableChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetLogTableColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                    `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetLogTableDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetLogTableInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                                `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                  `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetLogTableInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                  `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                             `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetLogTableNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetLogTableNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetLogTableUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	NullValues  OneDashboardPageWidgetLogTableNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                             `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                   `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                           `pulumi:"title"`
+	Units        OneDashboardPageWidgetLogTableUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                           `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                       `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                       `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetLogTableArgs) ElementType() reflect.Type {
@@ -26499,36 +28043,36 @@ func (o OneDashboardPageWidgetLogTableOutput) ToOneDashboardPageWidgetLogTableOu
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetLogTableOutput) ChartStyles() OneDashboardPageWidgetLogTableChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *OneDashboardPageWidgetLogTableChartStyles {
 		return v.ChartStyles
 	}).(OneDashboardPageWidgetLogTableChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetLogTableOutput) Colors() OneDashboardPageWidgetLogTableColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) []OneDashboardPageWidgetLogTableColor { return v.Colors }).(OneDashboardPageWidgetLogTableColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetLogTableOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetLogTableOutput) DataFormats() OneDashboardPageWidgetLogTableDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) []OneDashboardPageWidgetLogTableDataFormat {
 		return v.DataFormats
 	}).(OneDashboardPageWidgetLogTableDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetLogTableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLogTableOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetLogTableOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -26538,54 +28082,50 @@ func (o OneDashboardPageWidgetLogTableOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetLogTableOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetLogTableOutput) InitialSorting() OneDashboardPageWidgetLogTableInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *OneDashboardPageWidgetLogTableInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetLogTableInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetLogTableOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetLogTableOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLogTableOutput) NrqlQueries() OneDashboardPageWidgetLogTableNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) []OneDashboardPageWidgetLogTableNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetLogTableNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetLogTableOutput) NullValues() OneDashboardPageWidgetLogTableNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) []OneDashboardPageWidgetLogTableNullValue { return v.NullValues }).(OneDashboardPageWidgetLogTableNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetLogTableOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetLogTableOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetLogTableOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetLogTableOutput) Units() OneDashboardPageWidgetLogTableUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) []OneDashboardPageWidgetLogTableUnit { return v.Units }).(OneDashboardPageWidgetLogTableUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetLogTableOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -26594,7 +28134,6 @@ func (o OneDashboardPageWidgetLogTableOutput) YAxisLeftMax() pulumi.Float64PtrOu
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetLogTableOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -26620,9 +28159,9 @@ func (o OneDashboardPageWidgetLogTableArrayOutput) Index(i pulumi.IntInput) OneD
 }
 
 type OneDashboardPageWidgetLogTableChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetLogTableChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -26638,9 +28177,9 @@ type OneDashboardPageWidgetLogTableChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetLogTableChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetLogTableChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -26721,14 +28260,14 @@ func (o OneDashboardPageWidgetLogTableChartStylesOutput) ToOneDashboardPageWidge
 	}).(OneDashboardPageWidgetLogTableChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetLogTableChartStylesOutput) Gradient() OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableChartStyles) *OneDashboardPageWidgetLogTableChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetLogTableChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -26757,7 +28296,7 @@ func (o OneDashboardPageWidgetLogTableChartStylesPtrOutput) Elem() OneDashboardP
 	}).(OneDashboardPageWidgetLogTableChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetLogTableChartStylesPtrOutput) Gradient() OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLogTableChartStyles) *OneDashboardPageWidgetLogTableChartStylesGradient {
 		if v == nil {
@@ -26767,7 +28306,7 @@ func (o OneDashboardPageWidgetLogTableChartStylesPtrOutput) Gradient() OneDashbo
 	}).(OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetLogTableChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLogTableChartStyles) *string {
 		if v == nil {
@@ -26778,7 +28317,7 @@ func (o OneDashboardPageWidgetLogTableChartStylesPtrOutput) LineInterpolation() 
 }
 
 type OneDashboardPageWidgetLogTableChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -26794,7 +28333,7 @@ type OneDashboardPageWidgetLogTableChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetLogTableChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -26875,7 +28414,7 @@ func (o OneDashboardPageWidgetLogTableChartStylesGradientOutput) ToOneDashboardP
 	}).(OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetLogTableChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -26904,7 +28443,7 @@ func (o OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput) Elem() OneDa
 	}).(OneDashboardPageWidgetLogTableChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLogTableChartStylesGradient) *bool {
 		if v == nil {
@@ -26915,9 +28454,9 @@ func (o OneDashboardPageWidgetLogTableChartStylesGradientPtrOutput) Enabled() pu
 }
 
 type OneDashboardPageWidgetLogTableColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                             `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetLogTableColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -26933,9 +28472,9 @@ type OneDashboardPageWidgetLogTableColorInput interface {
 }
 
 type OneDashboardPageWidgetLogTableColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                       `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetLogTableColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -26990,12 +28529,15 @@ func (o OneDashboardPageWidgetLogTableColorOutput) ToOneDashboardPageWidgetLogTa
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetLogTableColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetLogTableColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLogTableColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetLogTableColorOutput) SeriesOverrides() OneDashboardPageWidgetLogTableColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableColor) []OneDashboardPageWidgetLogTableColorSeriesOverride {
 		return v.SeriesOverrides
@@ -27023,7 +28565,7 @@ func (o OneDashboardPageWidgetLogTableColorArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetLogTableColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -27041,7 +28583,7 @@ type OneDashboardPageWidgetLogTableColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetLogTableColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -27098,7 +28640,7 @@ func (o OneDashboardPageWidgetLogTableColorSeriesOverrideOutput) ToOneDashboardP
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetLogTableColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -27129,13 +28671,13 @@ func (o OneDashboardPageWidgetLogTableColorSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetLogTableDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -27151,13 +28693,13 @@ type OneDashboardPageWidgetLogTableDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetLogTableDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -27212,22 +28754,22 @@ func (o OneDashboardPageWidgetLogTableDataFormatOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetLogTableDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLogTableDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetLogTableDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetLogTableDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -27253,9 +28795,9 @@ func (o OneDashboardPageWidgetLogTableDataFormatArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetLogTableInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -27271,9 +28813,9 @@ type OneDashboardPageWidgetLogTableInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetLogTableInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -27354,12 +28896,12 @@ func (o OneDashboardPageWidgetLogTableInitialSortingOutput) ToOneDashboardPageWi
 	}).(OneDashboardPageWidgetLogTableInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetLogTableInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLogTableInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -27388,7 +28930,7 @@ func (o OneDashboardPageWidgetLogTableInitialSortingPtrOutput) Elem() OneDashboa
 	}).(OneDashboardPageWidgetLogTableInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetLogTableInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLogTableInitialSorting) *string {
 		if v == nil {
@@ -27398,7 +28940,7 @@ func (o OneDashboardPageWidgetLogTableInitialSortingPtrOutput) Direction() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetLogTableInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLogTableInitialSorting) *string {
 		if v == nil {
@@ -27409,9 +28951,9 @@ func (o OneDashboardPageWidgetLogTableInitialSortingPtrOutput) Name() pulumi.Str
 }
 
 type OneDashboardPageWidgetLogTableNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -27427,9 +28969,9 @@ type OneDashboardPageWidgetLogTableNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetLogTableNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -27484,12 +29026,12 @@ func (o OneDashboardPageWidgetLogTableNrqlQueryOutput) ToOneDashboardPageWidgetL
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetLogTableNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetLogTableNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -27515,9 +29057,7 @@ func (o OneDashboardPageWidgetLogTableNrqlQueryArrayOutput) Index(i pulumi.IntIn
 }
 
 type OneDashboardPageWidgetLogTableNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                 `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetLogTableNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -27533,9 +29073,7 @@ type OneDashboardPageWidgetLogTableNullValueInput interface {
 }
 
 type OneDashboardPageWidgetLogTableNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                           `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetLogTableNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -27590,12 +29128,10 @@ func (o OneDashboardPageWidgetLogTableNullValueOutput) ToOneDashboardPageWidgetL
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetLogTableNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetLogTableNullValueOutput) SeriesOverrides() OneDashboardPageWidgetLogTableNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableNullValue) []OneDashboardPageWidgetLogTableNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -27623,7 +29159,7 @@ func (o OneDashboardPageWidgetLogTableNullValueArrayOutput) Index(i pulumi.IntIn
 }
 
 type OneDashboardPageWidgetLogTableNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -27641,7 +29177,7 @@ type OneDashboardPageWidgetLogTableNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetLogTableNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -27698,7 +29234,7 @@ func (o OneDashboardPageWidgetLogTableNullValueSeriesOverrideOutput) ToOneDashbo
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetLogTableNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -27729,10 +29265,8 @@ func (o OneDashboardPageWidgetLogTableNullValueSeriesOverrideArrayOutput) Index(
 }
 
 type OneDashboardPageWidgetLogTableUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetLogTableUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                            `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetLogTableUnitInput is an input type that accepts OneDashboardPageWidgetLogTableUnitArgs and OneDashboardPageWidgetLogTableUnitOutput values.
@@ -27747,10 +29281,8 @@ type OneDashboardPageWidgetLogTableUnitInput interface {
 }
 
 type OneDashboardPageWidgetLogTableUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetLogTableUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                      `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetLogTableUnitArgs) ElementType() reflect.Type {
@@ -27804,14 +29336,12 @@ func (o OneDashboardPageWidgetLogTableUnitOutput) ToOneDashboardPageWidgetLogTab
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetLogTableUnitOutput) SeriesOverrides() OneDashboardPageWidgetLogTableUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableUnit) []OneDashboardPageWidgetLogTableUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetLogTableUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetLogTableUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -27839,7 +29369,7 @@ func (o OneDashboardPageWidgetLogTableUnitArrayOutput) Index(i pulumi.IntInput) 
 type OneDashboardPageWidgetLogTableUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -27857,7 +29387,7 @@ type OneDashboardPageWidgetLogTableUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetLogTableUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -27917,7 +29447,7 @@ func (o OneDashboardPageWidgetLogTableUnitSeriesOverrideOutput) SeriesName() pul
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetLogTableUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTableUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -27943,43 +29473,32 @@ func (o OneDashboardPageWidgetLogTableUnitSeriesOverrideArrayOutput) Index(i pul
 }
 
 type OneDashboardPageWidgetMarkdown struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetMarkdownChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetMarkdownColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetMarkdownColor      `pulumi:"colors"`
+	Column      int                                        `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetMarkdownDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetMarkdownInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetMarkdownNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Required) The markdown source to be rendered in the widget.
-	Text string `pulumi:"text"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetMarkdownUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Id              *string                                       `pulumi:"id"`
+	IgnoreTimeRange *bool                                         `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetMarkdownInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                         `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                   `pulumi:"link"`
+	NullValues  []OneDashboardPageWidgetMarkdownNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                   `pulumi:"refreshRate"`
+	Row         int                                       `pulumi:"row"`
+	Text        string                                    `pulumi:"text"`
+	// A title for the widget.
+	Title        string                               `pulumi:"title"`
+	Units        []OneDashboardPageWidgetMarkdownUnit `pulumi:"units"`
+	Width        *int                                 `pulumi:"width"`
+	YAxisLeftMax *float64                             `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                             `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetMarkdownInput is an input type that accepts OneDashboardPageWidgetMarkdownArgs and OneDashboardPageWidgetMarkdownOutput values.
@@ -27994,43 +29513,32 @@ type OneDashboardPageWidgetMarkdownInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetMarkdownChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetMarkdownColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetMarkdownChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetMarkdownColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                    `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetMarkdownDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetMarkdownInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetMarkdownNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Required) The markdown source to be rendered in the widget.
-	Text pulumi.StringInput `pulumi:"text"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetMarkdownUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Id              pulumi.StringPtrInput                                `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                  `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetMarkdownInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                  `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                             `pulumi:"link"`
+	NullValues  OneDashboardPageWidgetMarkdownNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                             `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                   `pulumi:"row"`
+	Text        pulumi.StringInput                                `pulumi:"text"`
+	// A title for the widget.
+	Title        pulumi.StringInput                           `pulumi:"title"`
+	Units        OneDashboardPageWidgetMarkdownUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                           `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                       `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                       `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetMarkdownArgs) ElementType() reflect.Type {
@@ -28084,36 +29592,36 @@ func (o OneDashboardPageWidgetMarkdownOutput) ToOneDashboardPageWidgetMarkdownOu
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetMarkdownOutput) ChartStyles() OneDashboardPageWidgetMarkdownChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *OneDashboardPageWidgetMarkdownChartStyles {
 		return v.ChartStyles
 	}).(OneDashboardPageWidgetMarkdownChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetMarkdownOutput) Colors() OneDashboardPageWidgetMarkdownColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) []OneDashboardPageWidgetMarkdownColor { return v.Colors }).(OneDashboardPageWidgetMarkdownColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetMarkdownOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetMarkdownOutput) DataFormats() OneDashboardPageWidgetMarkdownDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) []OneDashboardPageWidgetMarkdownDataFormat {
 		return v.DataFormats
 	}).(OneDashboardPageWidgetMarkdownDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetMarkdownOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetMarkdownOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetMarkdownOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -28123,54 +29631,50 @@ func (o OneDashboardPageWidgetMarkdownOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetMarkdownOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetMarkdownOutput) InitialSorting() OneDashboardPageWidgetMarkdownInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *OneDashboardPageWidgetMarkdownInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetMarkdownInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetMarkdownOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetMarkdownOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetMarkdownOutput) NullValues() OneDashboardPageWidgetMarkdownNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) []OneDashboardPageWidgetMarkdownNullValue { return v.NullValues }).(OneDashboardPageWidgetMarkdownNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetMarkdownOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetMarkdownOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Required) The markdown source to be rendered in the widget.
 func (o OneDashboardPageWidgetMarkdownOutput) Text() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) string { return v.Text }).(pulumi.StringOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetMarkdownOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetMarkdownOutput) Units() OneDashboardPageWidgetMarkdownUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) []OneDashboardPageWidgetMarkdownUnit { return v.Units }).(OneDashboardPageWidgetMarkdownUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetMarkdownOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -28179,7 +29683,6 @@ func (o OneDashboardPageWidgetMarkdownOutput) YAxisLeftMax() pulumi.Float64PtrOu
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetMarkdownOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -28205,9 +29708,9 @@ func (o OneDashboardPageWidgetMarkdownArrayOutput) Index(i pulumi.IntInput) OneD
 }
 
 type OneDashboardPageWidgetMarkdownChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetMarkdownChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -28223,9 +29726,9 @@ type OneDashboardPageWidgetMarkdownChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetMarkdownChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -28306,14 +29809,14 @@ func (o OneDashboardPageWidgetMarkdownChartStylesOutput) ToOneDashboardPageWidge
 	}).(OneDashboardPageWidgetMarkdownChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetMarkdownChartStylesOutput) Gradient() OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownChartStyles) *OneDashboardPageWidgetMarkdownChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetMarkdownChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -28342,7 +29845,7 @@ func (o OneDashboardPageWidgetMarkdownChartStylesPtrOutput) Elem() OneDashboardP
 	}).(OneDashboardPageWidgetMarkdownChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetMarkdownChartStylesPtrOutput) Gradient() OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetMarkdownChartStyles) *OneDashboardPageWidgetMarkdownChartStylesGradient {
 		if v == nil {
@@ -28352,7 +29855,7 @@ func (o OneDashboardPageWidgetMarkdownChartStylesPtrOutput) Gradient() OneDashbo
 	}).(OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetMarkdownChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetMarkdownChartStyles) *string {
 		if v == nil {
@@ -28363,7 +29866,7 @@ func (o OneDashboardPageWidgetMarkdownChartStylesPtrOutput) LineInterpolation() 
 }
 
 type OneDashboardPageWidgetMarkdownChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -28379,7 +29882,7 @@ type OneDashboardPageWidgetMarkdownChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -28460,7 +29963,7 @@ func (o OneDashboardPageWidgetMarkdownChartStylesGradientOutput) ToOneDashboardP
 	}).(OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetMarkdownChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -28489,7 +29992,7 @@ func (o OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput) Elem() OneDa
 	}).(OneDashboardPageWidgetMarkdownChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetMarkdownChartStylesGradient) *bool {
 		if v == nil {
@@ -28500,9 +30003,9 @@ func (o OneDashboardPageWidgetMarkdownChartStylesGradientPtrOutput) Enabled() pu
 }
 
 type OneDashboardPageWidgetMarkdownColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                             `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetMarkdownColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -28518,9 +30021,9 @@ type OneDashboardPageWidgetMarkdownColorInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                       `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetMarkdownColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -28575,12 +30078,15 @@ func (o OneDashboardPageWidgetMarkdownColorOutput) ToOneDashboardPageWidgetMarkd
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetMarkdownColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetMarkdownColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetMarkdownColorOutput) SeriesOverrides() OneDashboardPageWidgetMarkdownColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownColor) []OneDashboardPageWidgetMarkdownColorSeriesOverride {
 		return v.SeriesOverrides
@@ -28608,7 +30114,7 @@ func (o OneDashboardPageWidgetMarkdownColorArrayOutput) Index(i pulumi.IntInput)
 }
 
 type OneDashboardPageWidgetMarkdownColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -28626,7 +30132,7 @@ type OneDashboardPageWidgetMarkdownColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -28683,7 +30189,7 @@ func (o OneDashboardPageWidgetMarkdownColorSeriesOverrideOutput) ToOneDashboardP
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetMarkdownColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -28714,13 +30220,13 @@ func (o OneDashboardPageWidgetMarkdownColorSeriesOverrideArrayOutput) Index(i pu
 }
 
 type OneDashboardPageWidgetMarkdownDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -28736,13 +30242,13 @@ type OneDashboardPageWidgetMarkdownDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -28797,22 +30303,22 @@ func (o OneDashboardPageWidgetMarkdownDataFormatOutput) ToOneDashboardPageWidget
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetMarkdownDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetMarkdownDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetMarkdownDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetMarkdownDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -28838,9 +30344,9 @@ func (o OneDashboardPageWidgetMarkdownDataFormatArrayOutput) Index(i pulumi.IntI
 }
 
 type OneDashboardPageWidgetMarkdownInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -28856,9 +30362,9 @@ type OneDashboardPageWidgetMarkdownInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -28939,12 +30445,12 @@ func (o OneDashboardPageWidgetMarkdownInitialSortingOutput) ToOneDashboardPageWi
 	}).(OneDashboardPageWidgetMarkdownInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetMarkdownInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetMarkdownInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -28973,7 +30479,7 @@ func (o OneDashboardPageWidgetMarkdownInitialSortingPtrOutput) Elem() OneDashboa
 	}).(OneDashboardPageWidgetMarkdownInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetMarkdownInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetMarkdownInitialSorting) *string {
 		if v == nil {
@@ -28983,7 +30489,7 @@ func (o OneDashboardPageWidgetMarkdownInitialSortingPtrOutput) Direction() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetMarkdownInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetMarkdownInitialSorting) *string {
 		if v == nil {
@@ -28994,9 +30500,7 @@ func (o OneDashboardPageWidgetMarkdownInitialSortingPtrOutput) Name() pulumi.Str
 }
 
 type OneDashboardPageWidgetMarkdownNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                 `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetMarkdownNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -29012,9 +30516,7 @@ type OneDashboardPageWidgetMarkdownNullValueInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                           `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetMarkdownNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -29069,12 +30571,10 @@ func (o OneDashboardPageWidgetMarkdownNullValueOutput) ToOneDashboardPageWidgetM
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetMarkdownNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetMarkdownNullValueOutput) SeriesOverrides() OneDashboardPageWidgetMarkdownNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownNullValue) []OneDashboardPageWidgetMarkdownNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -29102,7 +30602,7 @@ func (o OneDashboardPageWidgetMarkdownNullValueArrayOutput) Index(i pulumi.IntIn
 }
 
 type OneDashboardPageWidgetMarkdownNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -29120,7 +30620,7 @@ type OneDashboardPageWidgetMarkdownNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -29177,7 +30677,7 @@ func (o OneDashboardPageWidgetMarkdownNullValueSeriesOverrideOutput) ToOneDashbo
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetMarkdownNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -29208,10 +30708,8 @@ func (o OneDashboardPageWidgetMarkdownNullValueSeriesOverrideArrayOutput) Index(
 }
 
 type OneDashboardPageWidgetMarkdownUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetMarkdownUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                            `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetMarkdownUnitInput is an input type that accepts OneDashboardPageWidgetMarkdownUnitArgs and OneDashboardPageWidgetMarkdownUnitOutput values.
@@ -29226,10 +30724,8 @@ type OneDashboardPageWidgetMarkdownUnitInput interface {
 }
 
 type OneDashboardPageWidgetMarkdownUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetMarkdownUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                      `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetMarkdownUnitArgs) ElementType() reflect.Type {
@@ -29283,14 +30779,12 @@ func (o OneDashboardPageWidgetMarkdownUnitOutput) ToOneDashboardPageWidgetMarkdo
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetMarkdownUnitOutput) SeriesOverrides() OneDashboardPageWidgetMarkdownUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownUnit) []OneDashboardPageWidgetMarkdownUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetMarkdownUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetMarkdownUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -29318,7 +30812,7 @@ func (o OneDashboardPageWidgetMarkdownUnitArrayOutput) Index(i pulumi.IntInput) 
 type OneDashboardPageWidgetMarkdownUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -29336,7 +30830,7 @@ type OneDashboardPageWidgetMarkdownUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetMarkdownUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -29396,7 +30890,7 @@ func (o OneDashboardPageWidgetMarkdownUnitSeriesOverrideOutput) SeriesName() pul
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetMarkdownUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdownUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -29422,49 +30916,38 @@ func (o OneDashboardPageWidgetMarkdownUnitSeriesOverrideArrayOutput) Index(i pul
 }
 
 type OneDashboardPageWidgetPy struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetPyChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetPyColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetPyColor      `pulumi:"colors"`
+	Column      int                                  `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetPyDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetPyFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                              `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetPyInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids []string `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries []OneDashboardPageWidgetPyNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetPyNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetPyUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Id              *string                                 `pulumi:"id"`
+	IgnoreTimeRange *bool                                   `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetPyInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                   `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link *string `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids []string                            `pulumi:"linkedEntityGuids"`
+	NrqlQueries       []OneDashboardPageWidgetPyNrqlQuery `pulumi:"nrqlQueries"`
+	NullValues        []OneDashboardPageWidgetPyNullValue `pulumi:"nullValues"`
+	RefreshRate       *string                             `pulumi:"refreshRate"`
+	Row               int                                 `pulumi:"row"`
+	// A title for the widget.
+	Title        string                         `pulumi:"title"`
+	Units        []OneDashboardPageWidgetPyUnit `pulumi:"units"`
+	Width        *int                           `pulumi:"width"`
+	YAxisLeftMax *float64                       `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                       `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetPyInput is an input type that accepts OneDashboardPageWidgetPyArgs and OneDashboardPageWidgetPyOutput values.
@@ -29479,49 +30962,38 @@ type OneDashboardPageWidgetPyInput interface {
 }
 
 type OneDashboardPageWidgetPyArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetPyChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetPyColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetPyChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetPyColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                              `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetPyDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetPyFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                        `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetPyInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids pulumi.StringArrayInput `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries OneDashboardPageWidgetPyNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetPyNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetPyUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Id              pulumi.StringPtrInput                          `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                            `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetPyInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                            `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids pulumi.StringArrayInput                     `pulumi:"linkedEntityGuids"`
+	NrqlQueries       OneDashboardPageWidgetPyNrqlQueryArrayInput `pulumi:"nrqlQueries"`
+	NullValues        OneDashboardPageWidgetPyNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate       pulumi.StringPtrInput                       `pulumi:"refreshRate"`
+	Row               pulumi.IntInput                             `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                     `pulumi:"title"`
+	Units        OneDashboardPageWidgetPyUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                     `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                 `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                 `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetPyArgs) ElementType() reflect.Type {
@@ -29575,32 +31047,33 @@ func (o OneDashboardPageWidgetPyOutput) ToOneDashboardPageWidgetPyOutputWithCont
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetPyOutput) ChartStyles() OneDashboardPageWidgetPyChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *OneDashboardPageWidgetPyChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetPyChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetPyOutput) Colors() OneDashboardPageWidgetPyColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyColor { return v.Colors }).(OneDashboardPageWidgetPyColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetPyOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetPyOutput) DataFormats() OneDashboardPageWidgetPyDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyDataFormat { return v.DataFormats }).(OneDashboardPageWidgetPyDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetPyOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPy) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetPyOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Use this item to filter the current dashboard.
+// Use this item to filter the current dashboard
 func (o OneDashboardPageWidgetPyOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
 }
@@ -29610,7 +31083,6 @@ func (o OneDashboardPageWidgetPyOutput) Formulas() OneDashboardPageWidgetPyFormu
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyFormula { return v.Formulas }).(OneDashboardPageWidgetPyFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetPyOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -29620,57 +31092,53 @@ func (o OneDashboardPageWidgetPyOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetPyOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetPyOutput) InitialSorting() OneDashboardPageWidgetPyInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *OneDashboardPageWidgetPyInitialSorting { return v.InitialSorting }).(OneDashboardPageWidgetPyInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetPyOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetPyOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPy) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
 func (o OneDashboardPageWidgetPyOutput) LinkedEntityGuids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []string { return v.LinkedEntityGuids }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
 func (o OneDashboardPageWidgetPyOutput) NrqlQueries() OneDashboardPageWidgetPyNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetPyNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetPyOutput) NullValues() OneDashboardPageWidgetPyNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyNullValue { return v.NullValues }).(OneDashboardPageWidgetPyNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetPyOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetPyOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetPyOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetPyOutput) Units() OneDashboardPageWidgetPyUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) []OneDashboardPageWidgetPyUnit { return v.Units }).(OneDashboardPageWidgetPyUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetPyOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -29679,7 +31147,6 @@ func (o OneDashboardPageWidgetPyOutput) YAxisLeftMax() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetPyOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -29705,9 +31172,9 @@ func (o OneDashboardPageWidgetPyArrayOutput) Index(i pulumi.IntInput) OneDashboa
 }
 
 type OneDashboardPageWidgetPyChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetPyChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -29723,9 +31190,9 @@ type OneDashboardPageWidgetPyChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetPyChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetPyChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -29806,14 +31273,14 @@ func (o OneDashboardPageWidgetPyChartStylesOutput) ToOneDashboardPageWidgetPyCha
 	}).(OneDashboardPageWidgetPyChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetPyChartStylesOutput) Gradient() OneDashboardPageWidgetPyChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyChartStyles) *OneDashboardPageWidgetPyChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetPyChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetPyChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -29842,7 +31309,7 @@ func (o OneDashboardPageWidgetPyChartStylesPtrOutput) Elem() OneDashboardPageWid
 	}).(OneDashboardPageWidgetPyChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetPyChartStylesPtrOutput) Gradient() OneDashboardPageWidgetPyChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetPyChartStyles) *OneDashboardPageWidgetPyChartStylesGradient {
 		if v == nil {
@@ -29852,7 +31319,7 @@ func (o OneDashboardPageWidgetPyChartStylesPtrOutput) Gradient() OneDashboardPag
 	}).(OneDashboardPageWidgetPyChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetPyChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetPyChartStyles) *string {
 		if v == nil {
@@ -29863,7 +31330,7 @@ func (o OneDashboardPageWidgetPyChartStylesPtrOutput) LineInterpolation() pulumi
 }
 
 type OneDashboardPageWidgetPyChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -29879,7 +31346,7 @@ type OneDashboardPageWidgetPyChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetPyChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -29960,7 +31427,7 @@ func (o OneDashboardPageWidgetPyChartStylesGradientOutput) ToOneDashboardPageWid
 	}).(OneDashboardPageWidgetPyChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetPyChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -29989,7 +31456,7 @@ func (o OneDashboardPageWidgetPyChartStylesGradientPtrOutput) Elem() OneDashboar
 	}).(OneDashboardPageWidgetPyChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetPyChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetPyChartStylesGradient) *bool {
 		if v == nil {
@@ -30000,9 +31467,9 @@ func (o OneDashboardPageWidgetPyChartStylesGradientPtrOutput) Enabled() pulumi.B
 }
 
 type OneDashboardPageWidgetPyColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                       `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetPyColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -30018,9 +31485,9 @@ type OneDashboardPageWidgetPyColorInput interface {
 }
 
 type OneDashboardPageWidgetPyColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                 `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetPyColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -30075,12 +31542,15 @@ func (o OneDashboardPageWidgetPyColorOutput) ToOneDashboardPageWidgetPyColorOutp
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetPyColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetPyColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPyColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetPyColorOutput) SeriesOverrides() OneDashboardPageWidgetPyColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyColor) []OneDashboardPageWidgetPyColorSeriesOverride {
 		return v.SeriesOverrides
@@ -30108,7 +31578,7 @@ func (o OneDashboardPageWidgetPyColorArrayOutput) Index(i pulumi.IntInput) OneDa
 }
 
 type OneDashboardPageWidgetPyColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -30126,7 +31596,7 @@ type OneDashboardPageWidgetPyColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetPyColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -30183,7 +31653,7 @@ func (o OneDashboardPageWidgetPyColorSeriesOverrideOutput) ToOneDashboardPageWid
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetPyColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -30214,13 +31684,13 @@ func (o OneDashboardPageWidgetPyColorSeriesOverrideArrayOutput) Index(i pulumi.I
 }
 
 type OneDashboardPageWidgetPyDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -30236,13 +31706,13 @@ type OneDashboardPageWidgetPyDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetPyDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -30297,22 +31767,22 @@ func (o OneDashboardPageWidgetPyDataFormatOutput) ToOneDashboardPageWidgetPyData
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetPyDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetPyDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetPyDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetPyDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -30444,9 +31914,9 @@ func (o OneDashboardPageWidgetPyFormulaArrayOutput) Index(i pulumi.IntInput) One
 }
 
 type OneDashboardPageWidgetPyInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -30462,9 +31932,9 @@ type OneDashboardPageWidgetPyInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetPyInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -30545,12 +32015,12 @@ func (o OneDashboardPageWidgetPyInitialSortingOutput) ToOneDashboardPageWidgetPy
 	}).(OneDashboardPageWidgetPyInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetPyInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetPyInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -30579,7 +32049,7 @@ func (o OneDashboardPageWidgetPyInitialSortingPtrOutput) Elem() OneDashboardPage
 	}).(OneDashboardPageWidgetPyInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetPyInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetPyInitialSorting) *string {
 		if v == nil {
@@ -30589,7 +32059,7 @@ func (o OneDashboardPageWidgetPyInitialSortingPtrOutput) Direction() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetPyInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetPyInitialSorting) *string {
 		if v == nil {
@@ -30600,9 +32070,9 @@ func (o OneDashboardPageWidgetPyInitialSortingPtrOutput) Name() pulumi.StringPtr
 }
 
 type OneDashboardPageWidgetPyNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -30618,9 +32088,9 @@ type OneDashboardPageWidgetPyNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetPyNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -30675,12 +32145,12 @@ func (o OneDashboardPageWidgetPyNrqlQueryOutput) ToOneDashboardPageWidgetPyNrqlQ
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetPyNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetPyNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -30706,9 +32176,7 @@ func (o OneDashboardPageWidgetPyNrqlQueryArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetPyNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                           `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetPyNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -30724,9 +32192,7 @@ type OneDashboardPageWidgetPyNullValueInput interface {
 }
 
 type OneDashboardPageWidgetPyNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                     `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetPyNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -30781,12 +32247,10 @@ func (o OneDashboardPageWidgetPyNullValueOutput) ToOneDashboardPageWidgetPyNullV
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetPyNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetPyNullValueOutput) SeriesOverrides() OneDashboardPageWidgetPyNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyNullValue) []OneDashboardPageWidgetPyNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -30814,7 +32278,7 @@ func (o OneDashboardPageWidgetPyNullValueArrayOutput) Index(i pulumi.IntInput) O
 }
 
 type OneDashboardPageWidgetPyNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -30832,7 +32296,7 @@ type OneDashboardPageWidgetPyNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetPyNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -30889,7 +32353,7 @@ func (o OneDashboardPageWidgetPyNullValueSeriesOverrideOutput) ToOneDashboardPag
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetPyNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -30920,10 +32384,8 @@ func (o OneDashboardPageWidgetPyNullValueSeriesOverrideArrayOutput) Index(i pulu
 }
 
 type OneDashboardPageWidgetPyUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetPyUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                      `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetPyUnitInput is an input type that accepts OneDashboardPageWidgetPyUnitArgs and OneDashboardPageWidgetPyUnitOutput values.
@@ -30938,10 +32400,8 @@ type OneDashboardPageWidgetPyUnitInput interface {
 }
 
 type OneDashboardPageWidgetPyUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetPyUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetPyUnitArgs) ElementType() reflect.Type {
@@ -30995,14 +32455,12 @@ func (o OneDashboardPageWidgetPyUnitOutput) ToOneDashboardPageWidgetPyUnitOutput
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetPyUnitOutput) SeriesOverrides() OneDashboardPageWidgetPyUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyUnit) []OneDashboardPageWidgetPyUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetPyUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetPyUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -31030,7 +32488,7 @@ func (o OneDashboardPageWidgetPyUnitArrayOutput) Index(i pulumi.IntInput) OneDas
 type OneDashboardPageWidgetPyUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -31048,7 +32506,7 @@ type OneDashboardPageWidgetPyUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetPyUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -31108,7 +32566,7 @@ func (o OneDashboardPageWidgetPyUnitSeriesOverrideOutput) SeriesName() pulumi.St
 	return o.ApplyT(func(v OneDashboardPageWidgetPyUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetPyUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPyUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -31134,47 +32592,42 @@ func (o OneDashboardPageWidgetPyUnitSeriesOverrideArrayOutput) Index(i pulumi.In
 }
 
 type OneDashboardPageWidgetStackedBar struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetStackedBarChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetStackedBarColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  *OneDashboardPageWidgetStackedBarChartTypes  `pulumi:"chartTypes"`
+	Colors      []OneDashboardPageWidgetStackedBarColor      `pulumi:"colors"`
+	Column      int                                          `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetStackedBarDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas []OneDashboardPageWidgetStackedBarFormula `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height   *int                                      `pulumi:"height"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetStackedBarInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              *string                                         `pulumi:"id"`
+	IgnoreTimeRange *bool                                           `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetStackedBarInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                           `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                     `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetStackedBarNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetStackedBarNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  []OneDashboardPageWidgetStackedBarNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                     `pulumi:"refreshRate"`
+	Row         int                                         `pulumi:"row"`
+	// A title for the widget.
 	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip *OneDashboardPageWidgetStackedBarTooltip `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetStackedBarUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Units   []OneDashboardPageWidgetStackedBarUnit   `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes *OneDashboardPageWidgetStackedBarUnstableChartTypes `pulumi:"unstableChartTypes"`
+	Width              *int                                                `pulumi:"width"`
+	YAxisLeftMax       *float64                                            `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       *float64                                            `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetStackedBarInput is an input type that accepts OneDashboardPageWidgetStackedBarArgs and OneDashboardPageWidgetStackedBarOutput values.
@@ -31189,47 +32642,42 @@ type OneDashboardPageWidgetStackedBarInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles OneDashboardPageWidgetStackedBarChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetStackedBarColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Combo chart type overrides per series.
+	ChartTypes  OneDashboardPageWidgetStackedBarChartTypesPtrInput   `pulumi:"chartTypes"`
+	Colors      OneDashboardPageWidgetStackedBarColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                      `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetStackedBarDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
 	// Arithmetic formulas combining one or more data series from the widget's NRQL queries.
 	Formulas OneDashboardPageWidgetStackedBarFormulaArrayInput `pulumi:"formulas"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height   pulumi.IntPtrInput                                `pulumi:"height"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetStackedBarInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	Id              pulumi.StringPtrInput                                  `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                    `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetStackedBarInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                    `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                               `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetStackedBarNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetStackedBarNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) A human-friendly display string for this value.
+	NullValues  OneDashboardPageWidgetStackedBarNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                               `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                     `pulumi:"row"`
+	// A title for the widget.
 	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+	// Tooltip configuration for the widget.
 	Tooltip OneDashboardPageWidgetStackedBarTooltipPtrInput `pulumi:"tooltip"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetStackedBarUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Units   OneDashboardPageWidgetStackedBarUnitArrayInput  `pulumi:"units"`
+	// Combo chart type overrides per series.
+	//
+	// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+	UnstableChartTypes OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput `pulumi:"unstableChartTypes"`
+	Width              pulumi.IntPtrInput                                         `pulumi:"width"`
+	YAxisLeftMax       pulumi.Float64PtrInput                                     `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin       pulumi.Float64PtrInput                                     `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetStackedBarArgs) ElementType() reflect.Type {
@@ -31283,31 +32731,39 @@ func (o OneDashboardPageWidgetStackedBarOutput) ToOneDashboardPageWidgetStackedB
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetStackedBarOutput) ChartStyles() OneDashboardPageWidgetStackedBarChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *OneDashboardPageWidgetStackedBarChartStyles {
 		return v.ChartStyles
 	}).(OneDashboardPageWidgetStackedBarChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+// Combo chart type overrides per series.
+func (o OneDashboardPageWidgetStackedBarOutput) ChartTypes() OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *OneDashboardPageWidgetStackedBarChartTypes {
+		return v.ChartTypes
+	}).(OneDashboardPageWidgetStackedBarChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetStackedBarOutput) Colors() OneDashboardPageWidgetStackedBarColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarColor { return v.Colors }).(OneDashboardPageWidgetStackedBarColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetStackedBarOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetStackedBarOutput) DataFormats() OneDashboardPageWidgetStackedBarDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarDataFormat {
 		return v.DataFormats
 	}).(OneDashboardPageWidgetStackedBarDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetStackedBarOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetStackedBarOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
@@ -31317,7 +32773,6 @@ func (o OneDashboardPageWidgetStackedBarOutput) Formulas() OneDashboardPageWidge
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarFormula { return v.Formulas }).(OneDashboardPageWidgetStackedBarFormulaArrayOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetStackedBarOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *int { return v.Height }).(pulumi.IntPtrOutput)
 }
@@ -31327,63 +32782,68 @@ func (o OneDashboardPageWidgetStackedBarOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetStackedBarOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetStackedBarOutput) InitialSorting() OneDashboardPageWidgetStackedBarInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *OneDashboardPageWidgetStackedBarInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetStackedBarInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetStackedBarOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetStackedBarOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetStackedBarOutput) NrqlQueries() OneDashboardPageWidgetStackedBarNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarNrqlQuery {
 		return v.NrqlQueries
 	}).(OneDashboardPageWidgetStackedBarNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetStackedBarOutput) NullValues() OneDashboardPageWidgetStackedBarNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarNullValue {
 		return v.NullValues
 	}).(OneDashboardPageWidgetStackedBarNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetStackedBarOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetStackedBarOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetStackedBarOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+// Tooltip configuration for the widget.
 func (o OneDashboardPageWidgetStackedBarOutput) Tooltip() OneDashboardPageWidgetStackedBarTooltipPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *OneDashboardPageWidgetStackedBarTooltip { return v.Tooltip }).(OneDashboardPageWidgetStackedBarTooltipPtrOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetStackedBarOutput) Units() OneDashboardPageWidgetStackedBarUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) []OneDashboardPageWidgetStackedBarUnit { return v.Units }).(OneDashboardPageWidgetStackedBarUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+// Combo chart type overrides per series.
+//
+// Deprecated: Use chartTypes instead. This attribute will be removed in a future release.
+func (o OneDashboardPageWidgetStackedBarOutput) UnstableChartTypes() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *OneDashboardPageWidgetStackedBarUnstableChartTypes {
+		return v.UnstableChartTypes
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput)
+}
+
 func (o OneDashboardPageWidgetStackedBarOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -31392,7 +32852,6 @@ func (o OneDashboardPageWidgetStackedBarOutput) YAxisLeftMax() pulumi.Float64Ptr
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetStackedBarOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -31418,10 +32877,8 @@ func (o OneDashboardPageWidgetStackedBarArrayOutput) Index(i pulumi.IntInput) On
 }
 
 type OneDashboardPageWidgetStackedBarChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetStackedBarChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
 // OneDashboardPageWidgetStackedBarChartStylesInput is an input type that accepts OneDashboardPageWidgetStackedBarChartStylesArgs and OneDashboardPageWidgetStackedBarChartStylesOutput values.
@@ -31436,10 +32893,8 @@ type OneDashboardPageWidgetStackedBarChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetStackedBarChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
 func (OneDashboardPageWidgetStackedBarChartStylesArgs) ElementType() reflect.Type {
@@ -31519,16 +32974,11 @@ func (o OneDashboardPageWidgetStackedBarChartStylesOutput) ToOneDashboardPageWid
 	}).(OneDashboardPageWidgetStackedBarChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetStackedBarChartStylesOutput) Gradient() OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartStyles) *OneDashboardPageWidgetStackedBarChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput)
-}
-
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-func (o OneDashboardPageWidgetStackedBarChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
 
 type OneDashboardPageWidgetStackedBarChartStylesPtrOutput struct{ *pulumi.OutputState }
@@ -31555,7 +33005,7 @@ func (o OneDashboardPageWidgetStackedBarChartStylesPtrOutput) Elem() OneDashboar
 	}).(OneDashboardPageWidgetStackedBarChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetStackedBarChartStylesPtrOutput) Gradient() OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarChartStyles) *OneDashboardPageWidgetStackedBarChartStylesGradient {
 		if v == nil {
@@ -31565,18 +33015,8 @@ func (o OneDashboardPageWidgetStackedBarChartStylesPtrOutput) Gradient() OneDash
 	}).(OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-func (o OneDashboardPageWidgetStackedBarChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarChartStyles) *string {
-		if v == nil {
-			return nil
-		}
-		return v.LineInterpolation
-	}).(pulumi.StringPtrOutput)
-}
-
 type OneDashboardPageWidgetStackedBarChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -31592,7 +33032,7 @@ type OneDashboardPageWidgetStackedBarChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -31673,7 +33113,7 @@ func (o OneDashboardPageWidgetStackedBarChartStylesGradientOutput) ToOneDashboar
 	}).(OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetStackedBarChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -31702,7 +33142,7 @@ func (o OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput) Elem() One
 	}).(OneDashboardPageWidgetStackedBarChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarChartStylesGradient) *bool {
 		if v == nil {
@@ -31712,10 +33152,251 @@ func (o OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput) Enabled() 
 	}).(pulumi.BoolPtrOutput)
 }
 
+type OneDashboardPageWidgetStackedBarChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetStackedBarChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetStackedBarChartTypesInput is an input type that accepts OneDashboardPageWidgetStackedBarChartTypesArgs and OneDashboardPageWidgetStackedBarChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarChartTypesInput` via:
+//
+//	OneDashboardPageWidgetStackedBarChartTypesArgs{...}
+type OneDashboardPageWidgetStackedBarChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarChartTypesOutput() OneDashboardPageWidgetStackedBarChartTypesOutput
+	ToOneDashboardPageWidgetStackedBarChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarChartTypesOutput
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetStackedBarChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesArgs) ToOneDashboardPageWidgetStackedBarChartTypesOutput() OneDashboardPageWidgetStackedBarChartTypesOutput {
+	return i.ToOneDashboardPageWidgetStackedBarChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesArgs) ToOneDashboardPageWidgetStackedBarChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesArgs) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutput() OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesArgs) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarChartTypesOutput).ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetStackedBarChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetStackedBarChartTypesArgs, OneDashboardPageWidgetStackedBarChartTypesPtr and OneDashboardPageWidgetStackedBarChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetStackedBarChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetStackedBarChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarChartTypesPtrOutput() OneDashboardPageWidgetStackedBarChartTypesPtrOutput
+	ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetStackedBarChartTypesPtrType OneDashboardPageWidgetStackedBarChartTypesArgs
+
+func OneDashboardPageWidgetStackedBarChartTypesPtr(v *OneDashboardPageWidgetStackedBarChartTypesArgs) OneDashboardPageWidgetStackedBarChartTypesPtrInput {
+	return (*oneDashboardPageWidgetStackedBarChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetStackedBarChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetStackedBarChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetStackedBarChartTypesPtrType) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutput() OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetStackedBarChartTypesPtrType) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesOutput) ToOneDashboardPageWidgetStackedBarChartTypesOutput() OneDashboardPageWidgetStackedBarChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesOutput) ToOneDashboardPageWidgetStackedBarChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesOutput) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutput() OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesOutput) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetStackedBarChartTypes) *OneDashboardPageWidgetStackedBarChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetStackedBarChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartTypes) []OneDashboardPageWidgetStackedBarChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetStackedBarChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesPtrOutput) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutput() OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesPtrOutput) ToOneDashboardPageWidgetStackedBarChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesPtrOutput) Elem() OneDashboardPageWidgetStackedBarChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarChartTypes) OneDashboardPageWidgetStackedBarChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetStackedBarChartTypes
+		return ret
+	}).(OneDashboardPageWidgetStackedBarChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarChartTypes) []OneDashboardPageWidgetStackedBarChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs and OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray and OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray{ OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray []OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetStackedBarChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetStackedBarChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetStackedBarColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                               `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetStackedBarColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -31731,9 +33412,9 @@ type OneDashboardPageWidgetStackedBarColorInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                         `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetStackedBarColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -31788,12 +33469,15 @@ func (o OneDashboardPageWidgetStackedBarColorOutput) ToOneDashboardPageWidgetSta
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetStackedBarColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetStackedBarColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetStackedBarColorOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarColor) []OneDashboardPageWidgetStackedBarColorSeriesOverride {
 		return v.SeriesOverrides
@@ -31821,7 +33505,7 @@ func (o OneDashboardPageWidgetStackedBarColorArrayOutput) Index(i pulumi.IntInpu
 }
 
 type OneDashboardPageWidgetStackedBarColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -31839,7 +33523,7 @@ type OneDashboardPageWidgetStackedBarColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -31896,7 +33580,7 @@ func (o OneDashboardPageWidgetStackedBarColorSeriesOverrideOutput) ToOneDashboar
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetStackedBarColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -31927,13 +33611,13 @@ func (o OneDashboardPageWidgetStackedBarColorSeriesOverrideArrayOutput) Index(i 
 }
 
 type OneDashboardPageWidgetStackedBarDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -31949,13 +33633,13 @@ type OneDashboardPageWidgetStackedBarDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -32010,22 +33694,22 @@ func (o OneDashboardPageWidgetStackedBarDataFormatOutput) ToOneDashboardPageWidg
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetStackedBarDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetStackedBarDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetStackedBarDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetStackedBarDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -32157,9 +33841,9 @@ func (o OneDashboardPageWidgetStackedBarFormulaArrayOutput) Index(i pulumi.IntIn
 }
 
 type OneDashboardPageWidgetStackedBarInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -32175,9 +33859,9 @@ type OneDashboardPageWidgetStackedBarInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -32258,12 +33942,12 @@ func (o OneDashboardPageWidgetStackedBarInitialSortingOutput) ToOneDashboardPage
 	}).(OneDashboardPageWidgetStackedBarInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetStackedBarInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetStackedBarInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -32292,7 +33976,7 @@ func (o OneDashboardPageWidgetStackedBarInitialSortingPtrOutput) Elem() OneDashb
 	}).(OneDashboardPageWidgetStackedBarInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetStackedBarInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarInitialSorting) *string {
 		if v == nil {
@@ -32302,7 +33986,7 @@ func (o OneDashboardPageWidgetStackedBarInitialSortingPtrOutput) Direction() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetStackedBarInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarInitialSorting) *string {
 		if v == nil {
@@ -32313,9 +33997,9 @@ func (o OneDashboardPageWidgetStackedBarInitialSortingPtrOutput) Name() pulumi.S
 }
 
 type OneDashboardPageWidgetStackedBarNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -32331,9 +34015,9 @@ type OneDashboardPageWidgetStackedBarNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -32388,12 +34072,12 @@ func (o OneDashboardPageWidgetStackedBarNrqlQueryOutput) ToOneDashboardPageWidge
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetStackedBarNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetStackedBarNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -32419,9 +34103,7 @@ func (o OneDashboardPageWidgetStackedBarNrqlQueryArrayOutput) Index(i pulumi.Int
 }
 
 type OneDashboardPageWidgetStackedBarNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                                   `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetStackedBarNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -32437,9 +34119,7 @@ type OneDashboardPageWidgetStackedBarNullValueInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                             `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetStackedBarNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -32494,12 +34174,10 @@ func (o OneDashboardPageWidgetStackedBarNullValueOutput) ToOneDashboardPageWidge
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetStackedBarNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetStackedBarNullValueOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarNullValue) []OneDashboardPageWidgetStackedBarNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -32527,7 +34205,7 @@ func (o OneDashboardPageWidgetStackedBarNullValueArrayOutput) Index(i pulumi.Int
 }
 
 type OneDashboardPageWidgetStackedBarNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -32545,7 +34223,7 @@ type OneDashboardPageWidgetStackedBarNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -32602,7 +34280,7 @@ func (o OneDashboardPageWidgetStackedBarNullValueSeriesOverrideOutput) ToOneDash
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetStackedBarNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -32633,7 +34311,7 @@ func (o OneDashboardPageWidgetStackedBarNullValueSeriesOverrideArrayOutput) Inde
 }
 
 type OneDashboardPageWidgetStackedBarTooltip struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode string `pulumi:"mode"`
 }
 
@@ -32649,7 +34327,7 @@ type OneDashboardPageWidgetStackedBarTooltipInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarTooltipArgs struct {
-	// (Required) The tooltip display mode. Valid values are:
+	// Tooltip display mode.
 	Mode pulumi.StringInput `pulumi:"mode"`
 }
 
@@ -32730,7 +34408,7 @@ func (o OneDashboardPageWidgetStackedBarTooltipOutput) ToOneDashboardPageWidgetS
 	}).(OneDashboardPageWidgetStackedBarTooltipPtrOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetStackedBarTooltipOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarTooltip) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -32759,7 +34437,7 @@ func (o OneDashboardPageWidgetStackedBarTooltipPtrOutput) Elem() OneDashboardPag
 	}).(OneDashboardPageWidgetStackedBarTooltipOutput)
 }
 
-// (Required) The tooltip display mode. Valid values are:
+// Tooltip display mode.
 func (o OneDashboardPageWidgetStackedBarTooltipPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarTooltip) *string {
 		if v == nil {
@@ -32770,10 +34448,8 @@ func (o OneDashboardPageWidgetStackedBarTooltipPtrOutput) Mode() pulumi.StringPt
 }
 
 type OneDashboardPageWidgetStackedBarUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetStackedBarUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                              `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetStackedBarUnitInput is an input type that accepts OneDashboardPageWidgetStackedBarUnitArgs and OneDashboardPageWidgetStackedBarUnitOutput values.
@@ -32788,10 +34464,8 @@ type OneDashboardPageWidgetStackedBarUnitInput interface {
 }
 
 type OneDashboardPageWidgetStackedBarUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                        `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetStackedBarUnitArgs) ElementType() reflect.Type {
@@ -32845,14 +34519,12 @@ func (o OneDashboardPageWidgetStackedBarUnitOutput) ToOneDashboardPageWidgetStac
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetStackedBarUnitOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnit) []OneDashboardPageWidgetStackedBarUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetStackedBarUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -32880,7 +34552,7 @@ func (o OneDashboardPageWidgetStackedBarUnitArrayOutput) Index(i pulumi.IntInput
 type OneDashboardPageWidgetStackedBarUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -32898,7 +34570,7 @@ type OneDashboardPageWidgetStackedBarUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -32958,7 +34630,7 @@ func (o OneDashboardPageWidgetStackedBarUnitSeriesOverrideOutput) SeriesName() p
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetStackedBarUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -32983,50 +34655,281 @@ func (o OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayOutput) Index(i p
 	}).(OneDashboardPageWidgetStackedBarUnitSeriesOverrideOutput)
 }
 
+type OneDashboardPageWidgetStackedBarUnstableChartTypes struct {
+	SeriesOverrides []OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetStackedBarUnstableChartTypesInput is an input type that accepts OneDashboardPageWidgetStackedBarUnstableChartTypesArgs and OneDashboardPageWidgetStackedBarUnstableChartTypesOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarUnstableChartTypesInput` via:
+//
+//	OneDashboardPageWidgetStackedBarUnstableChartTypesArgs{...}
+type OneDashboardPageWidgetStackedBarUnstableChartTypesInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesOutput
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesOutput
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesArgs struct {
+	SeriesOverrides OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypes)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesOutput {
+	return i.ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarUnstableChartTypesOutput)
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarUnstableChartTypesOutput).ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput is an input type that accepts OneDashboardPageWidgetStackedBarUnstableChartTypesArgs, OneDashboardPageWidgetStackedBarUnstableChartTypesPtr and OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput` via:
+//
+//	        OneDashboardPageWidgetStackedBarUnstableChartTypesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput
+}
+
+type oneDashboardPageWidgetStackedBarUnstableChartTypesPtrType OneDashboardPageWidgetStackedBarUnstableChartTypesArgs
+
+func OneDashboardPageWidgetStackedBarUnstableChartTypesPtr(v *OneDashboardPageWidgetStackedBarUnstableChartTypesArgs) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput {
+	return (*oneDashboardPageWidgetStackedBarUnstableChartTypesPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetStackedBarUnstableChartTypesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetStackedBarUnstableChartTypes)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetStackedBarUnstableChartTypesPtrType) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return i.ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetStackedBarUnstableChartTypesPtrType) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput)
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return o.ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetStackedBarUnstableChartTypes) *OneDashboardPageWidgetStackedBarUnstableChartTypes {
+		return &v
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput)
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnstableChartTypes) []OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetStackedBarUnstableChartTypes)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput) Elem() OneDashboardPageWidgetStackedBarUnstableChartTypesOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarUnstableChartTypes) OneDashboardPageWidgetStackedBarUnstableChartTypes {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetStackedBarUnstableChartTypes
+		return ret
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesOutput)
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput) SeriesOverrides() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetStackedBarUnstableChartTypes) []OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType *string `pulumi:"chartType"`
+	// Series name.
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs and OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs{...}
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs struct {
+	// Chart type for this series. Valid values: 'line', 'area'.
+	ChartType pulumi.StringPtrInput `pulumi:"chartType"`
+	// Series name.
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray and OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray{ OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray []OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideInput
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput {
+	return o
+}
+
+// Chart type for this series. Valid values: 'line', 'area'.
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput) ChartType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride) *string { return v.ChartType }).(pulumi.StringPtrOutput)
+}
+
+// Series name.
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput() OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput) ToOneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput)
+}
+
 type OneDashboardPageWidgetTable struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
 	ChartStyles *OneDashboardPageWidgetTableChartStyles `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors []OneDashboardPageWidgetTableColor `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column int `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	Colors      []OneDashboardPageWidgetTableColor      `pulumi:"colors"`
+	Column      int                                     `pulumi:"column"`
 	DataFormats []OneDashboardPageWidgetTableDataFormat `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries *bool `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard *bool `pulumi:"filterCurrentDashboard"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height *int `pulumi:"height"`
+	Height                 *int  `pulumi:"height"`
+	// Columns to hide in the table widget.
+	HiddenColumns []OneDashboardPageWidgetTableHiddenColumn `pulumi:"hiddenColumns"`
 	// The ID of the widget.
-	Id *string `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting *OneDashboardPageWidgetTableInitialSorting `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled *bool `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids []string `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries []OneDashboardPageWidgetTableNrqlQuery `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues []OneDashboardPageWidgetTableNullValue `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate *string `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row int `pulumi:"row"`
-	// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-	Thresholds []OneDashboardPageWidgetTableThreshold `pulumi:"thresholds"`
-	// (Optional) A human-friendly display string for this value.
-	Title string `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units []OneDashboardPageWidgetTableUnit `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        *int     `pulumi:"width"`
-	YAxisLeftMax *float64 `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin *float64 `pulumi:"yAxisLeftMin"`
+	Id              *string                                    `pulumi:"id"`
+	IgnoreTimeRange *bool                                      `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetTableInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                      `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link *string `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids []string                               `pulumi:"linkedEntityGuids"`
+	NrqlQueries       []OneDashboardPageWidgetTableNrqlQuery `pulumi:"nrqlQueries"`
+	NullValues        []OneDashboardPageWidgetTableNullValue `pulumi:"nullValues"`
+	RefreshRate       *string                                `pulumi:"refreshRate"`
+	Row               int                                    `pulumi:"row"`
+	Thresholds        []OneDashboardPageWidgetTableThreshold `pulumi:"thresholds"`
+	// A title for the widget.
+	Title        string                            `pulumi:"title"`
+	Units        []OneDashboardPageWidgetTableUnit `pulumi:"units"`
+	Width        *int                              `pulumi:"width"`
+	YAxisLeftMax *float64                          `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                          `pulumi:"yAxisLeftMin"`
 }
 
 // OneDashboardPageWidgetTableInput is an input type that accepts OneDashboardPageWidgetTableArgs and OneDashboardPageWidgetTableOutput values.
@@ -33041,49 +34944,39 @@ type OneDashboardPageWidgetTableInput interface {
 }
 
 type OneDashboardPageWidgetTableArgs struct {
-	// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
-	ChartStyles OneDashboardPageWidgetTableChartStylesPtrInput `pulumi:"chartStyles"`
-	// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-	Colors OneDashboardPageWidgetTableColorArrayInput `pulumi:"colors"`
-	// (Required) Column position of widget from top left, starting at `1`.
-	Column pulumi.IntInput `pulumi:"column"`
-	// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
+	// Chart styling configuration including line interpolation and gradient settings.
+	ChartStyles OneDashboardPageWidgetTableChartStylesPtrInput  `pulumi:"chartStyles"`
+	Colors      OneDashboardPageWidgetTableColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                 `pulumi:"column"`
 	DataFormats OneDashboardPageWidgetTableDataFormatArrayInput `pulumi:"dataFormats"`
-	// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
-	FacetShowOtherSeries pulumi.BoolPtrInput `pulumi:"facetShowOtherSeries"`
-	// (Optional) Use this item to filter the current dashboard.
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	// Use this item to filter the current dashboard
 	FilterCurrentDashboard pulumi.BoolPtrInput `pulumi:"filterCurrentDashboard"`
-	// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-	Height pulumi.IntPtrInput `pulumi:"height"`
+	Height                 pulumi.IntPtrInput  `pulumi:"height"`
+	// Columns to hide in the table widget.
+	HiddenColumns OneDashboardPageWidgetTableHiddenColumnArrayInput `pulumi:"hiddenColumns"`
 	// The ID of the widget.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-	InitialSorting OneDashboardPageWidgetTableInitialSortingPtrInput `pulumi:"initialSorting"`
-	// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-	LegendEnabled pulumi.BoolPtrInput `pulumi:"legendEnabled"`
-	// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
-	LinkedEntityGuids pulumi.StringArrayInput `pulumi:"linkedEntityGuids"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-	NrqlQueries OneDashboardPageWidgetTableNrqlQueryArrayInput `pulumi:"nrqlQueries"`
-	// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-	NullValues OneDashboardPageWidgetTableNullValueArrayInput `pulumi:"nullValues"`
-	// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-	RefreshRate pulumi.StringPtrInput `pulumi:"refreshRate"`
-	// (Required) Row position of widget from top left, starting at `1`.
-	Row pulumi.IntInput `pulumi:"row"`
-	// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-	Thresholds OneDashboardPageWidgetTableThresholdArrayInput `pulumi:"thresholds"`
-	// (Optional) A human-friendly display string for this value.
-	Title pulumi.StringInput `pulumi:"title"`
-	// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-	Units OneDashboardPageWidgetTableUnitArrayInput `pulumi:"units"`
-	// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-	Width        pulumi.IntPtrInput     `pulumi:"width"`
-	YAxisLeftMax pulumi.Float64PtrInput `pulumi:"yAxisLeftMax"`
-	// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-	YAxisLeftMin pulumi.Float64PtrInput `pulumi:"yAxisLeftMin"`
+	Id              pulumi.StringPtrInput                             `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                               `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetTableInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                               `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link pulumi.StringPtrInput `pulumi:"link"`
+	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
+	LinkedEntityGuids pulumi.StringArrayInput                        `pulumi:"linkedEntityGuids"`
+	NrqlQueries       OneDashboardPageWidgetTableNrqlQueryArrayInput `pulumi:"nrqlQueries"`
+	NullValues        OneDashboardPageWidgetTableNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate       pulumi.StringPtrInput                          `pulumi:"refreshRate"`
+	Row               pulumi.IntInput                                `pulumi:"row"`
+	Thresholds        OneDashboardPageWidgetTableThresholdArrayInput `pulumi:"thresholds"`
+	// A title for the widget.
+	Title        pulumi.StringInput                        `pulumi:"title"`
+	Units        OneDashboardPageWidgetTableUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                        `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                    `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                    `pulumi:"yAxisLeftMin"`
 }
 
 func (OneDashboardPageWidgetTableArgs) ElementType() reflect.Type {
@@ -33137,39 +35030,44 @@ func (o OneDashboardPageWidgetTableOutput) ToOneDashboardPageWidgetTableOutputWi
 	return o
 }
 
-// (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+// Chart styling configuration including line interpolation and gradient settings.
 func (o OneDashboardPageWidgetTableOutput) ChartStyles() OneDashboardPageWidgetTableChartStylesPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *OneDashboardPageWidgetTableChartStyles { return v.ChartStyles }).(OneDashboardPageWidgetTableChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
 func (o OneDashboardPageWidgetTableOutput) Colors() OneDashboardPageWidgetTableColorArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableColor { return v.Colors }).(OneDashboardPageWidgetTableColorArrayOutput)
 }
 
-// (Required) Column position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetTableOutput) Column() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) int { return v.Column }).(pulumi.IntOutput)
 }
 
-// (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
 func (o OneDashboardPageWidgetTableOutput) DataFormats() OneDashboardPageWidgetTableDataFormatArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableDataFormat { return v.DataFormats }).(OneDashboardPageWidgetTableDataFormatArrayOutput)
 }
 
-// (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+// A brief description of the widget.
+func (o OneDashboardPageWidgetTableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetTableOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Use this item to filter the current dashboard.
+// Use this item to filter the current dashboard
 func (o OneDashboardPageWidgetTableOutput) FilterCurrentDashboard() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *bool { return v.FilterCurrentDashboard }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
 func (o OneDashboardPageWidgetTableOutput) Height() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *int { return v.Height }).(pulumi.IntPtrOutput)
+}
+
+// Columns to hide in the table widget.
+func (o OneDashboardPageWidgetTableOutput) HiddenColumns() OneDashboardPageWidgetTableHiddenColumnArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableHiddenColumn { return v.HiddenColumns }).(OneDashboardPageWidgetTableHiddenColumnArrayOutput)
 }
 
 // The ID of the widget.
@@ -33177,64 +35075,59 @@ func (o OneDashboardPageWidgetTableOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
 func (o OneDashboardPageWidgetTableOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetTableOutput) InitialSorting() OneDashboardPageWidgetTableInitialSortingPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *OneDashboardPageWidgetTableInitialSorting {
 		return v.InitialSorting
 	}).(OneDashboardPageWidgetTableInitialSortingPtrOutput)
 }
 
-// (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
 func (o OneDashboardPageWidgetTableOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetTableOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTable) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
 func (o OneDashboardPageWidgetTableOutput) LinkedEntityGuids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []string { return v.LinkedEntityGuids }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
 func (o OneDashboardPageWidgetTableOutput) NrqlQueries() OneDashboardPageWidgetTableNrqlQueryArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetTableNrqlQueryArrayOutput)
 }
 
-// (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
 func (o OneDashboardPageWidgetTableOutput) NullValues() OneDashboardPageWidgetTableNullValueArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableNullValue { return v.NullValues }).(OneDashboardPageWidgetTableNullValueArrayOutput)
 }
 
-// (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
 func (o OneDashboardPageWidgetTableOutput) RefreshRate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Row position of widget from top left, starting at `1`.
 func (o OneDashboardPageWidgetTableOutput) Row() pulumi.IntOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) int { return v.Row }).(pulumi.IntOutput)
 }
 
-// (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
 func (o OneDashboardPageWidgetTableOutput) Thresholds() OneDashboardPageWidgetTableThresholdArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableThreshold { return v.Thresholds }).(OneDashboardPageWidgetTableThresholdArrayOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// A title for the widget.
 func (o OneDashboardPageWidgetTableOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
 func (o OneDashboardPageWidgetTableOutput) Units() OneDashboardPageWidgetTableUnitArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) []OneDashboardPageWidgetTableUnit { return v.Units }).(OneDashboardPageWidgetTableUnitArrayOutput)
 }
 
-// (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
 func (o OneDashboardPageWidgetTableOutput) Width() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *int { return v.Width }).(pulumi.IntPtrOutput)
 }
@@ -33243,7 +35136,6 @@ func (o OneDashboardPageWidgetTableOutput) YAxisLeftMax() pulumi.Float64PtrOutpu
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
 }
 
-// , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
 func (o OneDashboardPageWidgetTableOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
 }
@@ -33269,9 +35161,9 @@ func (o OneDashboardPageWidgetTableArrayOutput) Index(i pulumi.IntInput) OneDash
 }
 
 type OneDashboardPageWidgetTableChartStyles struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient *OneDashboardPageWidgetTableChartStylesGradient `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation *string `pulumi:"lineInterpolation"`
 }
 
@@ -33287,9 +35179,9 @@ type OneDashboardPageWidgetTableChartStylesInput interface {
 }
 
 type OneDashboardPageWidgetTableChartStylesArgs struct {
-	// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+	// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 	Gradient OneDashboardPageWidgetTableChartStylesGradientPtrInput `pulumi:"gradient"`
-	// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+	// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 	LineInterpolation pulumi.StringPtrInput `pulumi:"lineInterpolation"`
 }
 
@@ -33370,14 +35262,14 @@ func (o OneDashboardPageWidgetTableChartStylesOutput) ToOneDashboardPageWidgetTa
 	}).(OneDashboardPageWidgetTableChartStylesPtrOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetTableChartStylesOutput) Gradient() OneDashboardPageWidgetTableChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableChartStyles) *OneDashboardPageWidgetTableChartStylesGradient {
 		return v.Gradient
 	}).(OneDashboardPageWidgetTableChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetTableChartStylesOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableChartStyles) *string { return v.LineInterpolation }).(pulumi.StringPtrOutput)
 }
@@ -33406,7 +35298,7 @@ func (o OneDashboardPageWidgetTableChartStylesPtrOutput) Elem() OneDashboardPage
 	}).(OneDashboardPageWidgetTableChartStylesOutput)
 }
 
-// (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+// Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
 func (o OneDashboardPageWidgetTableChartStylesPtrOutput) Gradient() OneDashboardPageWidgetTableChartStylesGradientPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetTableChartStyles) *OneDashboardPageWidgetTableChartStylesGradient {
 		if v == nil {
@@ -33416,7 +35308,7 @@ func (o OneDashboardPageWidgetTableChartStylesPtrOutput) Gradient() OneDashboard
 	}).(OneDashboardPageWidgetTableChartStylesGradientPtrOutput)
 }
 
-// (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+// Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
 func (o OneDashboardPageWidgetTableChartStylesPtrOutput) LineInterpolation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetTableChartStyles) *string {
 		if v == nil {
@@ -33427,7 +35319,7 @@ func (o OneDashboardPageWidgetTableChartStylesPtrOutput) LineInterpolation() pul
 }
 
 type OneDashboardPageWidgetTableChartStylesGradient struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -33443,7 +35335,7 @@ type OneDashboardPageWidgetTableChartStylesGradientInput interface {
 }
 
 type OneDashboardPageWidgetTableChartStylesGradientArgs struct {
-	// (Required) Boolean value to enable or disable gradient effect.
+	// Enable or disable gradient effect.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -33524,7 +35416,7 @@ func (o OneDashboardPageWidgetTableChartStylesGradientOutput) ToOneDashboardPage
 	}).(OneDashboardPageWidgetTableChartStylesGradientPtrOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetTableChartStylesGradientOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableChartStylesGradient) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -33553,7 +35445,7 @@ func (o OneDashboardPageWidgetTableChartStylesGradientPtrOutput) Elem() OneDashb
 	}).(OneDashboardPageWidgetTableChartStylesGradientOutput)
 }
 
-// (Required) Boolean value to enable or disable gradient effect.
+// Enable or disable gradient effect.
 func (o OneDashboardPageWidgetTableChartStylesGradientPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetTableChartStylesGradient) *bool {
 		if v == nil {
@@ -33564,9 +35456,9 @@ func (o OneDashboardPageWidgetTableChartStylesGradientPtrOutput) Enabled() pulum
 }
 
 type OneDashboardPageWidgetTableColor struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color *string `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    *string                                          `pulumi:"colorPalette"`
 	SeriesOverrides []OneDashboardPageWidgetTableColorSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -33582,9 +35474,9 @@ type OneDashboardPageWidgetTableColorInput interface {
 }
 
 type OneDashboardPageWidgetTableColorArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette    pulumi.StringPtrInput                                    `pulumi:"colorPalette"`
 	SeriesOverrides OneDashboardPageWidgetTableColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -33639,12 +35531,15 @@ func (o OneDashboardPageWidgetTableColorOutput) ToOneDashboardPageWidgetTableCol
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
 func (o OneDashboardPageWidgetTableColorOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableColor) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetTableColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTableColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
 func (o OneDashboardPageWidgetTableColorOutput) SeriesOverrides() OneDashboardPageWidgetTableColorSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableColor) []OneDashboardPageWidgetTableColorSeriesOverride {
 		return v.SeriesOverrides
@@ -33672,7 +35567,7 @@ func (o OneDashboardPageWidgetTableColorArrayOutput) Index(i pulumi.IntInput) On
 }
 
 type OneDashboardPageWidgetTableColorSeriesOverride struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color *string `pulumi:"color"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -33690,7 +35585,7 @@ type OneDashboardPageWidgetTableColorSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetTableColorSeriesOverrideArgs struct {
-	// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+	// Color code
 	Color pulumi.StringPtrInput `pulumi:"color"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -33747,7 +35642,7 @@ func (o OneDashboardPageWidgetTableColorSeriesOverrideOutput) ToOneDashboardPage
 	return o
 }
 
-// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+// Color code
 func (o OneDashboardPageWidgetTableColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
@@ -33778,13 +35673,13 @@ func (o OneDashboardPageWidgetTableColorSeriesOverrideArrayOutput) Index(i pulum
 }
 
 type OneDashboardPageWidgetTableDataFormat struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format *string `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision *int `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type string `pulumi:"type"`
 }
 
@@ -33800,13 +35695,13 @@ type OneDashboardPageWidgetTableDataFormatInput interface {
 }
 
 type OneDashboardPageWidgetTableDataFormatArgs struct {
-	// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+	// Defines the format of the mentioned type
 	Format pulumi.StringPtrInput `pulumi:"format"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+	// The precision of the type
 	Precision pulumi.IntPtrInput `pulumi:"precision"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Defines the type of the mentioned column
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -33861,22 +35756,22 @@ func (o OneDashboardPageWidgetTableDataFormatOutput) ToOneDashboardPageWidgetTab
 	return o
 }
 
-// (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+// Defines the format of the mentioned type
 func (o OneDashboardPageWidgetTableDataFormatOutput) Format() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetTableDataFormatOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableDataFormat) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+// The precision of the type
 func (o OneDashboardPageWidgetTableDataFormatOutput) Precision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Defines the type of the mentioned column
 func (o OneDashboardPageWidgetTableDataFormatOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableDataFormat) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -33901,10 +35796,107 @@ func (o OneDashboardPageWidgetTableDataFormatArrayOutput) Index(i pulumi.IntInpu
 	}).(OneDashboardPageWidgetTableDataFormatOutput)
 }
 
+type OneDashboardPageWidgetTableHiddenColumn struct {
+	// The name of the column to hide.
+	ColumnName string `pulumi:"columnName"`
+}
+
+// OneDashboardPageWidgetTableHiddenColumnInput is an input type that accepts OneDashboardPageWidgetTableHiddenColumnArgs and OneDashboardPageWidgetTableHiddenColumnOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTableHiddenColumnInput` via:
+//
+//	OneDashboardPageWidgetTableHiddenColumnArgs{...}
+type OneDashboardPageWidgetTableHiddenColumnInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTableHiddenColumnOutput() OneDashboardPageWidgetTableHiddenColumnOutput
+	ToOneDashboardPageWidgetTableHiddenColumnOutputWithContext(context.Context) OneDashboardPageWidgetTableHiddenColumnOutput
+}
+
+type OneDashboardPageWidgetTableHiddenColumnArgs struct {
+	// The name of the column to hide.
+	ColumnName pulumi.StringInput `pulumi:"columnName"`
+}
+
+func (OneDashboardPageWidgetTableHiddenColumnArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTableHiddenColumn)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTableHiddenColumnArgs) ToOneDashboardPageWidgetTableHiddenColumnOutput() OneDashboardPageWidgetTableHiddenColumnOutput {
+	return i.ToOneDashboardPageWidgetTableHiddenColumnOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTableHiddenColumnArgs) ToOneDashboardPageWidgetTableHiddenColumnOutputWithContext(ctx context.Context) OneDashboardPageWidgetTableHiddenColumnOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTableHiddenColumnOutput)
+}
+
+// OneDashboardPageWidgetTableHiddenColumnArrayInput is an input type that accepts OneDashboardPageWidgetTableHiddenColumnArray and OneDashboardPageWidgetTableHiddenColumnArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTableHiddenColumnArrayInput` via:
+//
+//	OneDashboardPageWidgetTableHiddenColumnArray{ OneDashboardPageWidgetTableHiddenColumnArgs{...} }
+type OneDashboardPageWidgetTableHiddenColumnArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTableHiddenColumnArrayOutput() OneDashboardPageWidgetTableHiddenColumnArrayOutput
+	ToOneDashboardPageWidgetTableHiddenColumnArrayOutputWithContext(context.Context) OneDashboardPageWidgetTableHiddenColumnArrayOutput
+}
+
+type OneDashboardPageWidgetTableHiddenColumnArray []OneDashboardPageWidgetTableHiddenColumnInput
+
+func (OneDashboardPageWidgetTableHiddenColumnArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTableHiddenColumn)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTableHiddenColumnArray) ToOneDashboardPageWidgetTableHiddenColumnArrayOutput() OneDashboardPageWidgetTableHiddenColumnArrayOutput {
+	return i.ToOneDashboardPageWidgetTableHiddenColumnArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTableHiddenColumnArray) ToOneDashboardPageWidgetTableHiddenColumnArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTableHiddenColumnArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTableHiddenColumnArrayOutput)
+}
+
+type OneDashboardPageWidgetTableHiddenColumnOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTableHiddenColumnOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTableHiddenColumn)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTableHiddenColumnOutput) ToOneDashboardPageWidgetTableHiddenColumnOutput() OneDashboardPageWidgetTableHiddenColumnOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTableHiddenColumnOutput) ToOneDashboardPageWidgetTableHiddenColumnOutputWithContext(ctx context.Context) OneDashboardPageWidgetTableHiddenColumnOutput {
+	return o
+}
+
+// The name of the column to hide.
+func (o OneDashboardPageWidgetTableHiddenColumnOutput) ColumnName() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTableHiddenColumn) string { return v.ColumnName }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetTableHiddenColumnArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTableHiddenColumnArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTableHiddenColumn)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTableHiddenColumnArrayOutput) ToOneDashboardPageWidgetTableHiddenColumnArrayOutput() OneDashboardPageWidgetTableHiddenColumnArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTableHiddenColumnArrayOutput) ToOneDashboardPageWidgetTableHiddenColumnArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTableHiddenColumnArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTableHiddenColumnArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTableHiddenColumnOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTableHiddenColumn {
+		return vs[0].([]OneDashboardPageWidgetTableHiddenColumn)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTableHiddenColumnOutput)
+}
+
 type OneDashboardPageWidgetTableInitialSorting struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction string `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name string `pulumi:"name"`
 }
 
@@ -33920,9 +35912,9 @@ type OneDashboardPageWidgetTableInitialSortingInput interface {
 }
 
 type OneDashboardPageWidgetTableInitialSortingArgs struct {
-	// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+	// Defines the sort order. Either ascending or descending.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The title of the dashboard.
+	// The column name to be sorted
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -34003,12 +35995,12 @@ func (o OneDashboardPageWidgetTableInitialSortingOutput) ToOneDashboardPageWidge
 	}).(OneDashboardPageWidgetTableInitialSortingPtrOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetTableInitialSortingOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetTableInitialSortingOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableInitialSorting) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -34037,7 +36029,7 @@ func (o OneDashboardPageWidgetTableInitialSortingPtrOutput) Elem() OneDashboardP
 	}).(OneDashboardPageWidgetTableInitialSortingOutput)
 }
 
-// (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+// Defines the sort order. Either ascending or descending.
 func (o OneDashboardPageWidgetTableInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetTableInitialSorting) *string {
 		if v == nil {
@@ -34047,7 +36039,7 @@ func (o OneDashboardPageWidgetTableInitialSortingPtrOutput) Direction() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the dashboard.
+// The column name to be sorted
 func (o OneDashboardPageWidgetTableInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetTableInitialSorting) *string {
 		if v == nil {
@@ -34058,9 +36050,9 @@ func (o OneDashboardPageWidgetTableInitialSortingPtrOutput) Name() pulumi.String
 }
 
 type OneDashboardPageWidgetTableNrqlQuery struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId *string `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query string `pulumi:"query"`
 }
 
@@ -34076,9 +36068,9 @@ type OneDashboardPageWidgetTableNrqlQueryInput interface {
 }
 
 type OneDashboardPageWidgetTableNrqlQueryArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// The NRQL query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -34133,12 +36125,12 @@ func (o OneDashboardPageWidgetTableNrqlQueryOutput) ToOneDashboardPageWidgetTabl
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
 func (o OneDashboardPageWidgetTableNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// The NRQL query.
 func (o OneDashboardPageWidgetTableNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -34164,9 +36156,7 @@ func (o OneDashboardPageWidgetTableNrqlQueryArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetTableNullValue struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue *string `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       *string                                              `pulumi:"nullValue"`
 	SeriesOverrides []OneDashboardPageWidgetTableNullValueSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -34182,9 +36172,7 @@ type OneDashboardPageWidgetTableNullValueInput interface {
 }
 
 type OneDashboardPageWidgetTableNullValueArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+	NullValue       pulumi.StringPtrInput                                        `pulumi:"nullValue"`
 	SeriesOverrides OneDashboardPageWidgetTableNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -34239,12 +36227,10 @@ func (o OneDashboardPageWidgetTableNullValueOutput) ToOneDashboardPageWidgetTabl
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
 func (o OneDashboardPageWidgetTableNullValueOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetTableNullValueOutput) SeriesOverrides() OneDashboardPageWidgetTableNullValueSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableNullValue) []OneDashboardPageWidgetTableNullValueSeriesOverride {
 		return v.SeriesOverrides
@@ -34272,7 +36258,7 @@ func (o OneDashboardPageWidgetTableNullValueArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetTableNullValueSeriesOverride struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue *string `pulumi:"nullValue"`
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
@@ -34290,7 +36276,7 @@ type OneDashboardPageWidgetTableNullValueSeriesOverrideInput interface {
 }
 
 type OneDashboardPageWidgetTableNullValueSeriesOverrideArgs struct {
-	// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+	// Null value
 	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
@@ -34347,7 +36333,7 @@ func (o OneDashboardPageWidgetTableNullValueSeriesOverrideOutput) ToOneDashboard
 	return o
 }
 
-// Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+// Null value
 func (o OneDashboardPageWidgetTableNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
 }
@@ -34378,13 +36364,13 @@ func (o OneDashboardPageWidgetTableNullValueSeriesOverrideArrayOutput) Index(i p
 }
 
 type OneDashboardPageWidgetTableThreshold struct {
-	// The name of the column in the table, to which the threshold would need to be applied.
+	// Name of the column in the table, to which the threshold would be applied.
 	ColumnName *string `pulumi:"columnName"`
-	// The value 'from' which the threshold would need to be applied.
+	// The number from which the range starts in thresholds.
 	From *string `pulumi:"from"`
-	// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+	// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 	Severity *string `pulumi:"severity"`
-	// The value until which the threshold would need to be applied.
+	// The number at which the range ends in thresholds.
 	To *string `pulumi:"to"`
 }
 
@@ -34400,13 +36386,13 @@ type OneDashboardPageWidgetTableThresholdInput interface {
 }
 
 type OneDashboardPageWidgetTableThresholdArgs struct {
-	// The name of the column in the table, to which the threshold would need to be applied.
+	// Name of the column in the table, to which the threshold would be applied.
 	ColumnName pulumi.StringPtrInput `pulumi:"columnName"`
-	// The value 'from' which the threshold would need to be applied.
+	// The number from which the range starts in thresholds.
 	From pulumi.StringPtrInput `pulumi:"from"`
-	// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+	// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
-	// The value until which the threshold would need to be applied.
+	// The number at which the range ends in thresholds.
 	To pulumi.StringPtrInput `pulumi:"to"`
 }
 
@@ -34461,22 +36447,22 @@ func (o OneDashboardPageWidgetTableThresholdOutput) ToOneDashboardPageWidgetTabl
 	return o
 }
 
-// The name of the column in the table, to which the threshold would need to be applied.
+// Name of the column in the table, to which the threshold would be applied.
 func (o OneDashboardPageWidgetTableThresholdOutput) ColumnName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableThreshold) *string { return v.ColumnName }).(pulumi.StringPtrOutput)
 }
 
-// The value 'from' which the threshold would need to be applied.
+// The number from which the range starts in thresholds.
 func (o OneDashboardPageWidgetTableThresholdOutput) From() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableThreshold) *string { return v.From }).(pulumi.StringPtrOutput)
 }
 
-// The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+// Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
 func (o OneDashboardPageWidgetTableThresholdOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableThreshold) *string { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// The value until which the threshold would need to be applied.
+// The number at which the range ends in thresholds.
 func (o OneDashboardPageWidgetTableThresholdOutput) To() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableThreshold) *string { return v.To }).(pulumi.StringPtrOutput)
 }
@@ -34502,10 +36488,8 @@ func (o OneDashboardPageWidgetTableThresholdArrayOutput) Index(i pulumi.IntInput
 }
 
 type OneDashboardPageWidgetTableUnit struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides []OneDashboardPageWidgetTableUnitSeriesOverride `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit *string `pulumi:"unit"`
+	Unit            *string                                         `pulumi:"unit"`
 }
 
 // OneDashboardPageWidgetTableUnitInput is an input type that accepts OneDashboardPageWidgetTableUnitArgs and OneDashboardPageWidgetTableUnitOutput values.
@@ -34520,10 +36504,8 @@ type OneDashboardPageWidgetTableUnitInput interface {
 }
 
 type OneDashboardPageWidgetTableUnitArgs struct {
-	// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 	SeriesOverrides OneDashboardPageWidgetTableUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-	Unit pulumi.StringPtrInput `pulumi:"unit"`
+	Unit            pulumi.StringPtrInput                                   `pulumi:"unit"`
 }
 
 func (OneDashboardPageWidgetTableUnitArgs) ElementType() reflect.Type {
@@ -34577,14 +36559,12 @@ func (o OneDashboardPageWidgetTableUnitOutput) ToOneDashboardPageWidgetTableUnit
 	return o
 }
 
-// (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
 func (o OneDashboardPageWidgetTableUnitOutput) SeriesOverrides() OneDashboardPageWidgetTableUnitSeriesOverrideArrayOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableUnit) []OneDashboardPageWidgetTableUnitSeriesOverride {
 		return v.SeriesOverrides
 	}).(OneDashboardPageWidgetTableUnitSeriesOverrideArrayOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
 func (o OneDashboardPageWidgetTableUnitOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -34612,7 +36592,7 @@ func (o OneDashboardPageWidgetTableUnitArrayOutput) Index(i pulumi.IntInput) One
 type OneDashboardPageWidgetTableUnitSeriesOverride struct {
 	// Series name
 	SeriesName *string `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit *string `pulumi:"unit"`
 }
 
@@ -34630,7 +36610,7 @@ type OneDashboardPageWidgetTableUnitSeriesOverrideInput interface {
 type OneDashboardPageWidgetTableUnitSeriesOverrideArgs struct {
 	// Series name
 	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
-	// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+	// Unit name
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -34690,7 +36670,7 @@ func (o OneDashboardPageWidgetTableUnitSeriesOverrideOutput) SeriesName() pulumi
 	return o.ApplyT(func(v OneDashboardPageWidgetTableUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
 }
 
-// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+// Unit name
 func (o OneDashboardPageWidgetTableUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTableUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -34713,6 +36693,1256 @@ func (o OneDashboardPageWidgetTableUnitSeriesOverrideArrayOutput) Index(i pulumi
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTableUnitSeriesOverride {
 		return vs[0].([]OneDashboardPageWidgetTableUnitSeriesOverride)[vs[1].(int)]
 	}).(OneDashboardPageWidgetTableUnitSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetTreemap struct {
+	Colors      []OneDashboardPageWidgetTreemapColor      `pulumi:"colors"`
+	Column      int                                       `pulumi:"column"`
+	DataFormats []OneDashboardPageWidgetTreemapDataFormat `pulumi:"dataFormats"`
+	// A brief description of the widget.
+	Description          *string `pulumi:"description"`
+	FacetShowOtherSeries *bool   `pulumi:"facetShowOtherSeries"`
+	Height               *int    `pulumi:"height"`
+	// The ID of the widget.
+	Id              *string                                      `pulumi:"id"`
+	IgnoreTimeRange *bool                                        `pulumi:"ignoreTimeRange"`
+	InitialSorting  *OneDashboardPageWidgetTreemapInitialSorting `pulumi:"initialSorting"`
+	LegendEnabled   *bool                                        `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        *string                                  `pulumi:"link"`
+	NrqlQueries []OneDashboardPageWidgetTreemapNrqlQuery `pulumi:"nrqlQueries"`
+	NullValues  []OneDashboardPageWidgetTreemapNullValue `pulumi:"nullValues"`
+	RefreshRate *string                                  `pulumi:"refreshRate"`
+	Row         int                                      `pulumi:"row"`
+	// A title for the widget.
+	Title        string                              `pulumi:"title"`
+	Units        []OneDashboardPageWidgetTreemapUnit `pulumi:"units"`
+	Width        *int                                `pulumi:"width"`
+	YAxisLeftMax *float64                            `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin *float64                            `pulumi:"yAxisLeftMin"`
+}
+
+// OneDashboardPageWidgetTreemapInput is an input type that accepts OneDashboardPageWidgetTreemapArgs and OneDashboardPageWidgetTreemapOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapInput` via:
+//
+//	OneDashboardPageWidgetTreemapArgs{...}
+type OneDashboardPageWidgetTreemapInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapOutput() OneDashboardPageWidgetTreemapOutput
+	ToOneDashboardPageWidgetTreemapOutputWithContext(context.Context) OneDashboardPageWidgetTreemapOutput
+}
+
+type OneDashboardPageWidgetTreemapArgs struct {
+	Colors      OneDashboardPageWidgetTreemapColorArrayInput      `pulumi:"colors"`
+	Column      pulumi.IntInput                                   `pulumi:"column"`
+	DataFormats OneDashboardPageWidgetTreemapDataFormatArrayInput `pulumi:"dataFormats"`
+	// A brief description of the widget.
+	Description          pulumi.StringPtrInput `pulumi:"description"`
+	FacetShowOtherSeries pulumi.BoolPtrInput   `pulumi:"facetShowOtherSeries"`
+	Height               pulumi.IntPtrInput    `pulumi:"height"`
+	// The ID of the widget.
+	Id              pulumi.StringPtrInput                               `pulumi:"id"`
+	IgnoreTimeRange pulumi.BoolPtrInput                                 `pulumi:"ignoreTimeRange"`
+	InitialSorting  OneDashboardPageWidgetTreemapInitialSortingPtrInput `pulumi:"initialSorting"`
+	LegendEnabled   pulumi.BoolPtrInput                                 `pulumi:"legendEnabled"`
+	// A URL that the widget title links to.
+	Link        pulumi.StringPtrInput                            `pulumi:"link"`
+	NrqlQueries OneDashboardPageWidgetTreemapNrqlQueryArrayInput `pulumi:"nrqlQueries"`
+	NullValues  OneDashboardPageWidgetTreemapNullValueArrayInput `pulumi:"nullValues"`
+	RefreshRate pulumi.StringPtrInput                            `pulumi:"refreshRate"`
+	Row         pulumi.IntInput                                  `pulumi:"row"`
+	// A title for the widget.
+	Title        pulumi.StringInput                          `pulumi:"title"`
+	Units        OneDashboardPageWidgetTreemapUnitArrayInput `pulumi:"units"`
+	Width        pulumi.IntPtrInput                          `pulumi:"width"`
+	YAxisLeftMax pulumi.Float64PtrInput                      `pulumi:"yAxisLeftMax"`
+	YAxisLeftMin pulumi.Float64PtrInput                      `pulumi:"yAxisLeftMin"`
+}
+
+func (OneDashboardPageWidgetTreemapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemap)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapArgs) ToOneDashboardPageWidgetTreemapOutput() OneDashboardPageWidgetTreemapOutput {
+	return i.ToOneDashboardPageWidgetTreemapOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapArgs) ToOneDashboardPageWidgetTreemapOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapOutput)
+}
+
+// OneDashboardPageWidgetTreemapArrayInput is an input type that accepts OneDashboardPageWidgetTreemapArray and OneDashboardPageWidgetTreemapArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapArray{ OneDashboardPageWidgetTreemapArgs{...} }
+type OneDashboardPageWidgetTreemapArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapArrayOutput() OneDashboardPageWidgetTreemapArrayOutput
+	ToOneDashboardPageWidgetTreemapArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapArray []OneDashboardPageWidgetTreemapInput
+
+func (OneDashboardPageWidgetTreemapArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemap)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapArray) ToOneDashboardPageWidgetTreemapArrayOutput() OneDashboardPageWidgetTreemapArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapArray) ToOneDashboardPageWidgetTreemapArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemap)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) ToOneDashboardPageWidgetTreemapOutput() OneDashboardPageWidgetTreemapOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) ToOneDashboardPageWidgetTreemapOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Colors() OneDashboardPageWidgetTreemapColorArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) []OneDashboardPageWidgetTreemapColor { return v.Colors }).(OneDashboardPageWidgetTreemapColorArrayOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Column() pulumi.IntOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) int { return v.Column }).(pulumi.IntOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) DataFormats() OneDashboardPageWidgetTreemapDataFormatArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) []OneDashboardPageWidgetTreemapDataFormat { return v.DataFormats }).(OneDashboardPageWidgetTreemapDataFormatArrayOutput)
+}
+
+// A brief description of the widget.
+func (o OneDashboardPageWidgetTreemapOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) FacetShowOtherSeries() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *bool { return v.FacetShowOtherSeries }).(pulumi.BoolPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Height() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *int { return v.Height }).(pulumi.IntPtrOutput)
+}
+
+// The ID of the widget.
+func (o OneDashboardPageWidgetTreemapOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) InitialSorting() OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *OneDashboardPageWidgetTreemapInitialSorting {
+		return v.InitialSorting
+	}).(OneDashboardPageWidgetTreemapInitialSortingPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) LegendEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// A URL that the widget title links to.
+func (o OneDashboardPageWidgetTreemapOutput) Link() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *string { return v.Link }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) NrqlQueries() OneDashboardPageWidgetTreemapNrqlQueryArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) []OneDashboardPageWidgetTreemapNrqlQuery { return v.NrqlQueries }).(OneDashboardPageWidgetTreemapNrqlQueryArrayOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) NullValues() OneDashboardPageWidgetTreemapNullValueArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) []OneDashboardPageWidgetTreemapNullValue { return v.NullValues }).(OneDashboardPageWidgetTreemapNullValueArrayOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) RefreshRate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *string { return v.RefreshRate }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Row() pulumi.IntOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) int { return v.Row }).(pulumi.IntOutput)
+}
+
+// A title for the widget.
+func (o OneDashboardPageWidgetTreemapOutput) Title() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) string { return v.Title }).(pulumi.StringOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Units() OneDashboardPageWidgetTreemapUnitArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) []OneDashboardPageWidgetTreemapUnit { return v.Units }).(OneDashboardPageWidgetTreemapUnitArrayOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) Width() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *int { return v.Width }).(pulumi.IntPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) YAxisLeftMax() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *float64 { return v.YAxisLeftMax }).(pulumi.Float64PtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapOutput) YAxisLeftMin() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *float64 { return v.YAxisLeftMin }).(pulumi.Float64PtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemap)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapArrayOutput) ToOneDashboardPageWidgetTreemapArrayOutput() OneDashboardPageWidgetTreemapArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapArrayOutput) ToOneDashboardPageWidgetTreemapArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemap {
+		return vs[0].([]OneDashboardPageWidgetTreemap)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapOutput)
+}
+
+type OneDashboardPageWidgetTreemapColor struct {
+	Color *string `pulumi:"color"`
+	// Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette *string `pulumi:"colorPalette"`
+	// Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+	GroupColorMode  *string                                            `pulumi:"groupColorMode"`
+	SeriesOverrides []OneDashboardPageWidgetTreemapColorSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetTreemapColorInput is an input type that accepts OneDashboardPageWidgetTreemapColorArgs and OneDashboardPageWidgetTreemapColorOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapColorInput` via:
+//
+//	OneDashboardPageWidgetTreemapColorArgs{...}
+type OneDashboardPageWidgetTreemapColorInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapColorOutput() OneDashboardPageWidgetTreemapColorOutput
+	ToOneDashboardPageWidgetTreemapColorOutputWithContext(context.Context) OneDashboardPageWidgetTreemapColorOutput
+}
+
+type OneDashboardPageWidgetTreemapColorArgs struct {
+	Color pulumi.StringPtrInput `pulumi:"color"`
+	// Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+	ColorPalette pulumi.StringPtrInput `pulumi:"colorPalette"`
+	// Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+	GroupColorMode  pulumi.StringPtrInput                                      `pulumi:"groupColorMode"`
+	SeriesOverrides OneDashboardPageWidgetTreemapColorSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetTreemapColorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapColor)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapColorArgs) ToOneDashboardPageWidgetTreemapColorOutput() OneDashboardPageWidgetTreemapColorOutput {
+	return i.ToOneDashboardPageWidgetTreemapColorOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapColorArgs) ToOneDashboardPageWidgetTreemapColorOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapColorOutput)
+}
+
+// OneDashboardPageWidgetTreemapColorArrayInput is an input type that accepts OneDashboardPageWidgetTreemapColorArray and OneDashboardPageWidgetTreemapColorArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapColorArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapColorArray{ OneDashboardPageWidgetTreemapColorArgs{...} }
+type OneDashboardPageWidgetTreemapColorArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapColorArrayOutput() OneDashboardPageWidgetTreemapColorArrayOutput
+	ToOneDashboardPageWidgetTreemapColorArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapColorArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapColorArray []OneDashboardPageWidgetTreemapColorInput
+
+func (OneDashboardPageWidgetTreemapColorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapColor)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapColorArray) ToOneDashboardPageWidgetTreemapColorArrayOutput() OneDashboardPageWidgetTreemapColorArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapColorArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapColorArray) ToOneDashboardPageWidgetTreemapColorArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapColorArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapColorOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapColorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapColor)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapColorOutput) ToOneDashboardPageWidgetTreemapColorOutput() OneDashboardPageWidgetTreemapColorOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorOutput) ToOneDashboardPageWidgetTreemapColorOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorOutput) Color() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColor) *string { return v.Color }).(pulumi.StringPtrOutput)
+}
+
+// Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+func (o OneDashboardPageWidgetTreemapColorOutput) ColorPalette() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColor) *string { return v.ColorPalette }).(pulumi.StringPtrOutput)
+}
+
+// Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+func (o OneDashboardPageWidgetTreemapColorOutput) GroupColorMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColor) *string { return v.GroupColorMode }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapColorOutput) SeriesOverrides() OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColor) []OneDashboardPageWidgetTreemapColorSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapColorArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapColorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapColor)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapColorArrayOutput) ToOneDashboardPageWidgetTreemapColorArrayOutput() OneDashboardPageWidgetTreemapColorArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorArrayOutput) ToOneDashboardPageWidgetTreemapColorArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapColorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapColor {
+		return vs[0].([]OneDashboardPageWidgetTreemapColor)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapColorOutput)
+}
+
+type OneDashboardPageWidgetTreemapColorSeriesOverride struct {
+	// Color code
+	Color *string `pulumi:"color"`
+	// Series name
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetTreemapColorSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetTreemapColorSeriesOverrideArgs and OneDashboardPageWidgetTreemapColorSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapColorSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetTreemapColorSeriesOverrideArgs{...}
+type OneDashboardPageWidgetTreemapColorSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideOutput
+	ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetTreemapColorSeriesOverrideArgs struct {
+	// Color code
+	Color pulumi.StringPtrInput `pulumi:"color"`
+	// Series name
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetTreemapColorSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapColorSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapColorSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapColorSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapColorSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetTreemapColorSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetTreemapColorSeriesOverrideArray and OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapColorSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapColorSeriesOverrideArray{ OneDashboardPageWidgetTreemapColorSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetTreemapColorSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapColorSeriesOverrideArray []OneDashboardPageWidgetTreemapColorSeriesOverrideInput
+
+func (OneDashboardPageWidgetTreemapColorSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapColorSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapColorSeriesOverrideArray) ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapColorSeriesOverrideArray) ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapColorSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapColorSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapColorSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapColorSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideOutput {
+	return o
+}
+
+// Color code
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideOutput) Color() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColorSeriesOverride) *string { return v.Color }).(pulumi.StringPtrOutput)
+}
+
+// Series name
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapColorSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapColorSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapColorSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapColorSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetTreemapColorSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapColorSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetTreemapDataFormat struct {
+	// Defines the format of the mentioned type
+	Format *string `pulumi:"format"`
+	// The column name to be sorted
+	Name string `pulumi:"name"`
+	// The precision of the type
+	Precision *int `pulumi:"precision"`
+	// Defines the type of the mentioned column
+	Type string `pulumi:"type"`
+}
+
+// OneDashboardPageWidgetTreemapDataFormatInput is an input type that accepts OneDashboardPageWidgetTreemapDataFormatArgs and OneDashboardPageWidgetTreemapDataFormatOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapDataFormatInput` via:
+//
+//	OneDashboardPageWidgetTreemapDataFormatArgs{...}
+type OneDashboardPageWidgetTreemapDataFormatInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapDataFormatOutput() OneDashboardPageWidgetTreemapDataFormatOutput
+	ToOneDashboardPageWidgetTreemapDataFormatOutputWithContext(context.Context) OneDashboardPageWidgetTreemapDataFormatOutput
+}
+
+type OneDashboardPageWidgetTreemapDataFormatArgs struct {
+	// Defines the format of the mentioned type
+	Format pulumi.StringPtrInput `pulumi:"format"`
+	// The column name to be sorted
+	Name pulumi.StringInput `pulumi:"name"`
+	// The precision of the type
+	Precision pulumi.IntPtrInput `pulumi:"precision"`
+	// Defines the type of the mentioned column
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (OneDashboardPageWidgetTreemapDataFormatArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapDataFormat)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapDataFormatArgs) ToOneDashboardPageWidgetTreemapDataFormatOutput() OneDashboardPageWidgetTreemapDataFormatOutput {
+	return i.ToOneDashboardPageWidgetTreemapDataFormatOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapDataFormatArgs) ToOneDashboardPageWidgetTreemapDataFormatOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapDataFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapDataFormatOutput)
+}
+
+// OneDashboardPageWidgetTreemapDataFormatArrayInput is an input type that accepts OneDashboardPageWidgetTreemapDataFormatArray and OneDashboardPageWidgetTreemapDataFormatArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapDataFormatArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapDataFormatArray{ OneDashboardPageWidgetTreemapDataFormatArgs{...} }
+type OneDashboardPageWidgetTreemapDataFormatArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapDataFormatArrayOutput() OneDashboardPageWidgetTreemapDataFormatArrayOutput
+	ToOneDashboardPageWidgetTreemapDataFormatArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapDataFormatArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapDataFormatArray []OneDashboardPageWidgetTreemapDataFormatInput
+
+func (OneDashboardPageWidgetTreemapDataFormatArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapDataFormat)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapDataFormatArray) ToOneDashboardPageWidgetTreemapDataFormatArrayOutput() OneDashboardPageWidgetTreemapDataFormatArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapDataFormatArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapDataFormatArray) ToOneDashboardPageWidgetTreemapDataFormatArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapDataFormatArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapDataFormatArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapDataFormatOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapDataFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapDataFormat)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) ToOneDashboardPageWidgetTreemapDataFormatOutput() OneDashboardPageWidgetTreemapDataFormatOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) ToOneDashboardPageWidgetTreemapDataFormatOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapDataFormatOutput {
+	return o
+}
+
+// Defines the format of the mentioned type
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) Format() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapDataFormat) *string { return v.Format }).(pulumi.StringPtrOutput)
+}
+
+// The column name to be sorted
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapDataFormat) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The precision of the type
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) Precision() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapDataFormat) *int { return v.Precision }).(pulumi.IntPtrOutput)
+}
+
+// Defines the type of the mentioned column
+func (o OneDashboardPageWidgetTreemapDataFormatOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapDataFormat) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetTreemapDataFormatArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapDataFormatArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapDataFormat)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapDataFormatArrayOutput) ToOneDashboardPageWidgetTreemapDataFormatArrayOutput() OneDashboardPageWidgetTreemapDataFormatArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapDataFormatArrayOutput) ToOneDashboardPageWidgetTreemapDataFormatArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapDataFormatArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapDataFormatArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapDataFormatOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapDataFormat {
+		return vs[0].([]OneDashboardPageWidgetTreemapDataFormat)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapDataFormatOutput)
+}
+
+type OneDashboardPageWidgetTreemapInitialSorting struct {
+	// Defines the sort order. Either ascending or descending.
+	Direction string `pulumi:"direction"`
+	// The column name to be sorted
+	Name string `pulumi:"name"`
+}
+
+// OneDashboardPageWidgetTreemapInitialSortingInput is an input type that accepts OneDashboardPageWidgetTreemapInitialSortingArgs and OneDashboardPageWidgetTreemapInitialSortingOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapInitialSortingInput` via:
+//
+//	OneDashboardPageWidgetTreemapInitialSortingArgs{...}
+type OneDashboardPageWidgetTreemapInitialSortingInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapInitialSortingOutput() OneDashboardPageWidgetTreemapInitialSortingOutput
+	ToOneDashboardPageWidgetTreemapInitialSortingOutputWithContext(context.Context) OneDashboardPageWidgetTreemapInitialSortingOutput
+}
+
+type OneDashboardPageWidgetTreemapInitialSortingArgs struct {
+	// Defines the sort order. Either ascending or descending.
+	Direction pulumi.StringInput `pulumi:"direction"`
+	// The column name to be sorted
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (OneDashboardPageWidgetTreemapInitialSortingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapInitialSorting)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapInitialSortingArgs) ToOneDashboardPageWidgetTreemapInitialSortingOutput() OneDashboardPageWidgetTreemapInitialSortingOutput {
+	return i.ToOneDashboardPageWidgetTreemapInitialSortingOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapInitialSortingArgs) ToOneDashboardPageWidgetTreemapInitialSortingOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapInitialSortingOutput)
+}
+
+func (i OneDashboardPageWidgetTreemapInitialSortingArgs) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutput() OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return i.ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapInitialSortingArgs) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapInitialSortingOutput).ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(ctx)
+}
+
+// OneDashboardPageWidgetTreemapInitialSortingPtrInput is an input type that accepts OneDashboardPageWidgetTreemapInitialSortingArgs, OneDashboardPageWidgetTreemapInitialSortingPtr and OneDashboardPageWidgetTreemapInitialSortingPtrOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapInitialSortingPtrInput` via:
+//
+//	        OneDashboardPageWidgetTreemapInitialSortingArgs{...}
+//
+//	or:
+//
+//	        nil
+type OneDashboardPageWidgetTreemapInitialSortingPtrInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapInitialSortingPtrOutput() OneDashboardPageWidgetTreemapInitialSortingPtrOutput
+	ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(context.Context) OneDashboardPageWidgetTreemapInitialSortingPtrOutput
+}
+
+type oneDashboardPageWidgetTreemapInitialSortingPtrType OneDashboardPageWidgetTreemapInitialSortingArgs
+
+func OneDashboardPageWidgetTreemapInitialSortingPtr(v *OneDashboardPageWidgetTreemapInitialSortingArgs) OneDashboardPageWidgetTreemapInitialSortingPtrInput {
+	return (*oneDashboardPageWidgetTreemapInitialSortingPtrType)(v)
+}
+
+func (*oneDashboardPageWidgetTreemapInitialSortingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetTreemapInitialSorting)(nil)).Elem()
+}
+
+func (i *oneDashboardPageWidgetTreemapInitialSortingPtrType) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutput() OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return i.ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(context.Background())
+}
+
+func (i *oneDashboardPageWidgetTreemapInitialSortingPtrType) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapInitialSortingPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapInitialSortingOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapInitialSortingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapInitialSorting)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) ToOneDashboardPageWidgetTreemapInitialSortingOutput() OneDashboardPageWidgetTreemapInitialSortingOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) ToOneDashboardPageWidgetTreemapInitialSortingOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutput() OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return o.ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(context.Background())
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OneDashboardPageWidgetTreemapInitialSorting) *OneDashboardPageWidgetTreemapInitialSorting {
+		return &v
+	}).(OneDashboardPageWidgetTreemapInitialSortingPtrOutput)
+}
+
+// Defines the sort order. Either ascending or descending.
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) Direction() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapInitialSorting) string { return v.Direction }).(pulumi.StringOutput)
+}
+
+// The column name to be sorted
+func (o OneDashboardPageWidgetTreemapInitialSortingOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapInitialSorting) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetTreemapInitialSortingPtrOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapInitialSortingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OneDashboardPageWidgetTreemapInitialSorting)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingPtrOutput) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutput() OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingPtrOutput) ToOneDashboardPageWidgetTreemapInitialSortingPtrOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapInitialSortingPtrOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapInitialSortingPtrOutput) Elem() OneDashboardPageWidgetTreemapInitialSortingOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetTreemapInitialSorting) OneDashboardPageWidgetTreemapInitialSorting {
+		if v != nil {
+			return *v
+		}
+		var ret OneDashboardPageWidgetTreemapInitialSorting
+		return ret
+	}).(OneDashboardPageWidgetTreemapInitialSortingOutput)
+}
+
+// Defines the sort order. Either ascending or descending.
+func (o OneDashboardPageWidgetTreemapInitialSortingPtrOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetTreemapInitialSorting) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Direction
+	}).(pulumi.StringPtrOutput)
+}
+
+// The column name to be sorted
+func (o OneDashboardPageWidgetTreemapInitialSortingPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetTreemapInitialSorting) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapNrqlQuery struct {
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+	AccountId *string `pulumi:"accountId"`
+	// The NRQL query.
+	Query string `pulumi:"query"`
+}
+
+// OneDashboardPageWidgetTreemapNrqlQueryInput is an input type that accepts OneDashboardPageWidgetTreemapNrqlQueryArgs and OneDashboardPageWidgetTreemapNrqlQueryOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNrqlQueryInput` via:
+//
+//	OneDashboardPageWidgetTreemapNrqlQueryArgs{...}
+type OneDashboardPageWidgetTreemapNrqlQueryInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNrqlQueryOutput() OneDashboardPageWidgetTreemapNrqlQueryOutput
+	ToOneDashboardPageWidgetTreemapNrqlQueryOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNrqlQueryOutput
+}
+
+type OneDashboardPageWidgetTreemapNrqlQueryArgs struct {
+	// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// The NRQL query.
+	Query pulumi.StringInput `pulumi:"query"`
+}
+
+func (OneDashboardPageWidgetTreemapNrqlQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNrqlQuery)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNrqlQueryArgs) ToOneDashboardPageWidgetTreemapNrqlQueryOutput() OneDashboardPageWidgetTreemapNrqlQueryOutput {
+	return i.ToOneDashboardPageWidgetTreemapNrqlQueryOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNrqlQueryArgs) ToOneDashboardPageWidgetTreemapNrqlQueryOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNrqlQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNrqlQueryOutput)
+}
+
+// OneDashboardPageWidgetTreemapNrqlQueryArrayInput is an input type that accepts OneDashboardPageWidgetTreemapNrqlQueryArray and OneDashboardPageWidgetTreemapNrqlQueryArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNrqlQueryArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapNrqlQueryArray{ OneDashboardPageWidgetTreemapNrqlQueryArgs{...} }
+type OneDashboardPageWidgetTreemapNrqlQueryArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutput() OneDashboardPageWidgetTreemapNrqlQueryArrayOutput
+	ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNrqlQueryArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapNrqlQueryArray []OneDashboardPageWidgetTreemapNrqlQueryInput
+
+func (OneDashboardPageWidgetTreemapNrqlQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNrqlQuery)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNrqlQueryArray) ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutput() OneDashboardPageWidgetTreemapNrqlQueryArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNrqlQueryArray) ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNrqlQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNrqlQueryArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapNrqlQueryOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNrqlQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNrqlQuery)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNrqlQueryOutput) ToOneDashboardPageWidgetTreemapNrqlQueryOutput() OneDashboardPageWidgetTreemapNrqlQueryOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNrqlQueryOutput) ToOneDashboardPageWidgetTreemapNrqlQueryOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNrqlQueryOutput {
+	return o
+}
+
+// The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+func (o OneDashboardPageWidgetTreemapNrqlQueryOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNrqlQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+}
+
+// The NRQL query.
+func (o OneDashboardPageWidgetTreemapNrqlQueryOutput) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
+}
+
+type OneDashboardPageWidgetTreemapNrqlQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNrqlQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNrqlQuery)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNrqlQueryArrayOutput) ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutput() OneDashboardPageWidgetTreemapNrqlQueryArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNrqlQueryArrayOutput) ToOneDashboardPageWidgetTreemapNrqlQueryArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNrqlQueryArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNrqlQueryArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapNrqlQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapNrqlQuery {
+		return vs[0].([]OneDashboardPageWidgetTreemapNrqlQuery)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapNrqlQueryOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValue struct {
+	NullValue       *string                                                `pulumi:"nullValue"`
+	SeriesOverrides []OneDashboardPageWidgetTreemapNullValueSeriesOverride `pulumi:"seriesOverrides"`
+}
+
+// OneDashboardPageWidgetTreemapNullValueInput is an input type that accepts OneDashboardPageWidgetTreemapNullValueArgs and OneDashboardPageWidgetTreemapNullValueOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNullValueInput` via:
+//
+//	OneDashboardPageWidgetTreemapNullValueArgs{...}
+type OneDashboardPageWidgetTreemapNullValueInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNullValueOutput() OneDashboardPageWidgetTreemapNullValueOutput
+	ToOneDashboardPageWidgetTreemapNullValueOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNullValueOutput
+}
+
+type OneDashboardPageWidgetTreemapNullValueArgs struct {
+	NullValue       pulumi.StringPtrInput                                          `pulumi:"nullValue"`
+	SeriesOverrides OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+}
+
+func (OneDashboardPageWidgetTreemapNullValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValue)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueArgs) ToOneDashboardPageWidgetTreemapNullValueOutput() OneDashboardPageWidgetTreemapNullValueOutput {
+	return i.ToOneDashboardPageWidgetTreemapNullValueOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueArgs) ToOneDashboardPageWidgetTreemapNullValueOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNullValueOutput)
+}
+
+// OneDashboardPageWidgetTreemapNullValueArrayInput is an input type that accepts OneDashboardPageWidgetTreemapNullValueArray and OneDashboardPageWidgetTreemapNullValueArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNullValueArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapNullValueArray{ OneDashboardPageWidgetTreemapNullValueArgs{...} }
+type OneDashboardPageWidgetTreemapNullValueArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNullValueArrayOutput() OneDashboardPageWidgetTreemapNullValueArrayOutput
+	ToOneDashboardPageWidgetTreemapNullValueArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNullValueArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapNullValueArray []OneDashboardPageWidgetTreemapNullValueInput
+
+func (OneDashboardPageWidgetTreemapNullValueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNullValue)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueArray) ToOneDashboardPageWidgetTreemapNullValueArrayOutput() OneDashboardPageWidgetTreemapNullValueArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapNullValueArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueArray) ToOneDashboardPageWidgetTreemapNullValueArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNullValueArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValueOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNullValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValue)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueOutput) ToOneDashboardPageWidgetTreemapNullValueOutput() OneDashboardPageWidgetTreemapNullValueOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueOutput) ToOneDashboardPageWidgetTreemapNullValueOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueOutput) NullValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNullValue) *string { return v.NullValue }).(pulumi.StringPtrOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueOutput) SeriesOverrides() OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNullValue) []OneDashboardPageWidgetTreemapNullValueSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValueArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNullValueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNullValue)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueArrayOutput) ToOneDashboardPageWidgetTreemapNullValueArrayOutput() OneDashboardPageWidgetTreemapNullValueArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueArrayOutput) ToOneDashboardPageWidgetTreemapNullValueArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapNullValueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapNullValue {
+		return vs[0].([]OneDashboardPageWidgetTreemapNullValue)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapNullValueOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValueSeriesOverride struct {
+	// Null value
+	NullValue *string `pulumi:"nullValue"`
+	// Series name
+	SeriesName *string `pulumi:"seriesName"`
+}
+
+// OneDashboardPageWidgetTreemapNullValueSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs and OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNullValueSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs{...}
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput
+	ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs struct {
+	// Null value
+	NullValue pulumi.StringPtrInput `pulumi:"nullValue"`
+	// Series name
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+}
+
+func (OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray and OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray{ OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray []OneDashboardPageWidgetTreemapNullValueSeriesOverrideInput
+
+func (OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNullValueSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput {
+	return o
+}
+
+// Null value
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput) NullValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNullValueSeriesOverride) *string { return v.NullValue }).(pulumi.StringPtrOutput)
+}
+
+// Series name
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapNullValueSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapNullValueSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapNullValueSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetTreemapNullValueSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnit struct {
+	SeriesOverrides []OneDashboardPageWidgetTreemapUnitSeriesOverride `pulumi:"seriesOverrides"`
+	Unit            *string                                           `pulumi:"unit"`
+}
+
+// OneDashboardPageWidgetTreemapUnitInput is an input type that accepts OneDashboardPageWidgetTreemapUnitArgs and OneDashboardPageWidgetTreemapUnitOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapUnitInput` via:
+//
+//	OneDashboardPageWidgetTreemapUnitArgs{...}
+type OneDashboardPageWidgetTreemapUnitInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapUnitOutput() OneDashboardPageWidgetTreemapUnitOutput
+	ToOneDashboardPageWidgetTreemapUnitOutputWithContext(context.Context) OneDashboardPageWidgetTreemapUnitOutput
+}
+
+type OneDashboardPageWidgetTreemapUnitArgs struct {
+	SeriesOverrides OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
+	Unit            pulumi.StringPtrInput                                     `pulumi:"unit"`
+}
+
+func (OneDashboardPageWidgetTreemapUnitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapUnit)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapUnitArgs) ToOneDashboardPageWidgetTreemapUnitOutput() OneDashboardPageWidgetTreemapUnitOutput {
+	return i.ToOneDashboardPageWidgetTreemapUnitOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapUnitArgs) ToOneDashboardPageWidgetTreemapUnitOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapUnitOutput)
+}
+
+// OneDashboardPageWidgetTreemapUnitArrayInput is an input type that accepts OneDashboardPageWidgetTreemapUnitArray and OneDashboardPageWidgetTreemapUnitArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapUnitArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapUnitArray{ OneDashboardPageWidgetTreemapUnitArgs{...} }
+type OneDashboardPageWidgetTreemapUnitArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapUnitArrayOutput() OneDashboardPageWidgetTreemapUnitArrayOutput
+	ToOneDashboardPageWidgetTreemapUnitArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapUnitArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapUnitArray []OneDashboardPageWidgetTreemapUnitInput
+
+func (OneDashboardPageWidgetTreemapUnitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapUnit)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapUnitArray) ToOneDashboardPageWidgetTreemapUnitArrayOutput() OneDashboardPageWidgetTreemapUnitArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapUnitArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapUnitArray) ToOneDashboardPageWidgetTreemapUnitArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapUnitArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnitOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapUnitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapUnit)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapUnitOutput) ToOneDashboardPageWidgetTreemapUnitOutput() OneDashboardPageWidgetTreemapUnitOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitOutput) ToOneDashboardPageWidgetTreemapUnitOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitOutput) SeriesOverrides() OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapUnit) []OneDashboardPageWidgetTreemapUnitSeriesOverride {
+		return v.SeriesOverrides
+	}).(OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput)
+}
+
+func (o OneDashboardPageWidgetTreemapUnitOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapUnit) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnitArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapUnitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapUnit)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapUnitArrayOutput) ToOneDashboardPageWidgetTreemapUnitArrayOutput() OneDashboardPageWidgetTreemapUnitArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitArrayOutput) ToOneDashboardPageWidgetTreemapUnitArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapUnitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapUnit {
+		return vs[0].([]OneDashboardPageWidgetTreemapUnit)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapUnitOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnitSeriesOverride struct {
+	// Series name
+	SeriesName *string `pulumi:"seriesName"`
+	// Unit name
+	Unit *string `pulumi:"unit"`
+}
+
+// OneDashboardPageWidgetTreemapUnitSeriesOverrideInput is an input type that accepts OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs and OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapUnitSeriesOverrideInput` via:
+//
+//	OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs{...}
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput
+	ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutputWithContext(context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput
+}
+
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs struct {
+	// Series name
+	SeriesName pulumi.StringPtrInput `pulumi:"seriesName"`
+	// Unit name
+	Unit pulumi.StringPtrInput `pulumi:"unit"`
+}
+
+func (OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput {
+	return i.ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput)
+}
+
+// OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayInput is an input type that accepts OneDashboardPageWidgetTreemapUnitSeriesOverrideArray and OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput values.
+// You can construct a concrete instance of `OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayInput` via:
+//
+//	OneDashboardPageWidgetTreemapUnitSeriesOverrideArray{ OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs{...} }
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayInput interface {
+	pulumi.Input
+
+	ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput
+	ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutputWithContext(context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput
+}
+
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideArray []OneDashboardPageWidgetTreemapUnitSeriesOverrideInput
+
+func (OneDashboardPageWidgetTreemapUnitSeriesOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapUnitSeriesOverride)(nil)).Elem()
+}
+
+func (i OneDashboardPageWidgetTreemapUnitSeriesOverrideArray) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput {
+	return i.ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i OneDashboardPageWidgetTreemapUnitSeriesOverrideArray) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput {
+	return o
+}
+
+// Series name
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput) SeriesName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapUnitSeriesOverride) *string { return v.SeriesName }).(pulumi.StringPtrOutput)
+}
+
+// Unit name
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemapUnitSeriesOverride) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OneDashboardPageWidgetTreemapUnitSeriesOverride)(nil)).Elem()
+}
+
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput() OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput) ToOneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutputWithContext(ctx context.Context) OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput {
+	return o
+}
+
+func (o OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput) Index(i pulumi.IntInput) OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OneDashboardPageWidgetTreemapUnitSeriesOverride {
+		return vs[0].([]OneDashboardPageWidgetTreemapUnitSeriesOverride)[vs[1].(int)]
+	}).(OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput)
 }
 
 type OneDashboardRawPage struct {
@@ -35009,23 +38239,23 @@ func (o OneDashboardRawPageWidgetArrayOutput) Index(i pulumi.IntInput) OneDashbo
 }
 
 type OneDashboardVariable struct {
-	// (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+	// Default values for this variable.
 	DefaultValues []string `pulumi:"defaultValues"`
-	// (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+	// Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
 	IsMultiSelection *bool `pulumi:"isMultiSelection"`
-	// (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+	// List of possible values for variables of type ENUM
 	Items []OneDashboardVariableItem `pulumi:"items"`
-	// The title of the dashboard.
+	// The variable identifier.
 	Name string `pulumi:"name"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	// Configuration for variables of type NRQL.
 	NrqlQuery *OneDashboardVariableNrqlQuery `pulumi:"nrqlQuery"`
-	// (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+	// Options applied to the variable.
 	Options []OneDashboardVariableOption `pulumi:"options"`
-	// (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+	// Indicates the strategy to apply when replacing a variable in a NRQL query.
 	ReplacementStrategy string `pulumi:"replacementStrategy"`
-	// (Optional) A human-friendly display string for this value.
+	// Human-friendly display string for this variable.
 	Title string `pulumi:"title"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Specifies the data type of the variable and where its possible values may come from.
 	Type string `pulumi:"type"`
 }
 
@@ -35041,23 +38271,23 @@ type OneDashboardVariableInput interface {
 }
 
 type OneDashboardVariableArgs struct {
-	// (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+	// Default values for this variable.
 	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
-	// (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+	// Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
 	IsMultiSelection pulumi.BoolPtrInput `pulumi:"isMultiSelection"`
-	// (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+	// List of possible values for variables of type ENUM
 	Items OneDashboardVariableItemArrayInput `pulumi:"items"`
-	// The title of the dashboard.
+	// The variable identifier.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+	// Configuration for variables of type NRQL.
 	NrqlQuery OneDashboardVariableNrqlQueryPtrInput `pulumi:"nrqlQuery"`
-	// (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+	// Options applied to the variable.
 	Options OneDashboardVariableOptionArrayInput `pulumi:"options"`
-	// (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+	// Indicates the strategy to apply when replacing a variable in a NRQL query.
 	ReplacementStrategy pulumi.StringInput `pulumi:"replacementStrategy"`
-	// (Optional) A human-friendly display string for this value.
+	// Human-friendly display string for this variable.
 	Title pulumi.StringInput `pulumi:"title"`
-	// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+	// Specifies the data type of the variable and where its possible values may come from.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -35112,47 +38342,47 @@ func (o OneDashboardVariableOutput) ToOneDashboardVariableOutputWithContext(ctx 
 	return o
 }
 
-// (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+// Default values for this variable.
 func (o OneDashboardVariableOutput) DefaultValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardVariable) []string { return v.DefaultValues }).(pulumi.StringArrayOutput)
 }
 
-// (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+// Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
 func (o OneDashboardVariableOutput) IsMultiSelection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariable) *bool { return v.IsMultiSelection }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+// List of possible values for variables of type ENUM
 func (o OneDashboardVariableOutput) Items() OneDashboardVariableItemArrayOutput {
 	return o.ApplyT(func(v OneDashboardVariable) []OneDashboardVariableItem { return v.Items }).(OneDashboardVariableItemArrayOutput)
 }
 
-// The title of the dashboard.
+// The variable identifier.
 func (o OneDashboardVariableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariable) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+// Configuration for variables of type NRQL.
 func (o OneDashboardVariableOutput) NrqlQuery() OneDashboardVariableNrqlQueryPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariable) *OneDashboardVariableNrqlQuery { return v.NrqlQuery }).(OneDashboardVariableNrqlQueryPtrOutput)
 }
 
-// (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+// Options applied to the variable.
 func (o OneDashboardVariableOutput) Options() OneDashboardVariableOptionArrayOutput {
 	return o.ApplyT(func(v OneDashboardVariable) []OneDashboardVariableOption { return v.Options }).(OneDashboardVariableOptionArrayOutput)
 }
 
-// (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+// Indicates the strategy to apply when replacing a variable in a NRQL query.
 func (o OneDashboardVariableOutput) ReplacementStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariable) string { return v.ReplacementStrategy }).(pulumi.StringOutput)
 }
 
-// (Optional) A human-friendly display string for this value.
+// Human-friendly display string for this variable.
 func (o OneDashboardVariableOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariable) string { return v.Title }).(pulumi.StringOutput)
 }
 
-// (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+// Specifies the data type of the variable and where its possible values may come from.
 func (o OneDashboardVariableOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariable) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -35178,9 +38408,9 @@ func (o OneDashboardVariableArrayOutput) Index(i pulumi.IntInput) OneDashboardVa
 }
 
 type OneDashboardVariableItem struct {
-	// (Optional) A human-friendly display string for this value.
+	// A human-friendly display string for this value.
 	Title *string `pulumi:"title"`
-	// (Required) A possible variable value
+	// A possible variable value
 	Value string `pulumi:"value"`
 }
 
@@ -35196,9 +38426,9 @@ type OneDashboardVariableItemInput interface {
 }
 
 type OneDashboardVariableItemArgs struct {
-	// (Optional) A human-friendly display string for this value.
+	// A human-friendly display string for this value.
 	Title pulumi.StringPtrInput `pulumi:"title"`
-	// (Required) A possible variable value
+	// A possible variable value
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -35253,12 +38483,12 @@ func (o OneDashboardVariableItemOutput) ToOneDashboardVariableItemOutputWithCont
 	return o
 }
 
-// (Optional) A human-friendly display string for this value.
+// A human-friendly display string for this value.
 func (o OneDashboardVariableItemOutput) Title() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariableItem) *string { return v.Title }).(pulumi.StringPtrOutput)
 }
 
-// (Required) A possible variable value
+// A possible variable value
 func (o OneDashboardVariableItemOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariableItem) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -35284,9 +38514,9 @@ func (o OneDashboardVariableItemArrayOutput) Index(i pulumi.IntInput) OneDashboa
 }
 
 type OneDashboardVariableNrqlQuery struct {
-	// (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+	// New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
 	AccountIds []string `pulumi:"accountIds"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// NRQL formatted query.
 	Query string `pulumi:"query"`
 }
 
@@ -35302,9 +38532,9 @@ type OneDashboardVariableNrqlQueryInput interface {
 }
 
 type OneDashboardVariableNrqlQueryArgs struct {
-	// (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+	// New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
 	AccountIds pulumi.StringArrayInput `pulumi:"accountIds"`
-	// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+	// NRQL formatted query.
 	Query pulumi.StringInput `pulumi:"query"`
 }
 
@@ -35385,12 +38615,12 @@ func (o OneDashboardVariableNrqlQueryOutput) ToOneDashboardVariableNrqlQueryPtrO
 	}).(OneDashboardVariableNrqlQueryPtrOutput)
 }
 
-// (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+// New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
 func (o OneDashboardVariableNrqlQueryOutput) AccountIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OneDashboardVariableNrqlQuery) []string { return v.AccountIds }).(pulumi.StringArrayOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// NRQL formatted query.
 func (o OneDashboardVariableNrqlQueryOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v OneDashboardVariableNrqlQuery) string { return v.Query }).(pulumi.StringOutput)
 }
@@ -35419,7 +38649,7 @@ func (o OneDashboardVariableNrqlQueryPtrOutput) Elem() OneDashboardVariableNrqlQ
 	}).(OneDashboardVariableNrqlQueryOutput)
 }
 
-// (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+// New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
 func (o OneDashboardVariableNrqlQueryPtrOutput) AccountIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OneDashboardVariableNrqlQuery) []string {
 		if v == nil {
@@ -35429,7 +38659,7 @@ func (o OneDashboardVariableNrqlQueryPtrOutput) AccountIds() pulumi.StringArrayO
 	}).(pulumi.StringArrayOutput)
 }
 
-// (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+// NRQL formatted query.
 func (o OneDashboardVariableNrqlQueryPtrOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardVariableNrqlQuery) *string {
 		if v == nil {
@@ -35440,11 +38670,13 @@ func (o OneDashboardVariableNrqlQueryPtrOutput) Query() pulumi.StringPtrOutput {
 }
 
 type OneDashboardVariableOption struct {
-	// (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+	// Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
 	Excluded *bool `pulumi:"excluded"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+	// When set to true, the variable will be hidden from the variables bar on the dashboard.
+	HiddenOnVariablesBar *bool `pulumi:"hiddenOnVariablesBar"`
+	// Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
 	IgnoreTimeRange *bool `pulumi:"ignoreTimeRange"`
-	// (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+	// Show apply button when multi-selecting
 	ShowApplyAction *bool `pulumi:"showApplyAction"`
 }
 
@@ -35460,11 +38692,13 @@ type OneDashboardVariableOptionInput interface {
 }
 
 type OneDashboardVariableOptionArgs struct {
-	// (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+	// Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
 	Excluded pulumi.BoolPtrInput `pulumi:"excluded"`
-	// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+	// When set to true, the variable will be hidden from the variables bar on the dashboard.
+	HiddenOnVariablesBar pulumi.BoolPtrInput `pulumi:"hiddenOnVariablesBar"`
+	// Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
 	IgnoreTimeRange pulumi.BoolPtrInput `pulumi:"ignoreTimeRange"`
-	// (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+	// Show apply button when multi-selecting
 	ShowApplyAction pulumi.BoolPtrInput `pulumi:"showApplyAction"`
 }
 
@@ -35519,17 +38753,22 @@ func (o OneDashboardVariableOptionOutput) ToOneDashboardVariableOptionOutputWith
 	return o
 }
 
-// (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+// Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
 func (o OneDashboardVariableOptionOutput) Excluded() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariableOption) *bool { return v.Excluded }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+// When set to true, the variable will be hidden from the variables bar on the dashboard.
+func (o OneDashboardVariableOptionOutput) HiddenOnVariablesBar() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OneDashboardVariableOption) *bool { return v.HiddenOnVariablesBar }).(pulumi.BoolPtrOutput)
+}
+
+// Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
 func (o OneDashboardVariableOptionOutput) IgnoreTimeRange() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariableOption) *bool { return v.IgnoreTimeRange }).(pulumi.BoolPtrOutput)
 }
 
-// (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+// Show apply button when multi-selecting
 func (o OneDashboardVariableOptionOutput) ShowApplyAction() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardVariableOption) *bool { return v.ShowApplyAction }).(pulumi.BoolPtrOutput)
 }
@@ -42719,6 +45958,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesGradientInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesGradientArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesGradientPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesGradientArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesPointTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesPointTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaColorInput)(nil)).Elem(), OneDashboardPageWidgetAreaColorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaColorArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaColorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaColorSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetAreaColorSeriesOverrideArgs{})
@@ -42741,6 +45988,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnitArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnitSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnitSeriesOverrideArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnitSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnitSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarInput)(nil)).Elem(), OneDashboardPageWidgetBarArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarArrayInput)(nil)).Elem(), OneDashboardPageWidgetBarArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetBarChartStylesInput)(nil)).Elem(), OneDashboardPageWidgetBarChartStylesArgs{})
@@ -42927,6 +46178,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesGradientInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesGradientArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesGradientPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesGradientArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesLineWidthsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesLineWidthsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesPointTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesPointTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetLineChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineColorInput)(nil)).Elem(), OneDashboardPageWidgetLineColorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineColorArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineColorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineColorSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineColorSeriesOverrideArgs{})
@@ -42951,6 +46214,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnitArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineUnitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnitSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineUnitSeriesOverrideArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnitSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineUnitSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetLineUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineYAxisRightInput)(nil)).Elem(), OneDashboardPageWidgetLineYAxisRightArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLineYAxisRightPtrInput)(nil)).Elem(), OneDashboardPageWidgetLineYAxisRightArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetLogTableInput)(nil)).Elem(), OneDashboardPageWidgetLogTableArgs{})
@@ -43031,6 +46298,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartStylesPtrInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartStylesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartStylesGradientInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartStylesGradientArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartStylesGradientPtrInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartStylesGradientArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarColorInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarColorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarColorArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarColorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarColorSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarColorSeriesOverrideArgs{})
@@ -43053,6 +46324,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnitArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnitSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnitSeriesOverrideArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnitSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesPtrInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnstableChartTypesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableInput)(nil)).Elem(), OneDashboardPageWidgetTableArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableChartStylesInput)(nil)).Elem(), OneDashboardPageWidgetTableChartStylesArgs{})
@@ -43065,6 +46340,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableColorSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetTableDataFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableHiddenColumnInput)(nil)).Elem(), OneDashboardPageWidgetTableHiddenColumnArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableHiddenColumnArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableHiddenColumnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetTableInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetTableInitialSortingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetTableNrqlQueryArgs{})
@@ -43079,6 +46356,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableUnitArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableUnitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableUnitSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetTableUnitSeriesOverrideArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTableUnitSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetTableUnitSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapInput)(nil)).Elem(), OneDashboardPageWidgetTreemapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapColorInput)(nil)).Elem(), OneDashboardPageWidgetTreemapColorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapColorArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapColorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapColorSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetTreemapColorSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapColorSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapColorSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapDataFormatInput)(nil)).Elem(), OneDashboardPageWidgetTreemapDataFormatArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapDataFormatArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapDataFormatArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapInitialSortingInput)(nil)).Elem(), OneDashboardPageWidgetTreemapInitialSortingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapInitialSortingPtrInput)(nil)).Elem(), OneDashboardPageWidgetTreemapInitialSortingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNrqlQueryInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNrqlQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNrqlQueryArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNrqlQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNullValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNullValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNullValueSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapNullValueSeriesOverrideArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitInput)(nil)).Elem(), OneDashboardPageWidgetTreemapUnitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapUnitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitSeriesOverrideInput)(nil)).Elem(), OneDashboardPageWidgetTreemapUnitSeriesOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayInput)(nil)).Elem(), OneDashboardPageWidgetTreemapUnitSeriesOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardRawPageInput)(nil)).Elem(), OneDashboardRawPageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardRawPageArrayInput)(nil)).Elem(), OneDashboardRawPageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OneDashboardRawPageWidgetInput)(nil)).Elem(), OneDashboardRawPageWidgetArgs{})
@@ -43326,6 +46623,14 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesGradientOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesGradientPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesPointTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaColorOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaColorArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaColorSeriesOverrideOutput{})
@@ -43348,6 +46653,10 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnitArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnitSeriesOverrideOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnitSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnstableChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnstableChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetBarChartStylesOutput{})
@@ -43534,6 +46843,18 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesGradientOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesGradientPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesLineWidthsOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesPointTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineColorOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineColorArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineColorSeriesOverrideOutput{})
@@ -43558,6 +46879,10 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnitArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnitSeriesOverrideOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnitSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnstableChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnstableChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetLineUnstableChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineYAxisRightOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLineYAxisRightPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetLogTableOutput{})
@@ -43638,6 +46963,10 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartStylesPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartStylesGradientOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartStylesGradientPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarColorOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarColorArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarColorSeriesOverrideOutput{})
@@ -43660,6 +46989,10 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnitArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnitSeriesOverrideOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnitSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnstableChartTypesOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnstableChartTypesPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableChartStylesOutput{})
@@ -43672,6 +47005,8 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableColorSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableDataFormatOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTableHiddenColumnOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTableHiddenColumnArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableInitialSortingOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableInitialSortingPtrOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableNrqlQueryOutput{})
@@ -43686,6 +47021,26 @@ func init() {
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableUnitArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableUnitSeriesOverrideOutput{})
 	pulumi.RegisterOutputType(OneDashboardPageWidgetTableUnitSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapColorOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapColorArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapColorSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapColorSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapDataFormatOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapDataFormatArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapInitialSortingOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapInitialSortingPtrOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNrqlQueryOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNrqlQueryArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNullValueOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNullValueArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNullValueSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapNullValueSeriesOverrideArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapUnitOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapUnitArrayOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapUnitSeriesOverrideOutput{})
+	pulumi.RegisterOutputType(OneDashboardPageWidgetTreemapUnitSeriesOverrideArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardRawPageOutput{})
 	pulumi.RegisterOutputType(OneDashboardRawPageArrayOutput{})
 	pulumi.RegisterOutputType(OneDashboardRawPageWidgetOutput{})

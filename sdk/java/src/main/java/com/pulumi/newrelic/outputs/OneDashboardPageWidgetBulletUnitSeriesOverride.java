@@ -17,7 +17,7 @@ public final class OneDashboardPageWidgetBulletUnitSeriesOverride {
      */
     private @Nullable String seriesName;
     /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * @return Unit name
      * 
      */
     private @Nullable String unit;
@@ -31,7 +31,7 @@ public final class OneDashboardPageWidgetBulletUnitSeriesOverride {
         return Optional.ofNullable(this.seriesName);
     }
     /**
-     * @return (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * @return Unit name
      * 
      */
     public Optional<String> unit() {

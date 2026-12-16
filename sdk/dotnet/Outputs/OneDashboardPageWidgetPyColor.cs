@@ -13,22 +13,23 @@ namespace Pulumi.NewRelic.Outputs
     [OutputType]
     public sealed class OneDashboardPageWidgetPyColor
     {
-        /// <summary>
-        /// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        /// </summary>
         public readonly string? Color;
         /// <summary>
-        /// (Optional) A Nested block which will take two string attributes `Color` and `SeriesName`. This nested block is used to customize colors of individual.
+        /// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
         /// </summary>
+        public readonly string? ColorPalette;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetPyColorSeriesOverride> SeriesOverrides;
 
         [OutputConstructor]
         private OneDashboardPageWidgetPyColor(
             string? color,
 
+            string? colorPalette,
+
             ImmutableArray<Outputs.OneDashboardPageWidgetPyColorSeriesOverride> seriesOverrides)
         {
             Color = color;
+            ColorPalette = colorPalette;
             SeriesOverrides = seriesOverrides;
         }
     }

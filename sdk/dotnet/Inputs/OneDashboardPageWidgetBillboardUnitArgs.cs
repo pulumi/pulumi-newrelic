@@ -14,19 +14,12 @@ namespace Pulumi.NewRelic.Inputs
     {
         [Input("seriesOverrides")]
         private InputList<Inputs.OneDashboardPageWidgetBillboardUnitSeriesOverrideArgs>? _seriesOverrides;
-
-        /// <summary>
-        /// (Optional) A Nested block which will take two string attributes `Color` and `SeriesName`. This nested block is used to customize colors of individual.
-        /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetBillboardUnitSeriesOverrideArgs> SeriesOverrides
         {
             get => _seriesOverrides ?? (_seriesOverrides = new InputList<Inputs.OneDashboardPageWidgetBillboardUnitSeriesOverrideArgs>());
             set => _seriesOverrides = value;
         }
 
-        /// <summary>
-        /// (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-        /// </summary>
         [Input("unit")]
         public Input<string>? Unit { get; set; }
 

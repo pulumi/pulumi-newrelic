@@ -15,14 +15,14 @@ public final class OneDashboardPageWidgetBillboardChartStylesGradientArgs extend
     public static final OneDashboardPageWidgetBillboardChartStylesGradientArgs Empty = new OneDashboardPageWidgetBillboardChartStylesGradientArgs();
 
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      * 
      */
     @Import(name="enabled", required=true)
     private Output<Boolean> enabled;
 
     /**
-     * @return (Required) Boolean value to enable or disable gradient effect.
+     * @return Enable or disable gradient effect.
      * 
      */
     public Output<Boolean> enabled() {
@@ -54,7 +54,7 @@ public final class OneDashboardPageWidgetBillboardChartStylesGradientArgs extend
         }
 
         /**
-         * @param enabled (Required) Boolean value to enable or disable gradient effect.
+         * @param enabled Enable or disable gradient effect.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class OneDashboardPageWidgetBillboardChartStylesGradientArgs extend
         }
 
         /**
-         * @param enabled (Required) Boolean value to enable or disable gradient effect.
+         * @param enabled Enable or disable gradient effect.
          * 
          * @return builder
          * 

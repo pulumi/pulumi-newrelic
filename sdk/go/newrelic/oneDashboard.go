@@ -12,19 +12,16 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **IMPORTANT!**
-// When configuring the `OneDashboard` resource, it is important to understand that widgets should ideally be sorted by row and column order to maintain the stability and accuracy of your dashboard setup. If this specified order is not adhered to, it can lead to resource drift, which might result in discrepancies between the intended setup and the actual deployed dashboard.
+// `OneDashboard` creates and manages dashboards in New Relic. Each dashboard can span multiple pages, support dashboard-level template variables, and contain up to 15 different widget types — from time-series charts to treemaps — each driven by [NRQL](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/) queries.
+//
+// For general documentation on New Relic dashboards, see the [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/).
 //
 // ## Example Usage
-//
-// ### Create A New Relic One Dashboard
 //
 // ```go
 // package main
 //
 // import (
-//
-//	"encoding/json"
 //
 //	"github.com/pulumi/pulumi-newrelic/sdk/v5/go/newrelic"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -33,271 +30,91 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal([]int{
-//				1234567,
-//				2345671,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = newrelic.NewOneDashboard(ctx, "exampledash", &newrelic.OneDashboardArgs{
-//				Name:        pulumi.String("New Relic Terraform Example"),
+//			_, err := newrelic.NewOneDashboard(ctx, "example", &newrelic.OneDashboardArgs{
+//				Name:        pulumi.String("Application Performance"),
 //				Permissions: pulumi.String("public_read_only"),
 //				Pages: newrelic.OneDashboardPageArray{
 //					&newrelic.OneDashboardPageArgs{
-//						Name: pulumi.String("New Relic Terraform Example"),
-//						WidgetTables: newrelic.OneDashboardPageWidgetTableArray{
-//							&newrelic.OneDashboardPageWidgetTableArgs{
-//								Title:       pulumi.String("List of Transactions"),
-//								Row:         pulumi.Int(1),
-//								Column:      pulumi.Int(4),
-//								Width:       pulumi.Int(6),
-//								Height:      pulumi.Int(3),
-//								RefreshRate: pulumi.String("60000"),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetTableNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetTableNrqlQueryArgs{
-//										Query: pulumi.String("FROM Transaction SELECT *"),
-//									},
-//								},
-//								InitialSorting: &newrelic.OneDashboardPageWidgetTableInitialSortingArgs{
-//									Direction: pulumi.String("desc"),
-//									Name:      pulumi.String("timestamp"),
-//								},
-//								DataFormats: newrelic.OneDashboardPageWidgetTableDataFormatArray{
-//									&newrelic.OneDashboardPageWidgetTableDataFormatArgs{
-//										Name: pulumi.String("duration"),
-//										Type: pulumi.String("decimal"),
-//									},
-//								},
-//							},
-//						},
+//						Name: pulumi.String("Overview"),
 //						WidgetBillboards: newrelic.OneDashboardPageWidgetBillboardArray{
 //							&newrelic.OneDashboardPageWidgetBillboardArgs{
-//								Title:       pulumi.String("Requests per minute"),
-//								Row:         pulumi.Int(1),
-//								Column:      pulumi.Int(1),
-//								Width:       pulumi.Int(6),
-//								Height:      pulumi.Int(3),
-//								RefreshRate: pulumi.String("60000"),
-//								DataFormats: newrelic.OneDashboardPageWidgetBillboardDataFormatArray{
-//									&newrelic.OneDashboardPageWidgetBillboardDataFormatArgs{
-//										Name: pulumi.String("rate"),
-//										Type: pulumi.String("recent-relative"),
-//									},
-//								},
+//								Title:  pulumi.String("Requests per minute"),
+//								Row:    pulumi.Int(1),
+//								Column: pulumi.Int(1),
+//								Width:  pulumi.Int(4),
+//								Height: pulumi.Int(3),
 //								NrqlQueries: newrelic.OneDashboardPageWidgetBillboardNrqlQueryArray{
 //									&newrelic.OneDashboardPageWidgetBillboardNrqlQueryArgs{
-//										Query: pulumi.String("FROM Transaction SELECT rate(count(*), 1 minute)"),
+//										AccountId: pulumi.Any(YOUR_ACCOUNT_ID),
+//										Query:     pulumi.String("FROM Transaction SELECT rate(count(*), 1 minute) WHERE appName = {{appName}}"),
 //									},
 //								},
-//								BillboardSettings: &newrelic.OneDashboardPageWidgetBillboardBillboardSettingsArgs{
-//									Link: &newrelic.OneDashboardPageWidgetBillboardBillboardSettingsLinkArgs{
-//										NewTab: pulumi.Bool(true),
-//										Title:  pulumi.String("Click to view more details"),
-//										Url:    pulumi.String("https://example.com"),
-//									},
-//									Visual: &newrelic.OneDashboardPageWidgetBillboardBillboardSettingsVisualArgs{
-//										Alignment: pulumi.String("inline"),
-//										Display:   pulumi.String("auto"),
-//									},
-//									GridOptions: &newrelic.OneDashboardPageWidgetBillboardBillboardSettingsGridOptionsArgs{
-//										Columns: pulumi.Int(4),
-//										Label:   pulumi.Int(6),
-//										Value:   pulumi.Int(8),
-//									},
-//								},
-//							},
-//						},
-//						WidgetBars: newrelic.OneDashboardPageWidgetBarArray{
-//							&newrelic.OneDashboardPageWidgetBarArgs{
-//								Title:  pulumi.String("Average transaction duration, by application"),
-//								Row:    pulumi.Int(1),
-//								Column: pulumi.Int(7),
-//								Width:  pulumi.Int(6),
-//								Height: pulumi.Int(3),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetBarNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetBarNrqlQueryArgs{
-//										AccountId: pulumi.String("12345"),
-//										Query:     pulumi.String("FROM Transaction SELECT average(duration) FACET appName"),
-//									},
-//								},
-//								LinkedEntityGuids: pulumi.StringArray{
-//									pulumi.String("abc123"),
-//								},
-//							},
-//							&newrelic.OneDashboardPageWidgetBarArgs{
-//								Title:       pulumi.String("Average transaction duration, by application"),
-//								Row:         pulumi.Int(4),
-//								Column:      pulumi.Int(1),
-//								Width:       pulumi.Int(6),
-//								Height:      pulumi.Int(3),
-//								RefreshRate: pulumi.String("300000"),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetBarNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetBarNrqlQueryArgs{
-//										AccountId: pulumi.String("12345"),
-//										Query:     pulumi.String("FROM Transaction SELECT average(duration) FACET appName"),
-//									},
-//								},
-//								FilterCurrentDashboard: pulumi.Bool(true),
-//								Colors: newrelic.OneDashboardPageWidgetBarColorArray{
-//									&newrelic.OneDashboardPageWidgetBarColorArgs{
-//										Color: pulumi.String("#722727"),
-//										SeriesOverrides: newrelic.OneDashboardPageWidgetBarColorSeriesOverrideArray{
-//											&newrelic.OneDashboardPageWidgetBarColorSeriesOverrideArgs{
-//												Color:      pulumi.String("#722322"),
-//												SeriesName: pulumi.String("Node"),
-//											},
-//											&newrelic.OneDashboardPageWidgetBarColorSeriesOverrideArgs{
-//												Color:      pulumi.String("#236f70"),
-//												SeriesName: pulumi.String("Java"),
-//											},
-//										},
-//									},
-//								},
+//								Critical: pulumi.String("100"),
+//								Warning:  pulumi.String("80"),
 //							},
 //						},
 //						WidgetLines: newrelic.OneDashboardPageWidgetLineArray{
 //							&newrelic.OneDashboardPageWidgetLineArgs{
-//								Title:       pulumi.String("Average transaction duration and the request per minute, by application"),
-//								Row:         pulumi.Int(4),
-//								Column:      pulumi.Int(7),
-//								Width:       pulumi.Int(6),
-//								Height:      pulumi.Int(3),
-//								RefreshRate: pulumi.String("30000"),
+//								Title:  pulumi.String("Transaction Duration"),
+//								Row:    pulumi.Int(1),
+//								Column: pulumi.Int(5),
+//								Width:  pulumi.Int(8),
+//								Height: pulumi.Int(3),
 //								NrqlQueries: newrelic.OneDashboardPageWidgetLineNrqlQueryArray{
 //									&newrelic.OneDashboardPageWidgetLineNrqlQueryArgs{
-//										AccountId: pulumi.String(json0),
-//										Query:     pulumi.String("FROM Transaction select max(duration) as 'max duration' where httpResponseCode = '504' timeseries since 5 minutes ago"),
-//									},
-//									&newrelic.OneDashboardPageWidgetLineNrqlQueryArgs{
-//										Query: pulumi.String("FROM Transaction SELECT rate(count(*), 1 minute)"),
+//										AccountId: pulumi.Any(YOUR_ACCOUNT_ID),
+//										Query:     pulumi.String("FROM Transaction SELECT average(duration) FACET appName TIMESERIES SINCE 1 hour ago"),
 //									},
 //								},
-//								LegendEnabled:   pulumi.Bool(true),
-//								IgnoreTimeRange: pulumi.Bool(false),
-//								YAxisLeftZero:   pulumi.Bool(true),
-//								YAxisLeftMin:    pulumi.Float64(0),
-//								YAxisLeftMax:    pulumi.Float64(1),
+//								YAxisLeftScale: pulumi.String("linear"),
+//								ChartStyles: &newrelic.OneDashboardPageWidgetLineChartStylesArgs{
+//									LineInterpolation: pulumi.String("smooth"),
+//									LineWidths: &newrelic.OneDashboardPageWidgetLineChartStylesLineWidthsArgs{
+//										LineWidth: pulumi.Int(2),
+//									},
+//									PointTypes: &newrelic.OneDashboardPageWidgetLineChartStylesPointTypesArgs{
+//										PointType: pulumi.String("circle"),
+//									},
+//								},
 //								Tooltip: &newrelic.OneDashboardPageWidgetLineTooltipArgs{
 //									Mode: pulumi.String("single"),
 //								},
-//								YAxisRight: &newrelic.OneDashboardPageWidgetLineYAxisRightArgs{
-//									YAxisRightZero: pulumi.Bool(true),
-//									YAxisRightMin:  pulumi.Float64(0),
-//									YAxisRightMax:  pulumi.Float64(300),
-//									YAxisRightSeries: pulumi.StringArray{
-//										pulumi.String("A"),
-//										pulumi.String("B"),
-//									},
-//								},
-//								IsLabelVisible: pulumi.Bool(true),
-//								Thresholds: newrelic.OneDashboardPageWidgetLineThresholdArray{
-//									&newrelic.OneDashboardPageWidgetLineThresholdArgs{
-//										Name:     pulumi.String("Duration Threshold"),
-//										From:     pulumi.String("1"),
-//										To:       pulumi.String("2"),
-//										Severity: pulumi.String("critical"),
-//									},
-//									&newrelic.OneDashboardPageWidgetLineThresholdArgs{
-//										Name:     pulumi.String("Duration Threshold Two"),
-//										From:     pulumi.String("2.1"),
-//										To:       pulumi.String("3.3"),
-//										Severity: pulumi.String("warning"),
-//									},
-//								},
-//								Units: newrelic.OneDashboardPageWidgetLineUnitArray{
-//									&newrelic.OneDashboardPageWidgetLineUnitArgs{
-//										Unit: pulumi.String("ms"),
-//										SeriesOverrides: newrelic.OneDashboardPageWidgetLineUnitSeriesOverrideArray{
-//											&newrelic.OneDashboardPageWidgetLineUnitSeriesOverrideArgs{
-//												Unit:       pulumi.String("ms"),
-//												SeriesName: pulumi.String("max duration"),
-//											},
-//										},
-//									},
-//								},
-//							},
-//							&newrelic.OneDashboardPageWidgetLineArgs{
-//								Title:  pulumi.String("Overall CPU % Statistics"),
-//								Row:    pulumi.Int(1),
-//								Column: pulumi.Int(5),
-//								Height: pulumi.Int(3),
-//								Width:  pulumi.Int(4),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetLineNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetLineNrqlQueryArgs{
-//										Query: pulumi.String("SELECT average(cpuSystemPercent), average(cpuUserPercent), average(cpuIdlePercent), average(cpuIOWaitPercent) FROM SystemSample  SINCE 1 hour ago TIMESERIES\n"),
-//									},
-//								},
-//								FacetShowOtherSeries: pulumi.Bool(false),
-//								LegendEnabled:        pulumi.Bool(true),
-//								IgnoreTimeRange:      pulumi.Bool(false),
-//								YAxisLeftZero:        pulumi.Bool(true),
-//								YAxisLeftMin:         pulumi.Float64(0),
-//								YAxisLeftMax:         pulumi.Float64(0),
-//								NullValues: newrelic.OneDashboardPageWidgetLineNullValueArray{
-//									&newrelic.OneDashboardPageWidgetLineNullValueArgs{
-//										NullValue: pulumi.String("default"),
-//										SeriesOverrides: newrelic.OneDashboardPageWidgetLineNullValueSeriesOverrideArray{
-//											&newrelic.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs{
-//												NullValue:  pulumi.String("remove"),
-//												SeriesName: pulumi.String("Avg Cpu User Percent"),
-//											},
-//											&newrelic.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs{
-//												NullValue:  pulumi.String("zero"),
-//												SeriesName: pulumi.String("Avg Cpu Idle Percent"),
-//											},
-//											&newrelic.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs{
-//												NullValue:  pulumi.String("default"),
-//												SeriesName: pulumi.String("Avg Cpu IO Wait Percent"),
-//											},
-//											&newrelic.OneDashboardPageWidgetLineNullValueSeriesOverrideArgs{
-//												NullValue:  pulumi.String("preserve"),
-//												SeriesName: pulumi.String("Avg Cpu System Percent"),
-//											},
-//										},
-//									},
-//								},
 //							},
 //						},
-//						WidgetMarkdowns: newrelic.OneDashboardPageWidgetMarkdownArray{
-//							&newrelic.OneDashboardPageWidgetMarkdownArgs{
-//								Title:  pulumi.String("Dashboard Note"),
-//								Row:    pulumi.Int(7),
+//						WidgetTables: newrelic.OneDashboardPageWidgetTableArray{
+//							&newrelic.OneDashboardPageWidgetTableArgs{
+//								Title:  pulumi.String("Top Transactions"),
+//								Row:    pulumi.Int(4),
 //								Column: pulumi.Int(1),
 //								Width:  pulumi.Int(12),
-//								Height: pulumi.Int(3),
-//								Text:   pulumi.String("### Helpful Links\n\n* [New Relic One](https://one.newrelic.com)\n* [Developer Portal](https://developer.newrelic.com)"),
+//								Height: pulumi.Int(4),
+//								NrqlQueries: newrelic.OneDashboardPageWidgetTableNrqlQueryArray{
+//									&newrelic.OneDashboardPageWidgetTableNrqlQueryArgs{
+//										AccountId: pulumi.Any(YOUR_ACCOUNT_ID),
+//										Query:     pulumi.String("FROM Transaction SELECT count(*), average(duration) FACET name SINCE 1 day ago"),
+//									},
+//								},
+//								HiddenColumns: newrelic.OneDashboardPageWidgetTableHiddenColumnArray{
+//									&newrelic.OneDashboardPageWidgetTableHiddenColumnArgs{
+//										ColumnName: pulumi.String("timestamp"),
+//									},
+//								},
 //							},
 //						},
 //					},
 //				},
 //				Variables: newrelic.OneDashboardVariableArray{
 //					&newrelic.OneDashboardVariableArgs{
-//						DefaultValues: pulumi.StringArray{
-//							pulumi.String("value"),
-//						},
-//						IsMultiSelection: pulumi.Bool(true),
-//						Items: newrelic.OneDashboardVariableItemArray{
-//							&newrelic.OneDashboardVariableItemArgs{
-//								Title: pulumi.String("item"),
-//								Value: pulumi.String("ITEM"),
-//							},
-//						},
-//						Name: pulumi.String("variable"),
+//						Name:                pulumi.String("appName"),
+//						Title:               pulumi.String("Application"),
+//						Type:                pulumi.String("nrql"),
+//						ReplacementStrategy: pulumi.String("identifier"),
+//						IsMultiSelection:    pulumi.Bool(false),
 //						NrqlQuery: &newrelic.OneDashboardVariableNrqlQueryArgs{
 //							AccountIds: pulumi.StringArray{
-//								pulumi.String("12345"),
+//								YOUR_ACCOUNT_ID,
 //							},
-//							Query: pulumi.String("FROM Transaction SELECT average(duration) FACET appName"),
-//						},
-//						ReplacementStrategy: pulumi.String("default"),
-//						Title:               pulumi.String("title"),
-//						Type:                pulumi.String("nrql"),
-//						Options: newrelic.OneDashboardVariableOptionArray{
-//							&newrelic.OneDashboardVariableOptionArgs{
-//								ShowApplyAction: pulumi.Bool(true),
-//							},
+//							Query: pulumi.String("FROM Transaction SELECT uniques(appName) SINCE 1 day ago"),
 //						},
 //					},
 //				},
@@ -310,23 +127,49 @@ import (
 //	}
 //
 // ```
-// See additional examples.
 //
-// ## Additional Examples
+// ***
 //
-// ### Use the New Relic CLI to convert an existing dashboard
+// ## Resource Arguments
 //
-// You can use the New Relic CLI to convert an existing dashboard into HCL code for use in Terraform.
+// The following arguments are supported by the `OneDashboard` resource.
 //
-// 1. [Download and install the New Relic CLI](https://github.com/newrelic/newrelic-cli#installation--upgrades)
-// 2. [Export the dashboard you want to add to Terraform from the UI](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#dashboards). Copy the JSON from the UI and paste it into a `.json` file.
-// 3. Convert the `.json` file to HCL using the CLI: `cat dashboard.json | newrelic utils terraform dashboard --label myDashboardResource`
+// | Argument | Required | Type | Description |
+// |----------|----------|------|-------------|
+// | `name` | Yes | string | The title of the dashboard, displayed at the top of the page in New Relic. |
+// | `page` | Yes | block | One or more page blocks that define the dashboard tabs. See `page`. |
+// | `accountId` | No | int | The account in which to create the dashboard. Defaults to the provider-level account. |
+// | `description` | No | string | A short description of the dashboard, shown in the dashboard list view. |
+// | `permissions` | No | string | Controls who can view and edit the dashboard. Valid values: `private`, `publicReadOnly`, `publicReadWrite`. Defaults to `publicReadOnly`. |
+// | `variable` | No | block | One or more dashboard-level template variables. See `variable`. |
 //
-// If you encounter any issues converting your dashboard, [please create a ticket on the New Relic CLI Github repository](https://github.com/newrelic/newrelic-cli/issues/new/choose).
+// ***
 //
-// ### Create a two page dashboard
+// ## Attributes Exported
 //
-// The example below shows how you can display data for an application from a primary account and an application from a subaccount. In order to create cross-account widgets, you must use an API key from a user with admin permissions in the primary account. Please see the `widget` attribute documentation for more details.
+// The following attributes are computed and exported after the resource is created.
+//
+// | Attribute | Type | Description |
+// |-----------|------|-------------|
+// | `guid` | string | The unique entity GUID of the dashboard, used for imports and cross-resource references. |
+// | `permalink` | string | The full URL to open this dashboard in New Relic. |
+//
+// ***
+//
+// ## Dashboard Pages: Schema
+//
+// Each `page` block defines one tab of the dashboard. Dashboards must have at least one page, and each page can contain any number of widget blocks.
+//
+// | Argument | Required | Type | Description |
+// |----------|----------|------|-------------|
+// | `name` | Yes | string | The page title, shown as the tab label at the top of the dashboard. |
+// | `description` | No | string | A short description of the page, visible in the page settings panel. |
+//
+// Each page may contain any number of widget blocks. See Widget Types.
+//
+// ## Understanding the Dashboard Structure
+//
+// A `OneDashboard` resource has a fixed three-level hierarchy. `page` and `variable` blocks are siblings at the top level of the resource — variables are **not** nested inside pages.
 //
 // ```go
 // package main
@@ -340,49 +183,45 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := newrelic.NewOneDashboard(ctx, "multi_page_dashboard", &newrelic.OneDashboardArgs{
-//				Name:        pulumi.String("My Multi-page dashboard"),
-//				Permissions: pulumi.String("private"),
+//			_, err := newrelic.NewOneDashboard(ctx, "example", &newrelic.OneDashboardArgs{
+//				Name:        pulumi.String("My Dashboard"),
+//				Permissions: pulumi.String("public_read_only"),
+//				Variables: newrelic.OneDashboardVariableArray{
+//					&newrelic.OneDashboardVariableArgs{
+//						Name:  pulumi.String("appName"),
+//						Type:  pulumi.String("nrql"),
+//						Title: pulumi.String("Application"),
+//					},
+//					&newrelic.OneDashboardVariableArgs{
+//						Name:  pulumi.String("env"),
+//						Type:  pulumi.String("enum"),
+//						Title: pulumi.String("Environment"),
+//					},
+//				},
 //				Pages: newrelic.OneDashboardPageArray{
 //					&newrelic.OneDashboardPageArgs{
-//						Name: pulumi.String("My Multi-page dashboard"),
-//						WidgetBars: newrelic.OneDashboardPageWidgetBarArray{
-//							&newrelic.OneDashboardPageWidgetBarArgs{
-//								Title:  pulumi.String("foo"),
+//						Name: pulumi.String("Overview"),
+//						WidgetLines: newrelic.OneDashboardPageWidgetLineArray{
+//							&newrelic.OneDashboardPageWidgetLineArgs{
+//								Title:  pulumi.String("Transaction Duration"),
 //								Row:    pulumi.Int(1),
 //								Column: pulumi.Int(1),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetBarNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetBarNrqlQueryArgs{
-//										Query: pulumi.String("FROM Transaction SELECT count(*) FACET name"),
-//									},
-//								},
-//								LinkedEntityGuids: pulumi.StringArray{
-//									pulumi.String("abc123"),
-//								},
+//								Width:  pulumi.Int(12),
+//								Height: pulumi.Int(4),
+//							},
+//						},
+//						WidgetBillboards: newrelic.OneDashboardPageWidgetBillboardArray{
+//							&newrelic.OneDashboardPageWidgetBillboardArgs{
+//								Title:  pulumi.String("Error Rate"),
+//								Row:    pulumi.Int(5),
+//								Column: pulumi.Int(1),
+//								Width:  pulumi.Int(4),
+//								Height: pulumi.Int(3),
 //							},
 //						},
 //					},
 //					&newrelic.OneDashboardPageArgs{
-//						Name: pulumi.String("Multi-query Page"),
-//						WidgetLines: newrelic.OneDashboardPageWidgetLineArray{
-//							&newrelic.OneDashboardPageWidgetLineArgs{
-//								Title:  pulumi.String("Comparing throughput cross-account"),
-//								Row:    pulumi.Int(1),
-//								Column: pulumi.Int(1),
-//								Width:  pulumi.Int(12),
-//								NrqlQueries: newrelic.OneDashboardPageWidgetLineNrqlQueryArray{
-//									&newrelic.OneDashboardPageWidgetLineNrqlQueryArgs{
-//										AccountId: pulumi.Any(firstAccountID),
-//										Query:     pulumi.String("FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'First Account Throughput' TIMESERIES"),
-//									},
-//									&newrelic.OneDashboardPageWidgetLineNrqlQueryArgs{
-//										AccountId: pulumi.Any(secondAccountID),
-//										Query:     pulumi.String("FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'Second Account Throughput' TIMESERIES"),
-//									},
-//								},
-//								YAxisLeftZero: pulumi.Bool(false),
-//							},
-//						},
+//						Name: pulumi.String("Infrastructure"),
 //					},
 //				},
 //			})
@@ -395,31 +234,159 @@ import (
 //
 // ```
 //
+// **Key rules:**
+//
+// - **Level 1 — Dashboard:** The resource itself. Set `name`, `permissions`, `accountId`, `description`, and all `variable` blocks here. Variables are scoped to the entire dashboard and available on all pages.
+// - **Level 2 — Page:** Each `page` block creates one tab. A dashboard must have at least one `page`. Pages render in the order they appear in your configuration.
+// - **Level 3 — Widget:** Widget blocks (`widgetLine`, `widgetBillboard`, etc.) live inside a `page` block. Each widget is positioned using `row`, `column`, `width`, and `height`. **Widgets must be listed in ascending row-then-column order** within each page — out-of-order blocks cause Terraform to detect spurious drift on every subsequent `plan` run.
+//
+// ***
+//
+// ## Dashboard Pages: Widgets and Supported Types
+//
+// Each widget block is placed on a page by its `row`, `column`, `width`, and `height` coordinates. All 15 widget types share a base set of attributes; some types add their own type-specific attributes on top.
+//
+// | | | | |
+// |---|---|---|---|
+// | `widgetArea` | `widgetBar` | `widgetBillboard` | `widgetBullet` |
+// | `widgetFunnel` | `widgetHeatmap` | `widgetHistogram` | `widgetJson` |
+// | `widgetLine` | `widgetLogTable` | `widgetMarkdown` | `widgetPie` |
+// | `widgetStackedBar` | `widgetTable` | `widgetTreemap` | |
+//
+// ***
+//
+// ## Dashboard Pages: Widget Attribute Glossary
+//
+// This section documents every widget attribute in one place. For the full per-widget argument lists with examples, see Per-Widget Argument Reference.
+//
+// ### Common Widget Attributes
+//
+// The following attributes are available on every widget type (except `widgetMarkdown`, which omits `nrqlQuery` and uses `text` instead).
+//
+// | Attribute | Type | Required | Default | Description |
+// |-----------|------|----------|---------|-------------|
+// | `title` | string | Yes | — | The widget title displayed in the header bar. |
+// | `row` | int | Yes | — | The starting row position of the widget (1-indexed). Widgets must be ordered by row then column to avoid drift on subsequent plans. |
+// | `column` | int | Yes | — | The starting column position of the widget (1–12). |
+// | `width` | int | No | `4` | The width of the widget in dashboard columns (1–12). |
+// | `height` | int | No | `3` | The height of the widget in dashboard rows. Minimum value is `1`. |
+// | `nrqlQuery` | block | Yes* | — | One or more NRQL query blocks that power this widget. Not used by `widgetMarkdown`. See `nrqlQuery`. |
+// | `description` | string | No | — | A short description shown on the widget card. No default. |
+// | `link` | string | No | — | A URL that the widget title links to when clicked. No default. |
+// | `ignoreTimeRange` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
+// | `facetShowOtherSeries` | bool | No | — | When `true`, shows an aggregated "Other" series in faceted results for values not in the top N. |
+// | `legendEnabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+// | `yAxisLeftMin` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
+// | `yAxisLeftMax` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
+// | `refreshRate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
+// | `nullValues` | block | No | — | Controls how null data points are rendered in the chart. See `nullValues`. |
+// | `units` | block | No | — | Attaches unit labels to chart series. See `units`. |
+// | `colors` | block | No | — | Overrides the default colors for chart series. See `colors`. |
+// | `chartStyles` | block | No | — | Controls line width, gradient fill, and point markers. See `chartStyles`. |
+// | `dataFormat` | block | No | — | Applies formatting rules to table columns or chart series. See `dataFormat`. |
+// | `initialSorting` | block | No | — | Sets the default sort column and direction for table widgets. See `initialSorting`. |
+// | `id` | string | Computed | — | The widget's internal ID, assigned by New Relic after creation. |
+//
+// ### Attributes Supported by Select Widgets
+//
+// The following attributes are only available on specific widget types as indicated.
+//
+// | Attribute | Type | Description | Supported Widgets |
+// |-----------|------|-------------|-------------------|
+// | `yAxisLeftScale` | string | Sets the Y-axis scale type. Valid values: `linear`, `logarithmic`. | `widgetLine` |
+// | `yAxisLeftZero` | bool | When `true`, fits the Y-axis to the data range instead of forcing it to start at zero. | `widgetLine` |
+// | `yAxisRight` | block | Configures a secondary right-side Y-axis. See `yAxisRight`. | `widgetLine` |
+// | `isLabelVisible` | bool | When `true`, shows threshold labels directly on the chart. | `widgetLine` |
+// | `threshold` | block | Adds visual threshold bands or column coloring. See `threshold (line)` or `threshold (table)`. | `widgetLine`, `widgetTable` |
+// | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+// | `chartTypes` | block | Overrides the chart type for individual series in a combo chart. See `chartTypes`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+// | `unstableChartTypes` | block | Deprecated. Use `chartTypes` instead. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
+// | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chartStyles`. | `widgetLine`, `widgetArea` |
+// | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chartStyles`. | `widgetLine`, `widgetArea` |
+// | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widgetLine`, `widgetArea`, `widgetBillboard`, `widgetPie`, `widgetHistogram` |
+// | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widgetStackedBar` (which supports `gradient` but not `lineInterpolation`) |
+// | `linkedEntityGuids` | list(string) | A list of related dashboard entity GUIDs for cross-dashboard filtering. | `widgetBar`, `widgetHeatmap`, `widgetPie`, `widgetTable` |
+// | `filterCurrentDashboard` | bool | When `true`, clicking a facet value filters all widgets on the current page. | `widgetBar`, `widgetHeatmap`, `widgetPie`, `widgetTable` |
+// | `hiddenColumns` | block | Specifies columns to hide in a table widget. See `hiddenColumns`. | `widgetTable` |
+// | `billboardSettings` | block | Controls the display layout of a billboard widget. See `billboardSettings`. | `widgetBillboard` |
+// | `critical` | string | The threshold value above which the billboard background turns red. | `widgetBillboard` |
+// | `warning` | string | The threshold value above which the billboard background turns yellow. | `widgetBillboard` |
+// | `limit` | float | The target or goal value shown as the bullet chart's reference line. | `widgetBullet` |
+// | `text` | string | Markdown-formatted content for the widget. Replaces `nrqlQuery` for this widget type. | `widgetMarkdown` |
+// | `colors.group_color_mode` | string | Sets the color grouping mode. Valid values: `categorical`, `sequential`. | `widgetTreemap` |
+// | `formulas` | block | Defines arithmetic expressions that combine two or more data series from the widget's NRQL queries. See `formulas`. | `widgetLine`, `widgetArea`, `widgetBar`, `widgetStackedBar`, `widgetBillboard`, `widgetPie` |
+//
+// ***
+//
+// ## Dashboard Pages: Per-Widget Argument Reference
+//
+// Each widget type is documented below in a collapsible section. Click a widget name to expand its full argument reference and an HCL example.
+//
+// <details>
+// <summary><i>widget_area</i></summary>
+//
+// ## Things to Note
+//
+// Keep the following in mind when working with `OneDashboard`.
+//
+// - **Widget ordering:** Widgets must be ordered by row and then by column in your Terraform configuration. Out-of-order widget blocks cause spurious drift on subsequent `pulumi preview` runs.
+// - **Version-gated features:** Some attributes require a minimum provider version. See Minimum Version Requirements.
+// - You can generate a Terraform configuration for an existing dashboard using the [New Relic CLI](https://github.com/newrelic/newrelic-cli). This command introspects the dashboard via the NerdGraph API and outputs a `OneDashboard` resource block that you can paste directly into your Terraform configuration. It is a useful starting point when migrating existing dashboards to infrastructure-as-code.
+//
+// ***
+//
+// ## Minimum Version Requirements
+//
+// <a id="minimum-version-requirements"></a>
+//
+// Some attributes and features were introduced in specific provider versions. If you are using an older provider version, these attributes will not be available.
+//
+// | Attribute / Feature | Minimum Version |
+// |---------------------|-----------------|
+// | `tooltip` | v3.64.0 |
+// | `billboardSettings` | v3.70.3 |
+// | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
+// | `description`, `link`, `yAxisLeftScale`, `hiddenColumns`, `chartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widgetTreemap` | v3.103.0 |
+//
+// ***
+//
+// ## See Also
+//
+// Related resources and external references.
+//
+// - OneDashboardJson — manage dashboards using a raw JSON payload instead of HCL blocks
+// - [New Relic NRQL reference](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/)
+// - [New Relic dashboard variables](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboard-template-variables/)
+// - [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/)
+//
 // ## Import
 //
-// New Relic dashboards can be imported using their GUID, e.g.
+// Dashboards are imported using their GUID:
 //
 // ```sh
-// $ terraform import newrelic_one_dashboard.my_dashboard <dashboard GUID>
+// $ pulumi import newrelic:index/oneDashboard:OneDashboard example <dashboard_guid>
 // ```
+//
+// The GUID is visible in the dashboard URL and in the `guid` computed attribute after creation.
+//
+// ***
 type OneDashboard struct {
 	pulumi.CustomResourceState
 
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The New Relic account ID where you want to create the dashboard.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// Brief text describing the dashboard.
+	// The dashboard's description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The unique entity identifier of the dashboard page in New Relic.
+	// The unique entity identifier of the dashboard in New Relic.
 	Guid pulumi.StringOutput `pulumi:"guid"`
-	// The title of the dashboard.
-	Name pulumi.StringOutput `pulumi:"name"`
-	// A nested block that describes a page. See Nested page blocks below for details.
+	// The dashboard's name.
+	Name  pulumi.StringOutput         `pulumi:"name"`
 	Pages OneDashboardPageArrayOutput `pulumi:"pages"`
-	// The URL for viewing the dashboard.
+	// The URL of the dashboard.
 	Permalink pulumi.StringOutput `pulumi:"permalink"`
-	// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+	// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 	Permissions pulumi.StringPtrOutput `pulumi:"permissions"`
-	// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+	// Dashboard-local variable definitions.
 	Variables OneDashboardVariableArrayOutput `pulumi:"variables"`
 }
 
@@ -456,40 +423,38 @@ func GetOneDashboard(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OneDashboard resources.
 type oneDashboardState struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The New Relic account ID where you want to create the dashboard.
 	AccountId *string `pulumi:"accountId"`
-	// Brief text describing the dashboard.
+	// The dashboard's description.
 	Description *string `pulumi:"description"`
-	// The unique entity identifier of the dashboard page in New Relic.
+	// The unique entity identifier of the dashboard in New Relic.
 	Guid *string `pulumi:"guid"`
-	// The title of the dashboard.
-	Name *string `pulumi:"name"`
-	// A nested block that describes a page. See Nested page blocks below for details.
+	// The dashboard's name.
+	Name  *string            `pulumi:"name"`
 	Pages []OneDashboardPage `pulumi:"pages"`
-	// The URL for viewing the dashboard.
+	// The URL of the dashboard.
 	Permalink *string `pulumi:"permalink"`
-	// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+	// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 	Permissions *string `pulumi:"permissions"`
-	// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+	// Dashboard-local variable definitions.
 	Variables []OneDashboardVariable `pulumi:"variables"`
 }
 
 type OneDashboardState struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The New Relic account ID where you want to create the dashboard.
 	AccountId pulumi.StringPtrInput
-	// Brief text describing the dashboard.
+	// The dashboard's description.
 	Description pulumi.StringPtrInput
-	// The unique entity identifier of the dashboard page in New Relic.
+	// The unique entity identifier of the dashboard in New Relic.
 	Guid pulumi.StringPtrInput
-	// The title of the dashboard.
-	Name pulumi.StringPtrInput
-	// A nested block that describes a page. See Nested page blocks below for details.
+	// The dashboard's name.
+	Name  pulumi.StringPtrInput
 	Pages OneDashboardPageArrayInput
-	// The URL for viewing the dashboard.
+	// The URL of the dashboard.
 	Permalink pulumi.StringPtrInput
-	// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+	// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 	Permissions pulumi.StringPtrInput
-	// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+	// Dashboard-local variable definitions.
 	Variables OneDashboardVariableArrayInput
 }
 
@@ -504,33 +469,31 @@ func OneDashboardExists(ctx *pulumi.Context,
 }
 
 type oneDashboardArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The New Relic account ID where you want to create the dashboard.
 	AccountId *string `pulumi:"accountId"`
-	// Brief text describing the dashboard.
+	// The dashboard's description.
 	Description *string `pulumi:"description"`
-	// The title of the dashboard.
-	Name *string `pulumi:"name"`
-	// A nested block that describes a page. See Nested page blocks below for details.
+	// The dashboard's name.
+	Name  *string            `pulumi:"name"`
 	Pages []OneDashboardPage `pulumi:"pages"`
-	// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+	// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 	Permissions *string `pulumi:"permissions"`
-	// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+	// Dashboard-local variable definitions.
 	Variables []OneDashboardVariable `pulumi:"variables"`
 }
 
 // The set of arguments for constructing a OneDashboard resource.
 type OneDashboardArgs struct {
-	// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+	// The New Relic account ID where you want to create the dashboard.
 	AccountId pulumi.StringPtrInput
-	// Brief text describing the dashboard.
+	// The dashboard's description.
 	Description pulumi.StringPtrInput
-	// The title of the dashboard.
-	Name pulumi.StringPtrInput
-	// A nested block that describes a page. See Nested page blocks below for details.
+	// The dashboard's name.
+	Name  pulumi.StringPtrInput
 	Pages OneDashboardPageArrayInput
-	// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+	// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 	Permissions pulumi.StringPtrInput
-	// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+	// Dashboard-local variable definitions.
 	Variables OneDashboardVariableArrayInput
 }
 
@@ -621,42 +584,41 @@ func (o OneDashboardOutput) ToOneDashboardOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+// The New Relic account ID where you want to create the dashboard.
 func (o OneDashboardOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Brief text describing the dashboard.
+// The dashboard's description.
 func (o OneDashboardOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The unique entity identifier of the dashboard page in New Relic.
+// The unique entity identifier of the dashboard in New Relic.
 func (o OneDashboardOutput) Guid() pulumi.StringOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringOutput { return v.Guid }).(pulumi.StringOutput)
 }
 
-// The title of the dashboard.
+// The dashboard's name.
 func (o OneDashboardOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// A nested block that describes a page. See Nested page blocks below for details.
 func (o OneDashboardOutput) Pages() OneDashboardPageArrayOutput {
 	return o.ApplyT(func(v *OneDashboard) OneDashboardPageArrayOutput { return v.Pages }).(OneDashboardPageArrayOutput)
 }
 
-// The URL for viewing the dashboard.
+// The URL of the dashboard.
 func (o OneDashboardOutput) Permalink() pulumi.StringOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringOutput { return v.Permalink }).(pulumi.StringOutput)
 }
 
-// Determines who can see the dashboard in an account. Valid values are `private`, `publicReadOnly`, or `publicReadWrite`.  Defaults to `publicReadOnly`.
+// Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
 func (o OneDashboardOutput) Permissions() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboard) pulumi.StringPtrOutput { return v.Permissions }).(pulumi.StringPtrOutput)
 }
 
-// A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+// Dashboard-local variable definitions.
 func (o OneDashboardOutput) Variables() OneDashboardVariableArrayOutput {
 	return o.ApplyT(func(v *OneDashboard) OneDashboardVariableArrayOutput { return v.Variables }).(OneDashboardVariableArrayOutput)
 }

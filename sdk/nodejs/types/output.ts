@@ -1052,7 +1052,7 @@ export interface ObfuscationRuleAction {
 
 export interface OneDashboardPage {
     /**
-     * Brief text describing the dashboard.
+     * The dashboard page's description.
      */
     description?: string;
     /**
@@ -1060,11 +1060,11 @@ export interface OneDashboardPage {
      */
     guid: string;
     /**
-     * The title of the dashboard.
+     * The dashboard page's name.
      */
     name: string;
     /**
-     * Supports both `lineInterpolation` and `gradient`
+     * An area widget.
      */
     widgetAreas?: outputs.OneDashboardPageWidgetArea[];
     /**
@@ -1072,7 +1072,7 @@ export interface OneDashboardPage {
      */
     widgetBars?: outputs.OneDashboardPageWidgetBar[];
     /**
-     * Supports `lineInterpolation` only
+     * A billboard widget.
      */
     widgetBillboards?: outputs.OneDashboardPageWidgetBillboard[];
     /**
@@ -1088,7 +1088,7 @@ export interface OneDashboardPage {
      */
     widgetHeatmaps?: outputs.OneDashboardPageWidgetHeatmap[];
     /**
-     * Supports `gradient` only
+     * A histogram widget.
      */
     widgetHistograms?: outputs.OneDashboardPageWidgetHistogram[];
     /**
@@ -1096,7 +1096,7 @@ export interface OneDashboardPage {
      */
     widgetJsons?: outputs.OneDashboardPageWidgetJson[];
     /**
-     * Supports `lineInterpolation` only
+     * A line widget.
      */
     widgetLines?: outputs.OneDashboardPageWidgetLine[];
     /**
@@ -1108,135 +1108,148 @@ export interface OneDashboardPage {
      */
     widgetMarkdowns?: outputs.OneDashboardPageWidgetMarkdown[];
     /**
-     * Supports `gradient` only
+     * A pie widget.
      */
     widgetPies?: outputs.OneDashboardPageWidgetPy[];
     /**
-     * Supports `gradient` only
+     * A stacked bar widget.
      */
     widgetStackedBars?: outputs.OneDashboardPageWidgetStackedBar[];
     /**
      * A table widget.
      */
     widgetTables?: outputs.OneDashboardPageWidgetTable[];
+    /**
+     * A treemap widget.
+     */
+    widgetTreemaps?: outputs.OneDashboardPageWidgetTreemap[];
 }
 
 export interface OneDashboardPageWidgetArea {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetAreaChartStyles;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: outputs.OneDashboardPageWidgetAreaChartTypes;
     colors?: outputs.OneDashboardPageWidgetAreaColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetAreaDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetAreaFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetAreaInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetAreaNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetAreaNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: outputs.OneDashboardPageWidgetAreaTooltip;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetAreaUnit[];
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: outputs.OneDashboardPageWidgetAreaUnstableChartTypes;
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetAreaChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetAreaChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
+    /**
+     * Global point type and per-series overrides. Applicable to line and area widgets.
+     */
+    pointTypes?: outputs.OneDashboardPageWidgetAreaChartStylesPointTypes;
 }
 
 export interface OneDashboardPageWidgetAreaChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
-export interface OneDashboardPageWidgetAreaColor {
+export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
      */
+    pointType?: string;
+    seriesOverrides?: outputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
+    /**
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: string;
+    /**
+     * Series name to override.
+     */
+    seriesName: string;
+}
+
+export interface OneDashboardPageWidgetAreaChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetAreaChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetAreaChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
+}
+
+export interface OneDashboardPageWidgetAreaColor {
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetAreaColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetAreaColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -1247,19 +1260,19 @@ export interface OneDashboardPageWidgetAreaColorSeriesOverride {
 
 export interface OneDashboardPageWidgetAreaDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -1277,40 +1290,34 @@ export interface OneDashboardPageWidgetAreaFormula {
 
 export interface OneDashboardPageWidgetAreaInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetAreaNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetAreaNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetAreaNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetAreaNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -1321,19 +1328,13 @@ export interface OneDashboardPageWidgetAreaNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetAreaTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: string;
 }
 
 export interface OneDashboardPageWidgetAreaUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetAreaUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -1343,131 +1344,107 @@ export interface OneDashboardPageWidgetAreaUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
+export interface OneDashboardPageWidgetAreaUnstableChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
+}
+
 export interface OneDashboardPageWidgetBar {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetBarChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetBarColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetBarDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetBarFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetBarInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: string;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids: string[];
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: outputs.OneDashboardPageWidgetBarNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetBarNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetBarUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetBarChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetBarChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetBarChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetBarColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetBarColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBarColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -1478,19 +1455,19 @@ export interface OneDashboardPageWidgetBarColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBarDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -1508,40 +1485,34 @@ export interface OneDashboardPageWidgetBarFormula {
 
 export interface OneDashboardPageWidgetBarInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetBarNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetBarNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBarNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBarNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -1551,13 +1522,7 @@ export interface OneDashboardPageWidgetBarNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBarUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBarUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -1567,191 +1532,152 @@ export interface OneDashboardPageWidgetBarUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetBillboard {
     /**
-     * (Optional) A nested block that describes billboard specific settings. See Nested billboard\_settings blocks below for details.
+     * Billboard settings configuration for the widget.
      */
     billboardSettings?: outputs.OneDashboardPageWidgetBillboardBillboardSettings;
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetBillboardChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetBillboardColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
     /**
-     * (Optional) Threshold above which the displayed value will be styled with a red color.
+     * The critical threshold value.
      */
     critical?: string;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetBillboardDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetBillboardFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetBillboardInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetBillboardNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetBillboardNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetBillboardUnit[];
     /**
-     * (Optional) Threshold above which the displayed value will be styled with a yellow color.
+     * The warning threshold value.
      */
     warning?: string;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettings {
     /**
-     * (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * Grid options configuration for the billboard widget.
      */
     gridOptions?: outputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptions;
     /**
-     * (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * Link configuration for the billboard widget.
      */
     link?: outputs.OneDashboardPageWidgetBillboardBillboardSettingsLink;
     /**
-     * (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * Visual configuration for the billboard widget.
      */
     visual?: outputs.OneDashboardPageWidgetBillboardBillboardSettingsVisual;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsGridOptions {
     /**
-     * (Optional) Number of columns to use for the grid layout.
+     * Number of columns in the grid.
      */
     columns?: number;
     /**
-     * (Optional) Grid configuration for label.
+     * Grid label setting.
      */
     label?: number;
     /**
-     * (Required) A possible variable value
+     * Grid value setting.
      */
     value?: number;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsLink {
     /**
-     * (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * Whether to open the link in a new tab.
      */
     newTab?: boolean;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * The title for the link.
      */
     title?: string;
     /**
-     * (Optional) The URL to navigate to when the billboard is clicked.
+     * The URL for the link.
      */
     url?: string;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsVisual {
     /**
-     * (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * Billboard alignment type.
      */
     alignment?: string;
     /**
-     * (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * Billboard display type.
      */
     display?: string;
 }
 
 export interface OneDashboardPageWidgetBillboardChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetBillboardChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetBillboardChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetBillboardColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetBillboardColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBillboardColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -1762,19 +1688,19 @@ export interface OneDashboardPageWidgetBillboardColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBillboardDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -1792,40 +1718,34 @@ export interface OneDashboardPageWidgetBillboardFormula {
 
 export interface OneDashboardPageWidgetBillboardInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetBillboardNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetBillboardNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBillboardNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBillboardNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -1835,13 +1755,7 @@ export interface OneDashboardPageWidgetBillboardNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBillboardUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBillboardUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -1851,123 +1765,84 @@ export interface OneDashboardPageWidgetBillboardUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetBullet {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetBulletChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetBulletColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetBulletDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetBulletInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Required) Visualization limit for the widget.
+     * The maximum value for the visualization
      */
     limit: number;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetBulletNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetBulletNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetBulletUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetBulletChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetBulletChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetBulletChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetBulletColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetBulletColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBulletColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -1978,59 +1853,53 @@ export interface OneDashboardPageWidgetBulletColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBulletDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetBulletInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetBulletNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetBulletNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBulletNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetBulletNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -2040,13 +1909,7 @@ export interface OneDashboardPageWidgetBulletNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBulletUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetBulletUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -2056,119 +1919,80 @@ export interface OneDashboardPageWidgetBulletUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetFunnel {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetFunnelChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetFunnelColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetFunnelDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetFunnelInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetFunnelNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetFunnelNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetFunnelUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetFunnelChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetFunnelChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetFunnelChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetFunnelColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetFunnelColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetFunnelColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -2179,59 +2003,53 @@ export interface OneDashboardPageWidgetFunnelColorSeriesOverride {
 
 export interface OneDashboardPageWidgetFunnelDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetFunnelInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetFunnelNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetFunnelNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetFunnelNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetFunnelNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -2241,13 +2059,7 @@ export interface OneDashboardPageWidgetFunnelNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetFunnelUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetFunnelUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -2257,127 +2069,88 @@ export interface OneDashboardPageWidgetFunnelUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetHeatmap {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetHeatmapChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetHeatmapColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetHeatmapDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetHeatmapInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: string;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids: string[];
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: outputs.OneDashboardPageWidgetHeatmapNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetHeatmapNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetHeatmapUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetHeatmapChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetHeatmapChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetHeatmapChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetHeatmapColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetHeatmapColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetHeatmapColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -2388,59 +2161,53 @@ export interface OneDashboardPageWidgetHeatmapColorSeriesOverride {
 
 export interface OneDashboardPageWidgetHeatmapDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetHeatmapInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetHeatmapNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetHeatmapNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetHeatmapNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetHeatmapNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -2450,13 +2217,7 @@ export interface OneDashboardPageWidgetHeatmapNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetHeatmapUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetHeatmapUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -2466,119 +2227,80 @@ export interface OneDashboardPageWidgetHeatmapUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetHistogram {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetHistogramChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetHistogramColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetHistogramDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetHistogramInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetHistogramNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetHistogramNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetHistogramUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetHistogramChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetHistogramChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetHistogramChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetHistogramColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetHistogramColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetHistogramColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -2589,59 +2311,53 @@ export interface OneDashboardPageWidgetHistogramColorSeriesOverride {
 
 export interface OneDashboardPageWidgetHistogramDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetHistogramInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetHistogramNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetHistogramNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetHistogramNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetHistogramNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -2651,13 +2367,7 @@ export interface OneDashboardPageWidgetHistogramNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetHistogramUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetHistogramUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -2667,119 +2377,80 @@ export interface OneDashboardPageWidgetHistogramUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetJson {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetJsonChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetJsonColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetJsonDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetJsonInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetJsonNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetJsonNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetJsonUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetJsonChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetJsonChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetJsonChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetJsonColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetJsonColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetJsonColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -2790,59 +2461,53 @@ export interface OneDashboardPageWidgetJsonColorSeriesOverride {
 
 export interface OneDashboardPageWidgetJsonDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetJsonInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetJsonNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetJsonNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetJsonNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetJsonNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -2852,13 +2517,7 @@ export interface OneDashboardPageWidgetJsonNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetJsonUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetJsonUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -2868,143 +2527,173 @@ export interface OneDashboardPageWidgetJsonUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetLine {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetLineChartStyles;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: outputs.OneDashboardPageWidgetLineChartTypes;
     colors?: outputs.OneDashboardPageWidgetLineColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetLineDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetLineFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetLineInitialSorting;
     /**
-     * (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+     * Specified if the label should be visible in the graph created when specified with thresholds.
      */
     isLabelVisible?: boolean;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetLineNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetLineNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
-    /**
-     * (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     */
     thresholds?: outputs.OneDashboardPageWidgetLineThreshold[];
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: outputs.OneDashboardPageWidgetLineTooltip;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetLineUnit[];
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: outputs.OneDashboardPageWidgetLineUnstableChartTypes;
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+     * Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+     */
+    yAxisLeftScale?: string;
+    /**
+     * Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
      */
     yAxisLeftZero?: boolean;
-    /**
-     * (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-     */
     yAxisRight?: outputs.OneDashboardPageWidgetLineYAxisRight;
 }
 
 export interface OneDashboardPageWidgetLineChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetLineChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
+    /**
+     * Global line width and per-series overrides. Applicable to line and area widgets.
+     */
+    lineWidths?: outputs.OneDashboardPageWidgetLineChartStylesLineWidths;
+    /**
+     * Global point type and per-series overrides. Applicable to line and area widgets.
+     */
+    pointTypes?: outputs.OneDashboardPageWidgetLineChartStylesPointTypes;
 }
 
 export interface OneDashboardPageWidgetLineChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
-export interface OneDashboardPageWidgetLineColor {
+export interface OneDashboardPageWidgetLineChartStylesLineWidths {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Global line width for all series. Accepted values are 1, 2, 3, 4.
      */
+    lineWidth?: number;
+    seriesOverrides?: outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
+    /**
+     * Line width for this series. Accepted values are 1, 2, 3, 4.
+     */
+    lineWidth?: number;
+    /**
+     * Series name to override.
+     */
+    seriesName: string;
+}
+
+export interface OneDashboardPageWidgetLineChartStylesPointTypes {
+    /**
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: string;
+    seriesOverrides?: outputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
+    /**
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: string;
+    /**
+     * Series name to override.
+     */
+    seriesName: string;
+}
+
+export interface OneDashboardPageWidgetLineChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetLineChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetLineChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
+}
+
+export interface OneDashboardPageWidgetLineColor {
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetLineColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetLineColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -3015,19 +2704,19 @@ export interface OneDashboardPageWidgetLineColorSeriesOverride {
 
 export interface OneDashboardPageWidgetLineDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -3045,40 +2734,34 @@ export interface OneDashboardPageWidgetLineFormula {
 
 export interface OneDashboardPageWidgetLineInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetLineNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetLineNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetLineNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetLineNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -3089,38 +2772,32 @@ export interface OneDashboardPageWidgetLineNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetLineThreshold {
     /**
-     * The value 'from' which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      */
     from?: string;
     /**
-     * The title of the dashboard.
+     * Name of the threshold created.
      */
     name?: string;
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      */
     severity?: string;
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      */
     to?: string;
 }
 
 export interface OneDashboardPageWidgetLineTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: string;
 }
 
 export interface OneDashboardPageWidgetLineUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetLineUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -3130,9 +2807,24 @@ export interface OneDashboardPageWidgetLineUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
+}
+
+export interface OneDashboardPageWidgetLineUnstableChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
 }
 
 export interface OneDashboardPageWidgetLineYAxisRight {
@@ -3141,127 +2833,92 @@ export interface OneDashboardPageWidgetLineYAxisRight {
      */
     yAxisRightMax?: number;
     /**
-     * , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      */
     yAxisRightMin?: number;
     /**
-     * (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+     */
+    yAxisRightScale?: string;
+    /**
+     * A set of series that helps specify the Y-Axis on the right of the line widget.
      */
     yAxisRightSeries?: string[];
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * An attribute that helps specify the Y-Axis on the right of the line widget.
      */
     yAxisRightZero?: boolean;
 }
 
 export interface OneDashboardPageWidgetLogTable {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetLogTableChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetLogTableColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetLogTableDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetLogTableInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetLogTableNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetLogTableNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetLogTableUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetLogTableChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetLogTableChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetLogTableChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetLogTableColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetLogTableColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetLogTableColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -3272,59 +2929,53 @@ export interface OneDashboardPageWidgetLogTableColorSeriesOverride {
 
 export interface OneDashboardPageWidgetLogTableDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetLogTableInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetLogTableNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetLogTableNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetLogTableNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetLogTableNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -3334,13 +2985,7 @@ export interface OneDashboardPageWidgetLogTableNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetLogTableUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetLogTableUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -3350,119 +2995,80 @@ export interface OneDashboardPageWidgetLogTableUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetMarkdown {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetMarkdownChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetMarkdownColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetMarkdownDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetMarkdownInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nullValues?: outputs.OneDashboardPageWidgetMarkdownNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
-    /**
-     * (Required) The markdown source to be rendered in the widget.
-     */
     text: string;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetMarkdownUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetMarkdownChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetMarkdownChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetMarkdownChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetMarkdownColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetMarkdownColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetMarkdownColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -3473,48 +3079,42 @@ export interface OneDashboardPageWidgetMarkdownColorSeriesOverride {
 
 export interface OneDashboardPageWidgetMarkdownDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
 export interface OneDashboardPageWidgetMarkdownInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetMarkdownNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetMarkdownNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetMarkdownNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -3524,13 +3124,7 @@ export interface OneDashboardPageWidgetMarkdownNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetMarkdownUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetMarkdownUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -3540,131 +3134,92 @@ export interface OneDashboardPageWidgetMarkdownUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetPy {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetPyChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetPyColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetPyDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetPyFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetPyInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: string;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids: string[];
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: outputs.OneDashboardPageWidgetPyNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetPyNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetPyUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetPyChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetPyChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetPyChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetPyColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetPyColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetPyColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -3675,19 +3230,19 @@ export interface OneDashboardPageWidgetPyColorSeriesOverride {
 
 export interface OneDashboardPageWidgetPyDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -3705,40 +3260,34 @@ export interface OneDashboardPageWidgetPyFormula {
 
 export interface OneDashboardPageWidgetPyInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetPyNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetPyNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetPyNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetPyNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -3748,13 +3297,7 @@ export interface OneDashboardPageWidgetPyNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetPyUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetPyUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -3764,127 +3307,109 @@ export interface OneDashboardPageWidgetPyUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
 export interface OneDashboardPageWidgetStackedBar {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetStackedBarChartStyles;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: outputs.OneDashboardPageWidgetStackedBarChartTypes;
     colors?: outputs.OneDashboardPageWidgetStackedBarColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetStackedBarDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: outputs.OneDashboardPageWidgetStackedBarFormula[];
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetStackedBarInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: string;
     nrqlQueries: outputs.OneDashboardPageWidgetStackedBarNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetStackedBarNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: outputs.OneDashboardPageWidgetStackedBarTooltip;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetStackedBarUnit[];
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: outputs.OneDashboardPageWidgetStackedBarUnstableChartTypes;
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetStackedBarChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetStackedBarChartStylesGradient;
-    /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-     */
-    lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetStackedBarChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
-export interface OneDashboardPageWidgetStackedBarColor {
+export interface OneDashboardPageWidgetStackedBarChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetStackedBarChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetStackedBarChartTypesSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Chart type for this series. Valid values: 'line', 'area'.
      */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
+}
+
+export interface OneDashboardPageWidgetStackedBarColor {
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetStackedBarColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetStackedBarColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -3895,19 +3420,19 @@ export interface OneDashboardPageWidgetStackedBarColorSeriesOverride {
 
 export interface OneDashboardPageWidgetStackedBarDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
@@ -3925,40 +3450,34 @@ export interface OneDashboardPageWidgetStackedBarFormula {
 
 export interface OneDashboardPageWidgetStackedBarInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetStackedBarNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetStackedBarNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetStackedBarNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetStackedBarNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -3969,19 +3488,13 @@ export interface OneDashboardPageWidgetStackedBarNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetStackedBarTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: string;
 }
 
 export interface OneDashboardPageWidgetStackedBarUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetStackedBarUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -3991,131 +3504,108 @@ export interface OneDashboardPageWidgetStackedBarUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: string;
 }
 
+export interface OneDashboardPageWidgetStackedBarUnstableChartTypes {
+    seriesOverrides?: outputs.OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: string;
+    /**
+     * Series name.
+     */
+    seriesName?: string;
+}
+
 export interface OneDashboardPageWidgetTable {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: outputs.OneDashboardPageWidgetTableChartStyles;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: outputs.OneDashboardPageWidgetTableColor[];
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: number;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: outputs.OneDashboardPageWidgetTableDataFormat[];
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: string;
     facetShowOtherSeries?: boolean;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: boolean;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: number;
+    /**
+     * Columns to hide in the table widget.
+     */
+    hiddenColumns?: outputs.OneDashboardPageWidgetTableHiddenColumn[];
     /**
      * The ID of the widget.
      */
     id: string;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: boolean;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: outputs.OneDashboardPageWidgetTableInitialSorting;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: boolean;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: string;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids: string[];
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: outputs.OneDashboardPageWidgetTableNrqlQuery[];
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: outputs.OneDashboardPageWidgetTableNullValue[];
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: string;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: number;
-    /**
-     * (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     */
     thresholds?: outputs.OneDashboardPageWidgetTableThreshold[];
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: string;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: outputs.OneDashboardPageWidgetTableUnit[];
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: number;
     yAxisLeftMax?: number;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: number;
 }
 
 export interface OneDashboardPageWidgetTableChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: outputs.OneDashboardPageWidgetTableChartStylesGradient;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: string;
 }
 
 export interface OneDashboardPageWidgetTableChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: boolean;
 }
 
 export interface OneDashboardPageWidgetTableColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: string;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetTableColorSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetTableColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: string;
     /**
@@ -4126,59 +3616,60 @@ export interface OneDashboardPageWidgetTableColorSeriesOverride {
 
 export interface OneDashboardPageWidgetTableDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: number;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: string;
 }
 
+export interface OneDashboardPageWidgetTableHiddenColumn {
+    /**
+     * The name of the column to hide.
+     */
+    columnName: string;
+}
+
 export interface OneDashboardPageWidgetTableInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: string;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: string;
 }
 
 export interface OneDashboardPageWidgetTableNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId: string;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: string;
 }
 
 export interface OneDashboardPageWidgetTableNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: string;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetTableNullValueSeriesOverride[];
 }
 
 export interface OneDashboardPageWidgetTableNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: string;
     /**
@@ -4189,31 +3680,25 @@ export interface OneDashboardPageWidgetTableNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetTableThreshold {
     /**
-     * The name of the column in the table, to which the threshold would need to be applied.
+     * Name of the column in the table, to which the threshold would be applied.
      */
     columnName?: string;
     /**
-     * The value 'from' which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      */
     from?: string;
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      */
     severity?: string;
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      */
     to?: string;
 }
 
 export interface OneDashboardPageWidgetTableUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: outputs.OneDashboardPageWidgetTableUnitSeriesOverride[];
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: string;
 }
 
@@ -4223,7 +3708,139 @@ export interface OneDashboardPageWidgetTableUnitSeriesOverride {
      */
     seriesName?: string;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
+     */
+    unit?: string;
+}
+
+export interface OneDashboardPageWidgetTreemap {
+    colors?: outputs.OneDashboardPageWidgetTreemapColor[];
+    column: number;
+    dataFormats?: outputs.OneDashboardPageWidgetTreemapDataFormat[];
+    /**
+     * A brief description of the widget.
+     */
+    description?: string;
+    facetShowOtherSeries?: boolean;
+    height?: number;
+    /**
+     * The ID of the widget.
+     */
+    id: string;
+    ignoreTimeRange?: boolean;
+    initialSorting?: outputs.OneDashboardPageWidgetTreemapInitialSorting;
+    legendEnabled?: boolean;
+    /**
+     * A URL that the widget title links to.
+     */
+    link?: string;
+    nrqlQueries: outputs.OneDashboardPageWidgetTreemapNrqlQuery[];
+    nullValues?: outputs.OneDashboardPageWidgetTreemapNullValue[];
+    refreshRate?: string;
+    row: number;
+    /**
+     * A title for the widget.
+     */
+    title: string;
+    units?: outputs.OneDashboardPageWidgetTreemapUnit[];
+    width?: number;
+    yAxisLeftMax?: number;
+    yAxisLeftMin?: number;
+}
+
+export interface OneDashboardPageWidgetTreemapColor {
+    color?: string;
+    /**
+     * Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+     */
+    colorPalette?: string;
+    /**
+     * Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+     */
+    groupColorMode?: string;
+    seriesOverrides?: outputs.OneDashboardPageWidgetTreemapColorSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetTreemapColorSeriesOverride {
+    /**
+     * Color code
+     */
+    color?: string;
+    /**
+     * Series name
+     */
+    seriesName?: string;
+}
+
+export interface OneDashboardPageWidgetTreemapDataFormat {
+    /**
+     * Defines the format of the mentioned type
+     */
+    format?: string;
+    /**
+     * The column name to be sorted
+     */
+    name: string;
+    /**
+     * The precision of the type
+     */
+    precision?: number;
+    /**
+     * Defines the type of the mentioned column
+     */
+    type: string;
+}
+
+export interface OneDashboardPageWidgetTreemapInitialSorting {
+    /**
+     * Defines the sort order. Either ascending or descending.
+     */
+    direction: string;
+    /**
+     * The column name to be sorted
+     */
+    name: string;
+}
+
+export interface OneDashboardPageWidgetTreemapNrqlQuery {
+    /**
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+     */
+    accountId: string;
+    /**
+     * The NRQL query.
+     */
+    query: string;
+}
+
+export interface OneDashboardPageWidgetTreemapNullValue {
+    nullValue?: string;
+    seriesOverrides?: outputs.OneDashboardPageWidgetTreemapNullValueSeriesOverride[];
+}
+
+export interface OneDashboardPageWidgetTreemapNullValueSeriesOverride {
+    /**
+     * Null value
+     */
+    nullValue?: string;
+    /**
+     * Series name
+     */
+    seriesName?: string;
+}
+
+export interface OneDashboardPageWidgetTreemapUnit {
+    seriesOverrides?: outputs.OneDashboardPageWidgetTreemapUnitSeriesOverride[];
+    unit?: string;
+}
+
+export interface OneDashboardPageWidgetTreemapUnitSeriesOverride {
+    /**
+     * Series name
+     */
+    seriesName?: string;
+    /**
+     * Unit name
      */
     unit?: string;
 }
@@ -4288,76 +3905,80 @@ export interface OneDashboardRawPageWidget {
 
 export interface OneDashboardVariable {
     /**
-     * (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+     * Default values for this variable.
      */
     defaultValues?: string[];
     /**
-     * (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      */
     isMultiSelection?: boolean;
     /**
-     * (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * List of possible values for variables of type ENUM
      */
     items?: outputs.OneDashboardVariableItem[];
     /**
-     * The title of the dashboard.
+     * The variable identifier.
      */
     name: string;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * Configuration for variables of type NRQL.
      */
     nrqlQuery?: outputs.OneDashboardVariableNrqlQuery;
     /**
-     * (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * Options applied to the variable.
      */
     options?: outputs.OneDashboardVariableOption[];
     /**
-     * (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * Indicates the strategy to apply when replacing a variable in a NRQL query.
      */
     replacementStrategy: string;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * Human-friendly display string for this variable.
      */
     title: string;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Specifies the data type of the variable and where its possible values may come from.
      */
     type: string;
 }
 
 export interface OneDashboardVariableItem {
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A human-friendly display string for this value.
      */
     title?: string;
     /**
-     * (Required) A possible variable value
+     * A possible variable value
      */
     value: string;
 }
 
 export interface OneDashboardVariableNrqlQuery {
     /**
-     * (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      */
     accountIds?: string[];
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * NRQL formatted query.
      */
     query: string;
 }
 
 export interface OneDashboardVariableOption {
     /**
-     * (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      */
     excluded?: boolean;
     /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * When set to true, the variable will be hidden from the variables bar on the dashboard.
+     */
+    hiddenOnVariablesBar?: boolean;
+    /**
+     * Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      */
     ignoreTimeRange?: boolean;
     /**
-     * (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+     * Show apply button when multi-selecting
      */
     showApplyAction?: boolean;
 }

@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPage
     {
         /// <summary>
-        /// Brief text describing the dashboard.
+        /// The dashboard page's description.
         /// </summary>
         public readonly string? Description;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly string? Guid;
         /// <summary>
-        /// The title of the dashboard.
+        /// The dashboard page's name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Supports both `LineInterpolation` and `Gradient`
+        /// An area widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetArea> WidgetAreas;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetBar> WidgetBars;
         /// <summary>
-        /// Supports `LineInterpolation` only
+        /// A billboard widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetBillboard> WidgetBillboards;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetHeatmap> WidgetHeatmaps;
         /// <summary>
-        /// Supports `Gradient` only
+        /// A histogram widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetHistogram> WidgetHistograms;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetJson> WidgetJsons;
         /// <summary>
-        /// Supports `LineInterpolation` only
+        /// A line widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLine> WidgetLines;
         /// <summary>
@@ -70,17 +70,21 @@ namespace Pulumi.NewRelic.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetMarkdown> WidgetMarkdowns;
         /// <summary>
-        /// Supports `Gradient` only
+        /// A pie widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetPy> WidgetPies;
         /// <summary>
-        /// Supports `Gradient` only
+        /// A stacked bar widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetStackedBar> WidgetStackedBars;
         /// <summary>
         /// A table widget.
         /// </summary>
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTable> WidgetTables;
+        /// <summary>
+        /// A treemap widget.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.OneDashboardPageWidgetTreemap> WidgetTreemaps;
 
         [OutputConstructor]
         private OneDashboardPage(
@@ -116,7 +120,9 @@ namespace Pulumi.NewRelic.Outputs
 
             ImmutableArray<Outputs.OneDashboardPageWidgetStackedBar> widgetStackedBars,
 
-            ImmutableArray<Outputs.OneDashboardPageWidgetTable> widgetTables)
+            ImmutableArray<Outputs.OneDashboardPageWidgetTable> widgetTables,
+
+            ImmutableArray<Outputs.OneDashboardPageWidgetTreemap> widgetTreemaps)
         {
             Description = description;
             Guid = guid;
@@ -135,6 +141,7 @@ namespace Pulumi.NewRelic.Outputs
             WidgetPies = widgetPies;
             WidgetStackedBars = widgetStackedBars;
             WidgetTables = widgetTables;
+            WidgetTreemaps = widgetTreemaps;
         }
     }
 }

@@ -30,12 +30,11 @@ class OneDashboardArgs:
         """
         The set of arguments for constructing a OneDashboard resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageArgs']]] pages: A nested block that describes a page. See Nested page blocks below for details.
-        :param pulumi.Input[_builtins.str] account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
-        :param pulumi.Input[_builtins.str] description: Brief text describing the dashboard.
-        :param pulumi.Input[_builtins.str] name: The title of the dashboard.
-        :param pulumi.Input[_builtins.str] permissions: Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
-        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardVariableArgs']]] variables: A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        :param pulumi.Input[_builtins.str] account_id: The New Relic account ID where you want to create the dashboard.
+        :param pulumi.Input[_builtins.str] description: The dashboard's description.
+        :param pulumi.Input[_builtins.str] name: The dashboard's name.
+        :param pulumi.Input[_builtins.str] permissions: Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
+        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardVariableArgs']]] variables: Dashboard-local variable definitions.
         """
         pulumi.set(__self__, "pages", pages)
         if account_id is not None:
@@ -52,9 +51,6 @@ class OneDashboardArgs:
     @_builtins.property
     @pulumi.getter
     def pages(self) -> pulumi.Input[Sequence[pulumi.Input['OneDashboardPageArgs']]]:
-        """
-        A nested block that describes a page. See Nested page blocks below for details.
-        """
         return pulumi.get(self, "pages")
 
     @pages.setter
@@ -65,7 +61,7 @@ class OneDashboardArgs:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The New Relic account ID where you want to create the dashboard.
         """
         return pulumi.get(self, "account_id")
 
@@ -77,7 +73,7 @@ class OneDashboardArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Brief text describing the dashboard.
+        The dashboard's description.
         """
         return pulumi.get(self, "description")
 
@@ -89,7 +85,7 @@ class OneDashboardArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The title of the dashboard.
+        The dashboard's name.
         """
         return pulumi.get(self, "name")
 
@@ -101,7 +97,7 @@ class OneDashboardArgs:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
+        Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         """
         return pulumi.get(self, "permissions")
 
@@ -113,7 +109,7 @@ class OneDashboardArgs:
     @pulumi.getter
     def variables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardVariableArgs']]]]:
         """
-        A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        Dashboard-local variable definitions.
         """
         return pulumi.get(self, "variables")
 
@@ -136,14 +132,13 @@ class _OneDashboardState:
         """
         Input properties used for looking up and filtering OneDashboard resources.
 
-        :param pulumi.Input[_builtins.str] account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
-        :param pulumi.Input[_builtins.str] description: Brief text describing the dashboard.
-        :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the dashboard page in New Relic.
-        :param pulumi.Input[_builtins.str] name: The title of the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageArgs']]] pages: A nested block that describes a page. See Nested page blocks below for details.
-        :param pulumi.Input[_builtins.str] permalink: The URL for viewing the dashboard.
-        :param pulumi.Input[_builtins.str] permissions: Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
-        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardVariableArgs']]] variables: A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        :param pulumi.Input[_builtins.str] account_id: The New Relic account ID where you want to create the dashboard.
+        :param pulumi.Input[_builtins.str] description: The dashboard's description.
+        :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the dashboard in New Relic.
+        :param pulumi.Input[_builtins.str] name: The dashboard's name.
+        :param pulumi.Input[_builtins.str] permalink: The URL of the dashboard.
+        :param pulumi.Input[_builtins.str] permissions: Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
+        :param pulumi.Input[Sequence[pulumi.Input['OneDashboardVariableArgs']]] variables: Dashboard-local variable definitions.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -166,7 +161,7 @@ class _OneDashboardState:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The New Relic account ID where you want to create the dashboard.
         """
         return pulumi.get(self, "account_id")
 
@@ -178,7 +173,7 @@ class _OneDashboardState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Brief text describing the dashboard.
+        The dashboard's description.
         """
         return pulumi.get(self, "description")
 
@@ -190,7 +185,7 @@ class _OneDashboardState:
     @pulumi.getter
     def guid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique entity identifier of the dashboard page in New Relic.
+        The unique entity identifier of the dashboard in New Relic.
         """
         return pulumi.get(self, "guid")
 
@@ -202,7 +197,7 @@ class _OneDashboardState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The title of the dashboard.
+        The dashboard's name.
         """
         return pulumi.get(self, "name")
 
@@ -213,9 +208,6 @@ class _OneDashboardState:
     @_builtins.property
     @pulumi.getter
     def pages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageArgs']]]]:
-        """
-        A nested block that describes a page. See Nested page blocks below for details.
-        """
         return pulumi.get(self, "pages")
 
     @pages.setter
@@ -226,7 +218,7 @@ class _OneDashboardState:
     @pulumi.getter
     def permalink(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL for viewing the dashboard.
+        The URL of the dashboard.
         """
         return pulumi.get(self, "permalink")
 
@@ -238,7 +230,7 @@ class _OneDashboardState:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
+        Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         """
         return pulumi.get(self, "permissions")
 
@@ -250,7 +242,7 @@ class _OneDashboardState:
     @pulumi.getter
     def variables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardVariableArgs']]]]:
         """
-        A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        Dashboard-local variable definitions.
         """
         return pulumi.get(self, "variables")
 
@@ -273,321 +265,317 @@ class OneDashboard(pulumi.CustomResource):
                  variables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OneDashboardVariableArgs', 'OneDashboardVariableArgsDict', 'outputs.OneDashboardVariable']]]]] = None,
                  __props__=None):
         """
-        > **IMPORTANT!**
-        When configuring the `OneDashboard` resource, it is important to understand that widgets should ideally be sorted by row and column order to maintain the stability and accuracy of your dashboard setup. If this specified order is not adhered to, it can lead to resource drift, which might result in discrepancies between the intended setup and the actual deployed dashboard.
+        `OneDashboard` creates and manages dashboards in New Relic. Each dashboard can span multiple pages, support dashboard-level template variables, and contain up to 15 different widget types — from time-series charts to treemaps — each driven by [NRQL](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/) queries.
+
+        For general documentation on New Relic dashboards, see the [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/).
 
         ## Example Usage
 
-        ### Create A New Relic One Dashboard
-
         ```python
         import pulumi
-        import json
         import pulumi_newrelic as newrelic
 
-        exampledash = newrelic.OneDashboard("exampledash",
-            name="New Relic Terraform Example",
+        example = newrelic.OneDashboard("example",
+            name="Application Performance",
             permissions="public_read_only",
             pages=[{
-                "name": "New Relic Terraform Example",
-                "widget_tables": [{
-                    "title": "List of Transactions",
-                    "row": 1,
-                    "column": 4,
-                    "width": 6,
-                    "height": 3,
-                    "refresh_rate": "60000",
-                    "nrql_queries": [{
-                        "query": "FROM Transaction SELECT *",
-                    }],
-                    "initial_sorting": {
-                        "direction": "desc",
-                        "name": "timestamp",
-                    },
-                    "data_formats": [{
-                        "name": "duration",
-                        "type": "decimal",
-                    }],
-                }],
+                "name": "Overview",
                 "widget_billboards": [{
                     "title": "Requests per minute",
                     "row": 1,
                     "column": 1,
-                    "width": 6,
+                    "width": 4,
                     "height": 3,
-                    "refresh_rate": "60000",
-                    "data_formats": [{
-                        "name": "rate",
-                        "type": "recent-relative",
-                    }],
                     "nrql_queries": [{
-                        "query": "FROM Transaction SELECT rate(count(*), 1 minute)",
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT rate(count(*), 1 minute) WHERE appName = {{appName}}",
                     }],
-                    "billboard_settings": {
-                        "link": {
-                            "new_tab": True,
-                            "title": "Click to view more details",
-                            "url": "https://example.com",
+                    "critical": "100",
+                    "warning": "80",
+                }],
+                "widget_lines": [{
+                    "title": "Transaction Duration",
+                    "row": 1,
+                    "column": 5,
+                    "width": 8,
+                    "height": 3,
+                    "nrql_queries": [{
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT average(duration) FACET appName TIMESERIES SINCE 1 hour ago",
+                    }],
+                    "y_axis_left_scale": "linear",
+                    "chart_styles": {
+                        "line_interpolation": "smooth",
+                        "line_widths": {
+                            "line_width": 2,
                         },
-                        "visual": {
-                            "alignment": "inline",
-                            "display": "auto",
+                        "point_types": {
+                            "point_type": "circle",
                         },
-                        "grid_options": {
-                            "columns": 4,
-                            "label": 6,
-                            "value": 8,
-                        },
+                    },
+                    "tooltip": {
+                        "mode": "single",
                     },
                 }],
-                "widget_bars": [
-                    {
-                        "title": "Average transaction duration, by application",
-                        "row": 1,
-                        "column": 7,
-                        "width": 6,
-                        "height": 3,
-                        "nrql_queries": [{
-                            "account_id": "12345",
-                            "query": "FROM Transaction SELECT average(duration) FACET appName",
-                        }],
-                        "linked_entity_guids": ["abc123"],
-                    },
-                    {
-                        "title": "Average transaction duration, by application",
-                        "row": 4,
-                        "column": 1,
-                        "width": 6,
-                        "height": 3,
-                        "refresh_rate": "300000",
-                        "nrql_queries": [{
-                            "account_id": "12345",
-                            "query": "FROM Transaction SELECT average(duration) FACET appName",
-                        }],
-                        "filter_current_dashboard": True,
-                        "colors": [{
-                            "color": "#722727",
-                            "series_overrides": [
-                                {
-                                    "color": "#722322",
-                                    "series_name": "Node",
-                                },
-                                {
-                                    "color": "#236f70",
-                                    "series_name": "Java",
-                                },
-                            ],
-                        }],
-                    },
-                ],
-                "widget_lines": [
-                    {
-                        "title": "Average transaction duration and the request per minute, by application",
-                        "row": 4,
-                        "column": 7,
-                        "width": 6,
-                        "height": 3,
-                        "refresh_rate": "30000",
-                        "nrql_queries": [
-                            {
-                                "account_id": json.dumps([
-                                    1234567,
-                                    2345671,
-                                ]),
-                                "query": "FROM Transaction select max(duration) as 'max duration' where httpResponseCode = '504' timeseries since 5 minutes ago",
-                            },
-                            {
-                                "query": "FROM Transaction SELECT rate(count(*), 1 minute)",
-                            },
-                        ],
-                        "legend_enabled": True,
-                        "ignore_time_range": False,
-                        "y_axis_left_zero": True,
-                        "y_axis_left_min": float(0),
-                        "y_axis_left_max": float(1),
-                        "tooltip": {
-                            "mode": "single",
-                        },
-                        "y_axis_right": {
-                            "y_axis_right_zero": True,
-                            "y_axis_right_min": float(0),
-                            "y_axis_right_max": float(300),
-                            "y_axis_right_series": [
-                                "A",
-                                "B",
-                            ],
-                        },
-                        "is_label_visible": True,
-                        "thresholds": [
-                            {
-                                "name": "Duration Threshold",
-                                "from_": "1",
-                                "to": "2",
-                                "severity": "critical",
-                            },
-                            {
-                                "name": "Duration Threshold Two",
-                                "from_": "2.1",
-                                "to": "3.3",
-                                "severity": "warning",
-                            },
-                        ],
-                        "units": [{
-                            "unit": "ms",
-                            "series_overrides": [{
-                                "unit": "ms",
-                                "series_name": "max duration",
-                            }],
-                        }],
-                    },
-                    {
-                        "title": "Overall CPU % Statistics",
-                        "row": 1,
-                        "column": 5,
-                        "height": 3,
-                        "width": 4,
-                        "nrql_queries": [{
-                            "query": "SELECT average(cpuSystemPercent), average(cpuUserPercent), average(cpuIdlePercent), average(cpuIOWaitPercent) FROM SystemSample  SINCE 1 hour ago TIMESERIES\\n",
-                        }],
-                        "facet_show_other_series": False,
-                        "legend_enabled": True,
-                        "ignore_time_range": False,
-                        "y_axis_left_zero": True,
-                        "y_axis_left_min": float(0),
-                        "y_axis_left_max": float(0),
-                        "null_values": [{
-                            "null_value": "default",
-                            "series_overrides": [
-                                {
-                                    "null_value": "remove",
-                                    "series_name": "Avg Cpu User Percent",
-                                },
-                                {
-                                    "null_value": "zero",
-                                    "series_name": "Avg Cpu Idle Percent",
-                                },
-                                {
-                                    "null_value": "default",
-                                    "series_name": "Avg Cpu IO Wait Percent",
-                                },
-                                {
-                                    "null_value": "preserve",
-                                    "series_name": "Avg Cpu System Percent",
-                                },
-                            ],
-                        }],
-                    },
-                ],
-                "widget_markdowns": [{
-                    "title": "Dashboard Note",
-                    "row": 7,
+                "widget_tables": [{
+                    "title": "Top Transactions",
+                    "row": 4,
                     "column": 1,
                     "width": 12,
-                    "height": 3,
-                    "text": \"\"\"### Helpful Links
-
-        * [New Relic One](https://one.newrelic.com)
-        * [Developer Portal](https://developer.newrelic.com)\"\"\",
+                    "height": 4,
+                    "nrql_queries": [{
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT count(*), average(duration) FACET name SINCE 1 day ago",
+                    }],
+                    "hidden_columns": [{
+                        "column_name": "timestamp",
+                    }],
                 }],
             }],
             variables=[{
-                "default_values": ["value"],
-                "is_multi_selection": True,
-                "items": [{
-                    "title": "item",
-                    "value": "ITEM",
-                }],
-                "name": "variable",
-                "nrql_query": {
-                    "account_ids": ["12345"],
-                    "query": "FROM Transaction SELECT average(duration) FACET appName",
-                },
-                "replacement_strategy": "default",
-                "title": "title",
+                "name": "appName",
+                "title": "Application",
                 "type": "nrql",
-                "options": [{
-                    "show_apply_action": True,
-                }],
+                "replacement_strategy": "identifier",
+                "is_multi_selection": False,
+                "nrql_query": {
+                    "account_ids": [you_r__accoun_t__id],
+                    "query": "FROM Transaction SELECT uniques(appName) SINCE 1 day ago",
+                },
             }])
         ```
-        See additional examples.
 
-        ## Additional Examples
+        ***
 
-        ### Use the New Relic CLI to convert an existing dashboard
+        ## Resource Arguments
 
-        You can use the New Relic CLI to convert an existing dashboard into HCL code for use in Terraform.
+        The following arguments are supported by the `OneDashboard` resource.
 
-        1. [Download and install the New Relic CLI](https://github.com/newrelic/newrelic-cli#installation--upgrades)
-        2. [Export the dashboard you want to add to Terraform from the UI](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#dashboards). Copy the JSON from the UI and paste it into a `.json` file.
-        3. Convert the `.json` file to HCL using the CLI: `cat dashboard.json | newrelic utils terraform dashboard --label my_dashboard_resource`
+        | Argument | Required | Type | Description |
+        |----------|----------|------|-------------|
+        | `name` | Yes | string | The title of the dashboard, displayed at the top of the page in New Relic. |
+        | `page` | Yes | block | One or more page blocks that define the dashboard tabs. See `page`. |
+        | `account_id` | No | int | The account in which to create the dashboard. Defaults to the provider-level account. |
+        | `description` | No | string | A short description of the dashboard, shown in the dashboard list view. |
+        | `permissions` | No | string | Controls who can view and edit the dashboard. Valid values: `private`, `public_read_only`, `public_read_write`. Defaults to `public_read_only`. |
+        | `variable` | No | block | One or more dashboard-level template variables. See `variable`. |
 
-        If you encounter any issues converting your dashboard, [please create a ticket on the New Relic CLI Github repository](https://github.com/newrelic/newrelic-cli/issues/new/choose).
+        ***
 
-        ### Create a two page dashboard
+        ## Attributes Exported
 
-        The example below shows how you can display data for an application from a primary account and an application from a subaccount. In order to create cross-account widgets, you must use an API key from a user with admin permissions in the primary account. Please see the `widget` attribute documentation for more details.
+        The following attributes are computed and exported after the resource is created.
+
+        | Attribute | Type | Description |
+        |-----------|------|-------------|
+        | `guid` | string | The unique entity GUID of the dashboard, used for imports and cross-resource references. |
+        | `permalink` | string | The full URL to open this dashboard in New Relic. |
+
+        ***
+
+        ## Dashboard Pages: Schema
+
+        Each `page` block defines one tab of the dashboard. Dashboards must have at least one page, and each page can contain any number of widget blocks.
+
+        | Argument | Required | Type | Description |
+        |----------|----------|------|-------------|
+        | `name` | Yes | string | The page title, shown as the tab label at the top of the dashboard. |
+        | `description` | No | string | A short description of the page, visible in the page settings panel. |
+
+        Each page may contain any number of widget blocks. See Widget Types.
+
+        ## Understanding the Dashboard Structure
+
+        A `OneDashboard` resource has a fixed three-level hierarchy. `page` and `variable` blocks are siblings at the top level of the resource — variables are **not** nested inside pages.
 
         ```python
         import pulumi
         import pulumi_newrelic as newrelic
 
-        multi_page_dashboard = newrelic.OneDashboard("multi_page_dashboard",
-            name="My Multi-page dashboard",
-            permissions="private",
-            pages=[
+        example = newrelic.OneDashboard("example",
+            name="My Dashboard",
+            permissions="public_read_only",
+            variables=[
                 {
-                    "name": "My Multi-page dashboard",
-                    "widget_bars": [{
-                        "title": "foo",
-                        "row": 1,
-                        "column": 1,
-                        "nrql_queries": [{
-                            "query": "FROM Transaction SELECT count(*) FACET name",
-                        }],
-                        "linked_entity_guids": ["abc123"],
-                    }],
+                    "name": "appName",
+                    "type": "nrql",
+                    "title": "Application",
                 },
                 {
-                    "name": "Multi-query Page",
+                    "name": "env",
+                    "type": "enum",
+                    "title": "Environment",
+                },
+            ],
+            pages=[
+                {
+                    "name": "Overview",
                     "widget_lines": [{
-                        "title": "Comparing throughput cross-account",
+                        "title": "Transaction Duration",
                         "row": 1,
                         "column": 1,
                         "width": 12,
-                        "nrql_queries": [
-                            {
-                                "account_id": first_account_id,
-                                "query": "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'First Account Throughput' TIMESERIES",
-                            },
-                            {
-                                "account_id": second_account_id,
-                                "query": "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'Second Account Throughput' TIMESERIES",
-                            },
-                        ],
-                        "y_axis_left_zero": False,
+                        "height": 4,
                     }],
+                    "widget_billboards": [{
+                        "title": "Error Rate",
+                        "row": 5,
+                        "column": 1,
+                        "width": 4,
+                        "height": 3,
+                    }],
+                },
+                {
+                    "name": "Infrastructure",
                 },
             ])
         ```
 
+        **Key rules:**
+
+        - **Level 1 — Dashboard:** The resource itself. Set `name`, `permissions`, `account_id`, `description`, and all `variable` blocks here. Variables are scoped to the entire dashboard and available on all pages.
+        - **Level 2 — Page:** Each `page` block creates one tab. A dashboard must have at least one `page`. Pages render in the order they appear in your configuration.
+        - **Level 3 — Widget:** Widget blocks (`widget_line`, `widget_billboard`, etc.) live inside a `page` block. Each widget is positioned using `row`, `column`, `width`, and `height`. **Widgets must be listed in ascending row-then-column order** within each page — out-of-order blocks cause Terraform to detect spurious drift on every subsequent `plan` run.
+
+        ***
+
+        ## Dashboard Pages: Widgets and Supported Types
+
+        Each widget block is placed on a page by its `row`, `column`, `width`, and `height` coordinates. All 15 widget types share a base set of attributes; some types add their own type-specific attributes on top.
+
+        | | | | |
+        |---|---|---|---|
+        | `widget_area` | `widget_bar` | `widget_billboard` | `widget_bullet` |
+        | `widget_funnel` | `widget_heatmap` | `widget_histogram` | `widget_json` |
+        | `widget_line` | `widget_log_table` | `widget_markdown` | `widget_pie` |
+        | `widget_stacked_bar` | `widget_table` | `widget_treemap` | |
+
+        ***
+
+        ## Dashboard Pages: Widget Attribute Glossary
+
+        This section documents every widget attribute in one place. For the full per-widget argument lists with examples, see Per-Widget Argument Reference.
+
+        ### Common Widget Attributes
+
+        The following attributes are available on every widget type (except `widget_markdown`, which omits `nrql_query` and uses `text` instead).
+
+        | Attribute | Type | Required | Default | Description |
+        |-----------|------|----------|---------|-------------|
+        | `title` | string | Yes | — | The widget title displayed in the header bar. |
+        | `row` | int | Yes | — | The starting row position of the widget (1-indexed). Widgets must be ordered by row then column to avoid drift on subsequent plans. |
+        | `column` | int | Yes | — | The starting column position of the widget (1–12). |
+        | `width` | int | No | `4` | The width of the widget in dashboard columns (1–12). |
+        | `height` | int | No | `3` | The height of the widget in dashboard rows. Minimum value is `1`. |
+        | `nrql_query` | block | Yes* | — | One or more NRQL query blocks that power this widget. Not used by `widget_markdown`. See `nrql_query`. |
+        | `description` | string | No | — | A short description shown on the widget card. No default. |
+        | `link` | string | No | — | A URL that the widget title links to when clicked. No default. |
+        | `ignore_time_range` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
+        | `facet_show_other_series` | bool | No | — | When `true`, shows an aggregated "Other" series in faceted results for values not in the top N. |
+        | `legend_enabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+        | `y_axis_left_min` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
+        | `y_axis_left_max` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
+        | `refresh_rate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
+        | `null_values` | block | No | — | Controls how null data points are rendered in the chart. See `null_values`. |
+        | `units` | block | No | — | Attaches unit labels to chart series. See `units`. |
+        | `colors` | block | No | — | Overrides the default colors for chart series. See `colors`. |
+        | `chart_styles` | block | No | — | Controls line width, gradient fill, and point markers. See `chart_styles`. |
+        | `data_format` | block | No | — | Applies formatting rules to table columns or chart series. See `data_format`. |
+        | `initial_sorting` | block | No | — | Sets the default sort column and direction for table widgets. See `initial_sorting`. |
+        | `id` | string | Computed | — | The widget's internal ID, assigned by New Relic after creation. |
+
+        ### Attributes Supported by Select Widgets
+
+        The following attributes are only available on specific widget types as indicated.
+
+        | Attribute | Type | Description | Supported Widgets |
+        |-----------|------|-------------|-------------------|
+        | `y_axis_left_scale` | string | Sets the Y-axis scale type. Valid values: `linear`, `logarithmic`. | `widget_line` |
+        | `y_axis_left_zero` | bool | When `true`, fits the Y-axis to the data range instead of forcing it to start at zero. | `widget_line` |
+        | `y_axis_right` | block | Configures a secondary right-side Y-axis. See `y_axis_right`. | `widget_line` |
+        | `is_label_visible` | bool | When `true`, shows threshold labels directly on the chart. | `widget_line` |
+        | `threshold` | block | Adds visual threshold bands or column coloring. See `threshold (line)` or `threshold (table)`. | `widget_line`, `widget_table` |
+        | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `chart_types` | block | Overrides the chart type for individual series in a combo chart. See `chart_types`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `unstable_chart_types` | block | Deprecated. Use `chart_types` instead. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widget_line`, `widget_area`, `widget_billboard`, `widget_pie`, `widget_histogram` |
+        | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widget_stacked_bar` (which supports `gradient` but not `line_interpolation`) |
+        | `linked_entity_guids` | list(string) | A list of related dashboard entity GUIDs for cross-dashboard filtering. | `widget_bar`, `widget_heatmap`, `widget_pie`, `widget_table` |
+        | `filter_current_dashboard` | bool | When `true`, clicking a facet value filters all widgets on the current page. | `widget_bar`, `widget_heatmap`, `widget_pie`, `widget_table` |
+        | `hidden_columns` | block | Specifies columns to hide in a table widget. See `hidden_columns`. | `widget_table` |
+        | `billboard_settings` | block | Controls the display layout of a billboard widget. See `billboard_settings`. | `widget_billboard` |
+        | `critical` | string | The threshold value above which the billboard background turns red. | `widget_billboard` |
+        | `warning` | string | The threshold value above which the billboard background turns yellow. | `widget_billboard` |
+        | `limit` | float | The target or goal value shown as the bullet chart's reference line. | `widget_bullet` |
+        | `text` | string | Markdown-formatted content for the widget. Replaces `nrql_query` for this widget type. | `widget_markdown` |
+        | `colors.group_color_mode` | string | Sets the color grouping mode. Valid values: `categorical`, `sequential`. | `widget_treemap` |
+        | `formulas` | block | Defines arithmetic expressions that combine two or more data series from the widget's NRQL queries. See `formulas`. | `widget_line`, `widget_area`, `widget_bar`, `widget_stacked_bar`, `widget_billboard`, `widget_pie` |
+
+        ***
+
+        ## Dashboard Pages: Per-Widget Argument Reference
+
+        Each widget type is documented below in a collapsible section. Click a widget name to expand its full argument reference and an HCL example.
+
+        <details>
+        <summary><i>widget_area</i></summary>
+
+        ## Things to Note
+
+        Keep the following in mind when working with `OneDashboard`.
+
+        - **Widget ordering:** Widgets must be ordered by row and then by column in your Terraform configuration. Out-of-order widget blocks cause spurious drift on subsequent `pulumi preview` runs.
+        - **Version-gated features:** Some attributes require a minimum provider version. See Minimum Version Requirements.
+        - You can generate a Terraform configuration for an existing dashboard using the [New Relic CLI](https://github.com/newrelic/newrelic-cli). This command introspects the dashboard via the NerdGraph API and outputs a `OneDashboard` resource block that you can paste directly into your Terraform configuration. It is a useful starting point when migrating existing dashboards to infrastructure-as-code.
+
+        ***
+
+        ## Minimum Version Requirements
+
+        <a id="minimum-version-requirements"></a>
+
+        Some attributes and features were introduced in specific provider versions. If you are using an older provider version, these attributes will not be available.
+
+        | Attribute / Feature | Minimum Version |
+        |---------------------|-----------------|
+        | `tooltip` | v3.64.0 |
+        | `billboard_settings` | v3.70.3 |
+        | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
+        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap` | v3.103.0 |
+
+        ***
+
+        ## See Also
+
+        Related resources and external references.
+
+        - OneDashboardJson — manage dashboards using a raw JSON payload instead of HCL blocks
+        - [New Relic NRQL reference](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/)
+        - [New Relic dashboard variables](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboard-template-variables/)
+        - [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/)
+
         ## Import
 
-        New Relic dashboards can be imported using their GUID, e.g.
+        Dashboards are imported using their GUID:
 
         ```sh
-        $ terraform import newrelic_one_dashboard.my_dashboard <dashboard GUID>
+        $ pulumi import newrelic:index/oneDashboard:OneDashboard example <dashboard_guid>
         ```
+
+        The GUID is visible in the dashboard URL and in the `guid` computed attribute after creation.
+
+        ***
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
-        :param pulumi.Input[_builtins.str] description: Brief text describing the dashboard.
-        :param pulumi.Input[_builtins.str] name: The title of the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardPageArgs', 'OneDashboardPageArgsDict', 'outputs.OneDashboardPage']]]] pages: A nested block that describes a page. See Nested page blocks below for details.
-        :param pulumi.Input[_builtins.str] permissions: Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardVariableArgs', 'OneDashboardVariableArgsDict', 'outputs.OneDashboardVariable']]]] variables: A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        :param pulumi.Input[_builtins.str] account_id: The New Relic account ID where you want to create the dashboard.
+        :param pulumi.Input[_builtins.str] description: The dashboard's description.
+        :param pulumi.Input[_builtins.str] name: The dashboard's name.
+        :param pulumi.Input[_builtins.str] permissions: Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardVariableArgs', 'OneDashboardVariableArgsDict', 'outputs.OneDashboardVariable']]]] variables: Dashboard-local variable definitions.
         """
         ...
     @overload
@@ -596,311 +584,308 @@ class OneDashboard(pulumi.CustomResource):
                  args: OneDashboardArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **IMPORTANT!**
-        When configuring the `OneDashboard` resource, it is important to understand that widgets should ideally be sorted by row and column order to maintain the stability and accuracy of your dashboard setup. If this specified order is not adhered to, it can lead to resource drift, which might result in discrepancies between the intended setup and the actual deployed dashboard.
+        `OneDashboard` creates and manages dashboards in New Relic. Each dashboard can span multiple pages, support dashboard-level template variables, and contain up to 15 different widget types — from time-series charts to treemaps — each driven by [NRQL](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/) queries.
+
+        For general documentation on New Relic dashboards, see the [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/).
 
         ## Example Usage
 
-        ### Create A New Relic One Dashboard
-
         ```python
         import pulumi
-        import json
         import pulumi_newrelic as newrelic
 
-        exampledash = newrelic.OneDashboard("exampledash",
-            name="New Relic Terraform Example",
+        example = newrelic.OneDashboard("example",
+            name="Application Performance",
             permissions="public_read_only",
             pages=[{
-                "name": "New Relic Terraform Example",
-                "widget_tables": [{
-                    "title": "List of Transactions",
-                    "row": 1,
-                    "column": 4,
-                    "width": 6,
-                    "height": 3,
-                    "refresh_rate": "60000",
-                    "nrql_queries": [{
-                        "query": "FROM Transaction SELECT *",
-                    }],
-                    "initial_sorting": {
-                        "direction": "desc",
-                        "name": "timestamp",
-                    },
-                    "data_formats": [{
-                        "name": "duration",
-                        "type": "decimal",
-                    }],
-                }],
+                "name": "Overview",
                 "widget_billboards": [{
                     "title": "Requests per minute",
                     "row": 1,
                     "column": 1,
-                    "width": 6,
+                    "width": 4,
                     "height": 3,
-                    "refresh_rate": "60000",
-                    "data_formats": [{
-                        "name": "rate",
-                        "type": "recent-relative",
-                    }],
                     "nrql_queries": [{
-                        "query": "FROM Transaction SELECT rate(count(*), 1 minute)",
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT rate(count(*), 1 minute) WHERE appName = {{appName}}",
                     }],
-                    "billboard_settings": {
-                        "link": {
-                            "new_tab": True,
-                            "title": "Click to view more details",
-                            "url": "https://example.com",
+                    "critical": "100",
+                    "warning": "80",
+                }],
+                "widget_lines": [{
+                    "title": "Transaction Duration",
+                    "row": 1,
+                    "column": 5,
+                    "width": 8,
+                    "height": 3,
+                    "nrql_queries": [{
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT average(duration) FACET appName TIMESERIES SINCE 1 hour ago",
+                    }],
+                    "y_axis_left_scale": "linear",
+                    "chart_styles": {
+                        "line_interpolation": "smooth",
+                        "line_widths": {
+                            "line_width": 2,
                         },
-                        "visual": {
-                            "alignment": "inline",
-                            "display": "auto",
+                        "point_types": {
+                            "point_type": "circle",
                         },
-                        "grid_options": {
-                            "columns": 4,
-                            "label": 6,
-                            "value": 8,
-                        },
+                    },
+                    "tooltip": {
+                        "mode": "single",
                     },
                 }],
-                "widget_bars": [
-                    {
-                        "title": "Average transaction duration, by application",
-                        "row": 1,
-                        "column": 7,
-                        "width": 6,
-                        "height": 3,
-                        "nrql_queries": [{
-                            "account_id": "12345",
-                            "query": "FROM Transaction SELECT average(duration) FACET appName",
-                        }],
-                        "linked_entity_guids": ["abc123"],
-                    },
-                    {
-                        "title": "Average transaction duration, by application",
-                        "row": 4,
-                        "column": 1,
-                        "width": 6,
-                        "height": 3,
-                        "refresh_rate": "300000",
-                        "nrql_queries": [{
-                            "account_id": "12345",
-                            "query": "FROM Transaction SELECT average(duration) FACET appName",
-                        }],
-                        "filter_current_dashboard": True,
-                        "colors": [{
-                            "color": "#722727",
-                            "series_overrides": [
-                                {
-                                    "color": "#722322",
-                                    "series_name": "Node",
-                                },
-                                {
-                                    "color": "#236f70",
-                                    "series_name": "Java",
-                                },
-                            ],
-                        }],
-                    },
-                ],
-                "widget_lines": [
-                    {
-                        "title": "Average transaction duration and the request per minute, by application",
-                        "row": 4,
-                        "column": 7,
-                        "width": 6,
-                        "height": 3,
-                        "refresh_rate": "30000",
-                        "nrql_queries": [
-                            {
-                                "account_id": json.dumps([
-                                    1234567,
-                                    2345671,
-                                ]),
-                                "query": "FROM Transaction select max(duration) as 'max duration' where httpResponseCode = '504' timeseries since 5 minutes ago",
-                            },
-                            {
-                                "query": "FROM Transaction SELECT rate(count(*), 1 minute)",
-                            },
-                        ],
-                        "legend_enabled": True,
-                        "ignore_time_range": False,
-                        "y_axis_left_zero": True,
-                        "y_axis_left_min": float(0),
-                        "y_axis_left_max": float(1),
-                        "tooltip": {
-                            "mode": "single",
-                        },
-                        "y_axis_right": {
-                            "y_axis_right_zero": True,
-                            "y_axis_right_min": float(0),
-                            "y_axis_right_max": float(300),
-                            "y_axis_right_series": [
-                                "A",
-                                "B",
-                            ],
-                        },
-                        "is_label_visible": True,
-                        "thresholds": [
-                            {
-                                "name": "Duration Threshold",
-                                "from_": "1",
-                                "to": "2",
-                                "severity": "critical",
-                            },
-                            {
-                                "name": "Duration Threshold Two",
-                                "from_": "2.1",
-                                "to": "3.3",
-                                "severity": "warning",
-                            },
-                        ],
-                        "units": [{
-                            "unit": "ms",
-                            "series_overrides": [{
-                                "unit": "ms",
-                                "series_name": "max duration",
-                            }],
-                        }],
-                    },
-                    {
-                        "title": "Overall CPU % Statistics",
-                        "row": 1,
-                        "column": 5,
-                        "height": 3,
-                        "width": 4,
-                        "nrql_queries": [{
-                            "query": "SELECT average(cpuSystemPercent), average(cpuUserPercent), average(cpuIdlePercent), average(cpuIOWaitPercent) FROM SystemSample  SINCE 1 hour ago TIMESERIES\\n",
-                        }],
-                        "facet_show_other_series": False,
-                        "legend_enabled": True,
-                        "ignore_time_range": False,
-                        "y_axis_left_zero": True,
-                        "y_axis_left_min": float(0),
-                        "y_axis_left_max": float(0),
-                        "null_values": [{
-                            "null_value": "default",
-                            "series_overrides": [
-                                {
-                                    "null_value": "remove",
-                                    "series_name": "Avg Cpu User Percent",
-                                },
-                                {
-                                    "null_value": "zero",
-                                    "series_name": "Avg Cpu Idle Percent",
-                                },
-                                {
-                                    "null_value": "default",
-                                    "series_name": "Avg Cpu IO Wait Percent",
-                                },
-                                {
-                                    "null_value": "preserve",
-                                    "series_name": "Avg Cpu System Percent",
-                                },
-                            ],
-                        }],
-                    },
-                ],
-                "widget_markdowns": [{
-                    "title": "Dashboard Note",
-                    "row": 7,
+                "widget_tables": [{
+                    "title": "Top Transactions",
+                    "row": 4,
                     "column": 1,
                     "width": 12,
-                    "height": 3,
-                    "text": \"\"\"### Helpful Links
-
-        * [New Relic One](https://one.newrelic.com)
-        * [Developer Portal](https://developer.newrelic.com)\"\"\",
+                    "height": 4,
+                    "nrql_queries": [{
+                        "account_id": you_r__accoun_t__id,
+                        "query": "FROM Transaction SELECT count(*), average(duration) FACET name SINCE 1 day ago",
+                    }],
+                    "hidden_columns": [{
+                        "column_name": "timestamp",
+                    }],
                 }],
             }],
             variables=[{
-                "default_values": ["value"],
-                "is_multi_selection": True,
-                "items": [{
-                    "title": "item",
-                    "value": "ITEM",
-                }],
-                "name": "variable",
-                "nrql_query": {
-                    "account_ids": ["12345"],
-                    "query": "FROM Transaction SELECT average(duration) FACET appName",
-                },
-                "replacement_strategy": "default",
-                "title": "title",
+                "name": "appName",
+                "title": "Application",
                 "type": "nrql",
-                "options": [{
-                    "show_apply_action": True,
-                }],
+                "replacement_strategy": "identifier",
+                "is_multi_selection": False,
+                "nrql_query": {
+                    "account_ids": [you_r__accoun_t__id],
+                    "query": "FROM Transaction SELECT uniques(appName) SINCE 1 day ago",
+                },
             }])
         ```
-        See additional examples.
 
-        ## Additional Examples
+        ***
 
-        ### Use the New Relic CLI to convert an existing dashboard
+        ## Resource Arguments
 
-        You can use the New Relic CLI to convert an existing dashboard into HCL code for use in Terraform.
+        The following arguments are supported by the `OneDashboard` resource.
 
-        1. [Download and install the New Relic CLI](https://github.com/newrelic/newrelic-cli#installation--upgrades)
-        2. [Export the dashboard you want to add to Terraform from the UI](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#dashboards). Copy the JSON from the UI and paste it into a `.json` file.
-        3. Convert the `.json` file to HCL using the CLI: `cat dashboard.json | newrelic utils terraform dashboard --label my_dashboard_resource`
+        | Argument | Required | Type | Description |
+        |----------|----------|------|-------------|
+        | `name` | Yes | string | The title of the dashboard, displayed at the top of the page in New Relic. |
+        | `page` | Yes | block | One or more page blocks that define the dashboard tabs. See `page`. |
+        | `account_id` | No | int | The account in which to create the dashboard. Defaults to the provider-level account. |
+        | `description` | No | string | A short description of the dashboard, shown in the dashboard list view. |
+        | `permissions` | No | string | Controls who can view and edit the dashboard. Valid values: `private`, `public_read_only`, `public_read_write`. Defaults to `public_read_only`. |
+        | `variable` | No | block | One or more dashboard-level template variables. See `variable`. |
 
-        If you encounter any issues converting your dashboard, [please create a ticket on the New Relic CLI Github repository](https://github.com/newrelic/newrelic-cli/issues/new/choose).
+        ***
 
-        ### Create a two page dashboard
+        ## Attributes Exported
 
-        The example below shows how you can display data for an application from a primary account and an application from a subaccount. In order to create cross-account widgets, you must use an API key from a user with admin permissions in the primary account. Please see the `widget` attribute documentation for more details.
+        The following attributes are computed and exported after the resource is created.
+
+        | Attribute | Type | Description |
+        |-----------|------|-------------|
+        | `guid` | string | The unique entity GUID of the dashboard, used for imports and cross-resource references. |
+        | `permalink` | string | The full URL to open this dashboard in New Relic. |
+
+        ***
+
+        ## Dashboard Pages: Schema
+
+        Each `page` block defines one tab of the dashboard. Dashboards must have at least one page, and each page can contain any number of widget blocks.
+
+        | Argument | Required | Type | Description |
+        |----------|----------|------|-------------|
+        | `name` | Yes | string | The page title, shown as the tab label at the top of the dashboard. |
+        | `description` | No | string | A short description of the page, visible in the page settings panel. |
+
+        Each page may contain any number of widget blocks. See Widget Types.
+
+        ## Understanding the Dashboard Structure
+
+        A `OneDashboard` resource has a fixed three-level hierarchy. `page` and `variable` blocks are siblings at the top level of the resource — variables are **not** nested inside pages.
 
         ```python
         import pulumi
         import pulumi_newrelic as newrelic
 
-        multi_page_dashboard = newrelic.OneDashboard("multi_page_dashboard",
-            name="My Multi-page dashboard",
-            permissions="private",
-            pages=[
+        example = newrelic.OneDashboard("example",
+            name="My Dashboard",
+            permissions="public_read_only",
+            variables=[
                 {
-                    "name": "My Multi-page dashboard",
-                    "widget_bars": [{
-                        "title": "foo",
-                        "row": 1,
-                        "column": 1,
-                        "nrql_queries": [{
-                            "query": "FROM Transaction SELECT count(*) FACET name",
-                        }],
-                        "linked_entity_guids": ["abc123"],
-                    }],
+                    "name": "appName",
+                    "type": "nrql",
+                    "title": "Application",
                 },
                 {
-                    "name": "Multi-query Page",
+                    "name": "env",
+                    "type": "enum",
+                    "title": "Environment",
+                },
+            ],
+            pages=[
+                {
+                    "name": "Overview",
                     "widget_lines": [{
-                        "title": "Comparing throughput cross-account",
+                        "title": "Transaction Duration",
                         "row": 1,
                         "column": 1,
                         "width": 12,
-                        "nrql_queries": [
-                            {
-                                "account_id": first_account_id,
-                                "query": "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'First Account Throughput' TIMESERIES",
-                            },
-                            {
-                                "account_id": second_account_id,
-                                "query": "FROM Metric SELECT rate(count(apm.service.transaction.duration), 1 minute) as 'Second Account Throughput' TIMESERIES",
-                            },
-                        ],
-                        "y_axis_left_zero": False,
+                        "height": 4,
                     }],
+                    "widget_billboards": [{
+                        "title": "Error Rate",
+                        "row": 5,
+                        "column": 1,
+                        "width": 4,
+                        "height": 3,
+                    }],
+                },
+                {
+                    "name": "Infrastructure",
                 },
             ])
         ```
 
+        **Key rules:**
+
+        - **Level 1 — Dashboard:** The resource itself. Set `name`, `permissions`, `account_id`, `description`, and all `variable` blocks here. Variables are scoped to the entire dashboard and available on all pages.
+        - **Level 2 — Page:** Each `page` block creates one tab. A dashboard must have at least one `page`. Pages render in the order they appear in your configuration.
+        - **Level 3 — Widget:** Widget blocks (`widget_line`, `widget_billboard`, etc.) live inside a `page` block. Each widget is positioned using `row`, `column`, `width`, and `height`. **Widgets must be listed in ascending row-then-column order** within each page — out-of-order blocks cause Terraform to detect spurious drift on every subsequent `plan` run.
+
+        ***
+
+        ## Dashboard Pages: Widgets and Supported Types
+
+        Each widget block is placed on a page by its `row`, `column`, `width`, and `height` coordinates. All 15 widget types share a base set of attributes; some types add their own type-specific attributes on top.
+
+        | | | | |
+        |---|---|---|---|
+        | `widget_area` | `widget_bar` | `widget_billboard` | `widget_bullet` |
+        | `widget_funnel` | `widget_heatmap` | `widget_histogram` | `widget_json` |
+        | `widget_line` | `widget_log_table` | `widget_markdown` | `widget_pie` |
+        | `widget_stacked_bar` | `widget_table` | `widget_treemap` | |
+
+        ***
+
+        ## Dashboard Pages: Widget Attribute Glossary
+
+        This section documents every widget attribute in one place. For the full per-widget argument lists with examples, see Per-Widget Argument Reference.
+
+        ### Common Widget Attributes
+
+        The following attributes are available on every widget type (except `widget_markdown`, which omits `nrql_query` and uses `text` instead).
+
+        | Attribute | Type | Required | Default | Description |
+        |-----------|------|----------|---------|-------------|
+        | `title` | string | Yes | — | The widget title displayed in the header bar. |
+        | `row` | int | Yes | — | The starting row position of the widget (1-indexed). Widgets must be ordered by row then column to avoid drift on subsequent plans. |
+        | `column` | int | Yes | — | The starting column position of the widget (1–12). |
+        | `width` | int | No | `4` | The width of the widget in dashboard columns (1–12). |
+        | `height` | int | No | `3` | The height of the widget in dashboard rows. Minimum value is `1`. |
+        | `nrql_query` | block | Yes* | — | One or more NRQL query blocks that power this widget. Not used by `widget_markdown`. See `nrql_query`. |
+        | `description` | string | No | — | A short description shown on the widget card. No default. |
+        | `link` | string | No | — | A URL that the widget title links to when clicked. No default. |
+        | `ignore_time_range` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
+        | `facet_show_other_series` | bool | No | — | When `true`, shows an aggregated "Other" series in faceted results for values not in the top N. |
+        | `legend_enabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+        | `y_axis_left_min` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
+        | `y_axis_left_max` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
+        | `refresh_rate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
+        | `null_values` | block | No | — | Controls how null data points are rendered in the chart. See `null_values`. |
+        | `units` | block | No | — | Attaches unit labels to chart series. See `units`. |
+        | `colors` | block | No | — | Overrides the default colors for chart series. See `colors`. |
+        | `chart_styles` | block | No | — | Controls line width, gradient fill, and point markers. See `chart_styles`. |
+        | `data_format` | block | No | — | Applies formatting rules to table columns or chart series. See `data_format`. |
+        | `initial_sorting` | block | No | — | Sets the default sort column and direction for table widgets. See `initial_sorting`. |
+        | `id` | string | Computed | — | The widget's internal ID, assigned by New Relic after creation. |
+
+        ### Attributes Supported by Select Widgets
+
+        The following attributes are only available on specific widget types as indicated.
+
+        | Attribute | Type | Description | Supported Widgets |
+        |-----------|------|-------------|-------------------|
+        | `y_axis_left_scale` | string | Sets the Y-axis scale type. Valid values: `linear`, `logarithmic`. | `widget_line` |
+        | `y_axis_left_zero` | bool | When `true`, fits the Y-axis to the data range instead of forcing it to start at zero. | `widget_line` |
+        | `y_axis_right` | block | Configures a secondary right-side Y-axis. See `y_axis_right`. | `widget_line` |
+        | `is_label_visible` | bool | When `true`, shows threshold labels directly on the chart. | `widget_line` |
+        | `threshold` | block | Adds visual threshold bands or column coloring. See `threshold (line)` or `threshold (table)`. | `widget_line`, `widget_table` |
+        | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `chart_types` | block | Overrides the chart type for individual series in a combo chart. See `chart_types`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `unstable_chart_types` | block | Deprecated. Use `chart_types` instead. | `widget_area`, `widget_line`, `widget_stacked_bar` |
+        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widget_line`, `widget_area`, `widget_billboard`, `widget_pie`, `widget_histogram` |
+        | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widget_stacked_bar` (which supports `gradient` but not `line_interpolation`) |
+        | `linked_entity_guids` | list(string) | A list of related dashboard entity GUIDs for cross-dashboard filtering. | `widget_bar`, `widget_heatmap`, `widget_pie`, `widget_table` |
+        | `filter_current_dashboard` | bool | When `true`, clicking a facet value filters all widgets on the current page. | `widget_bar`, `widget_heatmap`, `widget_pie`, `widget_table` |
+        | `hidden_columns` | block | Specifies columns to hide in a table widget. See `hidden_columns`. | `widget_table` |
+        | `billboard_settings` | block | Controls the display layout of a billboard widget. See `billboard_settings`. | `widget_billboard` |
+        | `critical` | string | The threshold value above which the billboard background turns red. | `widget_billboard` |
+        | `warning` | string | The threshold value above which the billboard background turns yellow. | `widget_billboard` |
+        | `limit` | float | The target or goal value shown as the bullet chart's reference line. | `widget_bullet` |
+        | `text` | string | Markdown-formatted content for the widget. Replaces `nrql_query` for this widget type. | `widget_markdown` |
+        | `colors.group_color_mode` | string | Sets the color grouping mode. Valid values: `categorical`, `sequential`. | `widget_treemap` |
+        | `formulas` | block | Defines arithmetic expressions that combine two or more data series from the widget's NRQL queries. See `formulas`. | `widget_line`, `widget_area`, `widget_bar`, `widget_stacked_bar`, `widget_billboard`, `widget_pie` |
+
+        ***
+
+        ## Dashboard Pages: Per-Widget Argument Reference
+
+        Each widget type is documented below in a collapsible section. Click a widget name to expand its full argument reference and an HCL example.
+
+        <details>
+        <summary><i>widget_area</i></summary>
+
+        ## Things to Note
+
+        Keep the following in mind when working with `OneDashboard`.
+
+        - **Widget ordering:** Widgets must be ordered by row and then by column in your Terraform configuration. Out-of-order widget blocks cause spurious drift on subsequent `pulumi preview` runs.
+        - **Version-gated features:** Some attributes require a minimum provider version. See Minimum Version Requirements.
+        - You can generate a Terraform configuration for an existing dashboard using the [New Relic CLI](https://github.com/newrelic/newrelic-cli). This command introspects the dashboard via the NerdGraph API and outputs a `OneDashboard` resource block that you can paste directly into your Terraform configuration. It is a useful starting point when migrating existing dashboards to infrastructure-as-code.
+
+        ***
+
+        ## Minimum Version Requirements
+
+        <a id="minimum-version-requirements"></a>
+
+        Some attributes and features were introduced in specific provider versions. If you are using an older provider version, these attributes will not be available.
+
+        | Attribute / Feature | Minimum Version |
+        |---------------------|-----------------|
+        | `tooltip` | v3.64.0 |
+        | `billboard_settings` | v3.70.3 |
+        | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
+        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap` | v3.103.0 |
+
+        ***
+
+        ## See Also
+
+        Related resources and external references.
+
+        - OneDashboardJson — manage dashboards using a raw JSON payload instead of HCL blocks
+        - [New Relic NRQL reference](https://docs.newrelic.com/docs/query-your-data/nrql-new-relic-query-language/get-started/introduction-nrql-new-relics-query-language/)
+        - [New Relic dashboard variables](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboard-template-variables/)
+        - [New Relic Dashboards documentation](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/)
+
         ## Import
 
-        New Relic dashboards can be imported using their GUID, e.g.
+        Dashboards are imported using their GUID:
 
         ```sh
-        $ terraform import newrelic_one_dashboard.my_dashboard <dashboard GUID>
+        $ pulumi import newrelic:index/oneDashboard:OneDashboard example <dashboard_guid>
         ```
+
+        The GUID is visible in the dashboard URL and in the `guid` computed attribute after creation.
+
+        ***
 
 
         :param str resource_name: The name of the resource.
@@ -968,14 +953,13 @@ class OneDashboard(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
-        :param pulumi.Input[_builtins.str] description: Brief text describing the dashboard.
-        :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the dashboard page in New Relic.
-        :param pulumi.Input[_builtins.str] name: The title of the dashboard.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardPageArgs', 'OneDashboardPageArgsDict', 'outputs.OneDashboardPage']]]] pages: A nested block that describes a page. See Nested page blocks below for details.
-        :param pulumi.Input[_builtins.str] permalink: The URL for viewing the dashboard.
-        :param pulumi.Input[_builtins.str] permissions: Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardVariableArgs', 'OneDashboardVariableArgsDict', 'outputs.OneDashboardVariable']]]] variables: A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        :param pulumi.Input[_builtins.str] account_id: The New Relic account ID where you want to create the dashboard.
+        :param pulumi.Input[_builtins.str] description: The dashboard's description.
+        :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the dashboard in New Relic.
+        :param pulumi.Input[_builtins.str] name: The dashboard's name.
+        :param pulumi.Input[_builtins.str] permalink: The URL of the dashboard.
+        :param pulumi.Input[_builtins.str] permissions: Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OneDashboardVariableArgs', 'OneDashboardVariableArgsDict', 'outputs.OneDashboardVariable']]]] variables: Dashboard-local variable definitions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1017,7 +1001,7 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+        The New Relic account ID where you want to create the dashboard.
         """
         return pulumi.get(self, "account_id")
 
@@ -1025,7 +1009,7 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Brief text describing the dashboard.
+        The dashboard's description.
         """
         return pulumi.get(self, "description")
 
@@ -1033,7 +1017,7 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter
     def guid(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique entity identifier of the dashboard page in New Relic.
+        The unique entity identifier of the dashboard in New Relic.
         """
         return pulumi.get(self, "guid")
 
@@ -1041,23 +1025,20 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The title of the dashboard.
+        The dashboard's name.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def pages(self) -> pulumi.Output[Sequence['outputs.OneDashboardPage']]:
-        """
-        A nested block that describes a page. See Nested page blocks below for details.
-        """
         return pulumi.get(self, "pages")
 
     @_builtins.property
     @pulumi.getter
     def permalink(self) -> pulumi.Output[_builtins.str]:
         """
-        The URL for viewing the dashboard.
+        The URL of the dashboard.
         """
         return pulumi.get(self, "permalink")
 
@@ -1065,7 +1046,7 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter
     def permissions(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Determines who can see the dashboard in an account. Valid values are `private`, `public_read_only`, or `public_read_write`.  Defaults to `public_read_only`.
+        Determines who can see or edit the dashboard. Valid values are private, public_read_only, public_read_write. Defaults to public_read_only.
         """
         return pulumi.get(self, "permissions")
 
@@ -1073,7 +1054,7 @@ class OneDashboard(pulumi.CustomResource):
     @pulumi.getter
     def variables(self) -> pulumi.Output[Optional[Sequence['outputs.OneDashboardVariable']]]:
         """
-        A nested block that describes a dashboard-local variable. See Nested variable blocks below for details.
+        Dashboard-local variable definitions.
         """
         return pulumi.get(self, "variables")
 

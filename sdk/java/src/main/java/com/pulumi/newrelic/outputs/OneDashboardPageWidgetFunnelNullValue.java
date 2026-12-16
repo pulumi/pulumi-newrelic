@@ -13,29 +13,13 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class OneDashboardPageWidgetFunnelNullValue {
-    /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     * 
-     */
     private @Nullable String nullValue;
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     private @Nullable List<OneDashboardPageWidgetFunnelNullValueSeriesOverride> seriesOverrides;
 
     private OneDashboardPageWidgetFunnelNullValue() {}
-    /**
-     * @return Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     * 
-     */
     public Optional<String> nullValue() {
         return Optional.ofNullable(this.nullValue);
     }
-    /**
-     * @return (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     * 
-     */
     public List<OneDashboardPageWidgetFunnelNullValueSeriesOverride> seriesOverrides() {
         return this.seriesOverrides == null ? List.of() : this.seriesOverrides;
     }

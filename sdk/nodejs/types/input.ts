@@ -984,7 +984,7 @@ export interface ObfuscationRuleAction {
 
 export interface OneDashboardPage {
     /**
-     * Brief text describing the dashboard.
+     * The dashboard page's description.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -992,11 +992,11 @@ export interface OneDashboardPage {
      */
     guid?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The dashboard page's name.
      */
     name: pulumi.Input<string>;
     /**
-     * Supports both `lineInterpolation` and `gradient`
+     * An area widget.
      */
     widgetAreas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetArea>[] | undefined>;
     /**
@@ -1004,7 +1004,7 @@ export interface OneDashboardPage {
      */
     widgetBars?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBar>[] | undefined>;
     /**
-     * Supports `lineInterpolation` only
+     * A billboard widget.
      */
     widgetBillboards?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboard>[] | undefined>;
     /**
@@ -1020,7 +1020,7 @@ export interface OneDashboardPage {
      */
     widgetHeatmaps?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmap>[] | undefined>;
     /**
-     * Supports `gradient` only
+     * A histogram widget.
      */
     widgetHistograms?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogram>[] | undefined>;
     /**
@@ -1028,7 +1028,7 @@ export interface OneDashboardPage {
      */
     widgetJsons?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJson>[] | undefined>;
     /**
-     * Supports `lineInterpolation` only
+     * A line widget.
      */
     widgetLines?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLine>[] | undefined>;
     /**
@@ -1040,135 +1040,148 @@ export interface OneDashboardPage {
      */
     widgetMarkdowns?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdown>[] | undefined>;
     /**
-     * Supports `gradient` only
+     * A pie widget.
      */
     widgetPies?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPy>[] | undefined>;
     /**
-     * Supports `gradient` only
+     * A stacked bar widget.
      */
     widgetStackedBars?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBar>[] | undefined>;
     /**
      * A table widget.
      */
     widgetTables?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTable>[] | undefined>;
+    /**
+     * A treemap widget.
+     */
+    widgetTreemaps?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemap>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetArea {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetAreaChartStyles | undefined>;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetAreaChartTypes | undefined>;
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetAreaInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: pulumi.Input<inputs.OneDashboardPageWidgetAreaTooltip | undefined>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaUnit>[] | undefined>;
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetAreaUnstableChartTypes | undefined>;
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetAreaChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetAreaChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
+    /**
+     * Global point type and per-series overrides. Applicable to line and area widgets.
+     */
+    pointTypes?: pulumi.Input<inputs.OneDashboardPageWidgetAreaChartStylesPointTypes | undefined>;
 }
 
 export interface OneDashboardPageWidgetAreaChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
-export interface OneDashboardPageWidgetAreaColor {
+export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
      */
+    pointType?: pulumi.Input<string | undefined>;
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
+    /**
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name to override.
+     */
+    seriesName: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetAreaChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetAreaChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetAreaColor {
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetAreaColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -1179,19 +1192,19 @@ export interface OneDashboardPageWidgetAreaColorSeriesOverride {
 
 export interface OneDashboardPageWidgetAreaDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -1209,40 +1222,34 @@ export interface OneDashboardPageWidgetAreaFormula {
 
 export interface OneDashboardPageWidgetAreaInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetAreaNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetAreaNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetAreaNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -1253,19 +1260,13 @@ export interface OneDashboardPageWidgetAreaNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetAreaTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetAreaUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -1275,131 +1276,107 @@ export interface OneDashboardPageWidgetAreaUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
+export interface OneDashboardPageWidgetAreaUnstableChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetAreaUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
 export interface OneDashboardPageWidgetBar {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetBarChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBarInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: pulumi.Input<string | undefined>;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetBarChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetBarChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBarChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetBarColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBarColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -1410,19 +1387,19 @@ export interface OneDashboardPageWidgetBarColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBarDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -1440,40 +1417,34 @@ export interface OneDashboardPageWidgetBarFormula {
 
 export interface OneDashboardPageWidgetBarInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBarNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBarNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBarNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -1483,13 +1454,7 @@ export interface OneDashboardPageWidgetBarNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBarUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBarUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -1499,191 +1464,152 @@ export interface OneDashboardPageWidgetBarUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboard {
     /**
-     * (Optional) A nested block that describes billboard specific settings. See Nested billboard\_settings blocks below for details.
+     * Billboard settings configuration for the widget.
      */
     billboardSettings?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardBillboardSettings | undefined>;
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
     /**
-     * (Optional) Threshold above which the displayed value will be styled with a red color.
+     * The critical threshold value.
      */
     critical?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardUnit>[] | undefined>;
     /**
-     * (Optional) Threshold above which the displayed value will be styled with a yellow color.
+     * The warning threshold value.
      */
     warning?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettings {
     /**
-     * (Optional) A nested block that configures grid layout options for the billboard widget. This block supports:
+     * Grid options configuration for the billboard widget.
      */
     gridOptions?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardBillboardSettingsGridOptions | undefined>;
     /**
-     * (Optional) A nested block that configures clickable links for the billboard widget. This block supports:
+     * Link configuration for the billboard widget.
      */
     link?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardBillboardSettingsLink | undefined>;
     /**
-     * (Optional) A nested block that configures the visual settings of the billboard widget. This block supports:
+     * Visual configuration for the billboard widget.
      */
     visual?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardBillboardSettingsVisual | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsGridOptions {
     /**
-     * (Optional) Number of columns to use for the grid layout.
+     * Number of columns in the grid.
      */
     columns?: pulumi.Input<number | undefined>;
     /**
-     * (Optional) Grid configuration for label.
+     * Grid label setting.
      */
     label?: pulumi.Input<number | undefined>;
     /**
-     * (Required) A possible variable value
+     * Grid value setting.
      */
     value?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsLink {
     /**
-     * (Optional) Boolean value indicating whether the link should open in a new tab. Defaults to `false`.
+     * Whether to open the link in a new tab.
      */
     newTab?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * The title for the link.
      */
     title?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) The URL to navigate to when the billboard is clicked.
+     * The URL for the link.
      */
     url?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardBillboardSettingsVisual {
     /**
-     * (Optional) Controls the alignment of the billboard content. Accepted values are `inline` or `stacked`.
+     * Billboard alignment type.
      */
     alignment?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Controls how the billboard content is displayed. Accepted values are `auto`, `all`, `none`, `label` or `value`.
+     * Billboard display type.
      */
     display?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetBillboardColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -1694,19 +1620,19 @@ export interface OneDashboardPageWidgetBillboardColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBillboardDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -1724,40 +1650,34 @@ export interface OneDashboardPageWidgetBillboardFormula {
 
 export interface OneDashboardPageWidgetBillboardInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBillboardNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBillboardNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBillboardNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -1767,13 +1687,7 @@ export interface OneDashboardPageWidgetBillboardNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBillboardUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBillboardUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -1783,123 +1697,84 @@ export interface OneDashboardPageWidgetBillboardUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBullet {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetBulletChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBulletInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Required) Visualization limit for the widget.
+     * The maximum value for the visualization
      */
     limit: pulumi.Input<number>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetBulletChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetBulletChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetBulletChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetBulletColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBulletColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -1910,59 +1785,53 @@ export interface OneDashboardPageWidgetBulletColorSeriesOverride {
 
 export interface OneDashboardPageWidgetBulletDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBulletInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBulletNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetBulletNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetBulletNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -1972,13 +1841,7 @@ export interface OneDashboardPageWidgetBulletNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetBulletUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetBulletUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -1988,119 +1851,80 @@ export interface OneDashboardPageWidgetBulletUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetFunnel {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetFunnelChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetFunnelInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetFunnelChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetFunnelChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetFunnelChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetFunnelColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetFunnelColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -2111,59 +1935,53 @@ export interface OneDashboardPageWidgetFunnelColorSeriesOverride {
 
 export interface OneDashboardPageWidgetFunnelDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetFunnelInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetFunnelNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetFunnelNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetFunnelNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -2173,13 +1991,7 @@ export interface OneDashboardPageWidgetFunnelNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetFunnelUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetFunnelUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -2189,127 +2001,88 @@ export interface OneDashboardPageWidgetFunnelUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetHeatmap {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetHeatmapChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetHeatmapInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: pulumi.Input<string | undefined>;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetHeatmapChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetHeatmapChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetHeatmapChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetHeatmapColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetHeatmapColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -2320,59 +2093,53 @@ export interface OneDashboardPageWidgetHeatmapColorSeriesOverride {
 
 export interface OneDashboardPageWidgetHeatmapDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHeatmapInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHeatmapNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHeatmapNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetHeatmapNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -2382,13 +2149,7 @@ export interface OneDashboardPageWidgetHeatmapNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetHeatmapUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHeatmapUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -2398,119 +2159,80 @@ export interface OneDashboardPageWidgetHeatmapUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetHistogram {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetHistogramChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetHistogramInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetHistogramChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetHistogramChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetHistogramChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetHistogramColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetHistogramColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -2521,59 +2243,53 @@ export interface OneDashboardPageWidgetHistogramColorSeriesOverride {
 
 export interface OneDashboardPageWidgetHistogramDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHistogramInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHistogramNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetHistogramNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetHistogramNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -2583,13 +2299,7 @@ export interface OneDashboardPageWidgetHistogramNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetHistogramUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetHistogramUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -2599,119 +2309,80 @@ export interface OneDashboardPageWidgetHistogramUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetJson {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetJsonChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetJsonInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetJsonChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetJsonChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetJsonChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetJsonColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetJsonColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -2722,59 +2393,53 @@ export interface OneDashboardPageWidgetJsonColorSeriesOverride {
 
 export interface OneDashboardPageWidgetJsonDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetJsonInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetJsonNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetJsonNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetJsonNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -2784,13 +2449,7 @@ export interface OneDashboardPageWidgetJsonNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetJsonUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetJsonUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -2800,143 +2459,173 @@ export interface OneDashboardPageWidgetJsonUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetLine {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetLineChartStyles | undefined>;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetLineChartTypes | undefined>;
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetLineInitialSorting | undefined>;
     /**
-     * (Optional) A boolean value, which when true, sets the label to be visibly displayed within thresholds. In other words, if this attribute is set to true, the _label always visible_ toggle in the _Thresholds_ section in the settings of the widget is enabled.
+     * Specified if the label should be visible in the graph created when specified with thresholds.
      */
     isLabelVisible?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
-    /**
-     * (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     */
     thresholds?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineThreshold>[] | undefined>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: pulumi.Input<inputs.OneDashboardPageWidgetLineTooltip | undefined>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineUnit>[] | undefined>;
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetLineUnstableChartTypes | undefined>;
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisLeftMin` (or 0 if it is not defined) to `yAxisLeftMax`. Use `yAxisLeftZero = true` with a combination of `yAxisLeftMin` and `yAxisLeftMax` to render values from 0 or the specified minimum to the maximum, and `yAxisLeftZero = false` to fit the graph to scale.
+     * Y-axis left scale type. Valid values: 'linear', 'logarithmic'.
+     */
+    yAxisLeftScale?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range.
      */
     yAxisLeftZero?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute which helps specify the configuration of the Y-Axis displayed on the right side of the line widget. This is a nested block, which includes the following attributes:
-     */
     yAxisRight?: pulumi.Input<inputs.OneDashboardPageWidgetLineYAxisRight | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
+    /**
+     * Global line width and per-series overrides. Applicable to line and area widgets.
+     */
+    lineWidths?: pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesLineWidths | undefined>;
+    /**
+     * Global point type and per-series overrides. Applicable to line and area widgets.
+     */
+    pointTypes?: pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesPointTypes | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
-export interface OneDashboardPageWidgetLineColor {
+export interface OneDashboardPageWidgetLineChartStylesLineWidths {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Global line width for all series. Accepted values are 1, 2, 3, 4.
      */
+    lineWidth?: pulumi.Input<number | undefined>;
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
+    /**
+     * Line width for this series. Accepted values are 1, 2, 3, 4.
+     */
+    lineWidth?: pulumi.Input<number | undefined>;
+    /**
+     * Series name to override.
+     */
+    seriesName: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetLineChartStylesPointTypes {
+    /**
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: pulumi.Input<string | undefined>;
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
+    /**
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     */
+    pointType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name to override.
+     */
+    seriesName: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetLineChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineColor {
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -2947,19 +2636,19 @@ export interface OneDashboardPageWidgetLineColorSeriesOverride {
 
 export interface OneDashboardPageWidgetLineDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -2977,40 +2666,34 @@ export interface OneDashboardPageWidgetLineFormula {
 
 export interface OneDashboardPageWidgetLineInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLineNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLineNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -3021,38 +2704,32 @@ export interface OneDashboardPageWidgetLineNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetLineThreshold {
     /**
-     * The value 'from' which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      */
     from?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * Name of the threshold created.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      */
     severity?: pulumi.Input<string | undefined>;
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      */
     to?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLineUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -3062,9 +2739,24 @@ export interface OneDashboardPageWidgetLineUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineUnstableChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetLineUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetLineYAxisRight {
@@ -3073,127 +2765,92 @@ export interface OneDashboardPageWidgetLineYAxisRight {
      */
     yAxisRightMax?: pulumi.Input<number | undefined>;
     /**
-     * , `yAxisRightMax` - (Optional) Attributes which help specify a range of minimum and maximum values, which adjust the right Y axis to display the data within the specified minimum and maximum value for the axis.
+     * Minimum value of the range to be specified with the Y-Axis on the right of the line widget.
      */
     yAxisRightMin?: pulumi.Input<number | undefined>;
     /**
-     * (Optional) An attribute which takes a list of strings, specifying a selection of series' displayed in the line chart to be adjusted against the values of the right Y-axis.
+     * Y-axis right scale type. Valid values: 'linear', 'logarithmic'.
+     */
+    yAxisRightScale?: pulumi.Input<string | undefined>;
+    /**
+     * A set of series that helps specify the Y-Axis on the right of the line widget.
      */
     yAxisRightSeries?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Optional) An attribute that specifies if the values on the graph to be rendered need to be fit to scale, or printed within the specified range from `yAxisRightMin` (or 0 if it is not defined) to `yAxisRightMax`. Use `yAxisRightZero = true` with a combination of `yAxisRightMin` and `yAxisRightMax` to render values from 0 or the specified minimum to the maximum, and `yAxisRightZero = false` to fit the graph to scale.
+     * An attribute that helps specify the Y-Axis on the right of the line widget.
      */
     yAxisRightZero?: pulumi.Input<boolean | undefined>;
 }
 
 export interface OneDashboardPageWidgetLogTable {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetLogTableChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetLogTableInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetLogTableChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetLogTableChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetLogTableChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetLogTableColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetLogTableColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -3204,59 +2861,53 @@ export interface OneDashboardPageWidgetLogTableColorSeriesOverride {
 
 export interface OneDashboardPageWidgetLogTableDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLogTableInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLogTableNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetLogTableNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetLogTableNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -3266,13 +2917,7 @@ export interface OneDashboardPageWidgetLogTableNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetLogTableUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLogTableUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -3282,119 +2927,80 @@ export interface OneDashboardPageWidgetLogTableUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetMarkdown {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetMarkdownChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetMarkdownInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
-    /**
-     * (Required) The markdown source to be rendered in the widget.
-     */
     text: pulumi.Input<string>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetMarkdownChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetMarkdownChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetMarkdownChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetMarkdownColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetMarkdownColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -3405,48 +3011,42 @@ export interface OneDashboardPageWidgetMarkdownColorSeriesOverride {
 
 export interface OneDashboardPageWidgetMarkdownDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetMarkdownInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetMarkdownNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetMarkdownNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -3456,13 +3056,7 @@ export interface OneDashboardPageWidgetMarkdownNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetMarkdownUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetMarkdownUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -3472,131 +3066,92 @@ export interface OneDashboardPageWidgetMarkdownUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetPy {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetPyChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetPyInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: pulumi.Input<string | undefined>;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetPyChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetPyChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetPyChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetPyColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetPyColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -3607,19 +3162,19 @@ export interface OneDashboardPageWidgetPyColorSeriesOverride {
 
 export interface OneDashboardPageWidgetPyDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -3637,40 +3192,34 @@ export interface OneDashboardPageWidgetPyFormula {
 
 export interface OneDashboardPageWidgetPyInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetPyNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetPyNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetPyNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -3680,13 +3229,7 @@ export interface OneDashboardPageWidgetPyNullValueSeriesOverride {
 }
 
 export interface OneDashboardPageWidgetPyUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetPyUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -3696,127 +3239,109 @@ export interface OneDashboardPageWidgetPyUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetStackedBar {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarChartStyles | undefined>;
     /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
+     * Combo chart type overrides per series.
      */
+    chartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarChartTypes | undefined>;
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
      * Arithmetic formulas combining one or more data series from the widget's NRQL queries.
      */
     formulas?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarFormula>[] | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * A URL that the widget title links to.
      */
+    link?: pulumi.Input<string | undefined>;
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
     /**
-     * (Optional) A nested block that describes tooltip configuration for area, line, and stacked bar widgets. See Nested tooltip blocks below for details.
+     * Tooltip configuration for the widget.
      */
     tooltip?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarTooltip | undefined>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarUnit>[] | undefined>;
     /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
+     * Combo chart type overrides per series.
+     *
+     * @deprecated Use chartTypes instead. This attribute will be removed in a future release.
      */
+    unstableChartTypes?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarUnstableChartTypes | undefined>;
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetStackedBarChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarChartStylesGradient | undefined>;
-    /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
-     */
-    lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetStackedBarChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
-export interface OneDashboardPageWidgetStackedBarColor {
+export interface OneDashboardPageWidgetStackedBarChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetStackedBarChartTypesSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Chart type for this series. Valid values: 'line', 'area'.
      */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetStackedBarColor {
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetStackedBarColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -3827,19 +3352,19 @@ export interface OneDashboardPageWidgetStackedBarColorSeriesOverride {
 
 export interface OneDashboardPageWidgetStackedBarDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
@@ -3857,40 +3382,34 @@ export interface OneDashboardPageWidgetStackedBarFormula {
 
 export interface OneDashboardPageWidgetStackedBarInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetStackedBarNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetStackedBarNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetStackedBarNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -3901,19 +3420,13 @@ export interface OneDashboardPageWidgetStackedBarNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetStackedBarTooltip {
     /**
-     * (Required) The tooltip display mode. Valid values are:
+     * Tooltip display mode.
      */
     mode: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetStackedBarUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -3923,131 +3436,108 @@ export interface OneDashboardPageWidgetStackedBarUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
 
+export interface OneDashboardPageWidgetStackedBarUnstableChartTypes {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetStackedBarUnstableChartTypesSeriesOverride {
+    /**
+     * Chart type for this series. Valid values: 'line', 'area'.
+     */
+    chartType?: pulumi.Input<string | undefined>;
+    /**
+     * Series name.
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
 export interface OneDashboardPageWidgetTable {
     /**
-     * (Optional) A nested block that describes chart styling configuration including line interpolation and gradient settings. See Nested chartStyles blocks below for details.
+     * Chart styling configuration including line interpolation and gradient settings.
      */
     chartStyles?: pulumi.Input<inputs.OneDashboardPageWidgetTableChartStyles | undefined>;
-    /**
-     * (Optional) A nested block that describes colors of your charts per series. See Nested Colors blocks below for details.
-     */
     colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableColor>[] | undefined>;
-    /**
-     * (Required) Column position of widget from top left, starting at `1`.
-     */
     column: pulumi.Input<number>;
-    /**
-     * (Optional) A nested block that describes data format. See Nested dataFormat blocks below for details.
-     */
     dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableDataFormat>[] | undefined>;
     /**
-     * (Optional) Enable or disable the Other group in visualisations. The other group is used if a facet on a query returns more than 2000 items for bar charts, pie charts, and tables. The other group aggregates the rest of the facets. Defaults to `false`
+     * A brief description of the widget.
      */
+    description?: pulumi.Input<string | undefined>;
     facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Use this item to filter the current dashboard.
+     * Use this item to filter the current dashboard
      */
     filterCurrentDashboard?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) Height of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `3`.
-     */
     height?: pulumi.Input<number | undefined>;
+    /**
+     * Columns to hide in the table widget.
+     */
+    hiddenColumns?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableHiddenColumn>[] | undefined>;
     /**
      * The ID of the widget.
      */
     id?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
-     */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
-    /**
-     * (Optional) An attribute that describes the sorting mechanism for the table. This attribute requires specifying the following attributes in a nested block -
-     */
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetTableInitialSorting | undefined>;
-    /**
-     * (Optional) With this turned on, the legend will be displayed. Defaults to `true`.
-     */
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) Related entity GUIDs. Currently only supports Dashboard entity GUIDs.
+     * A URL that the widget title links to.
+     */
+    link?: pulumi.Input<string | undefined>;
+    /**
+     * Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
      */
     linkedEntityGuids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
-     */
     nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableNrqlQuery>[]>;
-    /**
-     * (Optional) A nested block that describes a Null Values. See Nested Null Values blocks below for details.
-     */
     nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableNullValue>[] | undefined>;
-    /**
-     * (Optional) This attribute determines the frequency for data refresh specified in milliseconds. Accepted values are `auto` for default value, `0` for no refresh, `5000` for 5 seconds, `30000` for 30 seconds, `60000` for 60 seconds, `300000` for 5 minutes, `1800000` for 30 minutes, `3600000` for 60 minute, `10800000` for 3 hours, `43200000` for 12 hours and `86400000` for 24 hours.
-     */
     refreshRate?: pulumi.Input<string | undefined>;
-    /**
-     * (Required) Row position of widget from top left, starting at `1`.
-     */
     row: pulumi.Input<number>;
-    /**
-     * (Optional) An attribute that helps specify multiple thresholds, each inclusive of a range of values between which the threshold would need to function, the name of the threshold and its severity. Multiple thresholds can be defined in a table widget. The `threshold` attribute requires specifying the following attributes in a nested block -
-     */
     thresholds?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableThreshold>[] | undefined>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A title for the widget.
      */
     title: pulumi.Input<string>;
-    /**
-     * (Optional) A nested block that describes units on your Y axis. See Nested Units blocks below for details.
-     */
     units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableUnit>[] | undefined>;
-    /**
-     * (Optional) Width of the widget.  Valid values are `1` to `12` inclusive.  Defaults to `4`.
-     */
     width?: pulumi.Input<number | undefined>;
     yAxisLeftMax?: pulumi.Input<number | undefined>;
-    /**
-     * , `yAxisLeftMax` - (Optional) Adjust the Y axis to display the data within certain values by setting a minimum and maximum value for the axis for line charts and area charts. If no customization option is selected, dashboards automatically displays the full Y axis from 0 to the top value plus a margin.
-     */
     yAxisLeftMin?: pulumi.Input<number | undefined>;
 }
 
 export interface OneDashboardPageWidgetTableChartStyles {
     /**
-     * (Optional) A nested block that enables gradient effects on charts. Contains a single required attribute:
+     * Gradient configuration for area, stacked bar, pie, histogram widgets, etc.
      */
     gradient?: pulumi.Input<inputs.OneDashboardPageWidgetTableChartStylesGradient | undefined>;
     /**
-     * (Optional) Controls how data points are connected in line/area charts. Valid values are: `linear`, `smooth`, `stepBefore`, `stepAfter`
+     * Line interpolation style. Valid values: 'linear', 'smooth', 'stepBefore', 'stepAfter'. Applicable to line widgets.
      */
     lineInterpolation?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetTableChartStylesGradient {
     /**
-     * (Required) Boolean value to enable or disable gradient effect.
+     * Enable or disable gradient effect.
      */
     enabled: pulumi.Input<boolean>;
 }
 
 export interface OneDashboardPageWidgetTableColor {
-    /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-     */
     color?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
+     * Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
      */
+    colorPalette?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableColorSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetTableColorSeriesOverride {
     /**
-     * (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
+     * Color code
      */
     color?: pulumi.Input<string | undefined>;
     /**
@@ -4058,59 +3548,60 @@ export interface OneDashboardPageWidgetTableColorSeriesOverride {
 
 export interface OneDashboardPageWidgetTableDataFormat {
     /**
-     * (Optional) This attribute is provided when the `name` is that of a column comprising date/time values and the `type` attribute is set to `custom` defining the specific date format to be applied to your data.
+     * Defines the format of the mentioned type
      */
     format?: pulumi.Input<string | undefined>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) This attribute is utilized when the `type` attribute is set to `decimal`, stipulating the precise number of digits after the decimal point for your data.
+     * The precision of the type
      */
     precision?: pulumi.Input<number | undefined>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Defines the type of the mentioned column
      */
     type: pulumi.Input<string>;
 }
 
+export interface OneDashboardPageWidgetTableHiddenColumn {
+    /**
+     * The name of the column to hide.
+     */
+    columnName: pulumi.Input<string>;
+}
+
 export interface OneDashboardPageWidgetTableInitialSorting {
     /**
-     * (Required) Defines the sort order. Accepted values are `asc` for ascending or `desc` for descending.
+     * Defines the sort order. Either ascending or descending.
      */
     direction: pulumi.Input<string>;
     /**
-     * The title of the dashboard.
+     * The column name to be sorted
      */
     name: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetTableNrqlQuery {
     /**
-     * Determines the New Relic account where the dashboard will be created. Defaults to the account associated with the API key used.
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * The NRQL query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardPageWidgetTableNullValue {
-    /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
-     */
     nullValue?: pulumi.Input<string | undefined>;
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableNullValueSeriesOverride>[] | undefined>;
 }
 
 export interface OneDashboardPageWidgetTableNullValueSeriesOverride {
     /**
-     * Choose an option in displaying null values. Accepted values are `default`, `remove`, `preserve`, or `zero`.
+     * Null value
      */
     nullValue?: pulumi.Input<string | undefined>;
     /**
@@ -4121,31 +3612,25 @@ export interface OneDashboardPageWidgetTableNullValueSeriesOverride {
 
 export interface OneDashboardPageWidgetTableThreshold {
     /**
-     * The name of the column in the table, to which the threshold would need to be applied.
+     * Name of the column in the table, to which the threshold would be applied.
      */
     columnName?: pulumi.Input<string | undefined>;
     /**
-     * The value 'from' which the threshold would need to be applied.
+     * The number from which the range starts in thresholds.
      */
     from?: pulumi.Input<string | undefined>;
     /**
-     * The severity of the threshold, which would affect the visual appearance of the threshold (such as its color) accordingly. The value of this attribute would need to be one of the following - `warning`, `severe`, `critical`, `success`, `unavailable` which correspond to the severity labels _Warning_, _Approaching critical_, _Critical_, _Good_, _Neutral_ in the dropdown that helps specify the severity of thresholds in table widgets in the UI, respectively.
+     * Severity of the threshold, which would reflect in the widget, in the range of the threshold specified.
      */
     severity?: pulumi.Input<string | undefined>;
     /**
-     * The value until which the threshold would need to be applied.
+     * The number at which the range ends in thresholds.
      */
     to?: pulumi.Input<string | undefined>;
 }
 
 export interface OneDashboardPageWidgetTableUnit {
-    /**
-     * (Optional) A Nested block which will take two string attributes `color` and `seriesName`. This nested block is used to customize colors of individual.
-     */
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTableUnitSeriesOverride>[] | undefined>;
-    /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
-     */
     unit?: pulumi.Input<string | undefined>;
 }
 
@@ -4155,7 +3640,139 @@ export interface OneDashboardPageWidgetTableUnitSeriesOverride {
      */
     seriesName?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) Choose a unit to customize the unit on your Y axis and in each of your series.
+     * Unit name
+     */
+    unit?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemap {
+    colors?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapColor>[] | undefined>;
+    column: pulumi.Input<number>;
+    dataFormats?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapDataFormat>[] | undefined>;
+    /**
+     * A brief description of the widget.
+     */
+    description?: pulumi.Input<string | undefined>;
+    facetShowOtherSeries?: pulumi.Input<boolean | undefined>;
+    height?: pulumi.Input<number | undefined>;
+    /**
+     * The ID of the widget.
+     */
+    id?: pulumi.Input<string | undefined>;
+    ignoreTimeRange?: pulumi.Input<boolean | undefined>;
+    initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetTreemapInitialSorting | undefined>;
+    legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * A URL that the widget title links to.
+     */
+    link?: pulumi.Input<string | undefined>;
+    nrqlQueries: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapNrqlQuery>[]>;
+    nullValues?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapNullValue>[] | undefined>;
+    refreshRate?: pulumi.Input<string | undefined>;
+    row: pulumi.Input<number>;
+    /**
+     * A title for the widget.
+     */
+    title: pulumi.Input<string>;
+    units?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapUnit>[] | undefined>;
+    width?: pulumi.Input<number | undefined>;
+    yAxisLeftMax?: pulumi.Input<number | undefined>;
+    yAxisLeftMin?: pulumi.Input<number | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapColor {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * Color palette. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+     */
+    colorPalette?: pulumi.Input<string | undefined>;
+    /**
+     * Group color mode for treemap. Valid values: 'categorical', 'sequential'. Defaults to 'categorical'.
+     */
+    groupColorMode?: pulumi.Input<string | undefined>;
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapColorSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapColorSeriesOverride {
+    /**
+     * Color code
+     */
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * Series name
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapDataFormat {
+    /**
+     * Defines the format of the mentioned type
+     */
+    format?: pulumi.Input<string | undefined>;
+    /**
+     * The column name to be sorted
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The precision of the type
+     */
+    precision?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the type of the mentioned column
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetTreemapInitialSorting {
+    /**
+     * Defines the sort order. Either ascending or descending.
+     */
+    direction: pulumi.Input<string>;
+    /**
+     * The column name to be sorted
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetTreemapNrqlQuery {
+    /**
+     * The account ID(s) used for the NRQL query. Can be a single account ID or multiple account IDs in a JSON-encoded array.
+     */
+    accountId?: pulumi.Input<string | undefined>;
+    /**
+     * The NRQL query.
+     */
+    query: pulumi.Input<string>;
+}
+
+export interface OneDashboardPageWidgetTreemapNullValue {
+    nullValue?: pulumi.Input<string | undefined>;
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapNullValueSeriesOverride>[] | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapNullValueSeriesOverride {
+    /**
+     * Null value
+     */
+    nullValue?: pulumi.Input<string | undefined>;
+    /**
+     * Series name
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapUnit {
+    seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetTreemapUnitSeriesOverride>[] | undefined>;
+    unit?: pulumi.Input<string | undefined>;
+}
+
+export interface OneDashboardPageWidgetTreemapUnitSeriesOverride {
+    /**
+     * Series name
+     */
+    seriesName?: pulumi.Input<string | undefined>;
+    /**
+     * Unit name
      */
     unit?: pulumi.Input<string | undefined>;
 }
@@ -4220,76 +3837,80 @@ export interface OneDashboardRawPageWidget {
 
 export interface OneDashboardVariable {
     /**
-     * (Optional) A list of default values for this variable. To select **all** default values, the appropriate value to be used with this argument would be `["*"]`.
+     * Default values for this variable.
      */
     defaultValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Optional) Indicates whether this variable supports multiple selection or not. Only applies to variables of type `nrql` or `enum`.
+     * Indicates whether this variable supports multiple selection or not. Only applies to variables of type NRQL or ENUM.
      */
     isMultiSelection?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) List of possible values for variables of type `enum`. See Nested item blocks below for details.
+     * List of possible values for variables of type ENUM
      */
     items?: pulumi.Input<pulumi.Input<inputs.OneDashboardVariableItem>[] | undefined>;
     /**
-     * The title of the dashboard.
+     * The variable identifier.
      */
     name: pulumi.Input<string>;
     /**
-     * (Optional) Configuration for variables of type `nrql`. See Nested nrql\_query blocks for Variables for details.
+     * Configuration for variables of type NRQL.
      */
     nrqlQuery?: pulumi.Input<inputs.OneDashboardVariableNrqlQuery | undefined>;
     /**
-     * (Optional) Specifies additional options to be added to dashboard variables. Supports the following nested attribute(s) -
+     * Options applied to the variable.
      */
     options?: pulumi.Input<pulumi.Input<inputs.OneDashboardVariableOption>[] | undefined>;
     /**
-     * (Optional) Indicates the strategy to apply when replacing a variable in a NRQL query. One of `default`, `identifier`, `number` or `string`.
+     * Indicates the strategy to apply when replacing a variable in a NRQL query.
      */
     replacementStrategy: pulumi.Input<string>;
     /**
-     * (Optional) A human-friendly display string for this value.
+     * Human-friendly display string for this variable.
      */
     title: pulumi.Input<string>;
     /**
-     * (Required) Specifies the data type of the variable and where its possible values may come from. One of `enum`, `nrql` or `string`
+     * Specifies the data type of the variable and where its possible values may come from.
      */
     type: pulumi.Input<string>;
 }
 
 export interface OneDashboardVariableItem {
     /**
-     * (Optional) A human-friendly display string for this value.
+     * A human-friendly display string for this value.
      */
     title?: pulumi.Input<string | undefined>;
     /**
-     * (Required) A possible variable value
+     * A possible variable value
      */
     value: pulumi.Input<string>;
 }
 
 export interface OneDashboardVariableNrqlQuery {
     /**
-     * (Optional) List of account IDs to run the variable's NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      */
     accountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * NRQL formatted query.
      */
     query: pulumi.Input<string>;
 }
 
 export interface OneDashboardVariableOption {
     /**
-     * (Optional) An argument with a boolean value. With this turned on, the query condition defined with the variable will not be included in the query. Defaults to `false`.
+     * Only applies to variables of type NRQL. With this turned on, query condition defined with the variable will not be included in the query.
      */
     excluded?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) An argument with a boolean value that is supported only by variables of `type` _nrql_ - when true, the time range specified in the query will override the time picker on dashboards and other pages.
+     * When set to true, the variable will be hidden from the variables bar on the dashboard.
+     */
+    hiddenOnVariablesBar?: pulumi.Input<boolean | undefined>;
+    /**
+     * Only applies to variables of type NRQL. With this turned on, the time range for the NRQL query will override the time picker on dashboards and other pages. Turn this off to use the time picker as normal.
      */
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     /**
-     * (Optional) When multi-selection is enabled (`isMultiSelection = true`), displays an "Apply" button that allows users to confirm and apply their selected values to the dashboard.
+     * Show apply button when multi-selecting
      */
     showApplyAction?: pulumi.Input<boolean | undefined>;
 }

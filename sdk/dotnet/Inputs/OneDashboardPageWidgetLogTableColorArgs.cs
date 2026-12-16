@@ -12,18 +12,17 @@ namespace Pulumi.NewRelic.Inputs
 
     public sealed class OneDashboardPageWidgetLogTableColorArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// (Optional) Choose a color to customize the color of your charts per series in area, bar, line, pie, and stacked bar charts. Accepted values are RGB, HEX, or HSL code.
-        /// </summary>
         [Input("color")]
         public Input<string>? Color { get; set; }
 
+        /// <summary>
+        /// Color palette to use. Valid values: 'consistent', 'dynamic', 'sequentialBlue'.
+        /// </summary>
+        [Input("colorPalette")]
+        public Input<string>? ColorPalette { get; set; }
+
         [Input("seriesOverrides")]
         private InputList<Inputs.OneDashboardPageWidgetLogTableColorSeriesOverrideArgs>? _seriesOverrides;
-
-        /// <summary>
-        /// (Optional) A Nested block which will take two string attributes `Color` and `SeriesName`. This nested block is used to customize colors of individual.
-        /// </summary>
         public InputList<Inputs.OneDashboardPageWidgetLogTableColorSeriesOverrideArgs> SeriesOverrides
         {
             get => _seriesOverrides ?? (_seriesOverrides = new InputList<Inputs.OneDashboardPageWidgetLogTableColorSeriesOverrideArgs>());

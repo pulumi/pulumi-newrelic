@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardVariableNrqlQuery {
     /**
-     * @return (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * @return New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      * 
      */
     private @Nullable List<String> accountIds;
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return NRQL formatted query.
      * 
      */
     private String query;
 
     private OneDashboardVariableNrqlQuery() {}
     /**
-     * @return (Optional) List of account IDs to run the variable&#39;s NRQL query against, such as `[12345, 67890]`. If omitted, defaults to the account ID the provider is configured with.
+     * @return New Relic account ID(s) to issue the query against. Defaults to the account ID specified in the provider configuration.
      * 
      */
     public List<String> accountIds() {
         return this.accountIds == null ? List.of() : this.accountIds;
     }
     /**
-     * @return (Required) Valid NRQL query string. See [Writing NRQL Queries](https://docs.newrelic.com/docs/insights/nrql-new-relic-query-language/using-nrql/introduction-nrql) for help.
+     * @return NRQL formatted query.
      * 
      */
     public String query() {
