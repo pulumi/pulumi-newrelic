@@ -27,6 +27,7 @@ class WorkloadArgs:
                  entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  entity_search_queries: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadEntitySearchQueryArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]] = None,
                  scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status_config_alert_policy: pulumi.Input[Optional['WorkloadStatusConfigAlertPolicyArgs']] = None,
                  status_config_automatic: pulumi.Input[Optional['WorkloadStatusConfigAutomaticArgs']] = None,
@@ -40,6 +41,7 @@ class WorkloadArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] entity_guids: A list of entity GUIDs manually assigned to this workload. At least one of `entity_guids`, `entity_search_query`, or `dynamic_flows` must be specified.
         :param pulumi.Input[Sequence[pulumi.Input['WorkloadEntitySearchQueryArgs']]] entity_search_queries: A list of search queries that define a dynamic workload. At least one of `entity_guids`, `entity_search_query`, or `dynamic_flows` must be specified. See Nested entity_search_query blocks below for details.
         :param pulumi.Input[_builtins.str] name: The workload's name.
+        :param pulumi.Input[Sequence[pulumi.Input['WorkloadResourceArgs']]] resources: A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_account_ids: A list of account IDs that will be used to get entities from.
         :param pulumi.Input['WorkloadStatusConfigAlertPolicyArgs'] status_config_alert_policy: An alert policy status configuration for intelligent workloads. Requires `dynamic_flows` to be set. See Nested status_config_alert_policy blocks below for details.
         :param pulumi.Input['WorkloadStatusConfigAutomaticArgs'] status_config_automatic: An input object used to represent an automatic status configuration. See Nested status_config_automatic blocks below for details.
@@ -57,6 +59,8 @@ class WorkloadArgs:
             pulumi.set(__self__, "entity_search_queries", entity_search_queries)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
         if scope_account_ids is not None:
             pulumi.set(__self__, "scope_account_ids", scope_account_ids)
         if status_config_alert_policy is not None:
@@ -139,6 +143,18 @@ class WorkloadArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]]:
+        """
+        A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]]):
+        pulumi.set(self, "resources", value)
+
+    @_builtins.property
     @pulumi.getter(name="scopeAccountIds")
     def scope_account_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -199,6 +215,7 @@ class _WorkloadState:
                  guid: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permalink: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]] = None,
                  scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status_config_alert_policy: pulumi.Input[Optional['WorkloadStatusConfigAlertPolicyArgs']] = None,
                  status_config_automatic: pulumi.Input[Optional['WorkloadStatusConfigAutomaticArgs']] = None,
@@ -216,6 +233,7 @@ class _WorkloadState:
         :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the workload in New Relic.
         :param pulumi.Input[_builtins.str] name: The workload's name.
         :param pulumi.Input[_builtins.str] permalink: The URL of the workload.
+        :param pulumi.Input[Sequence[pulumi.Input['WorkloadResourceArgs']]] resources: A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_account_ids: A list of account IDs that will be used to get entities from.
         :param pulumi.Input['WorkloadStatusConfigAlertPolicyArgs'] status_config_alert_policy: An alert policy status configuration for intelligent workloads. Requires `dynamic_flows` to be set. See Nested status_config_alert_policy blocks below for details.
         :param pulumi.Input['WorkloadStatusConfigAutomaticArgs'] status_config_automatic: An input object used to represent an automatic status configuration. See Nested status_config_automatic blocks below for details.
@@ -240,6 +258,8 @@ class _WorkloadState:
             pulumi.set(__self__, "name", name)
         if permalink is not None:
             pulumi.set(__self__, "permalink", permalink)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
         if scope_account_ids is not None:
             pulumi.set(__self__, "scope_account_ids", scope_account_ids)
         if status_config_alert_policy is not None:
@@ -360,6 +380,18 @@ class _WorkloadState:
         pulumi.set(self, "permalink", value)
 
     @_builtins.property
+    @pulumi.getter
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]]:
+        """
+        A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadResourceArgs']]]]):
+        pulumi.set(self, "resources", value)
+
+    @_builtins.property
     @pulumi.getter(name="scopeAccountIds")
     def scope_account_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -432,6 +464,7 @@ class Workload(pulumi.CustomResource):
                  entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  entity_search_queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadEntitySearchQueryArgs', 'WorkloadEntitySearchQueryArgsDict', 'outputs.WorkloadEntitySearchQuery']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]]] = None,
                  scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status_config_alert_policy: pulumi.Input[Optional[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']]] = None,
                  status_config_automatic: pulumi.Input[Optional[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']]] = None,
@@ -551,6 +584,33 @@ class Workload(pulumi.CustomResource):
             })
         ```
 
+        Include resources
+
+        > A `resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+
+        ```python
+        import pulumi
+        import pulumi_newrelic as newrelic
+
+        foo = newrelic.plugins.Workload("foo",
+            name="Example workload",
+            account_id="12345678",
+            entity_guids=["MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1"],
+            scope_account_ids=["12345678"],
+            resources=[
+                {
+                    "type": "CONFLUENCE",
+                    "text": "Incident runbook",
+                    "link": "https://example.atlassian.net/wiki/spaces/OPS/pages/123",
+                },
+                {
+                    "type": "EMAIL",
+                    "text": "Contact the owning team",
+                    "link": "team@example.com",
+                },
+            ])
+        ```
+
         **Intelligent Workload**
 
         > An intelligent workload uses `dynamic_flows` to anchor the workload to a transaction entry point. New Relic automatically discovers and refreshes the related entities using Transaction 360 distributed tracing data — no manual entity selection required. If it is set alongside `entity_guids` or `entity_search_query`, `dynamic_flows` takes precedence and an intelligent workload is created. The `status_config_alert_policy` block derives workload health from the alert state of its entities and requires `dynamic_flows` to be set; `status_config_automatic` and `status_config_static` remain available. [See our docs](https://docs.newrelic.com/docs/new-relic-solutions/new-relic-one/workloads/create-intelligent-workload/)
@@ -626,6 +686,7 @@ class Workload(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] entity_guids: A list of entity GUIDs manually assigned to this workload. At least one of `entity_guids`, `entity_search_query`, or `dynamic_flows` must be specified.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkloadEntitySearchQueryArgs', 'WorkloadEntitySearchQueryArgsDict', 'outputs.WorkloadEntitySearchQuery']]]] entity_search_queries: A list of search queries that define a dynamic workload. At least one of `entity_guids`, `entity_search_query`, or `dynamic_flows` must be specified. See Nested entity_search_query blocks below for details.
         :param pulumi.Input[_builtins.str] name: The workload's name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]] resources: A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_account_ids: A list of account IDs that will be used to get entities from.
         :param pulumi.Input[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']] status_config_alert_policy: An alert policy status configuration for intelligent workloads. Requires `dynamic_flows` to be set. See Nested status_config_alert_policy blocks below for details.
         :param pulumi.Input[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']] status_config_automatic: An input object used to represent an automatic status configuration. See Nested status_config_automatic blocks below for details.
@@ -751,6 +812,33 @@ class Workload(pulumi.CustomResource):
             })
         ```
 
+        Include resources
+
+        > A `resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+
+        ```python
+        import pulumi
+        import pulumi_newrelic as newrelic
+
+        foo = newrelic.plugins.Workload("foo",
+            name="Example workload",
+            account_id="12345678",
+            entity_guids=["MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1"],
+            scope_account_ids=["12345678"],
+            resources=[
+                {
+                    "type": "CONFLUENCE",
+                    "text": "Incident runbook",
+                    "link": "https://example.atlassian.net/wiki/spaces/OPS/pages/123",
+                },
+                {
+                    "type": "EMAIL",
+                    "text": "Contact the owning team",
+                    "link": "team@example.com",
+                },
+            ])
+        ```
+
         **Intelligent Workload**
 
         > An intelligent workload uses `dynamic_flows` to anchor the workload to a transaction entry point. New Relic automatically discovers and refreshes the related entities using Transaction 360 distributed tracing data — no manual entity selection required. If it is set alongside `entity_guids` or `entity_search_query`, `dynamic_flows` takes precedence and an intelligent workload is created. The `status_config_alert_policy` block derives workload health from the alert state of its entities and requires `dynamic_flows` to be set; `status_config_automatic` and `status_config_static` remain available. [See our docs](https://docs.newrelic.com/docs/new-relic-solutions/new-relic-one/workloads/create-intelligent-workload/)
@@ -839,6 +927,7 @@ class Workload(pulumi.CustomResource):
                  entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  entity_search_queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadEntitySearchQueryArgs', 'WorkloadEntitySearchQueryArgsDict', 'outputs.WorkloadEntitySearchQuery']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]]] = None,
                  scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status_config_alert_policy: pulumi.Input[Optional[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']]] = None,
                  status_config_automatic: pulumi.Input[Optional[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']]] = None,
@@ -858,6 +947,7 @@ class Workload(pulumi.CustomResource):
             __props__.__dict__["entity_guids"] = entity_guids
             __props__.__dict__["entity_search_queries"] = entity_search_queries
             __props__.__dict__["name"] = name
+            __props__.__dict__["resources"] = resources
             __props__.__dict__["scope_account_ids"] = scope_account_ids
             __props__.__dict__["status_config_alert_policy"] = status_config_alert_policy
             __props__.__dict__["status_config_automatic"] = status_config_automatic
@@ -885,6 +975,7 @@ class Workload(pulumi.CustomResource):
             guid: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             permalink: pulumi.Input[Optional[_builtins.str]] = None,
+            resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]]] = None,
             scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status_config_alert_policy: pulumi.Input[Optional[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']]] = None,
             status_config_automatic: pulumi.Input[Optional[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']]] = None,
@@ -906,6 +997,7 @@ class Workload(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] guid: The unique entity identifier of the workload in New Relic.
         :param pulumi.Input[_builtins.str] name: The workload's name.
         :param pulumi.Input[_builtins.str] permalink: The URL of the workload.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]] resources: A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_account_ids: A list of account IDs that will be used to get entities from.
         :param pulumi.Input[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']] status_config_alert_policy: An alert policy status configuration for intelligent workloads. Requires `dynamic_flows` to be set. See Nested status_config_alert_policy blocks below for details.
         :param pulumi.Input[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']] status_config_automatic: An input object used to represent an automatic status configuration. See Nested status_config_automatic blocks below for details.
@@ -925,6 +1017,7 @@ class Workload(pulumi.CustomResource):
         __props__.__dict__["guid"] = guid
         __props__.__dict__["name"] = name
         __props__.__dict__["permalink"] = permalink
+        __props__.__dict__["resources"] = resources
         __props__.__dict__["scope_account_ids"] = scope_account_ids
         __props__.__dict__["status_config_alert_policy"] = status_config_alert_policy
         __props__.__dict__["status_config_automatic"] = status_config_automatic
@@ -944,6 +1037,7 @@ class Workload(pulumi.CustomResource):
             guid: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             permalink: pulumi.Input[Optional[_builtins.str]] = None,
+            resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkloadResourceArgs', 'WorkloadResourceArgsDict', 'outputs.WorkloadResource']]]]] = None,
             scope_account_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status_config_alert_policy: pulumi.Input[Optional[Union['WorkloadStatusConfigAlertPolicyArgs', 'WorkloadStatusConfigAlertPolicyArgsDict', 'outputs.WorkloadStatusConfigAlertPolicy']]] = None,
             status_config_automatic: pulumi.Input[Optional[Union['WorkloadStatusConfigAutomaticArgs', 'WorkloadStatusConfigAutomaticArgsDict', 'outputs.WorkloadStatusConfigAutomatic']]] = None,
@@ -959,6 +1053,7 @@ class Workload(pulumi.CustomResource):
         __props__["guid"] = guid
         __props__["name"] = name
         __props__["permalink"] = permalink
+        __props__["resources"] = resources
         __props__["scopeAccountIds"] = scope_account_ids
         __props__["statusConfigAlertPolicy"] = status_config_alert_policy
         __props__["statusConfigAutomatic"] = status_config_automatic
@@ -1037,6 +1132,14 @@ class Workload(pulumi.CustomResource):
         The URL of the workload.
         """
         return pulumi.get(self, "permalink")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> pulumi.Output[Optional[Sequence['outputs.WorkloadResource']]]:
+        """
+        A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        """
+        return pulumi.get(self, "resources")
 
     @_builtins.property
     @pulumi.getter(name="scopeAccountIds")

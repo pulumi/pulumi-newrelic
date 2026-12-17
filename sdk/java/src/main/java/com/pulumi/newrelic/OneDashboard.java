@@ -92,7 +92,7 @@ import javax.annotation.Nullable;
  *                     .chartStyles(OneDashboardPageWidgetLineChartStylesArgs.builder()
  *                         .lineInterpolation("smooth")
  *                         .lineWidths(OneDashboardPageWidgetLineChartStylesLineWidthsArgs.builder()
- *                             .lineWidth(2)
+ *                             .lineWidth(1.5)
  *                             .build())
  *                         .pointTypes(OneDashboardPageWidgetLineChartStylesPointTypesArgs.builder()
  *                             .pointType("circle")
@@ -288,6 +288,7 @@ import javax.annotation.Nullable;
  * | `ignoreTimeRange` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
  * | `facetShowOtherSeries` | bool | No | — | When `true`, shows an aggregated &#34;Other&#34; series in faceted results for values not in the top N. |
  * | `legendEnabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+ * | `legendPosition` | string | No | `bottom` | Position of the legend. Valid values: `bottom`, `left`, `right`. |
  * | `yAxisLeftMin` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
  * | `yAxisLeftMax` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
  * | `refreshRate` | string | No | — | The auto-refresh interval for the widget (e.g. `&#34;30&#34;` seconds). No default. |
@@ -313,7 +314,7 @@ import javax.annotation.Nullable;
  * | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
  * | `chartTypes` | block | Overrides the chart type for individual series in a combo chart. See `chartTypes`. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
  * | `unstableChartTypes` | block | Deprecated. Use `chartTypes` instead. | `widgetArea`, `widgetLine`, `widgetStackedBar` |
- * | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chartStyles`. | `widgetLine`, `widgetArea` |
+ * | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chartStyles`. | `widgetLine` |
  * | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chartStyles`. | `widgetLine`, `widgetArea` |
  * | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widgetLine`, `widgetArea`, `widgetBillboard`, `widgetPie`, `widgetHistogram` |
  * | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widgetStackedBar` (which supports `gradient` but not `lineInterpolation`) |
@@ -358,7 +359,7 @@ import javax.annotation.Nullable;
  * | `tooltip` | v3.64.0 |
  * | `billboardSettings` | v3.70.3 |
  * | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
- * | `description`, `link`, `yAxisLeftScale`, `hiddenColumns`, `chartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widgetTreemap` | v3.103.0 |
+ * | `description`, `link`, `yAxisLeftScale`, `hiddenColumns`, `chartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widgetTreemap`, `legendPosition` | v3.104.2 |
  * 
  * ***
  * 

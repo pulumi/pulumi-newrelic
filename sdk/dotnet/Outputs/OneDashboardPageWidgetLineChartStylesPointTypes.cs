@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLineChartStylesPointTypes
     {
         /// <summary>
-        /// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        /// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         /// </summary>
         public readonly string? PointType;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride> SeriesOverrides;

@@ -34,6 +34,10 @@ namespace Pulumi.NewRelic.Outputs
         public readonly Outputs.OneDashboardPageWidgetBulletInitialSorting? InitialSorting;
         public readonly bool? LegendEnabled;
         /// <summary>
+        /// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        /// </summary>
+        public readonly string? LegendPosition;
+        /// <summary>
         /// The maximum value for the visualization
         /// </summary>
         public readonly double Limit;
@@ -78,6 +82,8 @@ namespace Pulumi.NewRelic.Outputs
 
             bool? legendEnabled,
 
+            string? legendPosition,
+
             double limit,
 
             string? link,
@@ -111,6 +117,7 @@ namespace Pulumi.NewRelic.Outputs
             IgnoreTimeRange = ignoreTimeRange;
             InitialSorting = initialSorting;
             LegendEnabled = legendEnabled;
+            LegendPosition = legendPosition;
             Limit = limit;
             Link = link;
             NrqlQueries = nrqlQueries;

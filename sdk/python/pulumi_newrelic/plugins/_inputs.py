@@ -27,6 +27,8 @@ __all__ = [
     'WorkloadDynamicFlowArgsDict',
     'WorkloadEntitySearchQueryArgs',
     'WorkloadEntitySearchQueryArgsDict',
+    'WorkloadResourceArgs',
+    'WorkloadResourceArgsDict',
     'WorkloadStatusConfigAlertPolicyArgs',
     'WorkloadStatusConfigAlertPolicyArgsDict',
     'WorkloadStatusConfigAutomaticArgs',
@@ -393,6 +395,94 @@ class WorkloadEntitySearchQueryArgs:
     @query.setter
     def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
+
+
+class WorkloadResourceArgsDict(TypedDict):
+    link: pulumi.Input[_builtins.str]
+    """
+    The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The unique identifier of the resource
+    """
+    text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A display name for the resource.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+    """
+
+@pulumi.input_type
+class WorkloadResourceArgs:
+    def __init__(__self__, *,
+                 link: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 text: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] link: The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+        :param pulumi.Input[_builtins.int] id: The unique identifier of the resource
+        :param pulumi.Input[_builtins.str] text: A display name for the resource.
+        :param pulumi.Input[_builtins.str] type: The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+        """
+        pulumi.set(__self__, "link", link)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input[_builtins.str]:
+        """
+        The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The unique identifier of the resource
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A display name for the resource.
+        """
+        return pulumi.get(self, "text")
+
+    @text.setter
+    def text(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "text", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
 class WorkloadStatusConfigAlertPolicyArgsDict(TypedDict):

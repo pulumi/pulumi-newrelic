@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.newrelic.plugins.inputs.WorkloadDynamicFlowArgs;
 import com.pulumi.newrelic.plugins.inputs.WorkloadEntitySearchQueryArgs;
+import com.pulumi.newrelic.plugins.inputs.WorkloadResourceArgs;
 import com.pulumi.newrelic.plugins.inputs.WorkloadStatusConfigAlertPolicyArgs;
 import com.pulumi.newrelic.plugins.inputs.WorkloadStatusConfigAutomaticArgs;
 import com.pulumi.newrelic.plugins.inputs.WorkloadStatusConfigStaticArgs;
@@ -157,6 +158,21 @@ public final class WorkloadState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     * 
+     */
+    @Import(name="resources")
+    private @Nullable Output<List<WorkloadResourceArgs>> resources;
+
+    /**
+     * @return A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     * 
+     */
+    public Optional<Output<List<WorkloadResourceArgs>>> resources() {
+        return Optional.ofNullable(this.resources);
+    }
+
+    /**
      * A list of account IDs that will be used to get entities from.
      * 
      */
@@ -243,6 +259,7 @@ public final class WorkloadState extends com.pulumi.resources.ResourceArgs {
         this.guid = $.guid;
         this.name = $.name;
         this.permalink = $.permalink;
+        this.resources = $.resources;
         this.scopeAccountIds = $.scopeAccountIds;
         this.statusConfigAlertPolicy = $.statusConfigAlertPolicy;
         this.statusConfigAutomatic = $.statusConfigAutomatic;
@@ -485,6 +502,37 @@ public final class WorkloadState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder permalink(String permalink) {
             return permalink(Output.of(permalink));
+        }
+
+        /**
+         * @param resources A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resources(@Nullable Output<List<WorkloadResourceArgs>> resources) {
+            $.resources = resources;
+            return this;
+        }
+
+        /**
+         * @param resources A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resources(List<WorkloadResourceArgs> resources) {
+            return resources(Output.of(resources));
+        }
+
+        /**
+         * @param resources A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resources(WorkloadResourceArgs... resources) {
+            return resources(List.of(resources));
         }
 
         /**

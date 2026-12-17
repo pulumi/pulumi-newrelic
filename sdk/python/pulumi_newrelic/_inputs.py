@@ -5445,6 +5445,10 @@ class OneDashboardPageWidgetAreaArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetAreaInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -5483,6 +5487,7 @@ class OneDashboardPageWidgetAreaArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetAreaInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetAreaNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5499,6 +5504,7 @@ class OneDashboardPageWidgetAreaArgs:
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetAreaFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input['OneDashboardPageWidgetAreaTooltipArgs'] tooltip: Tooltip configuration for the widget.
         :param pulumi.Input['OneDashboardPageWidgetAreaUnstableChartTypesArgs'] unstable_chart_types: Combo chart type overrides per series.
@@ -5531,6 +5537,8 @@ class OneDashboardPageWidgetAreaArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -5714,6 +5722,18 @@ class OneDashboardPageWidgetAreaArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -5907,7 +5927,7 @@ class OneDashboardPageWidgetAreaChartStylesGradientArgs:
 class OneDashboardPageWidgetAreaChartStylesPointTypesArgsDict(TypedDict):
     point_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+    Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
     """
     series_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgsDict']]]]]
 
@@ -5917,7 +5937,7 @@ class OneDashboardPageWidgetAreaChartStylesPointTypesArgs:
                  point_type: pulumi.Input[Optional[_builtins.str]] = None,
                  series_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        :param pulumi.Input[_builtins.str] point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         if point_type is not None:
             pulumi.set(__self__, "point_type", point_type)
@@ -5928,7 +5948,7 @@ class OneDashboardPageWidgetAreaChartStylesPointTypesArgs:
     @pulumi.getter(name="pointType")
     def point_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         return pulumi.get(self, "point_type")
 
@@ -5953,7 +5973,7 @@ class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgsDict(Type
     """
     point_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+    Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
     """
 
 @pulumi.input_type
@@ -5963,7 +5983,7 @@ class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs:
                  point_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] series_name: Series name to override.
-        :param pulumi.Input[_builtins.str] point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        :param pulumi.Input[_builtins.str] point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         pulumi.set(__self__, "series_name", series_name)
         if point_type is not None:
@@ -5985,7 +6005,7 @@ class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs:
     @pulumi.getter(name="pointType")
     def point_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         return pulumi.get(self, "point_type")
 
@@ -6693,6 +6713,10 @@ class OneDashboardPageWidgetBarArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetBarInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -6727,6 +6751,7 @@ class OneDashboardPageWidgetBarArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetBarInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  linked_entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetBarNullValueArgs']]]] = None,
@@ -6742,6 +6767,7 @@ class OneDashboardPageWidgetBarArgs:
         :param pulumi.Input[_builtins.bool] filter_current_dashboard: Use this item to filter the current dashboard
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetBarFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
@@ -6773,6 +6799,8 @@ class OneDashboardPageWidgetBarArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
@@ -6951,6 +6979,18 @@ class OneDashboardPageWidgetBarArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -7645,6 +7685,10 @@ class OneDashboardPageWidgetBillboardArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetBillboardInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -7680,6 +7724,7 @@ class OneDashboardPageWidgetBillboardArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetBillboardInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetBillboardNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -7696,6 +7741,7 @@ class OneDashboardPageWidgetBillboardArgs:
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetBillboardFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input[_builtins.str] warning: The warning threshold value.
         """
@@ -7729,6 +7775,8 @@ class OneDashboardPageWidgetBillboardArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -7919,6 +7967,18 @@ class OneDashboardPageWidgetBillboardArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -8861,6 +8921,10 @@ class OneDashboardPageWidgetBulletArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetBulletInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -8890,6 +8954,7 @@ class OneDashboardPageWidgetBulletArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetBulletInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetBulletNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -8903,6 +8968,7 @@ class OneDashboardPageWidgetBulletArgs:
         :param pulumi.Input['OneDashboardPageWidgetBulletChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -8930,6 +8996,8 @@ class OneDashboardPageWidgetBulletArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -9094,6 +9162,18 @@ class OneDashboardPageWidgetBulletArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -9716,6 +9796,10 @@ class OneDashboardPageWidgetFunnelArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetFunnelInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -9744,6 +9828,7 @@ class OneDashboardPageWidgetFunnelArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetFunnelInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetFunnelNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -9756,6 +9841,7 @@ class OneDashboardPageWidgetFunnelArgs:
         :param pulumi.Input['OneDashboardPageWidgetFunnelChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -9782,6 +9868,8 @@ class OneDashboardPageWidgetFunnelArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -9934,6 +10022,18 @@ class OneDashboardPageWidgetFunnelArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -10560,6 +10660,10 @@ class OneDashboardPageWidgetHeatmapArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetHeatmapInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -10593,6 +10697,7 @@ class OneDashboardPageWidgetHeatmapArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetHeatmapInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  linked_entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetHeatmapNullValueArgs']]]] = None,
@@ -10607,6 +10712,7 @@ class OneDashboardPageWidgetHeatmapArgs:
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.bool] filter_current_dashboard: Use this item to filter the current dashboard
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
@@ -10636,6 +10742,8 @@ class OneDashboardPageWidgetHeatmapArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
@@ -10802,6 +10910,18 @@ class OneDashboardPageWidgetHeatmapArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -11436,6 +11556,10 @@ class OneDashboardPageWidgetHistogramArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetHistogramInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -11464,6 +11588,7 @@ class OneDashboardPageWidgetHistogramArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetHistogramInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetHistogramNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -11476,6 +11601,7 @@ class OneDashboardPageWidgetHistogramArgs:
         :param pulumi.Input['OneDashboardPageWidgetHistogramChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -11502,6 +11628,8 @@ class OneDashboardPageWidgetHistogramArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -11654,6 +11782,18 @@ class OneDashboardPageWidgetHistogramArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -12276,6 +12416,10 @@ class OneDashboardPageWidgetJsonArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetJsonInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -12304,6 +12448,7 @@ class OneDashboardPageWidgetJsonArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetJsonInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetJsonNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -12316,6 +12461,7 @@ class OneDashboardPageWidgetJsonArgs:
         :param pulumi.Input['OneDashboardPageWidgetJsonChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -12342,6 +12488,8 @@ class OneDashboardPageWidgetJsonArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -12494,6 +12642,18 @@ class OneDashboardPageWidgetJsonArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -13128,6 +13288,10 @@ class OneDashboardPageWidgetLineArgsDict(TypedDict):
     Specified if the label should be visible in the graph created when specified with thresholds.
     """
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -13177,6 +13341,7 @@ class OneDashboardPageWidgetLineArgs:
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetLineInitialSortingArgs']] = None,
                  is_label_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLineNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -13198,6 +13363,7 @@ class OneDashboardPageWidgetLineArgs:
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetLineFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
         :param pulumi.Input[_builtins.bool] is_label_visible: Specified if the label should be visible in the graph created when specified with thresholds.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input['OneDashboardPageWidgetLineTooltipArgs'] tooltip: Tooltip configuration for the widget.
         :param pulumi.Input['OneDashboardPageWidgetLineUnstableChartTypesArgs'] unstable_chart_types: Combo chart type overrides per series.
@@ -13234,6 +13400,8 @@ class OneDashboardPageWidgetLineArgs:
             pulumi.set(__self__, "is_label_visible", is_label_visible)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -13437,6 +13605,18 @@ class OneDashboardPageWidgetLineArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -13690,19 +13870,19 @@ class OneDashboardPageWidgetLineChartStylesGradientArgs:
 
 
 class OneDashboardPageWidgetLineChartStylesLineWidthsArgsDict(TypedDict):
-    line_width: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    line_width: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Global line width for all series. Accepted values are 1, 2, 3, 4.
+    Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
     """
     series_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgsDict']]]]]
 
 @pulumi.input_type
 class OneDashboardPageWidgetLineChartStylesLineWidthsArgs:
     def __init__(__self__, *,
-                 line_width: pulumi.Input[Optional[_builtins.int]] = None,
+                 line_width: pulumi.Input[Optional[_builtins.float]] = None,
                  series_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.int] line_width: Global line width for all series. Accepted values are 1, 2, 3, 4.
+        :param pulumi.Input[_builtins.float] line_width: Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         """
         if line_width is not None:
             pulumi.set(__self__, "line_width", line_width)
@@ -13711,14 +13891,14 @@ class OneDashboardPageWidgetLineChartStylesLineWidthsArgs:
 
     @_builtins.property
     @pulumi.getter(name="lineWidth")
-    def line_width(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def line_width(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Global line width for all series. Accepted values are 1, 2, 3, 4.
+        Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         """
         return pulumi.get(self, "line_width")
 
     @line_width.setter
-    def line_width(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def line_width(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "line_width", value)
 
     @_builtins.property
@@ -13736,19 +13916,19 @@ class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgsDict(Type
     """
     Series name to override.
     """
-    line_width: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    line_width: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Line width for this series. Accepted values are 1, 2, 3, 4.
+    Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
     """
 
 @pulumi.input_type
 class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs:
     def __init__(__self__, *,
                  series_name: pulumi.Input[_builtins.str],
-                 line_width: pulumi.Input[Optional[_builtins.int]] = None):
+                 line_width: pulumi.Input[Optional[_builtins.float]] = None):
         """
         :param pulumi.Input[_builtins.str] series_name: Series name to override.
-        :param pulumi.Input[_builtins.int] line_width: Line width for this series. Accepted values are 1, 2, 3, 4.
+        :param pulumi.Input[_builtins.float] line_width: Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         """
         pulumi.set(__self__, "series_name", series_name)
         if line_width is not None:
@@ -13768,21 +13948,21 @@ class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs:
 
     @_builtins.property
     @pulumi.getter(name="lineWidth")
-    def line_width(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def line_width(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Line width for this series. Accepted values are 1, 2, 3, 4.
+        Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         """
         return pulumi.get(self, "line_width")
 
     @line_width.setter
-    def line_width(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def line_width(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "line_width", value)
 
 
 class OneDashboardPageWidgetLineChartStylesPointTypesArgsDict(TypedDict):
     point_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+    Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
     """
     series_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgsDict']]]]]
 
@@ -13792,7 +13972,7 @@ class OneDashboardPageWidgetLineChartStylesPointTypesArgs:
                  point_type: pulumi.Input[Optional[_builtins.str]] = None,
                  series_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        :param pulumi.Input[_builtins.str] point_type: Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         if point_type is not None:
             pulumi.set(__self__, "point_type", point_type)
@@ -13803,7 +13983,7 @@ class OneDashboardPageWidgetLineChartStylesPointTypesArgs:
     @pulumi.getter(name="pointType")
     def point_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         return pulumi.get(self, "point_type")
 
@@ -13828,7 +14008,7 @@ class OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgsDict(Type
     """
     point_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+    Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
     """
 
 @pulumi.input_type
@@ -13838,7 +14018,7 @@ class OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs:
                  point_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] series_name: Series name to override.
-        :param pulumi.Input[_builtins.str] point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        :param pulumi.Input[_builtins.str] point_type: Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         pulumi.set(__self__, "series_name", series_name)
         if point_type is not None:
@@ -13860,7 +14040,7 @@ class OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs:
     @pulumi.getter(name="pointType")
     def point_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         """
         return pulumi.get(self, "point_type")
 
@@ -14758,6 +14938,10 @@ class OneDashboardPageWidgetLogTableArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetLogTableInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -14786,6 +14970,7 @@ class OneDashboardPageWidgetLogTableArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetLogTableInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetLogTableNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -14798,6 +14983,7 @@ class OneDashboardPageWidgetLogTableArgs:
         :param pulumi.Input['OneDashboardPageWidgetLogTableChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -14824,6 +15010,8 @@ class OneDashboardPageWidgetLogTableArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -14976,6 +15164,18 @@ class OneDashboardPageWidgetLogTableArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -15598,6 +15798,10 @@ class OneDashboardPageWidgetMarkdownArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetMarkdownInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -15626,6 +15830,7 @@ class OneDashboardPageWidgetMarkdownArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetMarkdownInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetMarkdownNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -15638,6 +15843,7 @@ class OneDashboardPageWidgetMarkdownArgs:
         :param pulumi.Input['OneDashboardPageWidgetMarkdownChartStylesArgs'] chart_styles: Chart styling configuration including line interpolation and gradient settings.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -15664,6 +15870,8 @@ class OneDashboardPageWidgetMarkdownArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -15816,6 +16024,18 @@ class OneDashboardPageWidgetMarkdownArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -16398,6 +16618,10 @@ class OneDashboardPageWidgetPyArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetPyInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -16432,6 +16656,7 @@ class OneDashboardPageWidgetPyArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetPyInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  linked_entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetPyNullValueArgs']]]] = None,
@@ -16447,6 +16672,7 @@ class OneDashboardPageWidgetPyArgs:
         :param pulumi.Input[_builtins.bool] filter_current_dashboard: Use this item to filter the current dashboard
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetPyFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
@@ -16478,6 +16704,8 @@ class OneDashboardPageWidgetPyArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
@@ -16656,6 +16884,18 @@ class OneDashboardPageWidgetPyArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -17346,6 +17586,10 @@ class OneDashboardPageWidgetStackedBarArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetStackedBarInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -17384,6 +17628,7 @@ class OneDashboardPageWidgetStackedBarArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetStackedBarInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetStackedBarNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -17400,6 +17645,7 @@ class OneDashboardPageWidgetStackedBarArgs:
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetStackedBarFormulaArgs']]] formulas: Arithmetic formulas combining one or more data series from the widget's NRQL queries.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input['OneDashboardPageWidgetStackedBarTooltipArgs'] tooltip: Tooltip configuration for the widget.
         :param pulumi.Input['OneDashboardPageWidgetStackedBarUnstableChartTypesArgs'] unstable_chart_types: Combo chart type overrides per series.
@@ -17432,6 +17678,8 @@ class OneDashboardPageWidgetStackedBarArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -17615,6 +17863,18 @@ class OneDashboardPageWidgetStackedBarArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -18464,6 +18724,10 @@ class OneDashboardPageWidgetTableArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetTableInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -18499,6 +18763,7 @@ class OneDashboardPageWidgetTableArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetTableInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  linked_entity_guids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetTableNullValueArgs']]]] = None,
@@ -18515,6 +18780,7 @@ class OneDashboardPageWidgetTableArgs:
         :param pulumi.Input[_builtins.bool] filter_current_dashboard: Use this item to filter the current dashboard
         :param pulumi.Input[Sequence[pulumi.Input['OneDashboardPageWidgetTableHiddenColumnArgs']]] hidden_columns: Columns to hide in the table widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] linked_entity_guids: Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
         """
@@ -18546,6 +18812,8 @@ class OneDashboardPageWidgetTableArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if linked_entity_guids is not None:
@@ -18726,6 +18994,18 @@ class OneDashboardPageWidgetTableArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter
@@ -19482,6 +19762,10 @@ class OneDashboardPageWidgetTreemapArgsDict(TypedDict):
     ignore_time_range: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     initial_sorting: NotRequired[pulumi.Input[Optional['OneDashboardPageWidgetTreemapInitialSortingArgsDict']]]
     legend_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    legend_position: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Position of the legend. Valid values: 'bottom', 'left', 'right'.
+    """
     link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A URL that the widget title links to.
@@ -19509,6 +19793,7 @@ class OneDashboardPageWidgetTreemapArgs:
                  ignore_time_range: pulumi.Input[Optional[_builtins.bool]] = None,
                  initial_sorting: pulumi.Input[Optional['OneDashboardPageWidgetTreemapInitialSortingArgs']] = None,
                  legend_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 legend_position: pulumi.Input[Optional[_builtins.str]] = None,
                  link: pulumi.Input[Optional[_builtins.str]] = None,
                  null_values: pulumi.Input[Optional[Sequence[pulumi.Input['OneDashboardPageWidgetTreemapNullValueArgs']]]] = None,
                  refresh_rate: pulumi.Input[Optional[_builtins.str]] = None,
@@ -19520,6 +19805,7 @@ class OneDashboardPageWidgetTreemapArgs:
         :param pulumi.Input[_builtins.str] title: A title for the widget.
         :param pulumi.Input[_builtins.str] description: A brief description of the widget.
         :param pulumi.Input[_builtins.str] id: The ID of the widget.
+        :param pulumi.Input[_builtins.str] legend_position: Position of the legend. Valid values: 'bottom', 'left', 'right'.
         :param pulumi.Input[_builtins.str] link: A URL that the widget title links to.
         """
         pulumi.set(__self__, "column", column)
@@ -19544,6 +19830,8 @@ class OneDashboardPageWidgetTreemapArgs:
             pulumi.set(__self__, "initial_sorting", initial_sorting)
         if legend_enabled is not None:
             pulumi.set(__self__, "legend_enabled", legend_enabled)
+        if legend_position is not None:
+            pulumi.set(__self__, "legend_position", legend_position)
         if link is not None:
             pulumi.set(__self__, "link", link)
         if null_values is not None:
@@ -19684,6 +19972,18 @@ class OneDashboardPageWidgetTreemapArgs:
     @legend_enabled.setter
     def legend_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "legend_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="legendPosition")
+    def legend_position(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        """
+        return pulumi.get(self, "legend_position")
+
+    @legend_position.setter
+    def legend_position(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "legend_position", value)
 
     @_builtins.property
     @pulumi.getter

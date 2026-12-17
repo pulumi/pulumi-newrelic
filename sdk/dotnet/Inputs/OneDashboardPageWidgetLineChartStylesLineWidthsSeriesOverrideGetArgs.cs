@@ -13,10 +13,10 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Line width for this series. Accepted values are 1, 2, 3, 4.
+        /// Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         /// </summary>
         [Input("lineWidth")]
-        public Input<int>? LineWidth { get; set; }
+        public Input<double>? LineWidth { get; set; }
 
         /// <summary>
         /// Series name to override.

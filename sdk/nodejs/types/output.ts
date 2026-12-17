@@ -1155,6 +1155,10 @@ export interface OneDashboardPageWidgetArea {
     initialSorting?: outputs.OneDashboardPageWidgetAreaInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -1206,7 +1210,7 @@ export interface OneDashboardPageWidgetAreaChartStylesGradient {
 
 export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
     /**
-     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride[];
@@ -1214,7 +1218,7 @@ export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
 
 export interface OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
     /**
-     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: string;
     /**
@@ -1394,6 +1398,10 @@ export interface OneDashboardPageWidgetBar {
     initialSorting?: outputs.OneDashboardPageWidgetBarInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -1570,6 +1578,10 @@ export interface OneDashboardPageWidgetBillboard {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetBillboardInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -1792,6 +1804,10 @@ export interface OneDashboardPageWidgetBullet {
     initialSorting?: outputs.OneDashboardPageWidgetBulletInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * The maximum value for the visualization
      */
     limit: number;
@@ -1945,6 +1961,10 @@ export interface OneDashboardPageWidgetFunnel {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetFunnelInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -2100,6 +2120,10 @@ export interface OneDashboardPageWidgetHeatmap {
     initialSorting?: outputs.OneDashboardPageWidgetHeatmapInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -2254,6 +2278,10 @@ export interface OneDashboardPageWidgetHistogram {
     initialSorting?: outputs.OneDashboardPageWidgetHistogramInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -2403,6 +2431,10 @@ export interface OneDashboardPageWidgetJson {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetJsonInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -2566,6 +2598,10 @@ export interface OneDashboardPageWidgetLine {
     isLabelVisible?: boolean;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -2631,7 +2667,7 @@ export interface OneDashboardPageWidgetLineChartStylesGradient {
 
 export interface OneDashboardPageWidgetLineChartStylesLineWidths {
     /**
-     * Global line width for all series. Accepted values are 1, 2, 3, 4.
+     * Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      */
     lineWidth?: number;
     seriesOverrides?: outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride[];
@@ -2639,7 +2675,7 @@ export interface OneDashboardPageWidgetLineChartStylesLineWidths {
 
 export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
     /**
-     * Line width for this series. Accepted values are 1, 2, 3, 4.
+     * Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      */
     lineWidth?: number;
     /**
@@ -2650,7 +2686,7 @@ export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
 
 export interface OneDashboardPageWidgetLineChartStylesPointTypes {
     /**
-     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: string;
     seriesOverrides?: outputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride[];
@@ -2658,7 +2694,7 @@ export interface OneDashboardPageWidgetLineChartStylesPointTypes {
 
 export interface OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
     /**
-     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: string;
     /**
@@ -2872,6 +2908,10 @@ export interface OneDashboardPageWidgetLogTable {
     initialSorting?: outputs.OneDashboardPageWidgetLogTableInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -3022,6 +3062,10 @@ export interface OneDashboardPageWidgetMarkdown {
     initialSorting?: outputs.OneDashboardPageWidgetMarkdownInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -3168,6 +3212,10 @@ export interface OneDashboardPageWidgetPy {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetPyInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -3341,6 +3389,10 @@ export interface OneDashboardPageWidgetStackedBar {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetStackedBarInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -3554,6 +3606,10 @@ export interface OneDashboardPageWidgetTable {
     initialSorting?: outputs.OneDashboardPageWidgetTableInitialSorting;
     legendEnabled?: boolean;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
+    /**
      * A URL that the widget title links to.
      */
     link?: string;
@@ -3730,6 +3786,10 @@ export interface OneDashboardPageWidgetTreemap {
     ignoreTimeRange?: boolean;
     initialSorting?: outputs.OneDashboardPageWidgetTreemapInitialSorting;
     legendEnabled?: boolean;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: string;
     /**
      * A URL that the widget title links to.
      */
@@ -6885,6 +6945,25 @@ export namespace plugins {
          * A valid entity search query; empty, and null values are considered invalid.
          */
         query: string;
+    }
+
+    export interface WorkloadResource {
+        /**
+         * The unique identifier of the resource
+         */
+        id: number;
+        /**
+         * The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+         */
+        link: string;
+        /**
+         * A display name for the resource.
+         */
+        text?: string;
+        /**
+         * The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+         */
+        type?: string;
     }
 
     export interface WorkloadStatusConfigAlertPolicy {

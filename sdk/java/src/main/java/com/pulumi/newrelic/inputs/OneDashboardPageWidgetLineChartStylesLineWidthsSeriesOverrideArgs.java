@@ -6,7 +6,7 @@ package com.pulumi.newrelic.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Integer;
+import java.lang.Double;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,17 +18,17 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
     public static final OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs Empty = new OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs();
 
     /**
-     * Line width for this series. Accepted values are 1, 2, 3, 4.
+     * Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
     @Import(name="lineWidth")
-    private @Nullable Output<Integer> lineWidth;
+    private @Nullable Output<Double> lineWidth;
 
     /**
-     * @return Line width for this series. Accepted values are 1, 2, 3, 4.
+     * @return Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
-    public Optional<Output<Integer>> lineWidth() {
+    public Optional<Output<Double>> lineWidth() {
         return Optional.ofNullable(this.lineWidth);
     }
 
@@ -73,23 +73,23 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
         }
 
         /**
-         * @param lineWidth Line width for this series. Accepted values are 1, 2, 3, 4.
+         * @param lineWidth Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
          * 
          * @return builder
          * 
          */
-        public Builder lineWidth(@Nullable Output<Integer> lineWidth) {
+        public Builder lineWidth(@Nullable Output<Double> lineWidth) {
             $.lineWidth = lineWidth;
             return this;
         }
 
         /**
-         * @param lineWidth Line width for this series. Accepted values are 1, 2, 3, 4.
+         * @param lineWidth Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
          * 
          * @return builder
          * 
          */
-        public Builder lineWidth(Integer lineWidth) {
+        public Builder lineWidth(Double lineWidth) {
             return lineWidth(Output.of(lineWidth));
         }
 

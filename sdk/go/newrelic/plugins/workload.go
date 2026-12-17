@@ -218,6 +218,53 @@ import (
 //
 // ```
 //
+// # Include resources
+//
+// > A `resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-newrelic/sdk/v5/go/newrelic/plugins"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := plugins.NewWorkload(ctx, "foo", &plugins.WorkloadArgs{
+//				Name:      pulumi.String("Example workload"),
+//				AccountId: pulumi.String("12345678"),
+//				EntityGuids: pulumi.StringArray{
+//					pulumi.String("MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1"),
+//				},
+//				ScopeAccountIds: pulumi.StringArray{
+//					pulumi.String("12345678"),
+//				},
+//				Resources: plugins.WorkloadResourceArray{
+//					&plugins.WorkloadResourceArgs{
+//						Type: pulumi.String("CONFLUENCE"),
+//						Text: pulumi.String("Incident runbook"),
+//						Link: pulumi.String("https://example.atlassian.net/wiki/spaces/OPS/pages/123"),
+//					},
+//					&plugins.WorkloadResourceArgs{
+//						Type: pulumi.String("EMAIL"),
+//						Text: pulumi.String("Contact the owning team"),
+//						Link: pulumi.String("team@example.com"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // **Intelligent Workload**
 //
 // > An intelligent workload uses `dynamicFlows` to anchor the workload to a transaction entry point. New Relic automatically discovers and refreshes the related entities using Transaction 360 distributed tracing data — no manual entity selection required. If it is set alongside `entityGuids` or `entitySearchQuery`, `dynamicFlows` takes precedence and an intelligent workload is created. The `statusConfigAlertPolicy` block derives workload health from the alert state of its entities and requires `dynamicFlows` to be set; `statusConfigAutomatic` and `statusConfigStatic` remain available. [See our docs](https://docs.newrelic.com/docs/new-relic-solutions/new-relic-one/workloads/create-intelligent-workload/)
@@ -355,6 +402,8 @@ type Workload struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The URL of the workload.
 	Permalink pulumi.StringOutput `pulumi:"permalink"`
+	// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+	Resources WorkloadResourceArrayOutput `pulumi:"resources"`
 	// A list of account IDs that will be used to get entities from.
 	ScopeAccountIds pulumi.StringArrayOutput `pulumi:"scopeAccountIds"`
 	// An alert policy status configuration for intelligent workloads. Requires `dynamicFlows` to be set. See Nested statusConfigAlertPolicy blocks below for details.
@@ -415,6 +464,8 @@ type workloadState struct {
 	Name *string `pulumi:"name"`
 	// The URL of the workload.
 	Permalink *string `pulumi:"permalink"`
+	// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+	Resources []WorkloadResource `pulumi:"resources"`
 	// A list of account IDs that will be used to get entities from.
 	ScopeAccountIds []string `pulumi:"scopeAccountIds"`
 	// An alert policy status configuration for intelligent workloads. Requires `dynamicFlows` to be set. See Nested statusConfigAlertPolicy blocks below for details.
@@ -446,6 +497,8 @@ type WorkloadState struct {
 	Name pulumi.StringPtrInput
 	// The URL of the workload.
 	Permalink pulumi.StringPtrInput
+	// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+	Resources WorkloadResourceArrayInput
 	// A list of account IDs that will be used to get entities from.
 	ScopeAccountIds pulumi.StringArrayInput
 	// An alert policy status configuration for intelligent workloads. Requires `dynamicFlows` to be set. See Nested statusConfigAlertPolicy blocks below for details.
@@ -481,6 +534,8 @@ type workloadArgs struct {
 	EntitySearchQueries []WorkloadEntitySearchQuery `pulumi:"entitySearchQueries"`
 	// The workload's name.
 	Name *string `pulumi:"name"`
+	// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+	Resources []WorkloadResource `pulumi:"resources"`
 	// A list of account IDs that will be used to get entities from.
 	ScopeAccountIds []string `pulumi:"scopeAccountIds"`
 	// An alert policy status configuration for intelligent workloads. Requires `dynamicFlows` to be set. See Nested statusConfigAlertPolicy blocks below for details.
@@ -505,6 +560,8 @@ type WorkloadArgs struct {
 	EntitySearchQueries WorkloadEntitySearchQueryArrayInput
 	// The workload's name.
 	Name pulumi.StringPtrInput
+	// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+	Resources WorkloadResourceArrayInput
 	// A list of account IDs that will be used to get entities from.
 	ScopeAccountIds pulumi.StringArrayInput
 	// An alert policy status configuration for intelligent workloads. Requires `dynamicFlows` to be set. See Nested statusConfigAlertPolicy blocks below for details.
@@ -645,6 +702,11 @@ func (o WorkloadOutput) Name() pulumi.StringOutput {
 // The URL of the workload.
 func (o WorkloadOutput) Permalink() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workload) pulumi.StringOutput { return v.Permalink }).(pulumi.StringOutput)
+}
+
+// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+func (o WorkloadOutput) Resources() WorkloadResourceArrayOutput {
+	return o.ApplyT(func(v *Workload) WorkloadResourceArrayOutput { return v.Resources }).(WorkloadResourceArrayOutput)
 }
 
 // A list of account IDs that will be used to get entities from.

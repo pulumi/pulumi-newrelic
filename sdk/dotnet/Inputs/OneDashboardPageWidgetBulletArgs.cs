@@ -65,6 +65,12 @@ namespace Pulumi.NewRelic.Inputs
         public Input<bool>? LegendEnabled { get; set; }
 
         /// <summary>
+        /// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        /// </summary>
+        [Input("legendPosition")]
+        public Input<string>? LegendPosition { get; set; }
+
+        /// <summary>
         /// The maximum value for the visualization
         /// </summary>
         [Input("limit", required: true)]

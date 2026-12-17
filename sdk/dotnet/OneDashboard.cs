@@ -77,7 +77,7 @@ namespace Pulumi.NewRelic
     ///                             LineInterpolation = "smooth",
     ///                             LineWidths = new NewRelic.Inputs.OneDashboardPageWidgetLineChartStylesLineWidthsArgs
     ///                             {
-    ///                                 LineWidth = 2,
+    ///                                 LineWidth = 1.5,
     ///                             },
     ///                             PointTypes = new NewRelic.Inputs.OneDashboardPageWidgetLineChartStylesPointTypesArgs
     ///                             {
@@ -292,6 +292,7 @@ namespace Pulumi.NewRelic
     /// | `IgnoreTimeRange` | bool | No | — | When `True`, this widget ignores the dashboard time picker and uses its own query time range. |
     /// | `FacetShowOtherSeries` | bool | No | — | When `True`, shows an aggregated "Other" series in faceted results for values not in the top N. |
     /// | `LegendEnabled` | bool | No | `True` | Controls whether the chart legend is shown below the widget. |
+    /// | `LegendPosition` | string | No | `Bottom` | Position of the legend. Valid values: `Bottom`, `Left`, `Right`. |
     /// | `YAxisLeftMin` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
     /// | `YAxisLeftMax` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
     /// | `RefreshRate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
@@ -317,7 +318,7 @@ namespace Pulumi.NewRelic
     /// | `Tooltip` | block | Controls how data point tooltips appear on hover. See `Tooltip`. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
     /// | `ChartTypes` | block | Overrides the chart type for individual series in a combo chart. See `ChartTypes`. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
     /// | `UnstableChartTypes` | block | Deprecated. Use `ChartTypes` instead. | `WidgetArea`, `WidgetLine`, `WidgetStackedBar` |
-    /// | `chart_styles.line_widths` | block | Sets global and per-series line width. See `ChartStyles`. | `WidgetLine`, `WidgetArea` |
+    /// | `chart_styles.line_widths` | block | Sets global and per-series line width. See `ChartStyles`. | `WidgetLine` |
     /// | `chart_styles.point_types` | block | Sets global and per-series point markers. See `ChartStyles`. | `WidgetLine`, `WidgetArea` |
     /// | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `Linear`, `Smooth`, `stepBefore`, `stepAfter`. | `WidgetLine`, `WidgetArea`, `WidgetBillboard`, `WidgetPie`, `WidgetHistogram` |
     /// | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `WidgetStackedBar` (which supports `Gradient` but not `LineInterpolation`) |
@@ -362,7 +363,7 @@ namespace Pulumi.NewRelic
     /// | `Tooltip` | v3.64.0 |
     /// | `BillboardSettings` | v3.70.3 |
     /// | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
-    /// | `Description`, `Link`, `YAxisLeftScale`, `HiddenColumns`, `ChartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `WidgetTreemap` | v3.103.0 |
+    /// | `Description`, `Link`, `YAxisLeftScale`, `HiddenColumns`, `ChartTypes`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `WidgetTreemap`, `LegendPosition` | v3.104.2 |
     /// 
     /// ***
     /// 

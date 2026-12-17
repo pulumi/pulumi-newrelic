@@ -18,14 +18,14 @@ public final class OneDashboardPageWidgetAreaChartStylesPointTypesArgs extends c
     public static final OneDashboardPageWidgetAreaChartStylesPointTypesArgs Empty = new OneDashboardPageWidgetAreaChartStylesPointTypesArgs();
 
     /**
-     * Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+     * Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
      * 
      */
     @Import(name="pointType")
     private @Nullable Output<String> pointType;
 
     /**
-     * @return Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+     * @return Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
      * 
      */
     public Optional<Output<String>> pointType() {
@@ -65,7 +65,7 @@ public final class OneDashboardPageWidgetAreaChartStylesPointTypesArgs extends c
         }
 
         /**
-         * @param pointType Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+         * @param pointType Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class OneDashboardPageWidgetAreaChartStylesPointTypesArgs extends c
         }
 
         /**
-         * @param pointType Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+         * @param pointType Global point type for all series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
          * 
          * @return builder
          * 

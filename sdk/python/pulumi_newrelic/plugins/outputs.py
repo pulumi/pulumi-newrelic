@@ -22,6 +22,7 @@ __all__ = [
     'ApplicationSettingsTransactionTracerSql',
     'WorkloadDynamicFlow',
     'WorkloadEntitySearchQuery',
+    'WorkloadResource',
     'WorkloadStatusConfigAlertPolicy',
     'WorkloadStatusConfigAutomatic',
     'WorkloadStatusConfigAutomaticRemainingEntitiesRule',
@@ -349,6 +350,60 @@ class WorkloadEntitySearchQuery(dict):
         A valid entity search query; empty, and null values are considered invalid.
         """
         return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class WorkloadResource(dict):
+    def __init__(__self__, *,
+                 link: _builtins.str,
+                 id: Optional[_builtins.int] = None,
+                 text: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str link: The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+        :param _builtins.int id: The unique identifier of the resource
+        :param _builtins.str text: A display name for the resource.
+        :param _builtins.str type: The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+        """
+        pulumi.set(__self__, "link", link)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> _builtins.str:
+        """
+        The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+        """
+        return pulumi.get(self, "link")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.int]:
+        """
+        The unique identifier of the resource
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> Optional[_builtins.str]:
+        """
+        A display name for the resource.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type

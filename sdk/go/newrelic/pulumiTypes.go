@@ -10281,6 +10281,8 @@ type OneDashboardPageWidgetArea struct {
 	IgnoreTimeRange *bool                                     `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetAreaInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                     `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetAreaNrqlQuery `pulumi:"nrqlQueries"`
@@ -10331,6 +10333,8 @@ type OneDashboardPageWidgetAreaArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                              `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetAreaInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                              `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetAreaNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -10457,6 +10461,11 @@ func (o OneDashboardPageWidgetAreaOutput) InitialSorting() OneDashboardPageWidge
 
 func (o OneDashboardPageWidgetAreaOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetArea) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetAreaOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetArea) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -10852,7 +10861,7 @@ func (o OneDashboardPageWidgetAreaChartStylesGradientPtrOutput) Enabled() pulumi
 }
 
 type OneDashboardPageWidgetAreaChartStylesPointTypes struct {
-	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType       *string                                                         `pulumi:"pointType"`
 	SeriesOverrides []OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride `pulumi:"seriesOverrides"`
 }
@@ -10869,7 +10878,7 @@ type OneDashboardPageWidgetAreaChartStylesPointTypesInput interface {
 }
 
 type OneDashboardPageWidgetAreaChartStylesPointTypesArgs struct {
-	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType       pulumi.StringPtrInput                                                   `pulumi:"pointType"`
 	SeriesOverrides OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
@@ -10951,7 +10960,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) ToOneDashboardPag
 	}).(OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput)
 }
 
-// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetAreaChartStylesPointTypesOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypes) *string { return v.PointType }).(pulumi.StringPtrOutput)
 }
@@ -10986,7 +10995,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) Elem() OneDash
 	}).(OneDashboardPageWidgetAreaChartStylesPointTypesOutput)
 }
 
-// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetAreaChartStylesPointTypes) *string {
 		if v == nil {
@@ -11006,7 +11015,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPointTypesPtrOutput) SeriesOverride
 }
 
 type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride struct {
-	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType *string `pulumi:"pointType"`
 	// Series name to override.
 	SeriesName string `pulumi:"seriesName"`
@@ -11024,7 +11033,7 @@ type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideInput interfac
 }
 
 type OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideArgs struct {
-	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType pulumi.StringPtrInput `pulumi:"pointType"`
 	// Series name to override.
 	SeriesName pulumi.StringInput `pulumi:"seriesName"`
@@ -11081,7 +11090,7 @@ func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) ToO
 	return o
 }
 
-// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverrideOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride) *string { return v.PointType }).(pulumi.StringPtrOutput)
 }
@@ -12874,6 +12883,8 @@ type OneDashboardPageWidgetBar struct {
 	IgnoreTimeRange *bool                                    `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetBarInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                    `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link *string `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -12920,6 +12931,8 @@ type OneDashboardPageWidgetBarArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                             `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetBarInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                             `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link pulumi.StringPtrInput `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -13042,6 +13055,11 @@ func (o OneDashboardPageWidgetBarOutput) InitialSorting() OneDashboardPageWidget
 
 func (o OneDashboardPageWidgetBarOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBar) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetBarOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBar) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -14552,6 +14570,8 @@ type OneDashboardPageWidgetBillboard struct {
 	IgnoreTimeRange *bool                                          `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetBillboardInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                          `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                    `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetBillboardNrqlQuery `pulumi:"nrqlQueries"`
@@ -14600,6 +14620,8 @@ type OneDashboardPageWidgetBillboardArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                   `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetBillboardInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                   `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                              `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetBillboardNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -14735,6 +14757,11 @@ func (o OneDashboardPageWidgetBillboardOutput) InitialSorting() OneDashboardPage
 
 func (o OneDashboardPageWidgetBillboardOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetBillboardOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBillboard) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -16930,6 +16957,8 @@ type OneDashboardPageWidgetBullet struct {
 	IgnoreTimeRange *bool                                       `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetBulletInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                       `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// The maximum value for the visualization
 	Limit float64 `pulumi:"limit"`
 	// A URL that the widget title links to.
@@ -16972,6 +17001,8 @@ type OneDashboardPageWidgetBulletArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetBulletInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// The maximum value for the visualization
 	Limit pulumi.Float64Input `pulumi:"limit"`
 	// A URL that the widget title links to.
@@ -17086,6 +17117,11 @@ func (o OneDashboardPageWidgetBulletOutput) InitialSorting() OneDashboardPageWid
 
 func (o OneDashboardPageWidgetBulletOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetBulletOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetBullet) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // The maximum value for the visualization
@@ -18484,6 +18520,8 @@ type OneDashboardPageWidgetFunnel struct {
 	IgnoreTimeRange *bool                                       `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetFunnelInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                       `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                 `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetFunnelNrqlQuery `pulumi:"nrqlQueries"`
@@ -18524,6 +18562,8 @@ type OneDashboardPageWidgetFunnelArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetFunnelInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                           `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetFunnelNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -18636,6 +18676,11 @@ func (o OneDashboardPageWidgetFunnelOutput) InitialSorting() OneDashboardPageWid
 
 func (o OneDashboardPageWidgetFunnelOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetFunnelOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetFunnel) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -20031,6 +20076,8 @@ type OneDashboardPageWidgetHeatmap struct {
 	IgnoreTimeRange *bool                                        `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetHeatmapInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                        `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link *string `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -20075,6 +20122,8 @@ type OneDashboardPageWidgetHeatmapArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                 `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetHeatmapInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                 `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link pulumi.StringPtrInput `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -20194,6 +20243,11 @@ func (o OneDashboardPageWidgetHeatmapOutput) InitialSorting() OneDashboardPageWi
 
 func (o OneDashboardPageWidgetHeatmapOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetHeatmapOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHeatmap) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -21592,6 +21646,8 @@ type OneDashboardPageWidgetHistogram struct {
 	IgnoreTimeRange *bool                                          `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetHistogramInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                          `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                    `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetHistogramNrqlQuery `pulumi:"nrqlQueries"`
@@ -21632,6 +21688,8 @@ type OneDashboardPageWidgetHistogramArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                   `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetHistogramInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                   `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                              `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetHistogramNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -21748,6 +21806,11 @@ func (o OneDashboardPageWidgetHistogramOutput) InitialSorting() OneDashboardPage
 
 func (o OneDashboardPageWidgetHistogramOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetHistogramOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetHistogram) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -23145,6 +23208,8 @@ type OneDashboardPageWidgetJson struct {
 	IgnoreTimeRange *bool                                     `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetJsonInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                     `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetJsonNrqlQuery `pulumi:"nrqlQueries"`
@@ -23185,6 +23250,8 @@ type OneDashboardPageWidgetJsonArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                              `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetJsonInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                              `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetJsonNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -23295,6 +23362,11 @@ func (o OneDashboardPageWidgetJsonOutput) InitialSorting() OneDashboardPageWidge
 
 func (o OneDashboardPageWidgetJsonOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetJson) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetJsonOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetJson) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -24694,6 +24766,8 @@ type OneDashboardPageWidgetLine struct {
 	// Specified if the label should be visible in the graph created when specified with thresholds.
 	IsLabelVisible *bool `pulumi:"isLabelVisible"`
 	LegendEnabled  *bool `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                               `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetLineNrqlQuery `pulumi:"nrqlQueries"`
@@ -24752,6 +24826,8 @@ type OneDashboardPageWidgetLineArgs struct {
 	// Specified if the label should be visible in the graph created when specified with thresholds.
 	IsLabelVisible pulumi.BoolPtrInput `pulumi:"isLabelVisible"`
 	LegendEnabled  pulumi.BoolPtrInput `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                         `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetLineNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -24889,6 +24965,11 @@ func (o OneDashboardPageWidgetLineOutput) IsLabelVisible() pulumi.BoolPtrOutput 
 
 func (o OneDashboardPageWidgetLineOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLine) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetLineOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLine) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -25323,8 +25404,8 @@ func (o OneDashboardPageWidgetLineChartStylesGradientPtrOutput) Enabled() pulumi
 }
 
 type OneDashboardPageWidgetLineChartStylesLineWidths struct {
-	// Global line width for all series. Accepted values are 1, 2, 3, 4.
-	LineWidth       *int                                                            `pulumi:"lineWidth"`
+	// Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+	LineWidth       *float64                                                        `pulumi:"lineWidth"`
 	SeriesOverrides []OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride `pulumi:"seriesOverrides"`
 }
 
@@ -25340,8 +25421,8 @@ type OneDashboardPageWidgetLineChartStylesLineWidthsInput interface {
 }
 
 type OneDashboardPageWidgetLineChartStylesLineWidthsArgs struct {
-	// Global line width for all series. Accepted values are 1, 2, 3, 4.
-	LineWidth       pulumi.IntPtrInput                                                      `pulumi:"lineWidth"`
+	// Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+	LineWidth       pulumi.Float64PtrInput                                                  `pulumi:"lineWidth"`
 	SeriesOverrides OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
 
@@ -25422,9 +25503,9 @@ func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) ToOneDashboardPag
 	}).(OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput)
 }
 
-// Global line width for all series. Accepted values are 1, 2, 3, 4.
-func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) LineWidth() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidths) *int { return v.LineWidth }).(pulumi.IntPtrOutput)
+// Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) LineWidth() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidths) *float64 { return v.LineWidth }).(pulumi.Float64PtrOutput)
 }
 
 func (o OneDashboardPageWidgetLineChartStylesLineWidthsOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
@@ -25457,14 +25538,14 @@ func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) Elem() OneDash
 	}).(OneDashboardPageWidgetLineChartStylesLineWidthsOutput)
 }
 
-// Global line width for all series. Accepted values are 1, 2, 3, 4.
-func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) LineWidth() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesLineWidths) *int {
+// Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) LineWidth() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesLineWidths) *float64 {
 		if v == nil {
 			return nil
 		}
 		return v.LineWidth
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.Float64PtrOutput)
 }
 
 func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) SeriesOverrides() OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput {
@@ -25477,8 +25558,8 @@ func (o OneDashboardPageWidgetLineChartStylesLineWidthsPtrOutput) SeriesOverride
 }
 
 type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride struct {
-	// Line width for this series. Accepted values are 1, 2, 3, 4.
-	LineWidth *int `pulumi:"lineWidth"`
+	// Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+	LineWidth *float64 `pulumi:"lineWidth"`
 	// Series name to override.
 	SeriesName string `pulumi:"seriesName"`
 }
@@ -25495,8 +25576,8 @@ type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideInput interfac
 }
 
 type OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArgs struct {
-	// Line width for this series. Accepted values are 1, 2, 3, 4.
-	LineWidth pulumi.IntPtrInput `pulumi:"lineWidth"`
+	// Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+	LineWidth pulumi.Float64PtrInput `pulumi:"lineWidth"`
 	// Series name to override.
 	SeriesName pulumi.StringInput `pulumi:"seriesName"`
 }
@@ -25552,9 +25633,9 @@ func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) ToO
 	return o
 }
 
-// Line width for this series. Accepted values are 1, 2, 3, 4.
-func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) LineWidth() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride) *int { return v.LineWidth }).(pulumi.IntPtrOutput)
+// Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
+func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideOutput) LineWidth() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride) *float64 { return v.LineWidth }).(pulumi.Float64PtrOutput)
 }
 
 // Series name to override.
@@ -25583,7 +25664,7 @@ func (o OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverrideArrayOutput
 }
 
 type OneDashboardPageWidgetLineChartStylesPointTypes struct {
-	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType       *string                                                         `pulumi:"pointType"`
 	SeriesOverrides []OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride `pulumi:"seriesOverrides"`
 }
@@ -25600,7 +25681,7 @@ type OneDashboardPageWidgetLineChartStylesPointTypesInput interface {
 }
 
 type OneDashboardPageWidgetLineChartStylesPointTypesArgs struct {
-	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType       pulumi.StringPtrInput                                                   `pulumi:"pointType"`
 	SeriesOverrides OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArrayInput `pulumi:"seriesOverrides"`
 }
@@ -25682,7 +25763,7 @@ func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) ToOneDashboardPag
 	}).(OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput)
 }
 
-// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetLineChartStylesPointTypesOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypes) *string { return v.PointType }).(pulumi.StringPtrOutput)
 }
@@ -25717,7 +25798,7 @@ func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) Elem() OneDash
 	}).(OneDashboardPageWidgetLineChartStylesPointTypesOutput)
 }
 
-// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OneDashboardPageWidgetLineChartStylesPointTypes) *string {
 		if v == nil {
@@ -25737,7 +25818,7 @@ func (o OneDashboardPageWidgetLineChartStylesPointTypesPtrOutput) SeriesOverride
 }
 
 type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride struct {
-	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType *string `pulumi:"pointType"`
 	// Series name to override.
 	SeriesName string `pulumi:"seriesName"`
@@ -25755,7 +25836,7 @@ type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideInput interfac
 }
 
 type OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideArgs struct {
-	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+	// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 	PointType pulumi.StringPtrInput `pulumi:"pointType"`
 	// Series name to override.
 	SeriesName pulumi.StringInput `pulumi:"seriesName"`
@@ -25812,7 +25893,7 @@ func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) ToO
 	return o
 }
 
-// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
 func (o OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverrideOutput) PointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride) *string { return v.PointType }).(pulumi.StringPtrOutput)
 }
@@ -27938,6 +28019,8 @@ type OneDashboardPageWidgetLogTable struct {
 	IgnoreTimeRange *bool                                         `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetLogTableInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                         `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                   `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetLogTableNrqlQuery `pulumi:"nrqlQueries"`
@@ -27978,6 +28061,8 @@ type OneDashboardPageWidgetLogTableArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                  `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetLogTableInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                  `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                             `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetLogTableNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -28094,6 +28179,11 @@ func (o OneDashboardPageWidgetLogTableOutput) InitialSorting() OneDashboardPageW
 
 func (o OneDashboardPageWidgetLogTableOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetLogTableOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetLogTable) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -29487,6 +29577,8 @@ type OneDashboardPageWidgetMarkdown struct {
 	IgnoreTimeRange *bool                                         `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetMarkdownInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                         `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                   `pulumi:"link"`
 	NullValues  []OneDashboardPageWidgetMarkdownNullValue `pulumi:"nullValues"`
@@ -29527,6 +29619,8 @@ type OneDashboardPageWidgetMarkdownArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                  `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetMarkdownInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                  `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                             `pulumi:"link"`
 	NullValues  OneDashboardPageWidgetMarkdownNullValueArrayInput `pulumi:"nullValues"`
@@ -29643,6 +29737,11 @@ func (o OneDashboardPageWidgetMarkdownOutput) InitialSorting() OneDashboardPageW
 
 func (o OneDashboardPageWidgetMarkdownOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetMarkdownOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetMarkdown) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -30934,6 +31033,8 @@ type OneDashboardPageWidgetPy struct {
 	IgnoreTimeRange *bool                                   `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetPyInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                   `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link *string `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -30980,6 +31081,8 @@ type OneDashboardPageWidgetPyArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                            `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetPyInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                            `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link pulumi.StringPtrInput `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -31102,6 +31205,11 @@ func (o OneDashboardPageWidgetPyOutput) InitialSorting() OneDashboardPageWidgetP
 
 func (o OneDashboardPageWidgetPyOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetPy) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetPyOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetPy) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -32610,6 +32718,8 @@ type OneDashboardPageWidgetStackedBar struct {
 	IgnoreTimeRange *bool                                           `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetStackedBarInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                           `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                     `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetStackedBarNrqlQuery `pulumi:"nrqlQueries"`
@@ -32660,6 +32770,8 @@ type OneDashboardPageWidgetStackedBarArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                    `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetStackedBarInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                    `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                               `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetStackedBarNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -32794,6 +32906,11 @@ func (o OneDashboardPageWidgetStackedBarOutput) InitialSorting() OneDashboardPag
 
 func (o OneDashboardPageWidgetStackedBarOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetStackedBarOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetStackedBar) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -34915,6 +35032,8 @@ type OneDashboardPageWidgetTable struct {
 	IgnoreTimeRange *bool                                      `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetTableInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                      `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link *string `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -34962,6 +35081,8 @@ type OneDashboardPageWidgetTableArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                               `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetTableInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                               `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link pulumi.StringPtrInput `pulumi:"link"`
 	// Related entities. Currently only supports Dashboard entities, but may allow other cases in the future.
@@ -35087,6 +35208,11 @@ func (o OneDashboardPageWidgetTableOutput) InitialSorting() OneDashboardPageWidg
 
 func (o OneDashboardPageWidgetTableOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTable) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetTableOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTable) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.
@@ -36708,6 +36834,8 @@ type OneDashboardPageWidgetTreemap struct {
 	IgnoreTimeRange *bool                                        `pulumi:"ignoreTimeRange"`
 	InitialSorting  *OneDashboardPageWidgetTreemapInitialSorting `pulumi:"initialSorting"`
 	LegendEnabled   *bool                                        `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition *string `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        *string                                  `pulumi:"link"`
 	NrqlQueries []OneDashboardPageWidgetTreemapNrqlQuery `pulumi:"nrqlQueries"`
@@ -36746,6 +36874,8 @@ type OneDashboardPageWidgetTreemapArgs struct {
 	IgnoreTimeRange pulumi.BoolPtrInput                                 `pulumi:"ignoreTimeRange"`
 	InitialSorting  OneDashboardPageWidgetTreemapInitialSortingPtrInput `pulumi:"initialSorting"`
 	LegendEnabled   pulumi.BoolPtrInput                                 `pulumi:"legendEnabled"`
+	// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+	LegendPosition pulumi.StringPtrInput `pulumi:"legendPosition"`
 	// A URL that the widget title links to.
 	Link        pulumi.StringPtrInput                            `pulumi:"link"`
 	NrqlQueries OneDashboardPageWidgetTreemapNrqlQueryArrayInput `pulumi:"nrqlQueries"`
@@ -36853,6 +36983,11 @@ func (o OneDashboardPageWidgetTreemapOutput) InitialSorting() OneDashboardPageWi
 
 func (o OneDashboardPageWidgetTreemapOutput) LegendEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *bool { return v.LegendEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+func (o OneDashboardPageWidgetTreemapOutput) LegendPosition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OneDashboardPageWidgetTreemap) *string { return v.LegendPosition }).(pulumi.StringPtrOutput)
 }
 
 // A URL that the widget title links to.

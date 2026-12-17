@@ -3450,6 +3450,9 @@
                     "entity_search_query": {
                         "maxItemsOne": false
                     },
+                    "resources": {
+                        "maxItemsOne": false
+                    },
                     "scope_account_ids": {
                         "maxItemsOne": false
                     },

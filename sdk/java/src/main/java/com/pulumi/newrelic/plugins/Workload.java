@@ -12,6 +12,7 @@ import com.pulumi.newrelic.plugins.WorkloadArgs;
 import com.pulumi.newrelic.plugins.inputs.WorkloadState;
 import com.pulumi.newrelic.plugins.outputs.WorkloadDynamicFlow;
 import com.pulumi.newrelic.plugins.outputs.WorkloadEntitySearchQuery;
+import com.pulumi.newrelic.plugins.outputs.WorkloadResource;
 import com.pulumi.newrelic.plugins.outputs.WorkloadStatusConfigAlertPolicy;
 import com.pulumi.newrelic.plugins.outputs.WorkloadStatusConfigAutomatic;
 import com.pulumi.newrelic.plugins.outputs.WorkloadStatusConfigStatic;
@@ -234,6 +235,56 @@ import javax.annotation.Nullable;
  * 
  *     }
  * }
+ * }
+ * </pre>
+ * 
+ * Include resources
+ * 
+ * &gt; A `resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.newrelic.plugins.Workload;
+ * import com.pulumi.newrelic.plugins.WorkloadArgs;
+ * import com.pulumi.newrelic.plugins.inputs.WorkloadResourceArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var foo = new Workload("foo", WorkloadArgs.builder()
+ *             .name("Example workload")
+ *             .accountId("12345678")
+ *             .entityGuids("MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1")
+ *             .scopeAccountIds("12345678")
+ *             .resources(            
+ *                 WorkloadResourceArgs.builder()
+ *                     .type("CONFLUENCE")
+ *                     .text("Incident runbook")
+ *                     .link("https://example.atlassian.net/wiki/spaces/OPS/pages/123")
+ *                     .build(),
+ *                 WorkloadResourceArgs.builder()
+ *                     .type("EMAIL")
+ *                     .text("Contact the owning team")
+ *                     .link("team}{@literal @}{@code example.com")
+ *                     .build())
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -491,6 +542,20 @@ public class Workload extends com.pulumi.resources.CustomResource {
      */
     public Output<String> permalink() {
         return this.permalink;
+    }
+    /**
+     * A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     * 
+     */
+    @Export(name="resources", refs={List.class,WorkloadResource.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<WorkloadResource>> resources;
+
+    /**
+     * @return A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     * 
+     */
+    public Output<Optional<List<WorkloadResource>>> resources() {
+        return Codegen.optional(this.resources);
     }
     /**
      * A list of account IDs that will be used to get entities from.

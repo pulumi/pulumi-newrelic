@@ -129,6 +129,21 @@ public final class OneDashboardPageWidgetBulletArgs extends com.pulumi.resources
     }
 
     /**
+     * Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    @Import(name="legendPosition")
+    private @Nullable Output<String> legendPosition;
+
+    /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    public Optional<Output<String>> legendPosition() {
+        return Optional.ofNullable(this.legendPosition);
+    }
+
+    /**
      * The maximum value for the visualization
      * 
      */
@@ -243,6 +258,7 @@ public final class OneDashboardPageWidgetBulletArgs extends com.pulumi.resources
         this.ignoreTimeRange = $.ignoreTimeRange;
         this.initialSorting = $.initialSorting;
         this.legendEnabled = $.legendEnabled;
+        this.legendPosition = $.legendPosition;
         this.limit = $.limit;
         this.link = $.link;
         this.nrqlQueries = $.nrqlQueries;
@@ -415,6 +431,27 @@ public final class OneDashboardPageWidgetBulletArgs extends com.pulumi.resources
 
         public Builder legendEnabled(Boolean legendEnabled) {
             return legendEnabled(Output.of(legendEnabled));
+        }
+
+        /**
+         * @param legendPosition Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder legendPosition(@Nullable Output<String> legendPosition) {
+            $.legendPosition = legendPosition;
+            return this;
+        }
+
+        /**
+         * @param legendPosition Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder legendPosition(String legendPosition) {
+            return legendPosition(Output.of(legendPosition));
         }
 
         /**

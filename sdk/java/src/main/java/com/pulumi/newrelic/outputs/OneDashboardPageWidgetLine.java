@@ -68,6 +68,11 @@ public final class OneDashboardPageWidgetLine {
     private @Nullable Boolean isLabelVisible;
     private @Nullable Boolean legendEnabled;
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    private @Nullable String legendPosition;
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -179,6 +184,13 @@ public final class OneDashboardPageWidgetLine {
         return Optional.ofNullable(this.legendEnabled);
     }
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    public Optional<String> legendPosition() {
+        return Optional.ofNullable(this.legendPosition);
+    }
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -277,6 +289,7 @@ public final class OneDashboardPageWidgetLine {
         private @Nullable OneDashboardPageWidgetLineInitialSorting initialSorting;
         private @Nullable Boolean isLabelVisible;
         private @Nullable Boolean legendEnabled;
+        private @Nullable String legendPosition;
         private @Nullable String link;
         private List<OneDashboardPageWidgetLineNrqlQuery> nrqlQueries;
         private @Nullable List<OneDashboardPageWidgetLineNullValue> nullValues;
@@ -310,6 +323,7 @@ public final class OneDashboardPageWidgetLine {
     	      this.initialSorting = defaults.initialSorting;
     	      this.isLabelVisible = defaults.isLabelVisible;
     	      this.legendEnabled = defaults.legendEnabled;
+    	      this.legendPosition = defaults.legendPosition;
     	      this.link = defaults.link;
     	      this.nrqlQueries = defaults.nrqlQueries;
     	      this.nullValues = defaults.nullValues;
@@ -421,6 +435,12 @@ public final class OneDashboardPageWidgetLine {
         public Builder legendEnabled(@Nullable Boolean legendEnabled) {
 
             this.legendEnabled = legendEnabled;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder legendPosition(@Nullable String legendPosition) {
+
+            this.legendPosition = legendPosition;
             return this;
         }
         @CustomType.Setter
@@ -553,6 +573,7 @@ public final class OneDashboardPageWidgetLine {
             _resultValue.initialSorting = initialSorting;
             _resultValue.isLabelVisible = isLabelVisible;
             _resultValue.legendEnabled = legendEnabled;
+            _resultValue.legendPosition = legendPosition;
             _resultValue.link = link;
             _resultValue.nrqlQueries = nrqlQueries;
             _resultValue.nullValues = nullValues;
