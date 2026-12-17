@@ -14,14 +14,14 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLineChartStylesLineWidths
     {
         /// <summary>
-        /// Global line width for all series. Accepted values are 1, 2, 3, 4.
+        /// Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         /// </summary>
-        public readonly int? LineWidth;
+        public readonly double? LineWidth;
         public readonly ImmutableArray<Outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride> SeriesOverrides;
 
         [OutputConstructor]
         private OneDashboardPageWidgetLineChartStylesLineWidths(
-            int? lineWidth,
+            double? lineWidth,
 
             ImmutableArray<Outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride> seriesOverrides)
         {

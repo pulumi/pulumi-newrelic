@@ -1087,6 +1087,10 @@ export interface OneDashboardPageWidgetArea {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetAreaInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -1138,7 +1142,7 @@ export interface OneDashboardPageWidgetAreaChartStylesGradient {
 
 export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
     /**
-     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride>[] | undefined>;
@@ -1146,7 +1150,7 @@ export interface OneDashboardPageWidgetAreaChartStylesPointTypes {
 
 export interface OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
     /**
-     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: pulumi.Input<string | undefined>;
     /**
@@ -1326,6 +1330,10 @@ export interface OneDashboardPageWidgetBar {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBarInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -1502,6 +1510,10 @@ export interface OneDashboardPageWidgetBillboard {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBillboardInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -1724,6 +1736,10 @@ export interface OneDashboardPageWidgetBullet {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetBulletInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * The maximum value for the visualization
      */
     limit: pulumi.Input<number>;
@@ -1877,6 +1893,10 @@ export interface OneDashboardPageWidgetFunnel {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetFunnelInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -2032,6 +2052,10 @@ export interface OneDashboardPageWidgetHeatmap {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetHeatmapInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -2186,6 +2210,10 @@ export interface OneDashboardPageWidgetHistogram {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetHistogramInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -2335,6 +2363,10 @@ export interface OneDashboardPageWidgetJson {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetJsonInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -2498,6 +2530,10 @@ export interface OneDashboardPageWidgetLine {
     isLabelVisible?: pulumi.Input<boolean | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -2563,7 +2599,7 @@ export interface OneDashboardPageWidgetLineChartStylesGradient {
 
 export interface OneDashboardPageWidgetLineChartStylesLineWidths {
     /**
-     * Global line width for all series. Accepted values are 1, 2, 3, 4.
+     * Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      */
     lineWidth?: pulumi.Input<number | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride>[] | undefined>;
@@ -2571,7 +2607,7 @@ export interface OneDashboardPageWidgetLineChartStylesLineWidths {
 
 export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
     /**
-     * Line width for this series. Accepted values are 1, 2, 3, 4.
+     * Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      */
     lineWidth?: pulumi.Input<number | undefined>;
     /**
@@ -2582,7 +2618,7 @@ export interface OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
 
 export interface OneDashboardPageWidgetLineChartStylesPointTypes {
     /**
-     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: pulumi.Input<string | undefined>;
     seriesOverrides?: pulumi.Input<pulumi.Input<inputs.OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride>[] | undefined>;
@@ -2590,7 +2626,7 @@ export interface OneDashboardPageWidgetLineChartStylesPointTypes {
 
 export interface OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride {
     /**
-     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+     * Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
      */
     pointType?: pulumi.Input<string | undefined>;
     /**
@@ -2804,6 +2840,10 @@ export interface OneDashboardPageWidgetLogTable {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetLogTableInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -2954,6 +2994,10 @@ export interface OneDashboardPageWidgetMarkdown {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetMarkdownInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -3100,6 +3144,10 @@ export interface OneDashboardPageWidgetPy {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetPyInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -3273,6 +3321,10 @@ export interface OneDashboardPageWidgetStackedBar {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetStackedBarInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -3486,6 +3538,10 @@ export interface OneDashboardPageWidgetTable {
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetTableInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
+    /**
      * A URL that the widget title links to.
      */
     link?: pulumi.Input<string | undefined>;
@@ -3662,6 +3718,10 @@ export interface OneDashboardPageWidgetTreemap {
     ignoreTimeRange?: pulumi.Input<boolean | undefined>;
     initialSorting?: pulumi.Input<inputs.OneDashboardPageWidgetTreemapInitialSorting | undefined>;
     legendEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Position of the legend. Valid values: 'bottom', 'left', 'right'.
+     */
+    legendPosition?: pulumi.Input<string | undefined>;
     /**
      * A URL that the widget title links to.
      */
@@ -6814,6 +6874,25 @@ export namespace plugins {
          * A valid entity search query; empty, and null values are considered invalid.
          */
         query: pulumi.Input<string>;
+    }
+
+    export interface WorkloadResource {
+        /**
+         * The unique identifier of the resource
+         */
+        id?: pulumi.Input<number | undefined>;
+        /**
+         * The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+         */
+        link: pulumi.Input<string>;
+        /**
+         * A display name for the resource.
+         */
+        text?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+         */
+        type?: pulumi.Input<string | undefined>;
     }
 
     export interface WorkloadStatusConfigAlertPolicy {

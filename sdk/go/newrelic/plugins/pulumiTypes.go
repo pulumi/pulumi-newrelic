@@ -720,6 +720,130 @@ func (o WorkloadEntitySearchQueryArrayOutput) Index(i pulumi.IntInput) WorkloadE
 	}).(WorkloadEntitySearchQueryOutput)
 }
 
+type WorkloadResource struct {
+	// The unique identifier of the resource
+	Id *int `pulumi:"id"`
+	// The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+	Link string `pulumi:"link"`
+	// A display name for the resource.
+	Text *string `pulumi:"text"`
+	// The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+	Type *string `pulumi:"type"`
+}
+
+// WorkloadResourceInput is an input type that accepts WorkloadResourceArgs and WorkloadResourceOutput values.
+// You can construct a concrete instance of `WorkloadResourceInput` via:
+//
+//	WorkloadResourceArgs{...}
+type WorkloadResourceInput interface {
+	pulumi.Input
+
+	ToWorkloadResourceOutput() WorkloadResourceOutput
+	ToWorkloadResourceOutputWithContext(context.Context) WorkloadResourceOutput
+}
+
+type WorkloadResourceArgs struct {
+	// The unique identifier of the resource
+	Id pulumi.IntPtrInput `pulumi:"id"`
+	// The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+	Link pulumi.StringInput `pulumi:"link"`
+	// A display name for the resource.
+	Text pulumi.StringPtrInput `pulumi:"text"`
+	// The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (WorkloadResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadResource)(nil)).Elem()
+}
+
+func (i WorkloadResourceArgs) ToWorkloadResourceOutput() WorkloadResourceOutput {
+	return i.ToWorkloadResourceOutputWithContext(context.Background())
+}
+
+func (i WorkloadResourceArgs) ToWorkloadResourceOutputWithContext(ctx context.Context) WorkloadResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadResourceOutput)
+}
+
+// WorkloadResourceArrayInput is an input type that accepts WorkloadResourceArray and WorkloadResourceArrayOutput values.
+// You can construct a concrete instance of `WorkloadResourceArrayInput` via:
+//
+//	WorkloadResourceArray{ WorkloadResourceArgs{...} }
+type WorkloadResourceArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadResourceArrayOutput() WorkloadResourceArrayOutput
+	ToWorkloadResourceArrayOutputWithContext(context.Context) WorkloadResourceArrayOutput
+}
+
+type WorkloadResourceArray []WorkloadResourceInput
+
+func (WorkloadResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadResource)(nil)).Elem()
+}
+
+func (i WorkloadResourceArray) ToWorkloadResourceArrayOutput() WorkloadResourceArrayOutput {
+	return i.ToWorkloadResourceArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadResourceArray) ToWorkloadResourceArrayOutputWithContext(ctx context.Context) WorkloadResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadResourceArrayOutput)
+}
+
+type WorkloadResourceOutput struct{ *pulumi.OutputState }
+
+func (WorkloadResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadResource)(nil)).Elem()
+}
+
+func (o WorkloadResourceOutput) ToWorkloadResourceOutput() WorkloadResourceOutput {
+	return o
+}
+
+func (o WorkloadResourceOutput) ToWorkloadResourceOutputWithContext(ctx context.Context) WorkloadResourceOutput {
+	return o
+}
+
+// The unique identifier of the resource
+func (o WorkloadResourceOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WorkloadResource) *int { return v.Id }).(pulumi.IntPtrOutput)
+}
+
+// The link the resource points to. Must be an absolute URL with a scheme or a valid email address. See supported values.
+func (o WorkloadResourceOutput) Link() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadResource) string { return v.Link }).(pulumi.StringOutput)
+}
+
+// A display name for the resource.
+func (o WorkloadResourceOutput) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadResource) *string { return v.Text }).(pulumi.StringPtrOutput)
+}
+
+// The type of the resource. It decides whether the resource is shown as a link or a contact on the workload. If omitted, the resource is shown as a link. See supported values.
+func (o WorkloadResourceOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadResource) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type WorkloadResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadResource)(nil)).Elem()
+}
+
+func (o WorkloadResourceArrayOutput) ToWorkloadResourceArrayOutput() WorkloadResourceArrayOutput {
+	return o
+}
+
+func (o WorkloadResourceArrayOutput) ToWorkloadResourceArrayOutputWithContext(ctx context.Context) WorkloadResourceArrayOutput {
+	return o
+}
+
+func (o WorkloadResourceArrayOutput) Index(i pulumi.IntInput) WorkloadResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadResource {
+		return vs[0].([]WorkloadResource)[vs[1].(int)]
+	}).(WorkloadResourceOutput)
+}
+
 type WorkloadStatusConfigAlertPolicy struct {
 	// Whether the alert policy status configuration is enabled or not.
 	Enabled bool `pulumi:"enabled"`
@@ -1866,6 +1990,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadDynamicFlowArrayInput)(nil)).Elem(), WorkloadDynamicFlowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadEntitySearchQueryInput)(nil)).Elem(), WorkloadEntitySearchQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadEntitySearchQueryArrayInput)(nil)).Elem(), WorkloadEntitySearchQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadResourceInput)(nil)).Elem(), WorkloadResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadResourceArrayInput)(nil)).Elem(), WorkloadResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadStatusConfigAlertPolicyInput)(nil)).Elem(), WorkloadStatusConfigAlertPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadStatusConfigAlertPolicyPtrInput)(nil)).Elem(), WorkloadStatusConfigAlertPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadStatusConfigAutomaticInput)(nil)).Elem(), WorkloadStatusConfigAutomaticArgs{})
@@ -1893,6 +2019,8 @@ func init() {
 	pulumi.RegisterOutputType(WorkloadDynamicFlowArrayOutput{})
 	pulumi.RegisterOutputType(WorkloadEntitySearchQueryOutput{})
 	pulumi.RegisterOutputType(WorkloadEntitySearchQueryArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadResourceOutput{})
+	pulumi.RegisterOutputType(WorkloadResourceArrayOutput{})
 	pulumi.RegisterOutputType(WorkloadStatusConfigAlertPolicyOutput{})
 	pulumi.RegisterOutputType(WorkloadStatusConfigAlertPolicyPtrOutput{})
 	pulumi.RegisterOutputType(WorkloadStatusConfigAutomaticOutput{})

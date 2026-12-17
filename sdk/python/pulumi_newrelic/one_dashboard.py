@@ -307,7 +307,7 @@ class OneDashboard(pulumi.CustomResource):
                     "chart_styles": {
                         "line_interpolation": "smooth",
                         "line_widths": {
-                            "line_width": 2,
+                            "line_width": 1.5,
                         },
                         "point_types": {
                             "point_type": "circle",
@@ -473,6 +473,7 @@ class OneDashboard(pulumi.CustomResource):
         | `ignore_time_range` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
         | `facet_show_other_series` | bool | No | — | When `true`, shows an aggregated "Other" series in faceted results for values not in the top N. |
         | `legend_enabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+        | `legend_position` | string | No | `bottom` | Position of the legend. Valid values: `bottom`, `left`, `right`. |
         | `y_axis_left_min` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
         | `y_axis_left_max` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
         | `refresh_rate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
@@ -498,7 +499,7 @@ class OneDashboard(pulumi.CustomResource):
         | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
         | `chart_types` | block | Overrides the chart type for individual series in a combo chart. See `chart_types`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
         | `unstable_chart_types` | block | Deprecated. Use `chart_types` instead. | `widget_area`, `widget_line`, `widget_stacked_bar` |
-        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line` |
         | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chart_styles`. | `widget_line`, `widget_area` |
         | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widget_line`, `widget_area`, `widget_billboard`, `widget_pie`, `widget_histogram` |
         | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widget_stacked_bar` (which supports `gradient` but not `line_interpolation`) |
@@ -543,7 +544,7 @@ class OneDashboard(pulumi.CustomResource):
         | `tooltip` | v3.64.0 |
         | `billboard_settings` | v3.70.3 |
         | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
-        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap` | v3.103.0 |
+        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap`, `legend_position` | v3.104.2 |
 
         ***
 
@@ -626,7 +627,7 @@ class OneDashboard(pulumi.CustomResource):
                     "chart_styles": {
                         "line_interpolation": "smooth",
                         "line_widths": {
-                            "line_width": 2,
+                            "line_width": 1.5,
                         },
                         "point_types": {
                             "point_type": "circle",
@@ -792,6 +793,7 @@ class OneDashboard(pulumi.CustomResource):
         | `ignore_time_range` | bool | No | — | When `true`, this widget ignores the dashboard time picker and uses its own query time range. |
         | `facet_show_other_series` | bool | No | — | When `true`, shows an aggregated "Other" series in faceted results for values not in the top N. |
         | `legend_enabled` | bool | No | `true` | Controls whether the chart legend is shown below the widget. |
+        | `legend_position` | string | No | `bottom` | Position of the legend. Valid values: `bottom`, `left`, `right`. |
         | `y_axis_left_min` | float | No | — | The minimum value displayed on the left Y-axis. No default. |
         | `y_axis_left_max` | float | No | — | The maximum value displayed on the left Y-axis. No default. |
         | `refresh_rate` | string | No | — | The auto-refresh interval for the widget (e.g. `"30"` seconds). No default. |
@@ -817,7 +819,7 @@ class OneDashboard(pulumi.CustomResource):
         | `tooltip` | block | Controls how data point tooltips appear on hover. See `tooltip`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
         | `chart_types` | block | Overrides the chart type for individual series in a combo chart. See `chart_types`. | `widget_area`, `widget_line`, `widget_stacked_bar` |
         | `unstable_chart_types` | block | Deprecated. Use `chart_types` instead. | `widget_area`, `widget_line`, `widget_stacked_bar` |
-        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line`, `widget_area` |
+        | `chart_styles.line_widths` | block | Sets global and per-series line width. See `chart_styles`. | `widget_line` |
         | `chart_styles.point_types` | block | Sets global and per-series point markers. See `chart_styles`. | `widget_line`, `widget_area` |
         | `chart_styles.line_interpolation` | string | Sets the line curve style. Valid values: `linear`, `smooth`, `stepBefore`, `stepAfter`. | `widget_line`, `widget_area`, `widget_billboard`, `widget_pie`, `widget_histogram` |
         | `chart_styles.gradient` | block | Enables gradient fill beneath the chart line. | All except `widget_stacked_bar` (which supports `gradient` but not `line_interpolation`) |
@@ -862,7 +864,7 @@ class OneDashboard(pulumi.CustomResource):
         | `tooltip` | v3.64.0 |
         | `billboard_settings` | v3.70.3 |
         | `chart_styles.gradient`, `chart_styles.line_interpolation` | v3.81.0 |
-        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap` | v3.103.0 |
+        | `description`, `link`, `y_axis_left_scale`, `hidden_columns`, `chart_types`, `chart_styles.line_widths`, `chart_styles.point_types`, `colors.color_palette`, `colors.group_color_mode`, `widget_treemap`, `legend_position` | v3.104.2 |
 
         ***
 

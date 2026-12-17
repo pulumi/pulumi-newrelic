@@ -5,7 +5,7 @@ package com.pulumi.newrelic.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.newrelic.outputs.OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride;
-import java.lang.Integer;
+import java.lang.Double;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,18 +14,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetLineChartStylesLineWidths {
     /**
-     * @return Global line width for all series. Accepted values are 1, 2, 3, 4.
+     * @return Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
-    private @Nullable Integer lineWidth;
+    private @Nullable Double lineWidth;
     private @Nullable List<OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride> seriesOverrides;
 
     private OneDashboardPageWidgetLineChartStylesLineWidths() {}
     /**
-     * @return Global line width for all series. Accepted values are 1, 2, 3, 4.
+     * @return Global line width for all series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
-    public Optional<Integer> lineWidth() {
+    public Optional<Double> lineWidth() {
         return Optional.ofNullable(this.lineWidth);
     }
     public List<OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride> seriesOverrides() {
@@ -41,7 +41,7 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidths {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Integer lineWidth;
+        private @Nullable Double lineWidth;
         private @Nullable List<OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride> seriesOverrides;
         public Builder() {}
         public Builder(OneDashboardPageWidgetLineChartStylesLineWidths defaults) {
@@ -51,7 +51,7 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidths {
         }
 
         @CustomType.Setter
-        public Builder lineWidth(@Nullable Integer lineWidth) {
+        public Builder lineWidth(@Nullable Double lineWidth) {
 
             this.lineWidth = lineWidth;
             return this;

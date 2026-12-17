@@ -14,7 +14,7 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLineChartStylesPointTypesSeriesOverride
     {
         /// <summary>
-        /// Point type for this series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        /// Point type for this series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         /// </summary>
         public readonly string? PointType;
         /// <summary>

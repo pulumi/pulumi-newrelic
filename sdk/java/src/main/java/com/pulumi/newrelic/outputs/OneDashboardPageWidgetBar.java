@@ -58,6 +58,11 @@ public final class OneDashboardPageWidgetBar {
     private @Nullable OneDashboardPageWidgetBarInitialSorting initialSorting;
     private @Nullable Boolean legendEnabled;
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    private @Nullable String legendPosition;
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -142,6 +147,13 @@ public final class OneDashboardPageWidgetBar {
         return Optional.ofNullable(this.legendEnabled);
     }
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    public Optional<String> legendPosition() {
+        return Optional.ofNullable(this.legendPosition);
+    }
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -209,6 +221,7 @@ public final class OneDashboardPageWidgetBar {
         private @Nullable Boolean ignoreTimeRange;
         private @Nullable OneDashboardPageWidgetBarInitialSorting initialSorting;
         private @Nullable Boolean legendEnabled;
+        private @Nullable String legendPosition;
         private @Nullable String link;
         private @Nullable List<String> linkedEntityGuids;
         private List<OneDashboardPageWidgetBarNrqlQuery> nrqlQueries;
@@ -236,6 +249,7 @@ public final class OneDashboardPageWidgetBar {
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
     	      this.initialSorting = defaults.initialSorting;
     	      this.legendEnabled = defaults.legendEnabled;
+    	      this.legendPosition = defaults.legendPosition;
     	      this.link = defaults.link;
     	      this.linkedEntityGuids = defaults.linkedEntityGuids;
     	      this.nrqlQueries = defaults.nrqlQueries;
@@ -339,6 +353,12 @@ public final class OneDashboardPageWidgetBar {
             return this;
         }
         @CustomType.Setter
+        public Builder legendPosition(@Nullable String legendPosition) {
+
+            this.legendPosition = legendPosition;
+            return this;
+        }
+        @CustomType.Setter
         public Builder link(@Nullable String link) {
 
             this.link = link;
@@ -437,6 +457,7 @@ public final class OneDashboardPageWidgetBar {
             _resultValue.ignoreTimeRange = ignoreTimeRange;
             _resultValue.initialSorting = initialSorting;
             _resultValue.legendEnabled = legendEnabled;
+            _resultValue.legendPosition = legendPosition;
             _resultValue.link = link;
             _resultValue.linkedEntityGuids = linkedEntityGuids;
             _resultValue.nrqlQueries = nrqlQueries;

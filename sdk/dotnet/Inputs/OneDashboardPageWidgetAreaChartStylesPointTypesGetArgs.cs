@@ -13,7 +13,7 @@ namespace Pulumi.NewRelic.Inputs
     public sealed class OneDashboardPageWidgetAreaChartStylesPointTypesGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'diamond'.
+        /// Global point type for all series. Accepted values are 'none', 'circle', 'square', 'triangle', 'diamond'.
         /// </summary>
         [Input("pointType")]
         public Input<string>? PointType { get; set; }

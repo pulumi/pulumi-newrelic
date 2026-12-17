@@ -211,6 +211,50 @@ namespace Pulumi.NewRelic.Plugins
     /// });
     /// ```
     /// 
+    /// Include resources
+    /// 
+    /// &gt; A `Resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using NewRelic = Pulumi.NewRelic;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new NewRelic.Plugins.Workload("foo", new()
+    ///     {
+    ///         Name = "Example workload",
+    ///         AccountId = "12345678",
+    ///         EntityGuids = new[]
+    ///         {
+    ///             "MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1",
+    ///         },
+    ///         ScopeAccountIds = new[]
+    ///         {
+    ///             "12345678",
+    ///         },
+    ///         Resources = new[]
+    ///         {
+    ///             new NewRelic.Plugins.Inputs.WorkloadResourceArgs
+    ///             {
+    ///                 Type = "CONFLUENCE",
+    ///                 Text = "Incident runbook",
+    ///                 Link = "https://example.atlassian.net/wiki/spaces/OPS/pages/123",
+    ///             },
+    ///             new NewRelic.Plugins.Inputs.WorkloadResourceArgs
+    ///             {
+    ///                 Type = "EMAIL",
+    ///                 Text = "Contact the owning team",
+    ///                 Link = "team@example.com",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// **Intelligent Workload**
     /// 
     /// &gt; An intelligent workload uses `DynamicFlows` to anchor the workload to a transaction entry point. New Relic automatically discovers and refreshes the related entities using Transaction 360 distributed tracing data — no manual entity selection required. If it is set alongside `EntityGuids` or `EntitySearchQuery`, `DynamicFlows` takes precedence and an intelligent workload is created. The `StatusConfigAlertPolicy` block derives workload health from the alert state of its entities and requires `DynamicFlows` to be set; `StatusConfigAutomatic` and `StatusConfigStatic` remain available. [See our docs](https://docs.newrelic.com/docs/new-relic-solutions/new-relic-one/workloads/create-intelligent-workload/)
@@ -375,6 +419,12 @@ namespace Pulumi.NewRelic.Plugins
         public Output<string> Permalink { get; private set; } = null!;
 
         /// <summary>
+        /// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        /// </summary>
+        [Output("resources")]
+        public Output<ImmutableArray<Outputs.WorkloadResource>> Resources { get; private set; } = null!;
+
+        /// <summary>
         /// A list of account IDs that will be used to get entities from.
         /// </summary>
         [Output("scopeAccountIds")]
@@ -504,6 +554,18 @@ namespace Pulumi.NewRelic.Plugins
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("resources")]
+        private InputList<Inputs.WorkloadResourceArgs>? _resources;
+
+        /// <summary>
+        /// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        /// </summary>
+        public InputList<Inputs.WorkloadResourceArgs> Resources
+        {
+            get => _resources ?? (_resources = new InputList<Inputs.WorkloadResourceArgs>());
+            set => _resources = value;
+        }
+
         [Input("scopeAccountIds")]
         private InputList<string>? _scopeAccountIds;
 
@@ -613,6 +675,18 @@ namespace Pulumi.NewRelic.Plugins
         /// </summary>
         [Input("permalink")]
         public Input<string>? Permalink { get; set; }
+
+        [Input("resources")]
+        private InputList<Inputs.WorkloadResourceGetArgs>? _resources;
+
+        /// <summary>
+        /// A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+        /// </summary>
+        public InputList<Inputs.WorkloadResourceGetArgs> Resources
+        {
+            get => _resources ?? (_resources = new InputList<Inputs.WorkloadResourceGetArgs>());
+            set => _resources = value;
+        }
 
         [Input("scopeAccountIds")]
         private InputList<string>? _scopeAccountIds;

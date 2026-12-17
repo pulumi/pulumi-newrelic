@@ -5,7 +5,7 @@ package com.pulumi.newrelic.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Integer;
+import java.lang.Double;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,10 +14,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride {
     /**
-     * @return Line width for this series. Accepted values are 1, 2, 3, 4.
+     * @return Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
-    private @Nullable Integer lineWidth;
+    private @Nullable Double lineWidth;
     /**
      * @return Series name to override.
      * 
@@ -26,10 +26,10 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
 
     private OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride() {}
     /**
-     * @return Line width for this series. Accepted values are 1, 2, 3, 4.
+     * @return Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
      * 
      */
-    public Optional<Integer> lineWidth() {
+    public Optional<Double> lineWidth() {
         return Optional.ofNullable(this.lineWidth);
     }
     /**
@@ -49,7 +49,7 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Integer lineWidth;
+        private @Nullable Double lineWidth;
         private String seriesName;
         public Builder() {}
         public Builder(OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride defaults) {
@@ -59,7 +59,7 @@ public final class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
         }
 
         @CustomType.Setter
-        public Builder lineWidth(@Nullable Integer lineWidth) {
+        public Builder lineWidth(@Nullable Double lineWidth) {
 
             this.lineWidth = lineWidth;
             return this;

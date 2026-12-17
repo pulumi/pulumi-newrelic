@@ -14,9 +14,9 @@ namespace Pulumi.NewRelic.Outputs
     public sealed class OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride
     {
         /// <summary>
-        /// Line width for this series. Accepted values are 1, 2, 3, 4.
+        /// Line width for this series. Accepted range: 1.0–2.5 (step 0.01). Default: 2.25.
         /// </summary>
-        public readonly int? LineWidth;
+        public readonly double? LineWidth;
         /// <summary>
         /// Series name to override.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.NewRelic.Outputs
 
         [OutputConstructor]
         private OneDashboardPageWidgetLineChartStylesLineWidthsSeriesOverride(
-            int? lineWidth,
+            double? lineWidth,
 
             string seriesName)
         {

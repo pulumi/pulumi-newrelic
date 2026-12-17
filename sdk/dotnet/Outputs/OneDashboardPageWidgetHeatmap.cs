@@ -38,6 +38,10 @@ namespace Pulumi.NewRelic.Outputs
         public readonly Outputs.OneDashboardPageWidgetHeatmapInitialSorting? InitialSorting;
         public readonly bool? LegendEnabled;
         /// <summary>
+        /// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        /// </summary>
+        public readonly string? LegendPosition;
+        /// <summary>
         /// A URL that the widget title links to.
         /// </summary>
         public readonly string? Link;
@@ -84,6 +88,8 @@ namespace Pulumi.NewRelic.Outputs
 
             bool? legendEnabled,
 
+            string? legendPosition,
+
             string? link,
 
             ImmutableArray<string> linkedEntityGuids,
@@ -118,6 +124,7 @@ namespace Pulumi.NewRelic.Outputs
             IgnoreTimeRange = ignoreTimeRange;
             InitialSorting = initialSorting;
             LegendEnabled = legendEnabled;
+            LegendPosition = legendPosition;
             Link = link;
             LinkedEntityGuids = linkedEntityGuids;
             NrqlQueries = nrqlQueries;

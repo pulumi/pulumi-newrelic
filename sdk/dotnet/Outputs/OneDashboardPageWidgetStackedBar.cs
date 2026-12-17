@@ -42,6 +42,10 @@ namespace Pulumi.NewRelic.Outputs
         public readonly Outputs.OneDashboardPageWidgetStackedBarInitialSorting? InitialSorting;
         public readonly bool? LegendEnabled;
         /// <summary>
+        /// Position of the legend. Valid values: 'bottom', 'left', 'right'.
+        /// </summary>
+        public readonly string? LegendPosition;
+        /// <summary>
         /// A URL that the widget title links to.
         /// </summary>
         public readonly string? Link;
@@ -95,6 +99,8 @@ namespace Pulumi.NewRelic.Outputs
 
             bool? legendEnabled,
 
+            string? legendPosition,
+
             string? link,
 
             ImmutableArray<Outputs.OneDashboardPageWidgetStackedBarNrqlQuery> nrqlQueries,
@@ -132,6 +138,7 @@ namespace Pulumi.NewRelic.Outputs
             IgnoreTimeRange = ignoreTimeRange;
             InitialSorting = initialSorting;
             LegendEnabled = legendEnabled;
+            LegendPosition = legendPosition;
             Link = link;
             NrqlQueries = nrqlQueries;
             NullValues = nullValues;

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride {
     /**
-     * @return Point type for this series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+     * @return Point type for this series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
      * 
      */
     private @Nullable String pointType;
@@ -25,7 +25,7 @@ public final class OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride
 
     private OneDashboardPageWidgetAreaChartStylesPointTypesSeriesOverride() {}
     /**
-     * @return Point type for this series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;diamond&#39;.
+     * @return Point type for this series. Accepted values are &#39;none&#39;, &#39;circle&#39;, &#39;square&#39;, &#39;triangle&#39;, &#39;diamond&#39;.
      * 
      */
     public Optional<String> pointType() {

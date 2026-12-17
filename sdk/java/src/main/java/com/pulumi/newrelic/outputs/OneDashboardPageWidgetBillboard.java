@@ -64,6 +64,11 @@ public final class OneDashboardPageWidgetBillboard {
     private @Nullable OneDashboardPageWidgetBillboardInitialSorting initialSorting;
     private @Nullable Boolean legendEnabled;
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    private @Nullable String legendPosition;
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -155,6 +160,13 @@ public final class OneDashboardPageWidgetBillboard {
         return Optional.ofNullable(this.legendEnabled);
     }
     /**
+     * @return Position of the legend. Valid values: &#39;bottom&#39;, &#39;left&#39;, &#39;right&#39;.
+     * 
+     */
+    public Optional<String> legendPosition() {
+        return Optional.ofNullable(this.legendPosition);
+    }
+    /**
      * @return A URL that the widget title links to.
      * 
      */
@@ -223,6 +235,7 @@ public final class OneDashboardPageWidgetBillboard {
         private @Nullable Boolean ignoreTimeRange;
         private @Nullable OneDashboardPageWidgetBillboardInitialSorting initialSorting;
         private @Nullable Boolean legendEnabled;
+        private @Nullable String legendPosition;
         private @Nullable String link;
         private List<OneDashboardPageWidgetBillboardNrqlQuery> nrqlQueries;
         private @Nullable List<OneDashboardPageWidgetBillboardNullValue> nullValues;
@@ -251,6 +264,7 @@ public final class OneDashboardPageWidgetBillboard {
     	      this.ignoreTimeRange = defaults.ignoreTimeRange;
     	      this.initialSorting = defaults.initialSorting;
     	      this.legendEnabled = defaults.legendEnabled;
+    	      this.legendPosition = defaults.legendPosition;
     	      this.link = defaults.link;
     	      this.nrqlQueries = defaults.nrqlQueries;
     	      this.nullValues = defaults.nullValues;
@@ -360,6 +374,12 @@ public final class OneDashboardPageWidgetBillboard {
             return this;
         }
         @CustomType.Setter
+        public Builder legendPosition(@Nullable String legendPosition) {
+
+            this.legendPosition = legendPosition;
+            return this;
+        }
+        @CustomType.Setter
         public Builder link(@Nullable String link) {
 
             this.link = link;
@@ -456,6 +476,7 @@ public final class OneDashboardPageWidgetBillboard {
             _resultValue.ignoreTimeRange = ignoreTimeRange;
             _resultValue.initialSorting = initialSorting;
             _resultValue.legendEnabled = legendEnabled;
+            _resultValue.legendPosition = legendPosition;
             _resultValue.link = link;
             _resultValue.nrqlQueries = nrqlQueries;
             _resultValue.nullValues = nullValues;

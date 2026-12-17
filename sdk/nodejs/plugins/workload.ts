@@ -124,6 +124,34 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * Include resources
+ *
+ * > A `resources` entry is a link (for example a runbook or repository) or a contact (for example an email address or a Slack channel) associated with the workload. See our docs.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as newrelic from "@pulumi/newrelic";
+ *
+ * const foo = new newrelic.plugins.Workload("foo", {
+ *     name: "Example workload",
+ *     accountId: "12345678",
+ *     entityGuids: ["MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1"],
+ *     scopeAccountIds: ["12345678"],
+ *     resources: [
+ *         {
+ *             type: "CONFLUENCE",
+ *             text: "Incident runbook",
+ *             link: "https://example.atlassian.net/wiki/spaces/OPS/pages/123",
+ *         },
+ *         {
+ *             type: "EMAIL",
+ *             text: "Contact the owning team",
+ *             link: "team@example.com",
+ *         },
+ *     ],
+ * });
+ * ```
+ *
  * **Intelligent Workload**
  *
  * > An intelligent workload uses `dynamicFlows` to anchor the workload to a transaction entry point. New Relic automatically discovers and refreshes the related entities using Transaction 360 distributed tracing data — no manual entity selection required. If it is set alongside `entityGuids` or `entitySearchQuery`, `dynamicFlows` takes precedence and an intelligent workload is created. The `statusConfigAlertPolicy` block derives workload health from the alert state of its entities and requires `dynamicFlows` to be set; `statusConfigAutomatic` and `statusConfigStatic` remain available. [See our docs](https://docs.newrelic.com/docs/new-relic-solutions/new-relic-one/workloads/create-intelligent-workload/)
@@ -269,6 +297,10 @@ export class Workload extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly permalink: pulumi.Output<string>;
     /**
+     * A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     */
+    declare public readonly resources: pulumi.Output<outputs.plugins.WorkloadResource[] | undefined>;
+    /**
      * A list of account IDs that will be used to get entities from.
      */
     declare public readonly scopeAccountIds: pulumi.Output<string[]>;
@@ -311,6 +343,7 @@ export class Workload extends pulumi.CustomResource {
             resourceInputs["guid"] = state?.guid;
             resourceInputs["name"] = state?.name;
             resourceInputs["permalink"] = state?.permalink;
+            resourceInputs["resources"] = state?.resources;
             resourceInputs["scopeAccountIds"] = state?.scopeAccountIds;
             resourceInputs["statusConfigAlertPolicy"] = state?.statusConfigAlertPolicy;
             resourceInputs["statusConfigAutomatic"] = state?.statusConfigAutomatic;
@@ -324,6 +357,7 @@ export class Workload extends pulumi.CustomResource {
             resourceInputs["entityGuids"] = args?.entityGuids;
             resourceInputs["entitySearchQueries"] = args?.entitySearchQueries;
             resourceInputs["name"] = args?.name;
+            resourceInputs["resources"] = args?.resources;
             resourceInputs["scopeAccountIds"] = args?.scopeAccountIds;
             resourceInputs["statusConfigAlertPolicy"] = args?.statusConfigAlertPolicy;
             resourceInputs["statusConfigAutomatic"] = args?.statusConfigAutomatic;
@@ -379,6 +413,10 @@ export interface WorkloadState {
      */
     permalink?: pulumi.Input<string | undefined>;
     /**
+     * A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     */
+    resources?: pulumi.Input<pulumi.Input<inputs.plugins.WorkloadResource>[] | undefined>;
+    /**
      * A list of account IDs that will be used to get entities from.
      */
     scopeAccountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -428,6 +466,10 @@ export interface WorkloadArgs {
      * The workload's name.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * A set of links (for example runbooks and repositories) and contacts (for example an email address or a Slack channel) associated with the workload. See Nested resources blocks below for details.
+     */
+    resources?: pulumi.Input<pulumi.Input<inputs.plugins.WorkloadResource>[] | undefined>;
     /**
      * A list of account IDs that will be used to get entities from.
      */
