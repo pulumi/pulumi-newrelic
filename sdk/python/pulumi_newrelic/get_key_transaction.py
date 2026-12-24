@@ -155,8 +155,8 @@ def get_key_transaction(account_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         type=pulumi.get(__ret__, 'type'))
-def get_key_transaction_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               guid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_key_transaction_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               guid: pulumi.Input[Optional[_builtins.str]] = None,
                                name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeyTransactionResult]:
     """

@@ -124,7 +124,7 @@ def get_fleet_members(fleet_id: Optional[_builtins.str] = None,
         members=pulumi.get(__ret__, 'members'),
         ring=pulumi.get(__ret__, 'ring'))
 def get_fleet_members_output(fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             ring: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             ring: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetMembersResult]:
     """
     Use this data source to retrieve the entities (hosts, Kubernetes clusters) that are currently members of a New Relic Fleet, optionally filtered by ring.
