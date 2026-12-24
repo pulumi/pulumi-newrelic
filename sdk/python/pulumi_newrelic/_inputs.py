@@ -24236,11 +24236,11 @@ class WorkflowIssuesFilterPredicateArgs:
 
 
 class GetEntityTagArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The tag key.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value.
     """
@@ -24248,46 +24248,46 @@ class GetEntityTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetEntityTagArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: The tag key.
-        :param _builtins.str value: The tag value.
+        :param pulumi.Input[_builtins.str] key: The tag key.
+        :param pulumi.Input[_builtins.str] value: The tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetNotificationDestinationScopeArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The id of the notification destination in New Relic.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The notification destination type, either: `EMAIL`, `SERVICE_NOW`, `SERVICE_NOW_APP`, `WEBHOOK`, `JIRA`, `MOBILE_PUSH`, `EVENT_BRIDGE`, `PAGERDUTY_ACCOUNT_INTEGRATION` or `PAGERDUTY_SERVICE_INTEGRATION`, `SLACK`, `SLACK_COLLABORATION`, `MICROSOFT_TEAMS` and `WORKFLOW_AUTOMATION`.
     """
@@ -24295,56 +24295,56 @@ class GetNotificationDestinationScopeArgsDict(TypedDict):
 @pulumi.input_type
 class GetNotificationDestinationScopeArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 type: _builtins.str):
+                 id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str id: The id of the notification destination in New Relic.
-        :param _builtins.str type: The notification destination type, either: `EMAIL`, `SERVICE_NOW`, `SERVICE_NOW_APP`, `WEBHOOK`, `JIRA`, `MOBILE_PUSH`, `EVENT_BRIDGE`, `PAGERDUTY_ACCOUNT_INTEGRATION` or `PAGERDUTY_SERVICE_INTEGRATION`, `SLACK`, `SLACK_COLLABORATION`, `MICROSOFT_TEAMS` and `WORKFLOW_AUTOMATION`.
+        :param pulumi.Input[_builtins.str] id: The id of the notification destination in New Relic.
+        :param pulumi.Input[_builtins.str] type: The notification destination type, either: `EMAIL`, `SERVICE_NOW`, `SERVICE_NOW_APP`, `WEBHOOK`, `JIRA`, `MOBILE_PUSH`, `EVENT_BRIDGE`, `PAGERDUTY_ACCOUNT_INTEGRATION` or `PAGERDUTY_SERVICE_INTEGRATION`, `SLACK`, `SLACK_COLLABORATION`, `MICROSOFT_TEAMS` and `WORKFLOW_AUTOMATION`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The id of the notification destination in New Relic.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The notification destination type, either: `EMAIL`, `SERVICE_NOW`, `SERVICE_NOW_APP`, `WEBHOOK`, `JIRA`, `MOBILE_PUSH`, `EVENT_BRIDGE`, `PAGERDUTY_ACCOUNT_INTEGRATION` or `PAGERDUTY_SERVICE_INTEGRATION`, `SLACK`, `SLACK_COLLABORATION`, `MICROSOFT_TEAMS` and `WORKFLOW_AUTOMATION`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetNotificationDestinationSecureUrlArgsDict(TypedDict):
-    prefix: _builtins.str
+    prefix: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetNotificationDestinationSecureUrlArgs:
     def __init__(__self__, *,
-                 prefix: _builtins.str):
+                 prefix: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "prefix", prefix)
 
     @_builtins.property
     @pulumi.getter
-    def prefix(self) -> _builtins.str:
+    def prefix(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "prefix")
 
     @prefix.setter
-    def prefix(self, value: _builtins.str):
+    def prefix(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "prefix", value)
 
 

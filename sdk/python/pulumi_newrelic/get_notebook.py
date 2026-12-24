@@ -150,7 +150,7 @@ def get_notebook(fetch_content: Optional[_builtins.bool] = None,
         id=pulumi.get(__ret__, 'id'),
         organization_id=pulumi.get(__ret__, 'organization_id'),
         title=pulumi.get(__ret__, 'title'))
-def get_notebook_output(fetch_content: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_notebook_output(fetch_content: pulumi.Input[Optional[_builtins.bool]] = None,
                         guid: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNotebookResult]:
     """

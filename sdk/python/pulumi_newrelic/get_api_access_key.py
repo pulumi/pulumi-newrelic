@@ -229,12 +229,12 @@ def get_api_access_key(account_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         notes=pulumi.get(__ret__, 'notes'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def get_api_access_key_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              ingest_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              key_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_api_access_key_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              ingest_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              key_id: pulumi.Input[Optional[_builtins.str]] = None,
                               key_type: pulumi.Input[Optional[_builtins.str]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              user_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiAccessKeyResult]:
     """
     Use this data source to retrieve details of an existing New Relic API access key, which can be either an [Ingest (license) key](https://docs.newrelic.com/docs/accounts/install-new-relic/account-setup/license-key) or a [User API key](https://docs.newrelic.com/docs/apis/get-started/intro-apis/types-new-relic-api-keys#user-api-key). A common use case is to fetch the default license key that New Relic creates for every account (for instance, via the `AccountManagement` resource) and inject its value into other resources, without having to manage the key itself with the `ApiAccessKey` resource.
